@@ -7,10 +7,11 @@
   <meta name="description" content="Riccardo Lucioli, nutrizionista a Siena e online in tutta Italia. Percorsi su misura per IBS, SIBO, gonfiore e disturbi digestivi, con supporto continuo.">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://YOUR-DOMAIN.it/">
-  <meta name="theme-color" content="#4a283e">
+  <meta name="theme-color" content="#3f243b">
   <meta name="author" content="Riccardo Lucioli">
 
   <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -39,17 +40,24 @@
 
 </head>
 <body id="top">
-  <!-- The page's one drawn motif (design review, 2026-10-18): a single-line
-       sprig, used where the page goes quiet. Placeholder until Paolo's own
-       drawing replaces it. -->
+  <!-- The brand sprite: the mark and the drawn flourish (brand pass, 2026-12-02). -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <symbol id="sprig" viewBox="-10 -14 140 260"><path vector-effect="non-scaling-stroke" d="M46 236 C50 170 40 96 78 10 M47.1 203.7 Q74 202.6 90 176.9 Q60.1 176 47.1 203.7 M47.1 203.7 L70.5 183.3 M47.4 178.6 Q43.8 154.1 8.7 152.7 Q20.8 169.4 47.4 178.6 M47.4 178.6 L26.5 159.2 M48 152.7 Q70.6 152.2 84.6 130.9 Q59.5 129.7 48 152.7 M48 152.7 L68 136 M49.6 126 Q48 106.2 19.9 103.1 Q28.8 117.1 49.6 126 M49.6 126 L33.9 109.3 M52.4 100.7 Q69.5 102.1 81.8 87.1 Q62.9 84.2 52.4 100.7 M52.4 100.7 L68.8 89.7 M57 74.7 Q57.7 60.7 38.4 56.1 Q43.3 66.7 57 74.7 M57 74.7 L47.6 61.7 M63.2 50.4 Q73.7 52.8 82.6 44.6 Q71.2 41.1 63.2 50.4 M63.2 50.4 L74.4 45 M78 10 Q86.9 4.1 85.3 -6.5 Q76.4 -0.6 78 10"/></symbol>
+    <defs>
+      <linearGradient id="brand-ribbon" gradientUnits="userSpaceOnUse" x1="14" y1="54" x2="56" y2="50"><stop offset="0" stop-color="#51394f"/><stop offset=".55" stop-color="#8d5a68"/><stop offset="1" stop-color="#e87c61"/></linearGradient>
+      <linearGradient id="brand-ribbon-dark" gradientUnits="userSpaceOnUse" x1="14" y1="54" x2="56" y2="50"><stop offset="0" stop-color="#fff8ee"/><stop offset=".55" stop-color="#f2d8ce"/><stop offset="1" stop-color="#e87c61"/></linearGradient>
+    </defs>
+    <!-- The mark: the ribbon drawn as an R, one loop (the knot) and then a
+         clean way out towards the coral. assets/brand/ has it as files. -->
+    <symbol id="mark" viewBox="9 5 54 56"><path d="M15 55C13 34 21 11 35 11C49 11 50 32 33 33C27 33 26 37 30 41C36 47 46 51 56 51" fill="none" style="stroke:var(--mark-paint)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <!-- The drawn flourish: the same ribbon as a single line, one loop, ending
+         on a coral node (like the hero's and the notes' dots). -->
+    <symbol id="sprig" viewBox="-10 -14 140 260"><path vector-effect="non-scaling-stroke" d="M58 236C50 196 26 168 34 128C40 96 84 88 92 116C100 146 54 156 46 124C38 92 66 58 82 30C88 18 90 6 88 -4"/><path vector-effect="non-scaling-stroke" d="M66 236C58 198 36 170 42 130"/><circle cx="88" cy="-4" r="4" fill="#e87c61" stroke="none"/></symbol>
   </svg>
   <header class="site-header">
     <div class="site-header__inner">
       <a class="brand" href="#top" aria-label="Riccardo Lucioli, Nutrizionista">
-        <span class="brand__name">Riccardo Lucioli</span>
-        <span class="brand__role">Nutrizionista</span>
+        <svg class="brand__mark" aria-hidden="true" focusable="false"><use href="#mark"/></svg>
+        <span class="brand__text"><span class="brand__name">Riccardo Lucioli</span><span class="brand__role">Nutrizionista</span></span>
       </a>
       <nav class="site-nav" aria-label="Principale">
         <a href="#metodo">Metodo</a>
@@ -260,10 +268,10 @@
               <svg class="bloom__lines" viewBox="0 0 100 100" focusable="false">
                 <defs>
                   <linearGradient id="bloom-sweep" gradientUnits="userSpaceOnUse" x1="-80" y1="0" x2="226" y2="0">
-                    <stop offset="0" stop-color="#d97763" stop-opacity="0"/>
-                    <stop offset=".22" stop-color="#d97763" stop-opacity=".8"/>
-                    <stop offset=".7" stop-color="#d97763" stop-opacity=".8"/>
-                    <stop offset="1" stop-color="#d97763" stop-opacity="0"/>
+                    <stop offset="0" stop-color="#e87c61" stop-opacity="0"/>
+                    <stop offset=".22" stop-color="#e87c61" stop-opacity=".8"/>
+                    <stop offset=".7" stop-color="#e87c61" stop-opacity=".8"/>
+                    <stop offset="1" stop-color="#e87c61" stop-opacity="0"/>
                   </linearGradient>
                 </defs>
                 <ellipse class="bloom__ring" cx="49" cy="38" rx="47" ry="30" transform="rotate(-11 49 38)"/>
@@ -319,14 +327,14 @@
       <section class="j-sec solution" id="metodo" aria-labelledby="solution-title">
         <div class="solution__intro">
           <p class="eyebrow"><span class="chapter-num" aria-hidden="true">02</span>La soluzione</p>
-          <h2 id="solution-title">Per questo non ci fermiamo <em>all’apparenza.</em></h2>
-          <p class="lead">Partiamo dal tuo problema reale e capiamo cosa lo sta alimentando. Poi costruiamo un intervento nutrizionale su misura, te lo spieghiamo e lo adattiamo nel tempo, con monitoraggio e contatto continuo: per arrivare a una situazione più stabile e gestibile.</p>
+          <h2 id="solution-title">Per questo non mi fermo <em>all’apparenza.</em></h2>
+          <p class="lead">Partiamo dal tuo problema reale e capiamo insieme cosa lo sta alimentando. Poi costruisco un intervento nutrizionale su misura, te lo spiego e lo adatto nel tempo, con monitoraggio e contatto continuo: per arrivare a una situazione più stabile e gestibile.</p>
           <a class="btn btn--talk" href="#questionario" data-open-quiz>Parliamone <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg><span class="btn__hover" aria-hidden="true">Parliamone <svg viewBox="0 0 24 24"><path d="M4 12h15M14 6l6 6-6 6"/></svg></span></a>
         </div>
         <div class="solution__service" aria-labelledby="service-title">
           <div class="solution__service-copy">
             <h3 id="service-title">Un piano nutrizionale su misura.<br><em>Una guida nel tempo.</em></h3>
-            <p>Costruiamo il tuo piano alimentare per intestino e digestione, te lo spieghiamo e lo adattiamo nel tempo.</p>
+            <p>Costruisco il tuo piano alimentare per intestino e digestione, te lo spiego e lo adatto nel tempo.</p>
           </div>
           <ul class="solution__essentials" aria-label="Cosa comprende il percorso">
             <li class="service-mark" data-service-mark="0">
@@ -539,8 +547,21 @@
 
   <footer class="site-footer">
     <div class="site-footer__inner">
-      <p class="site-footer__brand"><strong>Riccardo Lucioli</strong> · Nutrizionista<br><span>A Siena e online in tutta Italia</span></p>
-      <p>WhatsApp <span class="nowrap">+39 351 312 3512</span><br>Instagram @dottor_glutine</p>
+      <div class="site-footer__sign">
+        <a class="brand" href="#top" aria-label="Riccardo Lucioli, Nutrizionista: torna su">
+          <svg class="brand__mark" aria-hidden="true" focusable="false"><use href="#mark"/></svg>
+          <span class="brand__text"><span class="brand__name">Riccardo Lucioli</span><span class="brand__role">Nutrizionista</span></span>
+        </a>
+        <p class="site-footer__line">Il tuo percorso <em>verso l’equilibrio.</em></p>
+      </div>
+      <div class="site-footer__col">
+        <p class="site-footer__label">Scrivimi</p>
+        <p><a href="https://wa.me/393513123512" target="_blank" rel="noopener">WhatsApp <span class="nowrap">+39 351 312 3512</span></a><br><a href="https://www.instagram.com/dottor_glutine/" target="_blank" rel="noopener">Instagram @dottor_glutine</a></p>
+      </div>
+      <div class="site-footer__col">
+        <p class="site-footer__label">Dove</p>
+        <p>A Siena e online<br>in tutta Italia</p>
+      </div>
       <p class="site-footer__legal">© 2026 Riccardo Lucioli · P.IVA 01534840523 · <a href="privacy.html">Privacy e cookie</a></p>
     </div>
   </footer>

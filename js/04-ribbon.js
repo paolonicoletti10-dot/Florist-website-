@@ -1126,7 +1126,10 @@
     var at = { top: 0, page: 0 };
     function measure() {
       at.top = J.getBoundingClientRect().top + window.scrollY;
-      at.page = document.documentElement.scrollHeight;
+      // The journey's own end, not the page's: the footer below it can be
+      // any height (it grew with the brand footer, 2026-12-02) without
+      // holding back the ribbon's last stretch to the final button.
+      at.page = J.getBoundingClientRect().bottom + window.scrollY;
     }
     onPageResize(measure);
     function scrollTip() {

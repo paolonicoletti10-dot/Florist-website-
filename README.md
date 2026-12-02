@@ -1,3 +1,18 @@
+# Riccardo · One brand across the site · 2 December 2026
+
+Paolo: make Riccardo's identity clear and cohesive on every page. The idea it all hangs on: **the ribbon starts plum (where you are) and ends coral (where you arrive)**. `brand.html` (noindex, not in the sitemap) is the reference for Riccardo and for every future page; the tokens in `css/styles.css` are the source.
+
+- **A mark.** The ribbon drawn as an R: it rises, makes one loop (the knot) and leaves clean towards the coral. It sits with the name in the header and the footer, on every page. Files in `assets/brand/` (on light, on dark, one colour); the old "R." serif favicon is replaced by `favicon.svg`, and `favicon.ico`, `icon-192/512.png`, `apple-touch-icon.png` are rendered from it.
+- **One drawn motif.** The sprig (a leaf, a placeholder) is now the ribbon as a single line with one loop, ending on a coral node like the notes. Same `#sprig` symbol, same places, same draw-in.
+- **One palette.** The method's step numbers were lemon, the only yellow on the site: now pale blush. Two star golds → `--star`. The talk button's hard-coded hexes → tokens. `theme-color` was a plum outside the palette → `--plum-deep`. `legal.css` used an `--ink` token that did not exist.
+- **One voice.** Riccardo works alone: "non ci fermiamo / costruiamo / te lo spieghiamo" → "non mi fermo / costruisco / te lo spiego". "Insieme" stays where the work is shared.
+- **Same header and footer everywhere.** The footer is now the brand's signature (lockup, «Il tuo percorso verso l'equilibrio.», Scrivimi, Dove, legal line). `privacy.html` uses the site's header and footer instead of its own bar.
+- **Sticker** component (`.sticker`, plum / coral / blush), defined for the redesign; not placed on the page yet.
+- **Share image** rebuilt with the mark: source `tools/og-share.html`, render with `tools/render-og.cjs`.
+- **Fix:** the ribbon's last stretch to the final button was timed to the page's bottom, so it assumed the old footer's height; it now uses the journey's own end (`js/04-ribbon.js`, `measure()`).
+
+Checked: 9 of 9 tests pass; 1440 full-page compared with the previous commit (only the header mark, the copy, the flourish, the step numbers and the footer differ); header fits on one line at 360 (24 px before the button); no horizontal overflow; no console errors on any page.
+
 # Riccardo · Paolo's step10 and a calmer hero · 9 November 2026
 
 **Merged.** Paolo's step10 (files split, self-hosted fonts, SEO head, robots and sitemap, typography tokens, 44px tap targets, accessible video fallbacks, the two-step questionnaire handing off to WhatsApp, `privacy.html`; see `HANDOFF.md`) was built on the Galleria-Diretta version, so it did not have the smoother ribbon or the line layer. Both lines are now together. The quiet-text grey is Paolo's `#595760` everywhere (4.5:1 or more on the pale blush too); scripts are `js/01-…` to `js/04-…`, images and fonts are under `assets/img` and `assets/fonts`.

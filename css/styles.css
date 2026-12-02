@@ -1,10 +1,13 @@
 /* One journey down the page: the ribbon starts in the hero and keeps going */
 :root {
-  /* Palette from Paolo, 2026-10-14, with the approved values (2026-10-17)
-     that were applied to the solution and the method only: one plum, one
-     coral, one cream and one ink for quiet text across the whole page
-     (design review, 2026-10-18). */
-  --plum: #51394f;        /* plum */
+  /* BRAND SYSTEM (brand.html is the visual reference; keep them in step).
+     The story in one line: the ribbon starts plum (where you are) and ends
+     coral (where you arrive). Plum is the voice, coral is the destination,
+     cream is the room; nothing else gets to be a colour.
+     Palette from Paolo, 2026-10-14, with the approved values (2026-10-17);
+     one plum, one coral, one cream and one ink for quiet text across the
+     whole site (design review, 2026-10-18; brand pass, 2026-12-02). */
+  --plum: #51394f;        /* plum: the ribbon, primary buttons */
   --mauve: #8d5a68;       /* muted mauve */
   --rose: #b97a7c;        /* dusty rose */
   --coral: #e87c61;       /* coral */
@@ -49,6 +52,10 @@
   --lh-small: 1.5;                        /* line-height of 12-14px text */
   --coral-text: #ad4b39;                  /* coral for SMALL text on light (4.5:1+) */
   --coral-on-dark: #f6b3a2;               /* coral for small text on the plum sections (4.5:1+) */
+  --star: #b07f0a;                        /* review stars only (one gold, 3:1+ on cream) */
+  --flag: #fde9a8;                        /* [DA COMPLETARE] highlighter, never shipped */
+  /* The mark (the ribbon R): its stroke follows the surface it sits on. */
+  --mark-paint: url(#brand-ribbon);
   --grain: url("../assets/img/grain.webp");
   /* The problem is dark, after Paolo's mood reference (2026-10-14): deep
      plum, darker at the edges, a mauve haze behind the flower with light
@@ -124,7 +131,13 @@ img { max-width: 100%; }
   max-width: 1360px; margin: 0 auto; padding: 0 clamp(16px, 3vw, 40px);
   display: flex; align-items: center; justify-content: space-between; gap: 24px;
 }
-.brand { min-height: 44px; justify-content: center; display: flex; flex-direction: column; text-decoration: none; line-height: 1.05; }
+.brand { min-height: 44px; display: flex; align-items: center; gap: 11px; text-decoration: none; line-height: 1.05; }
+/* The lockup: mark + name. The mark is as tall as the name and its role
+   together; it never appears smaller than 24px or without the name in the
+   header (brand.html, "Logo"). */
+.brand__text { display: flex; flex-direction: column; justify-content: center; }
+.brand__mark { flex: none; width: 34px; height: 35px; overflow: visible; }
+.site-header.is-dark .brand__mark, .site-footer .brand__mark { --mark-paint: url(#brand-ribbon-dark); }
 .brand__name { font-family: var(--serif); font-weight: 400; font-size: 27px; line-height: 1; letter-spacing: -0.005em; color: var(--plum-deep); }
 .brand__role { font-size: var(--fs-label); font-weight: 600; letter-spacing: var(--track-label); text-transform: uppercase; color: var(--coral-text); margin-top: 5px; }
 .site-nav { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 36px); }
@@ -160,16 +173,16 @@ img { max-width: 100%; }
    low-contrast text halfway through a colour crossfade. Header theme changes
    remain atomic; only the hover layer's clipping boundary is animated. */
 .btn--talk {
-  --talk-bg: #51394f;
-  --talk-fg: #fff8ee;
-  --talk-hover: #e87c61;
-  --talk-ink: #3f243b;
+  --talk-bg: var(--plum);
+  --talk-fg: var(--cream);
+  --talk-hover: var(--coral);
+  --talk-ink: var(--plum-deep);
   position: relative; isolation: isolate;
   background: var(--talk-bg); color: var(--talk-fg);
   transition: transform .25s, box-shadow .25s;
 }
 .site-header.is-dark .btn--talk {
-  --talk-bg: #e87c61; --talk-fg: #3f243b; --talk-hover: #fff8ee;
+  --talk-bg: var(--coral); --talk-fg: var(--plum-deep); --talk-hover: var(--cream);
   background: var(--talk-bg); color: var(--talk-fg);
 }
 .btn--talk .btn__hover {
@@ -234,7 +247,7 @@ h2 { line-height: 1; font-size: var(--fs-h2); }
 h3 { color: var(--plum-deep); font-weight: 700; letter-spacing: -0.01em; }
 /* The second half of a headline, in italic coral (after Paolo's reference). */
 h2 em, .hero__title em, .approach__title em, .screen__title em { font-style: italic; color: var(--coral-ink); }
-.stars { color: #d9a521; letter-spacing: .08em; }
+.stars { color: var(--star); letter-spacing: .08em; }
 
 /* Ribbon (shared) */
 .ribbon, .journey__ribbon { display: block; overflow: visible; }
@@ -549,7 +562,7 @@ html.is-locked, html.is-locked body { overflow: hidden; }
 }
 
 .rating { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 34px; }
-.rating .stars { font-size: 30px; color: #b07f0a; letter-spacing: .1em; }
+.rating .stars { font-size: 30px; color: var(--star); letter-spacing: .1em; }
 .rating > span { font-size: var(--fs-eyebrow); font-weight: 600; letter-spacing: var(--track-label); text-transform: uppercase; color: var(--plum); }
 .stars i { font-style: normal; display: inline-block; }
 .rating .stars i { opacity: 0; transform: scale(.4); transition: opacity .3s, transform .45s cubic-bezier(.34, 1.56, .64, 1); }
@@ -572,7 +585,7 @@ html.is-locked, html.is-locked body { overflow: hidden; }
 .review__avatar { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--blush); color: var(--plum-deep); font-weight: 800; font-size: 14px; }
 .review strong { display: block; font-size: 14px; color: var(--plum-deep); }
 .review small { display: block; font-size: var(--fs-label); color: var(--muted); }
-.review__stars { color: #b07f0a; letter-spacing: .06em; }
+.review__stars { color: var(--star); letter-spacing: .06em; }
 .review p { margin: 10px 0 0; font-size: var(--fs-small); line-height: var(--lh-small); color: var(--plum-deep); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 
 /* 3. Problem: the screen holds still (the wall and Paolo's flower) while
@@ -1015,7 +1028,7 @@ html.is-locked, html.is-locked body { overflow: hidden; }
 .tale__shot { position: relative; flex: none; height: 82%; }
 .tale__shot--lead { height: 100%; }
 .tale__shot img { display: block; height: 100%; width: auto; object-fit: contain; }
-.tale__shot small { position: absolute; left: 12px; bottom: 12px; z-index: 1; font-size: var(--fs-label); font-weight: 600; letter-spacing: var(--track-label); text-transform: uppercase; color: #fff8f3; padding: 5px 8px; background: rgba(57,34,54,.72); }
+.tale__shot small { position: absolute; left: 12px; bottom: 12px; z-index: 1; font-size: var(--fs-label); font-weight: 600; letter-spacing: var(--track-label); text-transform: uppercase; color: var(--cream); padding: 5px 8px; background: rgba(57,34,54,.72); }
 .tale__num { color: var(--coral-text); font-size: var(--fs-label); font-weight: 600; letter-spacing: var(--track-label); text-transform: uppercase; }
 .tale h3 { margin-top: 8px; font-family: var(--serif); font-weight: 400; font-size: clamp(23px, 2.1vw, 30px); line-height: 1.12; }
 .tale__text p:not(.tale__num) { margin-top: 9px; font-size: var(--fs-small); line-height: var(--lh-small); color: var(--muted); }
@@ -1088,10 +1101,22 @@ html.is-locked, html.is-locked body { overflow: hidden; }
 .final__small a { display: inline-block; padding: 12px 6px; margin: -12px -6px; color: var(--plum); font-weight: 600; }
 .final__photo { display: block; height: auto; }
 
-.site-footer { position: relative; z-index: 1; background: var(--plum-deep); color: rgba(255, 248, 243, .78); font-size: 14px; line-height: 1.6; }
-.site-footer__inner { max-width: 1240px; margin: 0 auto; padding: 44px clamp(20px, 4vw, 48px); display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px 40px; }
+/* The footer is the brand's signature, the same on every page: the lockup on
+   plum with its line, then the ways to reach Riccardo. */
+.site-footer { position: relative; z-index: 1; background: var(--plum-deep); color: rgba(255, 248, 243, .78); font-size: var(--fs-small); line-height: 1.6; }
+.site-footer__inner { max-width: 1240px; margin: 0 auto; padding: clamp(48px, 6vw, 72px) clamp(20px, 4vw, 48px) 28px; display: grid; grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr)); gap: 32px 48px; align-items: start; }
+.site-footer__sign { display: grid; gap: 22px; justify-items: start; }
+.site-footer .brand__name { color: var(--cream); }
+.site-footer .brand__role { color: var(--coral-on-dark); }
+.site-footer__line { font: 400 var(--fs-h3)/1.05 var(--serif); color: var(--cream); letter-spacing: -.01em; text-wrap: balance; }
+.site-footer__line em { color: var(--coral); }
+.site-footer__label { font-size: var(--fs-label); font-weight: 600; letter-spacing: var(--track-label); text-transform: uppercase; color: var(--coral-on-dark); margin-bottom: 10px; }
+.site-footer__col a { color: inherit; text-decoration: none; display: inline-block; padding: 6px 0; }
+.site-footer__col a:hover { color: var(--cream); text-decoration: underline; text-underline-offset: 3px; }
 .site-footer strong { color: var(--cream); }
-.site-footer__legal { font-size: var(--fs-caption); opacity: .8; }
+.site-footer__legal { grid-column: 1 / -1; font-size: var(--fs-caption); opacity: .8; border-top: 1px solid rgba(255, 248, 243, .12); padding-top: 8px; }
+@media (max-width: 759.98px) { .site-footer__inner { grid-template-columns: 1fr 1fr; } .site-footer__sign { grid-column: 1 / -1; } }
+@media (max-width: 380px) { .site-footer__inner { grid-template-columns: 1fr; } }
 
 /* Desktop journey: the ribbon sweeps across the page between sections */
 @media (min-width: 1180px) {
@@ -1174,7 +1199,21 @@ html.is-locked, html.is-locked body { overflow: hidden; }
 @media (max-width: 560px) {
   .site-nav a:not(.btn) { display: none; }
   .brand__name { font-size: 23px; }
+  .brand__mark { width: 29px; height: 30px; }
+  .brand { gap: 9px; }
 }
+@media (max-width: 389.98px) {
+  .brand__name { font-size: 21px; white-space: nowrap; }
+  .brand__mark { width: 25px; height: 26px; }
+  .brand { gap: 7px; }
+}
+
+/* Sticker: the brand's playful accent (brand.html, "Componenti"). A small,
+   slightly tilted pill laid on a headline or a photo; two words at most,
+   facts only. */
+.sticker { display: inline-flex; align-items: center; min-height: 32px; padding: 6px 14px; border-radius: 999px; font-size: var(--fs-small); font-weight: 600; line-height: 1.2; background: var(--plum-deep); color: var(--cream); rotate: -4deg; box-shadow: 0 8px 18px -10px rgba(57, 34, 54, .6); white-space: nowrap; }
+.sticker--coral { background: var(--coral); color: var(--plum-deep); rotate: 3deg; }
+.sticker--blush { background: var(--blush-pale); color: var(--plum-deep); rotate: -2deg; }
 
 /* Questionnaire */
 .quiz, .lightbox { border: 0; padding: 0; background: transparent; max-width: none; max-height: none; overflow: visible; }
@@ -1215,7 +1254,7 @@ html.is-locked, html.is-locked body { overflow: hidden; }
 .quiz__done { margin-top: 22px; }
 .quiz__done h3 { font-size: 26px; }
 .quiz__done p { color: var(--muted); margin: 10px 0 22px; line-height: 1.5; }
-.quiz__error { margin-top: 16px; color: #b4492f; font-size: 14px; font-weight: 600; }
+.quiz__error { margin-top: 16px; color: var(--coral-text); font-size: 14px; font-weight: 600; }
 .quiz__nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 26px; }
 .quiz__nav [data-next] { margin-left: auto; }
 .lightbox video { display: block; width: min(420px, calc(100vw - 32px)); max-height: calc(100vh - 120px); border-radius: 16px; background: #000; }
@@ -1258,7 +1297,7 @@ html.is-locked, html.is-locked body { overflow: hidden; }
 .voices .vid { width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; box-shadow: none; transform: none; background: var(--plum-deep); }
 .voices .vid video { object-fit: contain; }
 .voices .vid__fallback { top: 14px; bottom: auto; left: 14px; font-size: var(--fs-label); letter-spacing: var(--track-label); text-transform: uppercase; background: rgba(57,34,54,.7); padding: 6px 8px; }
-.voices .vid__label { position: absolute; bottom: 0; left: 0; right: 0; padding: 32px 12px 18px; color: #fff8f3; font: 500 13px var(--sans); background: linear-gradient(transparent,rgba(22,12,21,.82)); }
+.voices .vid__label { position: absolute; bottom: 0; left: 0; right: 0; padding: 32px 12px 18px; color: var(--cream); font: 500 13px var(--sans); background: linear-gradient(transparent,rgba(22,12,21,.82)); }
 .voices .vid__play { width: 50px; height: 50px; margin: -25px 0 0 -25px; }
 .voices__nav { display: none; }
 .tales__isolation { display: none; }
@@ -1402,9 +1441,11 @@ html.is-locked, html.is-locked body { overflow: hidden; }
   .final { padding-left: 24px; padding-right: 64px; }
 }
 
-/* The approved palette (now the page's own tokens), plus the method's lemon. */
+/* The approved palette (now the page's own tokens). The method's step
+   numbers were lemon, the only yellow on the site: they now use the pale
+   blush, so plum and coral stay the only colours (brand pass, 2026-12-02). */
 .solution, .process {
-  --lemon: #EEE59A;
+  --lemon: var(--blush-pale);
   color: var(--plum-deep);
 }
 
@@ -1428,10 +1469,10 @@ html.is-locked, html.is-locked body { overflow: hidden; }
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: 0; margin: 0; padding: 0; border: 0;
   transform: translate(-50%, -50%); text-align: center;
-  color: #fff8ee; opacity: 0;
+  color: var(--cream); opacity: 0;
   transition: opacity .3s ease;
 }
-.has-service-ribbon .service-mark > svg { width: 32px; height: 32px; color: #fff8ee; }
+.has-service-ribbon .service-mark > svg { width: 32px; height: 32px; color: var(--cream); }
 .has-service-ribbon .solution__essentials .service-mark__label {
   position: absolute; left: calc(100% + 64px); top: calc(50% + var(--label-shift, 0px));
   flex: none; width: 164px; max-width: none; color: var(--plum-deep);

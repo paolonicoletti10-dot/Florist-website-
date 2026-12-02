@@ -1,22 +1,20 @@
-/* Privacy / legal pages. Tokens and fonts come from styles.css. */
-.legal-page { background: var(--page-cream, #fbf3ea); color: var(--plum-deep); min-height: 100vh; display: flex; flex-direction: column; }
-.legal__bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px clamp(20px, 4vw, 48px); border-bottom: 1px solid var(--line, rgba(57,34,54,.12)); background: var(--page-cream, #fbf3ea); }
-.legal__bar .brand { text-decoration: none; }
-.legal__back { color: var(--plum-deep); font-weight: 600; font-size: var(--fs-small); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
-.legal__back:hover { text-decoration: underline; text-underline-offset: 3px; }
-.legal { flex: 1; width: 100%; max-width: 720px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 32px) 80px; }
+/* Privacy / legal pages. Tokens, fonts, header and footer come from styles.css:
+   every page shares the same header lockup and footer (brand pass, 2026-12-02). */
+.legal-page { background: var(--page-cream); color: var(--plum-deep); min-height: 100vh; display: flex; flex-direction: column; }
+.legal__back { font-weight: 600; font-size: var(--fs-small); }
+.legal { flex: 1; width: 100%; max-width: 720px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 32px) 96px; }
 .legal h1 { font: 400 var(--fs-h2)/1.02 var(--serif); letter-spacing: -.01em; margin-top: 10px; text-wrap: balance; }
+.legal h1 em { color: var(--coral-ink); }
 .legal h2 { font: 400 var(--fs-h3)/1.1 var(--serif); letter-spacing: -.01em; margin: 0 0 14px; }
-.legal section { margin-top: 44px; scroll-margin-top: 24px; }
-.legal p, .legal li { font-size: 17px; line-height: 1.6; color: var(--ink, #3a2a35); }
+.legal section { margin-top: 44px; scroll-margin-top: calc(var(--header-h) + 24px); }
+.legal p, .legal li { font-size: 17px; line-height: 1.6; color: var(--ink-soft); }
 .legal p { margin-top: 12px; }
 .legal ul { margin: 12px 0 0; padding-left: 22px; list-style: disc; }
 .legal li { margin-top: 6px; }
-.legal a { color: var(--plum-deep); text-decoration: underline; text-underline-offset: 3px; }
-.legal mark { background: #fde9a8; color: #3a2a35; padding: 1px 5px; border-radius: 4px; }
+.legal li::marker { color: var(--coral); }
+.legal a { color: var(--plum-deep); text-decoration: underline; text-decoration-color: var(--coral); text-underline-offset: 3px; }
+.legal mark { background: var(--flag); color: var(--plum-deep); padding: 1px 5px; border-radius: 4px; }
 .legal__updated { color: var(--muted); font-size: var(--fs-small); margin-top: 8px; }
 .legal__toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
-.legal__toc a { text-decoration: none; font-size: var(--fs-small); font-weight: 600; padding: 10px 14px; min-height: 44px; display: inline-flex; align-items: center; border-radius: 999px; background: var(--surface, #f3e7de); }
-.legal__toc a:hover { background: var(--plum-deep); color: var(--cream, #fff8f3); }
-.legal__foot { padding: 28px clamp(20px, 4vw, 48px); background: var(--plum-deep); color: rgba(255,248,243,.8); font-size: var(--fs-caption); }
-.legal__foot a { color: inherit; }
+.legal__toc a { text-decoration: none; font-size: var(--fs-small); font-weight: 600; padding: 10px 16px; min-height: 44px; display: inline-flex; align-items: center; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+.legal__toc a:hover { background: var(--plum-deep); color: var(--cream); }

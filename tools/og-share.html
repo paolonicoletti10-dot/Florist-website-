@@ -1,0 +1,34 @@
+<!doctype html>
+<!-- Source of assets/img/og-share.jpg (1200×630). Render with tools/render-og.cjs
+     from the project root while `python3 -m http.server 8766` runs. -->
+<html lang="it"><head><meta charset="utf-8"><link rel="stylesheet" href="../css/styles.css">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  .og { position: relative; width: 1200px; height: 630px; background: radial-gradient(60% 80% at 72% 40%, #5c3a57 0%, var(--plum-deep) 70%); color: var(--cream); overflow: hidden; }
+  .og__ribbon { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .og__copy { position: absolute; left: 72px; top: 92px; width: 560px; }
+  .og .eyebrow { color: var(--coral-on-dark); font-size: 15px; }
+  .og h1 { font: 400 86px/.98 var(--serif); letter-spacing: -.01em; margin-top: 22px; }
+  .og h1 em { color: var(--coral); }
+  .og__sign { position: absolute; left: 72px; bottom: 64px; display: flex; align-items: center; gap: 14px; }
+  .og__sign svg { width: 46px; height: 48px; overflow: visible; --mark-paint: url(#brand-ribbon-dark); }
+  .og__sign .brand__name { color: var(--cream); font-size: 34px; }
+  .og__sign .brand__role { color: var(--coral-on-dark); font-size: 13px; }
+  .og__photo { position: absolute; right: 70px; bottom: 0; height: 600px; -webkit-mask-image: linear-gradient(to top, transparent 0, #000 90px); mask-image: linear-gradient(to top, transparent 0, #000 90px); }
+</style></head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs><linearGradient id="brand-ribbon-dark" gradientUnits="userSpaceOnUse" x1="14" y1="54" x2="56" y2="50"><stop offset="0" stop-color="#fff8ee"/><stop offset=".55" stop-color="#f2d8ce"/><stop offset="1" stop-color="#e87c61"/></linearGradient>
+      <linearGradient id="og-rb" x1="0" x2="1"><stop offset="0" stop-color="#51394f"/><stop offset=".6" stop-color="#8d5a68"/><stop offset="1" stop-color="#e87c61"/></linearGradient></defs>
+    <symbol id="mark" viewBox="9 5 54 56"><path d="M15 55C13 34 21 11 35 11C49 11 50 32 33 33C27 33 26 37 30 41C36 47 46 51 56 51" fill="none" style="stroke:var(--mark-paint)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+  <div class="og">
+    <svg class="og__ribbon" viewBox="0 0 1200 630" aria-hidden="true"><path d="M560 700 C 640 540, 760 470, 900 470 S 1160 420, 1260 300" fill="none" stroke="url(#og-rb)" stroke-width="64" stroke-linecap="round" opacity=".95"/></svg>
+    <img class="og__photo" src="../assets/img/hero-portrait-01.webp" alt="">
+    <div class="og__copy">
+      <p class="eyebrow">Nutrizionista · Siena e online</p>
+      <h1>Il tuo percorso <em>verso l’equilibrio.</em></h1>
+    </div>
+    <div class="og__sign"><svg aria-hidden="true"><use href="#mark"/></svg><span class="brand__text"><span class="brand__name">Riccardo Lucioli</span><span class="brand__role">Disturbi gastrointestinali</span></span></div>
+  </div>
+</body></html>

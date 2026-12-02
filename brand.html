@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Identità visiva · Riccardo Lucioli, nutrizionista</title>
+  <meta name="description" content="Le regole dell’identità visiva di Riccardo Lucioli: marchio, colori, caratteri, il nastro, i componenti e il tono di voce.">
+  <!-- Internal reference, not a page for patients: keep it out of search and out of sitemap.xml. -->
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#3f243b">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/InstrumentSerif-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Inter-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    /* Everything here uses the site's own tokens from css/styles.css, so this
+       page shows the system as it really is. */
+    .bk { --pad: clamp(20px, 5vw, 64px); background: var(--page-cream); }
+    .bk section { padding: clamp(64px, 9vw, 120px) var(--pad); border-top: 1px solid var(--line); }
+    .bk .wrap { max-width: 1200px; margin: 0 auto; }
+    .bk h1, .bk h2 { font: 400 var(--fs-h2)/1.02 var(--serif); letter-spacing: -.01em; text-wrap: balance; }
+    .bk h1 { font-size: clamp(52px, 8vw, 112px); line-height: .95; }
+    .bk h1 em, .bk h2 em, .bk h3 em { color: var(--coral-ink); }
+    .bk h3 { font: 400 var(--fs-h3)/1.1 var(--serif); }
+    .bk .lead { font-size: var(--fs-lead); line-height: 1.55; color: var(--ink-soft); max-width: 62ch; margin-top: var(--gap-head-lead); }
+    .bk main p { line-height: 1.6; color: var(--ink-soft); }
+    .bk .eyebrow { margin-bottom: 18px; }
+    .bk .grid { display: grid; gap: 20px; margin-top: 44px; }
+    .bk .g2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+    .bk .g3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+    .bk .g4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+    .tile { background: var(--surface); border-radius: 20px; padding: 28px; box-shadow: inset 0 0 0 1px var(--line); min-width: 0; }
+    .tile--dark { background: var(--plum-deep); color: var(--cream); box-shadow: none; }
+    .bk main .tile--dark p, .bk main .tile--dark .cap { color: rgba(255, 248, 243, .78); }
+    .cap { font-size: var(--fs-caption); color: var(--muted); margin-top: 14px; line-height: 1.5; }
+    .cap b { color: inherit; font-weight: 600; }
+    .stage-box { min-height: 220px; display: grid; place-items: center; }
+
+    /* Cover */
+    .cover { padding: clamp(72px, 10vw, 140px) var(--pad) clamp(56px, 8vw, 100px); position: relative; overflow: hidden; }
+    .cover__mark { position: absolute; right: -3vw; top: 50%; translate: 0 -50%; width: min(34vw, 470px); height: auto; aspect-ratio: 54/56; opacity: .9; overflow: visible; }
+    .cover .wrap { position: relative; }
+    .cover h1 { max-width: 7.2em; }
+    .cover p.lead { max-width: 46ch; }
+    .toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 36px; }
+    .toc a { text-decoration: none; font-size: var(--fs-small); font-weight: 600; padding: 10px 16px; min-height: 44px; display: inline-flex; align-items: center; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+    .toc a:hover { background: var(--plum-deep); color: var(--cream); }
+    @media (max-width: 759.98px) { .cover__mark { position: static; translate: none; width: 120px; display: block; margin-bottom: 28px; } }
+
+    /* The idea: plum to coral */
+    .journey-bar { height: 28px; border-radius: 999px; margin-top: 44px; background: linear-gradient(90deg, var(--plum) 0%, var(--mauve) 55%, var(--coral) 100%); position: relative; }
+    .journey-bar__ends { display: flex; justify-content: space-between; margin-top: 12px; font-size: var(--fs-label); font-weight: 600; letter-spacing: var(--track-label); text-transform: uppercase; color: var(--plum); }
+    .journey-bar__ends span:last-child { color: var(--coral-text); }
+
+    /* Logo */
+    .lockup { display: flex; align-items: center; gap: 14px; }
+    .lockup svg { width: 52px; height: 54px; overflow: visible; }
+    .lockup .brand__name { font-size: 40px; }
+    .tile--dark .brand__name { color: var(--cream); }
+    .tile--dark .brand__role { color: var(--coral-on-dark); }
+    .tile--dark .lockup svg, .tile--dark .solo { --mark-paint: url(#brand-ribbon-dark); }
+    .solo { width: 120px; height: 124px; overflow: visible; }
+    .clear { position: relative; padding: 28px; outline: 1.5px dashed var(--rose); outline-offset: -1px; border-radius: 6px; }
+    .clear::after { content: "x"; position: absolute; top: 4px; left: 8px; font: italic 400 18px var(--serif); color: var(--rose); }
+    .sizes { display: flex; align-items: end; gap: 22px; }
+    .sizes img { display: block; }
+    .donts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin-top: 20px; }
+    .dont { background: var(--surface); border-radius: 16px; padding: 18px; text-align: center; box-shadow: inset 0 0 0 1px var(--line); }
+    .dont svg { width: 56px; height: 58px; overflow: visible; }
+    .dont p { font-size: var(--fs-caption); margin-top: 10px; }
+    .dont p::before { content: "✕ "; color: var(--coral-text); font-weight: 700; }
+
+    /* Colour */
+    .sw { border-radius: 20px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--line); background: var(--surface); }
+    .sw__chip { height: 132px; display: flex; align-items: end; padding: 16px; font: 400 26px var(--serif); }
+    .sw__meta { padding: 16px; font-size: var(--fs-small); }
+    .sw__meta b { display: block; font-size: var(--fs-title); margin-bottom: 2px; color: var(--plum-deep); }
+    .sw__meta code { font-size: var(--fs-caption); color: var(--muted); }
+    .sw__meta p { font-size: var(--fs-caption); margin-top: 8px; }
+    .ratio { display: flex; height: 64px; border-radius: 14px; overflow: hidden; margin-top: 44px; box-shadow: inset 0 0 0 1px var(--line); }
+    .ratio span { display: flex; align-items: center; justify-content: center; font-size: var(--fs-label); font-weight: 600; letter-spacing: .08em; }
+    table.pairs { width: 100%; border-collapse: collapse; margin-top: 24px; font-size: var(--fs-small); }
+    .pairs th, .pairs td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--line); }
+    .pairs th { font-size: var(--fs-label); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--muted); font-weight: 600; }
+    .pairs .demo { display: inline-block; padding: 4px 10px; border-radius: 6px; font-weight: 600; }
+    .table-scroll { overflow-x: auto; }
+
+    /* Type */
+    .spec { display: grid; grid-template-columns: 160px 1fr; gap: 12px 28px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--line); }
+    .spec__k { font-size: var(--fs-label); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--muted); font-weight: 600; }
+    .spec__k small { display: block; letter-spacing: 0; text-transform: none; font-weight: 400; margin-top: 4px; }
+    @media (max-width: 640px) { .spec { grid-template-columns: 1fr; } }
+    .t-display { font: 400 clamp(48px, 6vw, 84px)/.98 var(--serif); letter-spacing: -.01em; }
+    .t-display em, .t-h2 em, .t-h3 em { color: var(--coral-ink); }
+    .t-h2 { font: 400 var(--fs-h2)/1.02 var(--serif); }
+    .t-h3 { font: 400 var(--fs-h3)/1.1 var(--serif); }
+    .t-lead { font-size: var(--fs-lead); line-height: 1.5; color: var(--ink-soft); }
+    .t-note { font: italic 400 var(--fs-note)/1.2 var(--serif); color: var(--plum-deep); }
+    .t-body { font-size: var(--fs-body); line-height: 1.6; }
+
+    /* Ribbon & lines */
+    .rb svg { width: 100%; height: auto; display: block; }
+    .node-demo { display: flex; gap: 26px; flex-wrap: wrap; align-items: center; }
+    .node { width: 64px; height: 64px; border-radius: 50%; background: var(--plum); display: grid; place-items: center; box-shadow: 0 0 0 1.5px rgba(255, 248, 238, .5) inset; }
+    .node svg { width: 30px; height: 30px; fill: none; stroke: var(--cream); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .step-num { width: 44px; height: 44px; border-radius: 50%; background: var(--plum-deep); color: var(--lemon, var(--blush-pale)); display: grid; place-items: center; font-weight: 600; font-size: var(--fs-small); box-shadow: 0 0 0 4px var(--blush-pale); --lemon: var(--blush-pale); }
+    .note-demo { display: inline-flex; align-items: end; gap: 6px; font: italic 400 var(--fs-note)/1.15 var(--serif); color: var(--plum-deep); }
+    .note-demo svg { width: 120px; height: 48px; fill: none; stroke: var(--plum); stroke-width: 1.2; stroke-dasharray: 2 4; stroke-linecap: round; overflow: visible; }
+    .note-demo circle { fill: var(--coral); stroke: none; }
+    .flourish { width: 70px; aspect-ratio: 140 / 260; fill: none; stroke: var(--coral-ink); stroke-width: 1.25; stroke-linecap: round; overflow: visible; }
+
+    /* Components */
+    .row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .label-demo { font-size: var(--fs-label); font-weight: 600; letter-spacing: var(--track-label); text-transform: uppercase; color: var(--cream); background: rgba(57, 34, 54, .72); padding: 4px 8px; border-radius: 4px; }
+    .card-demo { background: #fff; border-radius: 16px; padding: 20px; display: flex; gap: 14px; box-shadow: 0 14px 34px -22px rgba(57, 34, 54, .45); max-width: 340px; }
+    .card-demo .ic { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--blush-pale); display: grid; place-items: center; }
+    .card-demo .ic svg { width: 22px; height: 22px; fill: none; stroke: var(--plum); stroke-width: 1.6; }
+    .card-demo b { font-weight: 600; color: var(--plum-deep); }
+    .card-demo p { font-size: var(--fs-small); margin-top: 4px; }
+
+    /* Voice */
+    .say { display: grid; gap: 10px; margin-top: 16px; }
+    .say li { padding: 14px 16px; border-radius: 12px; font-size: var(--fs-body); line-height: 1.5; }
+    .say--yes li { background: rgba(232, 124, 97, .1); color: var(--plum-deep); }
+    .say--no li { background: var(--surface); color: var(--muted); text-decoration: line-through; text-decoration-color: rgba(173, 75, 57, .5); }
+    .say li small { display: block; text-decoration: none; font-size: var(--fs-caption); margin-top: 4px; color: var(--muted); }
+    .say--no li small { display: inline-block; }
+    .principles { counter-reset: p; display: grid; gap: 0; margin-top: 36px; }
+    .principles li { counter-increment: p; display: grid; grid-template-columns: 64px 1fr; gap: 16px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+    .principles li::before { content: "0" counter(p); font: italic 400 34px/1 var(--serif); color: var(--coral-ink); }
+    .principles b { font: 400 var(--fs-title) var(--sans); font-weight: 600; color: var(--plum-deep); display: block; margin-bottom: 4px; }
+
+    .photo-demo { border-radius: 16px; overflow: hidden; position: relative; background: var(--surface); }
+    .photo-demo img { display: block; width: 100%; height: 260px; object-fit: cover; object-position: top; }
+    .photo-demo .label-demo { position: absolute; left: 12px; bottom: 12px; }
+  </style>
+</head>
+<body id="top" class="bk">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="brand-ribbon" gradientUnits="userSpaceOnUse" x1="14" y1="54" x2="56" y2="50"><stop offset="0" stop-color="#51394f"/><stop offset=".55" stop-color="#8d5a68"/><stop offset="1" stop-color="#e87c61"/></linearGradient>
+      <linearGradient id="brand-ribbon-dark" gradientUnits="userSpaceOnUse" x1="14" y1="54" x2="56" y2="50"><stop offset="0" stop-color="#fff8ee"/><stop offset=".55" stop-color="#f2d8ce"/><stop offset="1" stop-color="#e87c61"/></linearGradient>
+      <linearGradient id="bk-ribbon" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#51394f"/><stop offset=".55" stop-color="#8d5a68"/><stop offset="1" stop-color="#e87c61"/></linearGradient>
+    </defs>
+    <symbol id="mark" viewBox="9 5 54 56"><path d="M15 55C13 34 21 11 35 11C49 11 50 32 33 33C27 33 26 37 30 41C36 47 46 51 56 51" fill="none" style="stroke:var(--mark-paint)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="sprig" viewBox="-10 -14 140 260"><path vector-effect="non-scaling-stroke" d="M58 236C50 196 26 168 34 128C40 96 84 88 92 116C100 146 54 156 46 124C38 92 66 58 82 30C88 18 90 6 88 -4"/><path vector-effect="non-scaling-stroke" d="M66 236C58 198 36 170 42 130"/><circle cx="88" cy="-4" r="4" fill="#e87c61" stroke="none"/></symbol>
+  </svg>
+
+  <header class="site-header is-scrolled">
+    <div class="site-header__inner">
+      <a class="brand" href="./" aria-label="Riccardo Lucioli, Nutrizionista: torna alla home">
+        <svg class="brand__mark" aria-hidden="true" focusable="false"><use href="#mark"/></svg>
+        <span class="brand__text"><span class="brand__name">Riccardo Lucioli</span><span class="brand__role">Nutrizionista</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Principale">
+        <a href="./"><span aria-hidden="true">←</span>&nbsp;Torna al sito</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="cover" style="border-top:0">
+      <svg class="cover__mark" aria-hidden="true" focusable="false"><use href="#mark"/></svg>
+      <div class="wrap">
+        <p class="eyebrow">Identità visiva · v1 · dicembre 2026</p>
+        <h1>Un percorso, <em>non una dieta.</em></h1>
+        <p class="lead">Le regole che tengono insieme il sito di Riccardo e tutto quello che verrà dopo: pagine dei percorsi, Instagram, biglietti, documenti per i pazienti. Se una scelta non è qui, si parte dall’idea qui sotto.</p>
+        <nav class="toc" aria-label="In questa pagina">
+          <a href="#idea">L’idea</a><a href="#logo">Marchio</a><a href="#colore">Colore</a><a href="#caratteri">Caratteri</a><a href="#nastro">Il nastro</a><a href="#componenti">Componenti</a><a href="#voce">Tono di voce</a><a href="#immagini">Immagini e movimento</a>
+        </nav>
+      </div>
+    </section>
+
+    <section id="idea">
+      <div class="wrap">
+        <p class="eyebrow">01 · L’idea</p>
+        <h2>Si parte dal prugna, <em>si arriva al corallo.</em></h2>
+        <p class="lead">Tutto il marchio racconta una sola cosa: un nastro che parte annodato (i sintomi che si alimentano a vicenda) e si scioglie in una strada pulita. Il prugna è dove sei oggi, il corallo è dove arrivi. Ogni elemento grafico, dal logo ai bottoni, è un pezzo di quel nastro.</p>
+        <div class="journey-bar" role="img" aria-label="Sfumatura dal prugna al corallo"></div>
+        <div class="journey-bar__ends"><span>Dove sei oggi</span><span>Dove arrivi</span></div>
+        <ol class="principles">
+          <li><div><b>Un solo filo.</b><p>Il nastro è l’unico motivo grafico. Niente foglie, fiori, cuori o icone decorative presi in prestito: se serve un disegno, è il nastro o una sua linea.</p></div></li>
+          <li><div><b>Calmo, poi vivo.</b><p>La base è quieta (crema, tanto spazio, testo scuro); la personalità arriva dal movimento e dal corsivo corallo, non dal rumore.</p></div></li>
+          <li><div><b>Riccardo parla in prima persona.</b><p>«Io» e «tu», mai un «noi» da agenzia. «Insieme» quando il lavoro è davvero a due.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="logo">
+      <div class="wrap">
+        <p class="eyebrow">02 · Marchio</p>
+        <h2>Il nastro <em>che diventa una R.</em></h2>
+        <p class="lead">Un solo tratto: sale come l’asta della R, fa un giro (il nodo) e se ne esce dritto verso il corallo. È sempre disegnato con la sfumatura del nastro; si usa con il nome accanto in tutte le intestazioni, da solo solo dove lo spazio è quadrato (icona, avatar, timbro).</p>
+        <div class="grid g2">
+          <div class="tile stage-box">
+            <div class="lockup"><svg aria-hidden="true"><use href="#mark"/></svg><span class="brand__text"><span class="brand__name">Riccardo Lucioli</span><span class="brand__role">Nutrizionista</span></span></div>
+          </div>
+          <div class="tile tile--dark stage-box">
+            <div class="lockup"><svg aria-hidden="true"><use href="#mark"/></svg><span class="brand__text"><span class="brand__name">Riccardo Lucioli</span><span class="brand__role">Nutrizionista</span></span></div>
+          </div>
+        </div>
+        <div class="grid g4">
+          <div class="tile stage-box"><svg class="solo" aria-hidden="true"><use href="#mark"/></svg><p class="cap"><b>Su chiaro</b> · prugna → corallo<br><code>assets/brand/mark.svg</code></p></div>
+          <div class="tile tile--dark stage-box"><svg class="solo" aria-hidden="true"><use href="#mark"/></svg><p class="cap"><b>Su scuro</b> · crema → corallo<br><code>assets/brand/mark-on-dark.svg</code></p></div>
+          <div class="tile stage-box"><img src="assets/brand/mark-mono.svg" width="120" height="124" alt=""><p class="cap"><b>Un colore</b> · per stampa, timbri, ricami<br><code>assets/brand/mark-mono.svg</code></p></div>
+          <div class="tile stage-box"><div class="sizes"><img src="favicon.svg" width="96" height="96" alt=""><img src="favicon.svg" width="32" height="32" alt=""><img src="favicon.svg" width="16" height="16" alt=""></div><p class="cap"><b>Icona</b> · favicon, app, avatar Instagram<br><code>favicon.svg</code></p></div>
+        </div>
+        <div class="grid g2">
+          <div class="tile">
+            <h3>Spazio e misure</h3>
+            <div class="row" style="margin-top:20px"><div class="clear"><div class="lockup"><svg aria-hidden="true"><use href="#mark"/></svg><span class="brand__text"><span class="brand__name" style="font-size:32px">Riccardo Lucioli</span><span class="brand__role">Nutrizionista</span></span></div></div></div>
+            <p class="cap">Intorno al marchio resta libero almeno <b>x</b>, l’altezza della pancia della R. Il marchio è alto quanto il nome più la riga «Nutrizionista». Misura minima: <b>24 px</b> sullo schermo, <b>8 mm</b> in stampa.</p>
+          </div>
+          <div class="tile">
+            <h3>Da non fare</h3>
+            <div class="donts">
+              <div class="dont"><svg aria-hidden="true" style="--mark-paint:#5fa36b"><use href="#mark"/></svg><p>Altri colori</p></div>
+              <div class="dont"><svg aria-hidden="true" style="transform:rotate(-24deg)"><use href="#mark"/></svg><p>Ruotarlo</p></div>
+              <div class="dont"><svg aria-hidden="true" style="transform:scaleX(1.5)"><use href="#mark"/></svg><p>Deformarlo</p></div>
+              <div class="dont"><svg aria-hidden="true" style="filter:drop-shadow(3px 4px 0 #3f243b)"><use href="#mark"/></svg><p>Ombre ed effetti</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="colore">
+      <div class="wrap">
+        <p class="eyebrow">03 · Colore</p>
+        <h2>Prugna per la voce, <em>corallo per la meta.</em></h2>
+        <p class="lead">Quattro colori fanno tutto. Il corallo è prezioso: si usa per le parole in corsivo, i punti d’arrivo (i nodi, le note) e un’azione alla volta. Mai per blocchi di testo.</p>
+        <div class="grid g4">
+          <div class="sw"><div class="sw__chip" style="background:var(--plum);color:var(--cream)">Prugna</div><div class="sw__meta"><b>Prugna</b><code>#51394F · --plum</code><p>Il nastro, i bottoni principali.</p></div></div>
+          <div class="sw"><div class="sw__chip" style="background:var(--plum-deep);color:var(--cream)">Inchiostro</div><div class="sw__meta"><b>Prugna scuro</b><code>#3F243B · --plum-deep</code><p>Titoli, testo, piè di pagina, sezioni scure.</p></div></div>
+          <div class="sw"><div class="sw__chip" style="background:var(--coral);color:var(--plum-deep)">Corallo</div><div class="sw__meta"><b>Corallo</b><code>#E87C61 · --coral</code><p>La meta: fine del nastro, nodi, accenti.</p></div></div>
+          <div class="sw"><div class="sw__chip" style="background:var(--page-cream);color:var(--plum-deep);box-shadow:inset 0 -1px 0 var(--line)">Crema</div><div class="sw__meta"><b>Crema</b><code>#FFF8EE · --page-cream</code><p>Lo sfondo di ogni pagina.</p></div></div>
+        </div>
+        <div class="grid g4" style="margin-top:20px">
+          <div class="sw"><div class="sw__chip" style="background:var(--mauve);color:var(--cream);height:84px">Malva</div><div class="sw__meta"><b>Malva</b><code>#8D5A68 · --mauve</code><p>Solo dentro la sfumatura del nastro.</p></div></div>
+          <div class="sw"><div class="sw__chip" style="background:var(--blush);color:var(--plum-deep);height:84px">Cipria</div><div class="sw__meta"><b>Cipria</b><code>#E8B7A8 · --blush</code><p>Superfici morbide, dettagli su scuro.</p></div></div>
+          <div class="sw"><div class="sw__chip" style="background:var(--blush-pale);color:var(--plum-deep);height:84px">Cipria chiara</div><div class="sw__meta"><b>Cipria chiara</b><code>#F2D8CE · --blush-pale</code><p>Fondi delle icone, la luce negli sfondi.</p></div></div>
+          <div class="sw"><div class="sw__chip" style="background:var(--surface);color:var(--plum-deep);height:84px">Sabbia</div><div class="sw__meta"><b>Sabbia</b><code>#F8F1E8 · --surface</code><p>Schede e pannelli sopra il crema.</p></div></div>
+        </div>
+        <div class="ratio" role="img" aria-label="Proporzioni: 60% crema, 25% prugna, 10% cipria, 5% corallo">
+          <span style="flex:60;background:var(--page-cream);color:var(--plum)">CREMA 60%</span>
+          <span style="flex:25;background:var(--plum-deep);color:var(--cream)">PRUGNA 25%</span>
+          <span style="flex:10;background:var(--blush-pale);color:var(--plum-deep)">10%</span>
+          <span style="flex:5;background:var(--coral);color:var(--plum-deep)">5%</span>
+        </div>
+        <div class="table-scroll">
+          <table class="pairs">
+            <thead><tr><th>Testo</th><th>Su</th><th>Esempio</th><th>Uso</th></tr></thead>
+            <tbody>
+              <tr><td><code>--plum-deep</code></td><td>crema</td><td><span class="demo" style="color:var(--plum-deep);background:var(--page-cream)">Aa 13:1</span></td><td>Titoli e testo</td></tr>
+              <tr><td><code>--ink-soft</code></td><td>crema</td><td><span class="demo" style="color:var(--ink-soft);background:var(--page-cream)">Aa 8:1</span></td><td>Paragrafi sotto i titoli</td></tr>
+              <tr><td><code>--grey</code></td><td>crema, cipria chiara</td><td><span class="demo" style="color:var(--grey);background:var(--blush-pale)">Aa 4.5:1+</span></td><td>Testo secondario</td></tr>
+              <tr><td><code>--coral-ink</code></td><td>crema</td><td><span class="demo" style="color:var(--coral-ink);background:var(--page-cream);font:italic 400 22px var(--serif)">Aa 3.9:1</span></td><td>Solo corsivi dei titoli (testo grande, 24 px+)</td></tr>
+              <tr><td><code>--coral-text</code></td><td>crema</td><td><span class="demo" style="color:var(--coral-text);background:var(--page-cream)">Aa 4.5:1+</span></td><td>Corallo per testo piccolo</td></tr>
+              <tr><td><code>--coral-on-dark</code></td><td>prugna scuro</td><td><span class="demo" style="color:var(--coral-on-dark);background:var(--plum-deep)">Aa 4.5:1+</span></td><td>Etichette su scuro</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="caratteri">
+      <div class="wrap">
+        <p class="eyebrow">04 · Caratteri</p>
+        <h2>Il titolo a due voci.</h2>
+        <p class="lead">Instrument Serif per tutto ciò che emoziona, Inter per tutto ciò che informa. La firma del marchio è il titolo a due voci: la prima parte, in tondo, dice dove sei; la seconda, in corsivo corallo, dice dove andiamo.</p>
+        <div style="margin-top:36px">
+          <div class="spec"><div class="spec__k">Display<small>Instrument Serif · solo l’hero</small></div><div class="t-display">Il tuo percorso <em>verso l’equilibrio.</em></div></div>
+          <div class="spec"><div class="spec__k">Titolo<small>--fs-h2 · 40–60 px</small></div><div class="t-h2">Capiamo insieme <em>da dove partire.</em></div></div>
+          <div class="spec"><div class="spec__k">Sottotitolo<small>--fs-h3 · 30–40 px</small></div><div class="t-h3">Un piano su misura. <em>Una guida nel tempo.</em></div></div>
+          <div class="spec"><div class="spec__k">Nota<small>Serif corsivo · --fs-note</small></div><div class="t-note">Un passo alla volta.</div></div>
+          <div class="spec"><div class="spec__k">Lead<small>Inter · --fs-lead</small></div><div class="t-lead">Nutrizionista a Siena e online. Ti aiuto a capire cosa ti fa stare male e a costruire una strategia su misura.</div></div>
+          <div class="spec"><div class="spec__k">Testo<small>Inter · 16 px · 1.6</small></div><div class="t-body">Individuazione dei fattori alimentari coinvolti e modifiche iniziali personalizzate.</div></div>
+          <div class="spec"><div class="spec__k">Etichetta<small>Inter 600 · 12–14 px · .18em</small></div><div><span class="eyebrow"><span class="chapter-num" aria-hidden="true">03</span>Il mio approccio</span></div></div>
+        </div>
+        <p class="cap">Regole: un solo corsivo corallo per titolo, sempre alla fine. Niente grassetto nel serif. Maiuscolo solo per le etichette in Inter, sempre spaziate.</p>
+      </div>
+    </section>
+
+    <section id="nastro">
+      <div class="wrap">
+        <p class="eyebrow">05 · Il nastro</p>
+        <h2>Il filo che <em>attraversa tutto.</em></h2>
+        <p class="lead">Il nastro nasce nell’hero e non si interrompe: attraversa le sezioni, porta i sintomi, segna i passi del metodo, scorre in orizzontale sotto le storie reali e accompagna fino al primo passo. Ha sempre la sua sfumatura, è sempre continuo, e quando finisce finisce su un punto (un nodo, una nota, un bottone).</p>
+        <div class="tile rb" style="margin-top:44px;padding:clamp(16px,3vw,40px)">
+          <svg viewBox="0 0 1000 220" role="img" aria-label="Il nastro: dal prugna al corallo, con i nodi lungo il percorso">
+            <path d="M-10 170 C 160 170, 200 40, 380 50 S 620 190, 780 150 S 940 60, 1010 70" fill="none" stroke="#3f243b" stroke-opacity=".12" stroke-width="1"/>
+            <path d="M-10 186 C 160 186, 200 56, 380 66 S 620 206, 780 166 S 940 76, 1010 86" fill="none" stroke="#3f243b" stroke-opacity=".12" stroke-width="1"/>
+            <path d="M-10 178 C 160 178, 200 48, 380 58 S 620 198, 780 158 S 940 68, 1010 78" fill="none" stroke="url(#bk-ribbon)" stroke-width="46" stroke-linecap="round"/>
+            <g fill="#51394f" stroke="#fff8ee" stroke-opacity=".6" stroke-width="2"><circle cx="210" cy="112" r="26"/><circle cx="520" cy="112" r="26" fill="#8d5a68"/></g>
+            <circle cx="930" cy="88" r="26" fill="#e87c61" stroke="#fff8ee" stroke-opacity=".7" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="grid g3">
+          <div class="tile"><div class="node-demo"><span class="node"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><span class="step-num">01</span></div><h3 style="margin-top:20px">Nodi</h3><p class="cap">Punti sul nastro: un’icona al tratto (1.6, stondata) dentro un cerchio, o il numero del passo. L’ultimo nodo è corallo.</p></div>
+          <div class="tile"><span class="note-demo"><svg viewBox="0 0 120 48"><path d="M2 44 C 40 44, 80 36, 116 6"/><circle cx="116" cy="6" r="3.5"/></svg>Un passo alla volta.</span><h3 style="margin-top:20px">Note a margine</h3><p class="cap">Una riga in corsivo su un filo tratteggiato che finisce in un punto corallo. Al massimo una per schermata, mai promesse o numeri.</p></div>
+          <div class="tile"><svg class="flourish" aria-hidden="true"><use href="#sprig"/></svg><h3 style="margin-top:12px">Il ricciolo</h3><p class="cap">Il nastro come una sola linea, per gli spazi vuoti. Entra disegnandosi dal basso e finisce sul punto corallo.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="componenti">
+      <div class="wrap">
+        <p class="eyebrow">06 · Componenti</p>
+        <h2>Pochi pezzi, <em>sempre gli stessi.</em></h2>
+        <div class="grid g2">
+          <div class="tile">
+            <h3>Bottoni</h3>
+            <div class="row" style="margin-top:20px">
+              <a class="btn" href="#componenti">Parliamone <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></a>
+              <a class="btn btn--ghost" href="#componenti">Tutti i dettagli</a>
+            </div>
+            <p class="cap">Un solo bottone prugna pieno per schermata: è l’azione principale (questionario o «Parliamone»). La freccia scorre a destra al passaggio. Sempre almeno 44 px di altezza.</p>
+          </div>
+          <div class="tile">
+            <h3>Etichette adesive</h3>
+            <div class="row" style="margin-top:24px"><span class="sticker">Siena e online</span><span class="sticker sticker--coral">Su misura</span><span class="sticker sticker--blush">Senza giudizio</span></div>
+            <p class="cap">Il tocco giocoso: piccole pillole un po’ storte, appoggiate su titoli e foto. Due parole al massimo, solo fatti veri (mai «garantito», mai numeri non verificati).</p>
+          </div>
+          <div class="tile">
+            <h3>Schede</h3>
+            <div class="card-demo" style="margin-top:20px"><span class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9z"/></svg></span><div><b>Analisi personalizzata</b><p>Ascolto la tua storia e analizzo le tue abitudini.</p></div></div>
+            <p class="cap">Bianche sopra il crema, angoli 16 px, ombra morbida tinta di prugna. Icona al tratto in un cerchio cipria chiara.</p>
+          </div>
+          <div class="tile">
+            <h3>Capitoli</h3>
+            <p style="margin-top:20px"><span class="eyebrow"><span class="chapter-num" aria-hidden="true">04</span>Storie reali</span></p>
+            <p class="cap">Ogni capitolo apre con numero in corsivo corallo, una lineetta e l’etichetta. Ordine fisso: 01 Ti riconosci? · 02 La soluzione · 03 Il mio approccio · 04 Storie reali · 05 Il primo passo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="voce">
+      <div class="wrap">
+        <p class="eyebrow">07 · Tono di voce</p>
+        <h2>Come parla Riccardo: <em>chiaro, vicino, onesto.</em></h2>
+        <p class="lead">Riccardo è una persona, non un centro. Parla al «tu», in prima persona, con frasi brevi. Rassicura senza promettere: niente guarigioni, niente tempi garantiti, niente numeri che non si possono dimostrare.</p>
+        <div class="grid g2">
+          <div><h3>Sì</h3><ul class="say say--yes">
+            <li>Ti aiuto a capire cosa ti fa stare male.<small>Prima persona, il «tu», un verbo concreto.</small></li>
+            <li>Capiamo insieme da dove partire.<small>«Insieme» solo quando il lavoro è a due.</small></li>
+            <li>Ogni cambiamento ha il suo ritmo.<small>Realistico, nessuna scadenza.</small></li>
+          </ul></div>
+          <div><h3>No</h3><ul class="say say--no">
+            <li>Il nostro team costruisce il tuo piano. <small>(è da solo)</small></li>
+            <li>Addio gonfiore in 30 giorni! <small>(promessa di risultato)</small></li>
+            <li>La dieta definitiva per l’intestino. <small>(non esiste)</small></li>
+          </ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="immagini">
+      <div class="wrap">
+        <p class="eyebrow">08 · Immagini e movimento</p>
+        <h2>Persone vere, <em>movimento calmo.</em></h2>
+        <div class="grid g3">
+          <div class="photo-demo"><img src="assets/img/hero-portrait-01.webp" alt="" loading="lazy"><span class="label-demo">Riccardo</span></div>
+          <div class="photo-demo"><img src="assets/img/story-1-before.webp" alt="" loading="lazy"><span class="label-demo">Prima</span></div>
+          <div class="photo-demo"><img src="assets/img/story-1-after.webp" alt="" loading="lazy"><span class="label-demo">Dopo</span></div>
+        </div>
+        <ol class="principles">
+          <li><div><b>Riccardo, scontornato sul crema.</b><p>Sempre lui, mai foto stock. I bordi tagliati sfumano nel crema; il nastro può passargli davanti, mai tagliarlo.</p></div></li>
+          <li><div><b>Prima e dopo, solo con consenso scritto.</b><p>Etichette PRIMA / DOPO in maiuscolo crema su prugna trasparente. Nessun volto senza consenso, nessun numero di chili in sovrimpressione. Da verificare con l’ordine professionale prima di metterle in evidenza.</p></div></li>
+          <li><div><b>Il movimento segue il nastro.</b><p>Le cose si disegnano, scorrono e si posano: nulla rimbalza a caso. Curve morbide (ease-out), 0.6–1.8 s. Con «riduci movimento» tutto è già al suo posto.</p></div></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__sign">
+        <a class="brand" href="./" aria-label="Riccardo Lucioli, Nutrizionista: torna alla home">
+          <svg class="brand__mark" aria-hidden="true" focusable="false"><use href="#mark"/></svg>
+          <span class="brand__text"><span class="brand__name">Riccardo Lucioli</span><span class="brand__role">Nutrizionista</span></span>
+        </a>
+        <p class="site-footer__line">Il tuo percorso <em>verso l’equilibrio.</em></p>
+      </div>
+      <div class="site-footer__col">
+        <p class="site-footer__label">Scrivimi</p>
+        <p><a href="https://wa.me/393513123512" target="_blank" rel="noopener">WhatsApp <span class="nowrap">+39 351 312 3512</span></a><br><a href="https://www.instagram.com/dottor_glutine/" target="_blank" rel="noopener">Instagram @dottor_glutine</a></p>
+      </div>
+      <div class="site-footer__col">
+        <p class="site-footer__label">Dove</p>
+        <p>A Siena e online<br>in tutta Italia</p>
+      </div>
+      <p class="site-footer__legal">© 2026 Riccardo Lucioli · P.IVA 01534840523 · <a href="privacy.html">Privacy e cookie</a></p>
+    </div>
+  </footer>
+</body>
+</html>
