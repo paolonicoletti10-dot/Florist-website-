@@ -2175,7 +2175,7 @@
         siteHeader.classList.toggle("is-loud", !entries[entries.length - 1].isIntersecting);
       }).observe(heroCta);
     }
-    var drawn =[].slice.call(document.querySelectorAll(".tales__marks .note, .sprig-box, .proof__lines, .ache__tangle"));
+    var drawn =[].slice.call(document.querySelectorAll(".tales__marks .note, .sprig-box, .proof__lines"));
     if (!("IntersectionObserver" in window) || reduceMotion) drawn.forEach(function (n) { n.classList.add("is-in", "is-drawn"); });
     else {
       var dio = new IntersectionObserver(function (entries) {

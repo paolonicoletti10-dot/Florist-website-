@@ -182,54 +182,56 @@
 
       <div class="pin-space pin-space--proof" aria-hidden="true"></div>
 
+      <!-- The way in: two26's curved marquee in the brand's own terms, words
+           running along a ribbon (js/05-ache.js lays the path to the screen
+           width and moves the words with the scroll). -->
+      <div class="marquee" aria-hidden="true">
+        <svg class="marquee__art" focusable="false">
+          <defs><linearGradient id="marquee-ribbon" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#51394f"/><stop offset=".6" stop-color="#8d5a68"/><stop offset="1" stop-color="#e87c61"/></linearGradient></defs>
+          <path class="marquee__band" id="marquee-path" d="M0 0"/>
+          <text class="marquee__text"><textPath href="#marquee-path">Intestino e digestione • Ormoni e dimagrimento • Siena e online • Un passo alla volta • Intestino e digestione • Ormoni e dimagrimento • Siena e online • Un passo alla volta • Intestino e digestione • Ormoni e dimagrimento • Siena e online • Un passo alla volta •</textPath></text>
+        </svg>
+      </div>
+
       <!-- 1. Ti riconosci? (brand pass, 2026-12-02: replaces the knot video
-           and the flower, off-brand and ~9 MB of frames). The knot is now the
-           brand's own drawing: the ribbon tangled in three loops that comes
-           out clean towards the coral, like the mark; the symptoms are
-           stickers around it. It draws in once, as it comes into view. -->
+           and the flower). A scroll story on one held screen (js/05-ache.js):
+           the words fill in and the symptoms stick to them; the ribbon draws
+           itself in a tangle; two beats; then the tangle unties into a clean
+           line towards the coral and the solution begins. Without the script,
+           or with reduced motion, the same content simply stands in order. -->
       <section class="j-sec ache" id="problema" aria-labelledby="problem-title">
-        <div class="ache__head">
-          <div class="ache__intro">
-            <p class="eyebrow"><span class="chapter-num" aria-hidden="true">01</span>Ti riconosci?</p>
-            <h2 id="problem-title">Stai male, ma <em>non hai ancora capito perché.</em></h2>
-            <p class="lead">Gonfiore, digestione difficile, stipsi o diarrea, peso che non cambia: quando i sintomi si ripetono, i consigli generici spesso non bastano.</p>
-            <p class="ache__support">Sindrome dell’intestino irritabile (IBS), SIBO, gastrite, malattie infiammatorie croniche intestinali (MICI) e altri disturbi correlati.</p>
+        <div class="ache__pin">
+          <p class="eyebrow ache__eyebrow"><span class="chapter-num" aria-hidden="true">01</span>Ti riconosci?</p>
+          <div class="ache__phase ache__phase--words">
+            <h2 class="ache__words" id="problem-title">Gonfiore, digestione difficile, stipsi o diarrea, un peso che non cambia. Stai male, ma <em>non hai ancora capito perché.</em></h2>
+            <span class="sticker ache__tag" data-word="0" style="--r: -7deg">Ogni giorno</span>
+            <span class="sticker sticker--blush ache__tag" data-word="2" style="--r: 4deg">Dopo ogni pasto</span>
+            <span class="sticker sticker--coral ache__tag ache__tag--below" data-word="last" style="--r: -4deg">Da mesi</span>
+            <p class="ache__cue" aria-hidden="true">Scorri <svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></p>
           </div>
           <figure class="ache__tangle" aria-hidden="true">
             <svg class="ache__art" viewBox="0 0 640 380" focusable="false">
-              <defs><linearGradient id="ache-ribbon" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="620" y2="0"><stop offset="0" stop-color="#51394f"/><stop offset=".6" stop-color="#8d5a68"/><stop offset=".86" stop-color="#e87c61"/></linearGradient></defs>
-              <path class="ache__echo" d="M10 356C80 356 122 320 142 258" pathLength="1"/>
-              <path class="ache__echo" d="M560 226C590 228 610 228 640 228" pathLength="1"/>
+              <defs><linearGradient id="ache-ribbon" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="620" y2="0"><stop offset="0" stop-color="#51394f"/><stop class="ache__stop-mid" offset=".6" stop-color="#8d5a68"/><stop class="ache__stop-end" offset=".86" stop-color="#e87c61"/></linearGradient></defs>
               <path class="ache__line" d="M10 330C70 330 110 290 130 230C150 160 250 130 262 196C274 262 160 276 172 196C184 116 300 70 336 140C364 196 268 230 284 158C300 90 424 76 444 150C458 206 384 222 394 168C406 110 486 118 520 160C548 194 590 200 630 200" pathLength="1"/>
-              <circle class="ache__dot" cx="630" cy="200" r="7"/>
+              <circle class="ache__dot" cx="630" cy="200" r="9"/>
             </svg>
-            <span class="sticker ache__tag" style="--x: 4%; --y: 18%; --r: -6deg; --i: 0">Gonfiore</span>
-            <span class="sticker sticker--blush ache__tag" style="--x: 36%; --y: 4%; --r: 3deg; --i: 1">Digestione difficile</span>
-            <span class="sticker ache__tag ache__tag--end" style="--x: 62%; --xe: 4%; --y: 70%; --r: 5deg; --i: 2">Poca energia</span>
-            <span class="sticker sticker--blush ache__tag" style="--x: 22%; --y: 80%; --r: -3deg; --i: 3">Diete che non durano</span>
-            <span class="sticker sticker--coral ache__tag ache__tag--end" style="--x: 74%; --xe: 0%; --y: 24%; --r: -4deg; --i: 4">Confusione alimentare</span>
-            <figcaption class="ache__note">Un sintomo tira l’altro.</figcaption>
           </figure>
-        </div>
-        <div class="ache__beats">
-          <article class="ache__beat">
-            <h3>Il nodo è questo: <em>non basta togliere il sintomo.</em></h3>
-            <p>Gonfiore, disturbi digestivi, poca energia e confusione alimentare spesso arrivano insieme, alimentandosi a vicenda. La vera difficoltà è capire cosa sta realmente succedendo e cosa funziona davvero per te.</p>
-          </article>
-          <article class="ache__beat">
-            <p class="eyebrow">Non è solo nella tua testa</p>
-            <h3>Sentirti dire “è solo ansia” <em>non risolve il problema.</em></h3>
-            <p>Per anni ho avuto problemi gastrointestinali. So cosa significa raccontare i propri sintomi e sentirsi dire che non è niente.</p>
-            <figure class="ache__quote">
-              <blockquote>“So cosa significa non sentirsi ascoltati.”</blockquote>
-              <figcaption>Riccardo Lucioli</figcaption>
-            </figure>
-          </article>
-        </div>
-        <div class="ache__turn">
-          <h3>Capire il perché <em>cambia tutto.</em></h3>
-          <p>Quando i sintomi continuano, togliere cibi o cambiare abitudini a caso non basta. Serve capire cosa sta succedendo nella tua situazione e costruire da lì le scelte giuste per te.</p>
-          <a class="ache__bridge" href="#metodo">Da qui comincia la soluzione <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+          <div class="ache__beats">
+            <article class="ache__beat" data-beat="0">
+              <h3>Il nodo è questo: <em>non basta togliere il sintomo.</em></h3>
+              <p>Gonfiore, disturbi digestivi, poca energia e confusione alimentare spesso arrivano insieme, alimentandosi a vicenda. Sindrome dell’intestino irritabile (IBS), SIBO, gastrite, MICI: quando i sintomi si ripetono, i consigli generici spesso non bastano.</p>
+            </article>
+            <article class="ache__beat" data-beat="1">
+              <h3>Sentirti dire “è solo ansia” <em>non risolve il problema.</em></h3>
+              <p>Per anni ho avuto problemi gastrointestinali. So cosa significa raccontare i propri sintomi e sentirsi dire che non è niente.</p>
+              <p class="ache__sign">Riccardo Lucioli</p>
+            </article>
+            <article class="ache__beat" data-beat="2">
+              <h3>Capire il perché <em>cambia tutto.</em></h3>
+              <p>Togliere cibi o cambiare abitudini a caso non basta. Serve capire cosa sta succedendo nella tua situazione e costruire da lì le scelte giuste per te.</p>
+              <a class="ache__bridge" href="#metodo">Da qui comincia la soluzione <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+            </article>
+          </div>
         </div>
       </section>
 
@@ -587,6 +589,7 @@
 <script src="js/asset-path.js"></script>
   <script src="js/02-offer-testimonials.js"></script>
   <script src="js/03-programme-geometry.js"></script>
+  <script src="js/05-ache.js"></script>
   <script src="js/04-ribbon.js"></script>
 </body>
 </html>

@@ -1,3 +1,13 @@
+# Riccardo · «Ti riconosci?» as a scroll story, and the ribbon marquee · 2 December 2026
+
+Paolo: the new section was a block of text; he wants transitions and the cohesive, animated feel of two26.studio. `js/05-ache.js` (no library, loaded before the ribbon script so the section has its final height when the route is measured):
+
+- **The marquee:** words running along a plum-to-coral ribbon between the reviews and the chapter (two26's curved band, in the brand's terms): «Intestino e digestione • Ormoni e dimagrimento • Siena e online • Un passo alla volta». The path is laid to the screen width; the words drift and follow the scroll; still with reduced motion.
+- **«01 Ti riconosci?» holds one screen** (sticky, about 4.6 screens of scroll) while the story plays: the sentence fills in word by word (pale to plum, the last phrase to coral) and three stickers land on their words («Ogni giorno», «Dopo ogni pasto», «Da mesi»); the words leave; the ribbon draws itself in a tangle; three beats take turns under it («Il nodo è questo», «è solo ansia» with Riccardo's signature, «Capire il perché cambia tutto»); then **the tangle unties** into one clean line that turns coral (both paths share one shape, so every point travels), and the solution begins. All copy kept; the IBS/SIBO line moved into the first beat.
+- Without the script or with reduced motion, the same content stands in order (no pinning).
+
+Checked: 6 of 6 tests pass; frames at 1440 and 390 through the whole story; no console errors.
+
 # Riccardo · The knot and the flower are gone · 2 December 2026
 
 Paolo: remove the knot video and the flower, off-brand and heavy. The site goes from 22 MB to 13 MB (11 MB of it is the three testimonial videos); the page from 25,995 px to about 18,700 px at 1440.

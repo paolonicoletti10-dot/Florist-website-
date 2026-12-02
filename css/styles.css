@@ -478,68 +478,75 @@ html.is-locked, html.is-locked body { overflow: hidden; }
 .review__stars { color: var(--star); letter-spacing: .06em; }
 .review p { margin: 10px 0 0; font-size: var(--fs-small); line-height: var(--lh-small); color: var(--plum-deep); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 
-/* 1. Ti riconosci? (brand pass, 2026-12-02). Light, like the rest of the
-   page: the problem is told with the brand's own drawing, the ribbon in a
-   tangle that comes out clean towards the coral (the mark's gesture, three
-   times over), with the symptoms stuck around it. It draws in once when it
-   comes into view (.is-in, set with the notes and the flourishes); without
-   the script, or with reduced motion, it is simply there. */
-.ache { padding: clamp(72px, 7vw, 112px) 8% clamp(96px, 10vw, 150px); }
-.ache__head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 6%; align-items: center; }
-.ache h2 { margin-top: 12px; }
-.ache .lead { margin-top: var(--gap-head-lead); max-width: 30em; color: var(--ink-soft); }
-.ache__support { margin-top: 18px; max-width: 34em; font-size: var(--fs-small); line-height: var(--lh-small); color: var(--muted); }
+/* The way in: words along a ribbon (two26's curved marquee in the brand's
+   terms). js/05-ache.js lays the path to the screen width; the band and the
+   words share it. */
+.marquee { position: relative; z-index: 2; height: clamp(150px, 16vw, 240px); margin: clamp(-40px, -2vw, 0px) 0 0; pointer-events: none; }
+.marquee__art { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.marquee__band { fill: none; stroke: url(#marquee-ribbon); stroke-width: clamp(46px, 4.4vw, 68px); stroke-linecap: butt; }
+.marquee__text { font: 600 clamp(15px, 1.5vw, 22px) var(--sans); letter-spacing: .14em; text-transform: uppercase; fill: var(--cream); dominant-baseline: central; }
+.marquee:not(.is-laid) { visibility: hidden; }
 
-.ache__tangle { position: relative; margin: 0; padding: 9% 2% 12%; }
+/* 1. Ti riconosci? (brand pass, 2026-12-02). Without the script (or with
+   reduced motion) it is a plain chapter: the words, the tangle, three
+   beats in order. With it (.is-live) the section is several screens tall
+   and its content holds still on one screen while the story plays with
+   the scroll (--p, 0 to 1, set by js/05-ache.js). */
+.ache { padding: clamp(64px, 7vw, 104px) 8% clamp(80px, 9vw, 130px); }
+.ache__eyebrow { margin-bottom: 22px; }
+.ache__words { font: 400 clamp(32px, 4.3vw, 66px)/1.16 var(--serif); letter-spacing: -.015em; color: var(--plum-deep); max-width: 17em; text-wrap: balance; }
+.ache__words em { color: var(--coral-ink); }
+.ache__phase--words { position: relative; }
+.ache__tag { position: absolute; left: 50%; bottom: 94%; translate: -50% 0; rotate: var(--r, 0deg); z-index: 2; font-family: var(--sans); font-size: clamp(12px, 1vw, 15px); letter-spacing: 0; line-height: 1.2; }
+.ache__w { position: relative; display: inline-block; }
+.ache__phase--words > .ache__tag { display: none; }
+.ache__cue { display: none; }
+.ache__tangle { margin: 40px 0 0; max-width: 640px; }
 .ache__art { display: block; width: 100%; height: auto; overflow: visible; }
 .ache__line { fill: none; stroke: url(#ache-ribbon); stroke-width: 22; stroke-linecap: round; stroke-linejoin: round; }
-.ache__echo { fill: none; stroke: var(--plum); stroke-opacity: .25; stroke-width: 1.2; }
-.ache__dot { fill: var(--coral); transform-box: fill-box; transform-origin: center; }
-.ache__tag { position: absolute; left: var(--x); top: var(--y); rotate: var(--r); z-index: 1; }
-.ache__note { position: absolute; right: 2%; bottom: 0; font: italic 400 var(--fs-note)/1.2 var(--serif); color: var(--plum-deep); }
-.ache__note::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 10px; border-radius: 50%; background: var(--coral); vertical-align: .2em; }
-@media (prefers-reduced-motion: no-preference) {
-  .has-ribbon .ache__line, .has-ribbon .ache__echo { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2.4s cubic-bezier(.45, .05, .2, 1); }
-  .has-ribbon .ache__echo { transition-duration: 1.6s; transition-delay: .5s; }
-  .has-ribbon .ache__dot { transform: scale(0); transition: transform .5s cubic-bezier(.2, 1.6, .4, 1) 2.2s; }
-  .has-ribbon .ache__tag { opacity: 0; translate: 0 12px; scale: .85; transition: opacity .4s ease, translate .6s cubic-bezier(.2, 1.5, .4, 1), scale .6s cubic-bezier(.2, 1.5, .4, 1); transition-delay: calc(.5s + var(--i) * .22s); }
-  .has-ribbon .ache__note { opacity: 0; transition: opacity .8s ease 2.4s; }
-  .ache__tangle.is-in .ache__line, .ache__tangle.is-in .ache__echo { stroke-dashoffset: 0; }
-  .ache__tangle.is-in .ache__dot { transform: none; }
-  .ache__tangle.is-in .ache__tag { opacity: 1; translate: none; scale: none; }
-  .ache__tangle.is-in .ache__note { opacity: 1; }
-}
-
-.ache__beats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 6%; margin-top: clamp(88px, 9vw, 136px); }
-.ache__beat { border-top: 1px solid var(--line); padding-top: 32px; }
-.ache__beat .eyebrow { margin-bottom: 14px; }
-.ache h3 { font: 400 var(--fs-h3)/1.1 var(--serif); letter-spacing: -.01em; color: var(--plum-deep); text-wrap: balance; }
+.ache__dot { fill: var(--coral); }
+.ache__beats { display: grid; gap: 44px; margin-top: 40px; max-width: 40em; }
+.ache h3 { font: 400 var(--fs-h3)/1.08 var(--serif); letter-spacing: -.01em; color: var(--plum-deep); text-wrap: balance; }
 .ache h3 em { color: var(--coral-ink); }
-.ache__beat > p:not(.eyebrow), .ache__turn > p { margin-top: 18px; max-width: 32em; font-size: var(--fs-lead); line-height: 1.5; color: var(--ink-soft); text-wrap: pretty; }
-.ache__quote { margin-top: 28px; padding-left: 20px; border-left: 2px solid var(--coral); }
-.ache__quote blockquote { font: italic 400 var(--fs-quote)/1.15 var(--serif); color: var(--plum-deep); }
-.ache__quote figcaption { margin-top: 10px; font-size: var(--fs-label); font-weight: 600; letter-spacing: var(--track-label); text-transform: uppercase; color: var(--coral-text); }
-
-.ache__turn { margin-top: clamp(96px, 10vw, 150px); max-width: min(620px, 48%); }
-.ache__turn h3 { font-size: var(--fs-h2); line-height: 1; }
-.ache__bridge { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 28px; padding: 0 20px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px var(--line); color: var(--plum-deep); font-weight: 600; font-size: var(--fs-small); text-decoration: none; transition: background .25s, color .25s; }
+.ache__beat > p { margin-top: 14px; font-size: var(--fs-lead); line-height: 1.5; color: var(--ink-soft); text-wrap: pretty; }
+.ache__beat > .ache__sign { font-size: var(--fs-label); font-weight: 600; letter-spacing: var(--track-label); text-transform: uppercase; color: var(--coral-text); }
+.ache__sign::before { content: ""; display: inline-block; width: 28px; height: 1px; margin-right: 10px; background: currentColor; vertical-align: middle; }
+.ache__bridge { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 24px; padding: 0 20px; border-radius: 999px; background: var(--plum); color: var(--cream); font-weight: 600; font-size: var(--fs-small); text-decoration: none; transition: background .25s, transform .25s; }
 .ache__bridge svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s; }
-.ache__bridge:hover { background: var(--plum-deep); color: var(--cream); }
+.ache__bridge:hover { background: var(--plum-deep); transform: translateY(-1px); }
 .ache__bridge:hover svg { transform: translateY(3px); }
 
-@media (max-width: 1179.98px) {
-  .ache__head { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-  .ache__tangle { max-width: 640px; }
-  .ache__turn { max-width: 620px; }
-}
+/* The held screen. */
+.ache.is-live { height: var(--ache-run, 460vh); padding: 0; }
+.ache.is-live .ache__pin { position: sticky; top: var(--header-h); height: calc(100vh - var(--header-h)); overflow: hidden; display: grid; place-items: center; padding: 0 6%; }
+@supports (height: 100svh) { .ache.is-live .ache__pin { height: calc(100svh - var(--header-h)); } }
+.ache.is-live .ache__eyebrow { position: absolute; top: clamp(20px, 4vh, 44px); left: 50%; translate: -50% 0; margin: 0; white-space: nowrap; }
+.ache.is-live .ache__phase--words { grid-area: 1 / 1; text-align: center; opacity: var(--words-o, 1); transform: translateY(var(--words-y, 0px)) scale(var(--words-s, 1)); will-change: transform, opacity; }
+.ache.is-live .ache__words { margin: 0 auto; }
+.ache.is-live .ache__w { color: #e2cdc6; transition: color .35s ease; }
+.ache.is-live .ache__w.is-on { color: var(--plum-deep); }
+.ache.is-live em .ache__w.is-on { color: var(--coral-ink); }
+.ache.is-live .ache__w .ache__tag { display: inline-flex; opacity: 0; scale: .6; translate: -50% 10px; transition: opacity .25s ease, scale .5s cubic-bezier(.2, 1.7, .4, 1), translate .5s cubic-bezier(.2, 1.7, .4, 1); }
+.ache.is-live .ache__w.is-on .ache__tag { opacity: 1; scale: 1; translate: -50% 0; }
+.ache__tag--below { bottom: auto; top: 96%; }
+.ache.is-live .ache__cue { display: flex; flex-direction: column; align-items: center; gap: 6px; position: absolute; left: 50%; bottom: -96px; translate: -50% 0; font-size: var(--fs-label); font-weight: 600; letter-spacing: var(--track-label); text-transform: uppercase; color: var(--muted); opacity: var(--cue-o, 1); }
+.ache.is-live .ache__cue svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; animation: ache-cue 1.6s ease-in-out infinite; }
+@keyframes ache-cue { 50% { transform: translateY(5px); } }
+.ache.is-live .ache__tangle { grid-area: 1 / 1; align-self: start; margin: 0; width: min(56vw, 600px, 62vh); max-width: none; margin-top: clamp(72px, 12vh, 120px); opacity: var(--tangle-o, 0); transform: translateY(var(--tangle-y, 0px)); }
+.ache.is-live .ache__line { stroke-dasharray: 1; stroke-dashoffset: var(--draw, 1); }
+.ache.is-live .ache__dot { transform-box: fill-box; transform-origin: center; transform: scale(var(--dot, 0)); }
+.ache.is-live .ache__beats { grid-area: 1 / 1; align-self: end; margin: 0 0 clamp(40px, 8vh, 88px); display: grid; max-width: 36em; text-align: center; }
+.ache.is-live .ache__beat { grid-area: 1 / 1; opacity: 0; transform: translateY(28px); transition: opacity .5s ease, transform .7s cubic-bezier(.2, .8, .2, 1); pointer-events: none; }
+.ache.is-live .ache__beat.is-on { opacity: 1; transform: none; pointer-events: auto; }
+.ache.is-live .ache__beat.is-past { opacity: 0; transform: translateY(-28px); }
+.ache.is-live .ache__beat > p { margin-left: auto; margin-right: auto; max-width: 32em; }
 @media (max-width: 759.98px) {
-  .ache { padding-top: 88px; padding-bottom: 88px; }
-  .ache__beats { grid-template-columns: minmax(0, 1fr); }
-  .ache__tangle { padding: 14% 0 16%; }
-  .ache .sticker { font-size: 12px; min-height: 28px; padding: 5px 11px; }
-  /* Stickers on the right half hang from the right edge, so they never run off a phone. */
-  .ache__tag--end { left: auto; right: var(--xe, 0%); }
-  .has-ribbon .ache { padding-bottom: 120px; }
+  .ache { padding-left: 24px; padding-right: 24px; }
+  .ache.is-live { --ache-run: 420vh; }
+  .ache.is-live .ache__pin { padding: 0 20px; }
+  .ache.is-live .ache__tangle { width: min(100%, 52vh); margin-top: clamp(64px, 11vh, 96px); }
+  .ache.is-live .ache__beat > p { font-size: var(--fs-body); }
+  .ache .ache__tag { font-size: 11px; min-height: 24px; padding: 4px 9px; }
 }
 
 /* Solution and service share one composition. The ribbon accompanies the
