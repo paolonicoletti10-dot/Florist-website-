@@ -291,6 +291,20 @@
   function paint(svg, g, opts) {
     var tone = opts && opts.tone, gloss = opts && opts.gloss, flat = opts && opts.flat;
     var defs = el("defs", {}, svg), filters = 0;
+    // The route ahead (brand pass, 2026-12-02): a dotted line along the
+    // ribbon's centre, under everything. The band covers it as it is drawn,
+    // so what stays visible is only the way still to go. Stretches the band
+    // crosses out of sight (zero width) are left out.
+    if (!opts || opts.guide !== false) {
+      var route = "", gap = true;
+      for (var r = 0; r < g.count; r += 4) {
+        var fr = g.frames[r];
+        if (fr.w < 2) { gap = true; continue; }
+        route += (gap ? "M" : "L") + fr.x.toFixed(1) + " " + fr.y.toFixed(1);
+        gap = false;
+      }
+      if (route) el("path", { d: route, "class": "ribbon__route" }, svg);
+    }
     // Each blurred group gets its own filter: when one piece of the band
     // appears, only its own group is blurred again, not every group sharing
     // the filter along the page (which phones felt on every scroll).
@@ -347,6 +361,13 @@
       folds.push({ k: is ? k + 1 : k, el: el("polygon", { points: cap(is ? k + 1 : k - 1, is ? -1 : 1), fill: colour(is ? k + 1 : k - 1), visibility: "hidden" }, layer) });
     }
     var tipFront = el("polygon", { visibility: "hidden" }, layer), tipBack = el("polygon", { visibility: "hidden" }, backLayer);
+    // «Tu sei qui»: a coral dot riding the tip while the ribbon is on its
+    // way; it leaves once the ribbon has arrived (its last sample).
+    var here = (!opts || opts.guide !== false) ? el("g", { "class": "ribbon__here", visibility: "hidden" }, svg) : null;
+    if (here) {
+      el("circle", { r: 18, "class": "ribbon__here-halo" }, here);
+      el("circle", { r: 7.5, "class": "ribbon__here-dot" }, here);
+    }
 
     function sync(list, want, state) {
       for (; state.n < want; state.n++) list[state.n].el.setAttribute("visibility", "visible");
@@ -376,6 +397,11 @@
           if (on !== f.on) { f.on = on; f.el.setAttribute("visibility", on ? "visible" : "hidden"); }
         });
         var showTip = end > 2;
+        if (here) {
+          var fe = g.frames[end], hereOn = showTip && end < g.count - 1 && fe.w >= 2;
+          here.setAttribute("visibility", hereOn ? "visible" : "hidden");
+          if (hereOn) here.setAttribute("transform", "translate(" + fe.x.toFixed(1) + " " + fe.y.toFixed(1) + ")");
+        }
         var on = front(end) ? tipFront : tipBack, off = on === tipFront ? tipBack : tipFront;
         off.setAttribute("visibility", "hidden");
         if (!showTip) { on.setAttribute("visibility", "hidden"); return; }

@@ -1,3 +1,16 @@
+# Riccardo · The route: «tu sei qui», the route map, text and picture reveals · 2 December 2026
+
+Site plan, step 1 (the plan lives in a shared doc; the home page's sections and motion are listed there).
+
+- **Tu sei qui:** a coral dot with a soft pulse rides the ribbon's tip, on the main ribbon and on the method's and the stories' stages (`paint()` in `js/04-ribbon.js`). It leaves once the ribbon has arrived.
+- **The route ahead:** a dotted line along the ribbon's centre, under the band, so only the way still to go shows (stretches crossed out of sight are left out).
+- **Route map** (`js/06-motion.js`): the five chapters as checkpoints at the right edge on desktops (number, dot, the chapter's name on hover or focus; links to each chapter; the current one is coral and marked `aria-current`); a plum-to-coral progress line under the header on phones and tablets. It appears once the hero is passed.
+- **Headlines rise line by line** from a mask (the solution, the service, the method, the stories, the videos, the final step); split after the fonts load and again when the width changes.
+- **Pictures wipe in:** the before/after photos sideways, along the ribbon; Riccardo's final photo and the phone portrait from below. (A picture clipped to nothing never counts as visible, so its frame is what is watched.)
+- With reduced motion, headlines and pictures are simply there; the map still shows where you are.
+
+Checked: 6 of 6 tests pass; full walk at 1440 and 390, no console errors, no horizontal overflow.
+
 # Riccardo · «Ti riconosci?» as a scroll story, and the ribbon marquee · 2 December 2026
 
 Paolo: the new section was a block of text; he wants transitions and the cohesive, animated feel of two26.studio. `js/05-ache.js` (no library, loaded before the ribbon script so the section has its final height when the route is measured):
