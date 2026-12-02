@@ -1,0 +1,212 @@
+#!/usr/bin/env node
+// Builds the inner pages from content/pages.mjs into <slug>/index.html, and
+// writes the shared header, menu and footer into every page between their
+// markers (index.html and privacy.html included), so all pages stay alike.
+// Plain HTML out; no build step for visitors. Run: node tools/build-pages.mjs
+import { writeFileSync, readFileSync, mkdirSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { pages } from "../content/pages.mjs";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const SITE = "https://YOUR-DOMAIN.it/";
+const MARK = "M15 55C13 34 21 11 35 11C49 11 50 32 33 33C27 33 26 37 30 41C36 47 46 51 56 51";
+const ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg>';
+const WA = '<a href="https://wa.me/393513123512" target="_blank" rel="noopener" class="nowrap">+39 351 312 3512</a>';
+
+export const NAV = [
+  ["intestino/", "Percorsi"], ["come-funziona/", "Come funziona"], ["chi-sono/", "Chi sono"], ["domande-frequenti/", "Domande"],
+];
+const MENU = [
+  ["", "Home"], ["intestino/", "Percorso Intestino"], ["ormoni-dimagrimento/", "Ormoni e dimagrimento"], ["online/", "Online in tutta Italia"],
+  ["come-funziona/", "Come funziona"], ["chi-sono/", "Chi sono"], ["storie/", "Storie reali"], ["domande-frequenti/", "Domande frequenti"],
+  ["guide/", "Guide"], ["contatti/", "Contatti"],
+];
+
+export function sprite(full = true) {
+  return `  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="brand-ribbon" gradientUnits="userSpaceOnUse" x1="14" y1="54" x2="56" y2="50"><stop offset="0" stop-color="#51394f"/><stop offset=".55" stop-color="#8d5a68"/><stop offset="1" stop-color="#e87c61"/></linearGradient>
+      <linearGradient id="brand-ribbon-dark" gradientUnits="userSpaceOnUse" x1="14" y1="54" x2="56" y2="50"><stop offset="0" stop-color="#fff8ee"/><stop offset=".55" stop-color="#f2d8ce"/><stop offset="1" stop-color="#e87c61"/></linearGradient>
+    </defs>
+    <symbol id="mark" viewBox="9 5 54 56"><path d="${MARK}" fill="none" style="stroke:var(--mark-paint)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>${full ? `
+    <symbol id="sprig" viewBox="-10 -14 140 260"><path vector-effect="non-scaling-stroke" d="M58 236C50 196 26 168 34 128C40 96 84 88 92 116C100 146 54 156 46 124C38 92 66 58 82 30C88 18 90 6 88 -4"/><path vector-effect="non-scaling-stroke" d="M66 236C58 198 36 170 42 130"/><circle cx="88" cy="-4" r="4" fill="#e87c61" stroke="none"/></symbol>` : ""}
+  </svg>`;
+}
+
+// The header and its phone menu. On the home page «Parliamone» opens the
+// questionnaire in place; elsewhere it leads there.
+export function header(root, home = false) {
+  const talk = home ? 'href="#questionario" data-open-quiz' : `href="${root}#questionario"`;
+  return `<!-- header:start (written by tools/build-pages.mjs) -->
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="${home ? "#top" : root}" aria-label="Riccardo Lucioli, Nutrizionista${home ? "" : ": home"}">
+        <svg class="brand__mark" aria-hidden="true" focusable="false"><use href="#mark"/></svg>
+        <span class="brand__text"><span class="brand__name">Riccardo Lucioli</span><span class="brand__role">Nutrizionista</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Principale">
+${NAV.map(([h, l]) => `        <a class="site-nav__link" href="${root}${h}">${l}</a>`).join("\n")}
+        <a class="btn btn--small btn--talk" ${talk}>Parliamone ${ARROW}<span class="btn__hover" aria-hidden="true">Parliamone ${ARROW.replace(' aria-hidden="true"', "")}</span></a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu"><span class="menu-btn__label">Menu</span><span class="menu-btn__lines" aria-hidden="true"></span></button>
+      </nav>
+    </div>
+  </header>
+  <div class="site-menu" id="site-menu" hidden>
+    <nav aria-label="Tutte le pagine">
+      <ol>
+${MENU.map(([h, l], i) => `        <li><a href="${root}${h}"><span class="site-menu__num">${String(i + 1).padStart(2, "0")}</span>${l}</a></li>`).join("\n")}
+      </ol>
+    </nav>
+    <p class="site-menu__foot">WhatsApp ${WA}</p>
+  </div>
+  <!-- header:end -->`;
+}
+
+export function footer(root, home = false) {
+  return `<!-- footer:start (written by tools/build-pages.mjs) -->
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__sign">
+        <a class="brand" href="${home ? "#top" : root}" aria-label="Riccardo Lucioli, Nutrizionista: ${home ? "torna su" : "home"}">
+          <svg class="brand__mark" aria-hidden="true" focusable="false"><use href="#mark"/></svg>
+          <span class="brand__text"><span class="brand__name">Riccardo Lucioli</span><span class="brand__role">Nutrizionista</span></span>
+        </a>
+        <p class="site-footer__line">Il tuo percorso <em>verso l’equilibrio.</em></p>
+      </div>
+      <div class="site-footer__col">
+        <p class="site-footer__label">Percorsi</p>
+        <p><a href="${root}intestino/">Intestino e digestione</a><br><a href="${root}ormoni-dimagrimento/">Ormoni e dimagrimento</a><br><a href="${root}online/">Online in tutta Italia</a></p>
+      </div>
+      <div class="site-footer__col">
+        <p class="site-footer__label">Scrivimi</p>
+        <p><a href="https://wa.me/393513123512" target="_blank" rel="noopener">WhatsApp <span class="nowrap">+39 351 312 3512</span></a><br><a href="https://www.instagram.com/dottor_glutine/" target="_blank" rel="noopener">Instagram @dottor_glutine</a><br><a href="${root}contatti/">Contatti</a></p>
+      </div>
+      <p class="site-footer__legal">© 2026 Riccardo Lucioli · P.IVA 01534840523 · Siena e online in tutta Italia · <a href="${root}privacy.html">Privacy e cookie</a></p>
+    </div>
+  </footer>
+  <!-- footer:end -->`;
+}
+
+const esc = (s) => s.replace(/<[^>]+>/g, "").replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+
+function section(s, root, i) {
+  const head = `<p class="eyebrow">${s.eyebrow}</p>\n        <h2 data-lines>${s.title}</h2>${s.lead ? `\n        <p class="lead">${s.lead}</p>` : ""}`;
+  const fix = (html) => html.replace(/href="(?!https?:|#|mailto:|tel:)([^"]*)"/g, (m, h) => `href="${root}${h}"`);
+  let body = "";
+  if (s.type === "text") {
+    body = s.body.map((p) => `<p class="pg__p">${p}</p>`).join("\n        ");
+    if (s.quote) body += `\n        <figure class="pg__quote"><blockquote>“${s.quote.text}”</blockquote><figcaption>${s.quote.by}</figcaption></figure>`;
+    if (s.link) body += `\n        <a class="pg__more" href="${s.link.href}">${s.link.label} ${ARROW}</a>`;
+  } else if (s.type === "steps") {
+    body = `<ol class="pg-steps">\n${s.steps.map((st, j) => `          <li class="pg-steps__item"><span class="pg-steps__num" aria-hidden="true">${String(j + 1).padStart(2, "0")}</span><h3>${st.title}</h3><p>${st.body}</p></li>`).join("\n")}\n        </ol>`;
+  } else if (s.type === "list") {
+    body = `<div class="pg-cols">\n${s.columns.map((c) => `          <div class="pg-cols__col"><h3>${c.h}</h3><ul>${c.items.map((it) => `<li>${it}</li>`).join("")}</ul></div>`).join("\n")}\n        </div>`;
+  } else if (s.type === "cards") {
+    body = `<ul class="pg-cards">\n${s.cards.map((c) => c.href
+      ? `          <li><a class="pg-card" href="${c.href}"><h3>${c.title}</h3><p>${c.body}</p><span class="pg-card__go" aria-hidden="true">${ARROW}</span></a></li>`
+      : `          <li><div class="pg-card pg-card--soon"><h3>${c.title}</h3><p>${c.body}</p></div></li>`).join("\n")}\n        </ul>`;
+  } else if (s.type === "chat") {
+    body = `<ol class="chat">\n${s.items.map(([q, a]) => `          <li class="chat__q"><p>${q}</p></li>\n          <li class="chat__a"><p>${a}</p></li>`).join("\n")}\n        </ol>`;
+  } else if (s.type === "stories") {
+    body = `<p class="pg__p">${s.note}</p>\n        <ul class="pg-stories">\n${s.stories.map((n) => `          <li class="pg-story"><figure class="pg-story__pair"><span class="pg-story__shot"><img src="assets/img/story-${n}-before.webp" alt="Prima, fotografia fornita della sequenza ${n}" loading="lazy" decoding="async" data-pic><small>Prima</small></span><span class="pg-story__shot"><img src="assets/img/story-${n}-after.webp" alt="Dopo, fotografia fornita della sequenza ${n}" loading="lazy" decoding="async" data-pic><small>Dopo</small></span></figure><p>${"<mark class=\"ph\">[DA COMPLETARE: la storia in breve, con il consenso scritto]</mark>"}</p></li>`).join("\n")}\n        </ul>`;
+  }
+  return fix(`      <section class="pg-sec pg-sec--${s.type}" aria-labelledby="s${i}">
+        ${head.replace("<h2 data-lines>", `<h2 id="s${i}" data-lines>`)}
+        ${body}
+      </section>`).replace(/src="assets\//g, `src="${root}assets/`);
+}
+
+function page(p) {
+  const depth = p.slug.split("/").length, root = "../".repeat(depth);
+  const url = `${SITE}${p.slug}/`;
+  const crumbs = [{ href: "", label: "Home" }].concat(p.crumbs);
+  const crumbHtml = crumbs.map((c, i) => i === crumbs.length - 1 ? `<span aria-current="page">${c.label}</span>` : `<a href="${root}${c.href}">${c.label}</a>`).join('<span aria-hidden="true"> / </span>');
+  const ld = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.label, item: i === crumbs.length - 1 ? url : SITE + (c.href || "") })) };
+  return `<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${p.title}</title>
+  <meta name="description" content="${esc(p.description)}">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="${url}">
+  <meta name="theme-color" content="#3f243b">
+  <link rel="icon" href="${root}favicon.ico" sizes="48x48">
+  <link rel="icon" href="${root}favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="${root}apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:site_name" content="Riccardo Lucioli · Nutrizionista">
+  <meta property="og:title" content="${esc(p.title)}">
+  <meta property="og:description" content="${esc(p.description)}">
+  <meta property="og:url" content="${url}">
+  <meta property="og:image" content="${SITE}assets/img/og-share.jpg">
+  <link rel="preload" href="${root}assets/fonts/InstrumentSerif-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="${root}assets/fonts/InstrumentSerif-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="${root}assets/fonts/Inter-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="${root}css/styles.css">
+  <script type="application/ld+json">${JSON.stringify(ld)}</script>
+</head>
+<body id="top" class="pg-body">
+<!-- Generated by tools/build-pages.mjs from content/pages.mjs: edit those, not this file. -->
+${sprite(false)}
+  ${header(root)}
+
+  <main class="pg" id="main">
+    <svg class="pg-ribbon" aria-hidden="true" focusable="false"></svg>
+    <header class="pg-hero">
+      <nav class="crumbs" aria-label="Sei qui">${crumbHtml}</nav>
+      <div class="pg-hero__copy">
+        <p class="eyebrow">${p.eyebrow}</p>
+        <h1 data-lines>${p.h1}</h1>
+        <p class="lead">${p.lead}</p>
+        <a class="btn pg-hero__cta" href="${root}#questionario">Parliamone ${ARROW}</a>${p.sticker ? `\n        <span class="sticker sticker--coral pg-hero__sticker">${p.sticker}</span>` : ""}
+      </div>${p.photo ? `\n      <img class="pg-hero__photo" src="${root}${p.photo.src}" alt="${p.photo.alt}" width="${p.photo.w}" height="${p.photo.h}" data-pic="up">` : ""}
+    </header>
+
+${p.sections.map((s, i) => section(s, root, i + 1)).join("\n\n")}
+
+      <section class="pg-cta" aria-labelledby="pg-cta-title">
+        <p class="eyebrow">Il primo passo</p>
+        <h2 id="pg-cta-title" data-lines>Capiamo insieme <em>da dove partire.</em></h2>
+        <p class="lead">Compila il questionario, bastano pochi minuti. Poi ci sentiamo in call per approfondire la tua situazione e decidere come procedere.</p>
+        <a class="btn btn--large pg-cta__btn" href="${root}#questionario">Compila il questionario ${ARROW}</a>
+        <p class="final__small">Preferisci scrivere? WhatsApp: ${WA}</p>
+      </section>
+  </main>
+
+  ${footer(root)}
+
+  <script src="${root}js/06-motion.js"></script>
+  <script src="${root}js/07-page.js"></script>
+</body>
+</html>
+`;
+}
+
+function patch(file, root, home) {
+  const path = join(ROOT, file);
+  let html = readFileSync(path, "utf8");
+  html = html.replace(/<!-- header:start[\s\S]*?<!-- header:end -->/, header(root, home).trim());
+  html = html.replace(/<!-- footer:start[\s\S]*?<!-- footer:end -->/, footer(root, home).trim());
+  writeFileSync(path, html);
+}
+
+for (const p of pages) {
+  const out = join(ROOT, p.slug, "index.html");
+  mkdirSync(dirname(out), { recursive: true });
+  writeFileSync(out, page(p));
+  console.log("wrote", p.slug + "/index.html");
+}
+patch("index.html", "", true);
+patch("privacy.html", "./", false);
+// The sitemap lists every page (privacy stays out while it is noindex).
+const urls = [""].concat(pages.map((p) => p.slug + "/"));
+writeFileSync(join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join("\n")}
+</urlset>
+`);
+console.log("patched index.html, privacy.html; wrote sitemap.xml with", urls.length, "pages");

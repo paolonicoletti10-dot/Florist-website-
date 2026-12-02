@@ -60,6 +60,7 @@
     <svg class="opening__mark" viewBox="9 5 54 56" focusable="false"><path d="M15 55C13 34 21 11 35 11C49 11 50 32 33 33C27 33 26 37 30 41C36 47 46 51 56 51" pathLength="1"/></svg>
     <p class="opening__name">Riccardo Lucioli <span>Nutrizionista</span></p>
   </div>
+<!-- header:start (written by tools/build-pages.mjs) -->
   <header class="site-header">
     <div class="site-header__inner">
       <a class="brand" href="#top" aria-label="Riccardo Lucioli, Nutrizionista">
@@ -67,13 +68,33 @@
         <span class="brand__text"><span class="brand__name">Riccardo Lucioli</span><span class="brand__role">Nutrizionista</span></span>
       </a>
       <nav class="site-nav" aria-label="Principale">
-        <a href="#metodo">Metodo</a>
-        <a href="#percorso">Percorso</a>
-        <a href="#casi">Casi reali</a>
+        <a class="site-nav__link" href="intestino/">Percorsi</a>
+        <a class="site-nav__link" href="come-funziona/">Come funziona</a>
+        <a class="site-nav__link" href="chi-sono/">Chi sono</a>
+        <a class="site-nav__link" href="domande-frequenti/">Domande</a>
         <a class="btn btn--small btn--talk" href="#questionario" data-open-quiz>Parliamone <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg><span class="btn__hover" aria-hidden="true">Parliamone <svg viewBox="0 0 24 24"><path d="M4 12h15M14 6l6 6-6 6"/></svg></span></a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu"><span class="menu-btn__label">Menu</span><span class="menu-btn__lines" aria-hidden="true"></span></button>
       </nav>
     </div>
   </header>
+  <div class="site-menu" id="site-menu" hidden>
+    <nav aria-label="Tutte le pagine">
+      <ol>
+        <li><a href=""><span class="site-menu__num">01</span>Home</a></li>
+        <li><a href="intestino/"><span class="site-menu__num">02</span>Percorso Intestino</a></li>
+        <li><a href="ormoni-dimagrimento/"><span class="site-menu__num">03</span>Ormoni e dimagrimento</a></li>
+        <li><a href="online/"><span class="site-menu__num">04</span>Online in tutta Italia</a></li>
+        <li><a href="come-funziona/"><span class="site-menu__num">05</span>Come funziona</a></li>
+        <li><a href="chi-sono/"><span class="site-menu__num">06</span>Chi sono</a></li>
+        <li><a href="storie/"><span class="site-menu__num">07</span>Storie reali</a></li>
+        <li><a href="domande-frequenti/"><span class="site-menu__num">08</span>Domande frequenti</a></li>
+        <li><a href="guide/"><span class="site-menu__num">09</span>Guide</a></li>
+        <li><a href="contatti/"><span class="site-menu__num">10</span>Contatti</a></li>
+      </ol>
+    </nav>
+    <p class="site-menu__foot">WhatsApp <a href="https://wa.me/393513123512" target="_blank" rel="noopener" class="nowrap">+39 351 312 3512</a></p>
+  </div>
+  <!-- header:end -->
 
   <main>
     <!-- One journey: a single ribbon draws itself through the hero on load,
@@ -496,6 +517,7 @@
     </div>
   </main>
 
+<!-- footer:start (written by tools/build-pages.mjs) -->
   <footer class="site-footer">
     <div class="site-footer__inner">
       <div class="site-footer__sign">
@@ -506,16 +528,17 @@
         <p class="site-footer__line">Il tuo percorso <em>verso l’equilibrio.</em></p>
       </div>
       <div class="site-footer__col">
-        <p class="site-footer__label">Scrivimi</p>
-        <p><a href="https://wa.me/393513123512" target="_blank" rel="noopener">WhatsApp <span class="nowrap">+39 351 312 3512</span></a><br><a href="https://www.instagram.com/dottor_glutine/" target="_blank" rel="noopener">Instagram @dottor_glutine</a></p>
+        <p class="site-footer__label">Percorsi</p>
+        <p><a href="intestino/">Intestino e digestione</a><br><a href="ormoni-dimagrimento/">Ormoni e dimagrimento</a><br><a href="online/">Online in tutta Italia</a></p>
       </div>
       <div class="site-footer__col">
-        <p class="site-footer__label">Dove</p>
-        <p>A Siena e online<br>in tutta Italia</p>
+        <p class="site-footer__label">Scrivimi</p>
+        <p><a href="https://wa.me/393513123512" target="_blank" rel="noopener">WhatsApp <span class="nowrap">+39 351 312 3512</span></a><br><a href="https://www.instagram.com/dottor_glutine/" target="_blank" rel="noopener">Instagram @dottor_glutine</a><br><a href="contatti/">Contatti</a></p>
       </div>
-      <p class="site-footer__legal">© 2026 Riccardo Lucioli · P.IVA 01534840523 · <a href="privacy.html">Privacy e cookie</a></p>
+      <p class="site-footer__legal">© 2026 Riccardo Lucioli · P.IVA 01534840523 · Siena e online in tutta Italia · <a href="privacy.html">Privacy e cookie</a></p>
     </div>
   </footer>
+  <!-- footer:end -->
 
   <dialog class="quiz" id="questionario" aria-labelledby="quiz-title">
     <form class="quiz__form" method="dialog" novalidate>

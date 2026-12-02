@@ -18,6 +18,35 @@
     nodes.forEach(function (n) { obs.observe(n); });
   }
 
+  /* ---------- The menu (every page; the header's links below 1000px) ---------- */
+  var menuBtn = document.querySelector(".menu-btn"), menu = document.getElementById("site-menu");
+  if (menuBtn && menu) {
+    var here = location.pathname.replace(/index\.html$/, "");
+    [].forEach.call(menu.querySelectorAll("a"), function (a, i) {
+      a.parentNode.style.setProperty("--i", i);
+      if (a.pathname.replace(/index\.html$/, "") === here) a.setAttribute("aria-current", "page");
+    });
+    var setMenu = function (open) {
+      menu.hidden = !open;
+      menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      document.documentElement.classList.toggle("is-menu-open", open);
+      if (open) { var first = menu.querySelector("a"); if (first) first.focus(); } else menuBtn.focus();
+    };
+    menuBtn.addEventListener("click", function () { setMenu(menu.hidden); });
+    menu.addEventListener("click", function (e) { if (e.target.closest("a")) { menu.hidden = true; menuBtn.setAttribute("aria-expanded", "false"); document.documentElement.classList.remove("is-menu-open"); } });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !menu.hidden) setMenu(false); });
+    window.addEventListener("resize", function () { if (window.innerWidth >= 1000 && !menu.hidden) setMenu(false); });
+  }
+
+  /* ---------- From another page to the questionnaire ---------- */
+  // The inner pages' «Parliamone» lead to /#questionario: open it here.
+  if (location.hash === "#questionario") {
+    window.addEventListener("load", function () {
+      var opener = document.querySelector("[data-open-quiz]");
+      setTimeout(function () { if (opener) opener.click(); }, window.rlOpening ? 1700 : 300);
+    });
+  }
+
   /* ---------- The opening ---------- */
   // <html>.is-opening is set in the <head> (once per visit, not with reduced
   // motion). The R draws in about a second; then the screen wipes up and
@@ -35,14 +64,14 @@
   }
 
   /* ---------- Domande: the chat comes in message by message ---------- */
-  var chat = document.querySelector(".chat");
-  if (chat && !reduce && io) {
+  [].forEach.call(document.querySelectorAll(".chat"), function (chat) {
+    if (reduce || !io) return;
     chat.classList.add("has-chat");
     onceIn([].slice.call(chat.children), .6, function (li) { li.classList.add("is-in"); });
-  }
+  });
 
   /* ---------- Headlines, line by line ---------- */
-  var heads = [].slice.call(document.querySelectorAll("#solution-title, #service-title, #process-title, #tales-title, #faq-title, #final-title, .voices__heading"));
+  var heads = [].slice.call(document.querySelectorAll("#solution-title, #service-title, #process-title, #tales-title, #faq-title, #final-title, .voices__heading, [data-lines]"));
   function splitLines(h) {
     if (!h.hasAttribute("data-lines-src")) h.setAttribute("data-lines-src", h.innerHTML);
     else h.innerHTML = h.getAttribute("data-lines-src");
@@ -106,7 +135,8 @@
   /* ---------- Pictures ---------- */
   var pics = [];
   [].forEach.call(document.querySelectorAll(".tale__shot img"), function (im) { im.classList.add("pic", "pic--side"); pics.push(im); });
-  [].forEach.call(document.querySelectorAll(".final__photo, .hero__portrait-mobile"), function (im) { im.classList.add("pic", "pic--up"); pics.push(im); });
+  [].forEach.call(document.querySelectorAll(".final__photo, .hero__portrait-mobile, [data-pic=up]"), function (im) { im.classList.add("pic", "pic--up"); pics.push(im); });
+  [].forEach.call(document.querySelectorAll("[data-pic]:not([data-pic=up])"), function (im) { im.classList.add("pic", "pic--side"); pics.push(im); });
   if (!reduce && pics.length) {
     document.documentElement.classList.add("has-pics");
     // Watch each picture's frame, not the picture: a picture clipped to
