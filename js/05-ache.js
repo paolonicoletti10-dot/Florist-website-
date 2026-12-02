@@ -111,13 +111,35 @@
   mk("circle", { r: 7.5, "class": "ribbon__here-dot" }, here);
   pin.insertBefore(svg, pin.firstChild);
 
-  var CORE = core.getAttribute("d").match(/-?\d*\.?\d+/g).map(Number);  // M + 9 C, in a 640 × 380 box
-  var segs = (CORE.length - 2) / 6, UNTIED = [10, 236];
-  for (var k = 1; k <= segs; k++) {
-    var x0 = 10 + 620 * (k - 1) / segs, x1 = 10 + 620 * k / segs;
-    var wave = function (x) { var t = (x - 10) / 620; return 236 - 36 * t + 18 * Math.sin(t * Math.PI * 2); };
-    UNTIED.push(x0 + (x1 - x0) / 3, wave(x0 + (x1 - x0) / 3), x0 + 2 * (x1 - x0) / 3, wave(x0 + 2 * (x1 - x0) / 3), x1, k === segs ? 200 : wave(x1));
+  var CORE_WIDE = core.getAttribute("d").match(/-?\d*\.?\d+/g).map(Number);  // M + 9 C, in a 640 × 380 box
+  // Phones: two bigger loops instead of three, so they stay open at a
+  // phone's width (same start, end and box).
+  var CORE_PHONE = "M10 330C80 330 120 285 140 205C165 100 330 70 345 175C360 290 175 300 195 185C215 75 420 45 485 140C535 215 455 300 425 225C400 160 560 150 630 200".match(/-?\d*\.?\d+/g).map(Number);
+  var CORE = CORE_WIDE;
+  // A smooth curve through points, as cubic Béziers (Catmull-Rom). `before`
+  // and `after` are phantom points that set the tangent at each end, so a
+  // curve meets its neighbours without a corner. Returns the segments only
+  // (six numbers each), starting from the first point.
+  function smooth(pts, before, after) {
+    var out = [], all = [before || pts[0]].concat(pts, [after || pts[pts.length - 1]]);
+    for (var i = 1; i < all.length - 2; i++) {
+      var p0 = all[i - 1], p1 = all[i], p2 = all[i + 1], p3 = all[i + 2];
+      out.push(p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6, p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6, p2[0], p2[1]);
+    }
+    return out;
   }
+  // The untied knot: the same start and end as the tangle (so nothing moves
+  // where it joins the ribbon before and after) and the same number of
+  // segments (so every point can travel), one long gentle wave between.
+  function untied(segs) {
+    var wavePts = [];
+    for (var k = 0; k <= segs; k++) {
+      var t = k / segs, e = t * t * (3 - 2 * t);
+      wavePts.push([10 + 620 * t, 330 - 130 * e - 26 * Math.sin(t * Math.PI)]);
+    }
+    return [10, 330].concat(smooth(wavePts, [-50, 330], [690, 200]));
+  }
+  var UNTIED_WIDE = untied((CORE_WIDE.length - 2) / 6), UNTIED_PHONE = untied((CORE_PHONE.length - 2) / 6), UNTIED = UNTIED_WIDE;
   var geo = null, shownM = -1, stubLen = 0, total = 1;
   function hexMix(a, b, t) {
     var pa = a.match(/\w\w/g).map(function (h) { return parseInt(h, 16); }), pb = b.match(/\w\w/g).map(function (h) { return parseInt(h, 16); });
@@ -128,24 +150,33 @@
     if (!W || !H) return;
     var J = document.getElementById("journey");
     var lx = lane ? lane.x - (pin.getBoundingClientRect().left - (J ? J.getBoundingClientRect().left : 0)) : (W >= 760 ? W * .93 : W - 26);
-    var lw = lane ? lane.w : (W >= 760 ? 44 : 34), wide = W >= 760;
+    var lw = lane ? lane.w : (W >= 760 ? 44 : 24), wide = W >= 760;
+    CORE = wide ? CORE_WIDE : CORE_PHONE; UNTIED = wide ? UNTIED_WIDE : UNTIED_PHONE;
     // On phones the band is as wide as on the page but the screen is narrow:
     // the knot takes the width up to the lane and stands taller, so its
     // loops stay open instead of closing into blots.
-    var bw = wide ? Math.min(W * .44, 620, H * .62 * 640 / 380) : Math.max(200, lx - lw - 20);
-    var bh = bw * 380 / 640 * (wide ? 1.08 : 1.75), bx = wide ? (W - bw) / 2 : 10, by = Math.max(H * .15, 96);
+    var bw = wide ? Math.min(W * .44, 620, H * .62 * 640 / 380) : Math.max(200, lx - lw - 100);
+    var bh = bw * 380 / 640 * (wide ? 1.08 : 1.6), bx = wide ? (W - bw) / 2 : 50, by = Math.max(H * .15, 96);
     var mapX = function (x) { return bx + x / 640 * bw; }, mapY = function (y) { return by + y / 380 * bh; };
-    var c0 = [mapX(CORE[0]), mapY(CORE[1])], ce = [mapX(630), mapY(200)], sy = by * .72;
-    var p1 = [lx, by * .5], p2 = [lx - 80, sy], p3 = [Math.max(bx - 30, lw * .7), sy + 60], q1 = [lx, ce[1] + 160];
-    // Before the knot: in at the top edge, round, across and down to its start.
-    var pre = [lx, -12,
-      lx, by * .2, lx, by * .38, p1[0], p1[1],
-      lx, p1[1] + (sy - p1[1]) * .9, lx - 10, sy, p2[0], p2[1],
-      p2[0] - (p2[0] - p3[0]) * .6, sy, p3[0], sy, p3[0], p3[1],
-      p3[0], c0[1] - 80, c0[0] - 40, c0[1], c0[0], c0[1]];
-    // After it: out to the lane and down through the bottom edge.
-    var post = [ce[0] + (lx - ce[0]) * .6, ce[1], lx, ce[1] + 40, q1[0], q1[1],
-      lx, q1[1] + (H - q1[1]) * .33, lx, q1[1] + (H - q1[1]) * .66, lx, H + 12];
+    var c0 = [mapX(CORE[0]), mapY(CORE[1])], ce = [mapX(630), mapY(200)], sy = by * (wide ? .84 : .66);
+    var c1 = [mapX(CORE[2]), mapY(CORE[3])];
+    var left = Math.max(bx - (wide ? 70 : 18), lw * .8);
+    // Before the knot (gentle curves only, Paolo 2026-12-02): in at the top
+    // edge, a long arc across the top, a wide turn down the left and round
+    // into the knot's start, arriving the way the knot sets off (to the right).
+    // (On phones there is no room for an arc and a turn: one long diagonal
+    // curve from the lane down to the left, then round into the start.)
+    var inPts = wide
+      ? [[lx, -12], [lx - 26, sy * .58], [lx - W * .14, sy + 6], [W * .5, sy - 4],
+        [left + (c0[0] - left) * .9 + 60, sy + 2], [left, sy + (c0[1] - sy) * .45], [left + 18, c0[1] - 30], c0]
+      : [[lx, -12], [lx - 8, by * .5], [W * .5, by * 1.05], [left + 6, by + (c0[1] - by) * .55], [left + 14, c0[1] - 22], c0];
+    var pre = [lx, -12].concat(smooth(inPts, [lx, -80], [c0[0] + (c1[0] - c0[0]) * 2, c0[1] + (c1[1] - c0[1]) * 2]));
+    pre.splice(0, 2); pre = [lx, -12].concat(pre);
+    // After it: a wide curve out to the lane and down through the bottom edge.
+    // (Reaching the lane over a long, gradual approach: no elbow where they meet.)
+    var outPts = [ce, [ce[0] + (lx - ce[0]) * .45, ce[1] + (wide ? 30 : 30)], [lx - (wide ? 24 : 6), ce[1] + (H - ce[1]) * .42],
+      [lx, ce[1] + (H - ce[1]) * .74], [lx, H + 12]];
+    var post = smooth(outPts, [ce[0] - 60, ce[1]], [lx, H + 80]);
     geo = { pre: pre, post: post, mapX: mapX, mapY: mapY };
     svg.setAttribute("viewBox", "0 0 " + W + " " + H);
     line.setAttribute("stroke-width", lw);

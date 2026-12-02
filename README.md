@@ -1,3 +1,11 @@
+# Riccardo · The knot's route: gentle curves only · 2 December 2026
+
+Paolo (screenshot): the route into and out of «Ti riconosci?» had very sharp turns, not gentle curves.
+
+- The knot's route (`js/05-ache.js`) was straight runs joined by tight bends. It is now one smooth curve through waypoints (Catmull-Rom as Béziers, with the tangent carried through every join): in at the top edge, a long arc across the top, a wide turn down the left and round into the knot the way it sets off; out of it, a long gradual approach to the lane. No right angles, no long straights.
+- The untied knot starts and ends exactly where the tangle does (it used to start elsewhere: the V-shaped kink at the bottom left) and is itself one smooth wave.
+- Phones: one long diagonal curve in (no room for an arc and a turn), a two-loop knot with bigger loops, and the lane slims gradually to 70% before the knot so the loops stay open.
+
 # Riccardo · A ribbon with gentle curves, and sections that glide into each other · 2 December 2026
 
 Paolo: the ribbon's path should have gentle curves and an irregular pace, as two26.studio does it; each section should connect to the next with a smooth transition and scroll.

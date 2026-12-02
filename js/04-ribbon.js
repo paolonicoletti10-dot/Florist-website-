@@ -794,8 +794,10 @@
       pts.push([off, y1 + 20, 0], [W + w * 2, y1 + 40, 0], [W + w, y1 + 100, w], [entry, y1 + 220, w]);
       var acheEl = J.querySelector("#problema"), holds = [];
       if (acheEl) { var ar = rel(acheEl, J.o); holds.push(ar.top, ar.bottom); }
-      meander(pts, entry, y1 + 300, startY, w, 7, { hold: holds, seed: .9 });
-      handover = { x: entry, w: w };
+      // Slimmer here (70%), gradually: the knot it hands over to needs room
+      // for open loops on a phone.
+      meander(pts, entry, y1 + 300, startY, Math.round(w * .7), 7, { hold: holds, seed: .9 });
+      handover = { x: entry, w: Math.round(w * .7) };
     } else {
       pts = [[20, start.y + 90, w]].concat(offRun(off, start.y + 260, startY, w));
       pts.push([off, startY + 100, 0]);
