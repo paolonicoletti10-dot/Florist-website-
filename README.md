@@ -1,3 +1,13 @@
+# Riccardo · The knot and the flower are gone · 2 December 2026
+
+Paolo: remove the knot video and the flower, off-brand and heavy. The site goes from 22 MB to 13 MB (11 MB of it is the three testimonial videos); the page from 25,995 px to about 18,700 px at 1440.
+
+- **New «01 Ti riconosci?»** (`.ache` in `index.html` and `css/styles.css`), light like the rest of the page. All the copy of the knot and the three flower screens is kept: the headline and symptoms; «Il nodo è questo: non basta togliere il sintomo»; «Sentirti dire "è solo ansia"…» with Riccardo's quote; «Capire il perché cambia tutto» and the link to the solution. The art is the brand's own drawing: the ribbon tangled in three loops that comes out clean towards the coral (the mark's gesture), drawn in once as it comes into view (SVG, a few KB), with the symptoms as stickers around it and the note «Un sintomo tira l'altro.».
+- **Removed:** `assets/knot` (58 frames × 3 sizes), `assets/flower` (72 × 2), the desk, petals and flower stills, `js/01-scroll-motion.js` (the knot's camera), and from `js/04-ribbon.js` the knot, the flower stage, the frame player, the desk/laptop scene and the dark header (≈1,050 lines). From `css/styles.css` 172 rules and the dark-wall tokens. The tests for removed features went with them (`knot-handoff`, `stage-motion`, `header-tone`); `tools/prep_knot.py` and `tools/prep_flower.py` too.
+- **The ribbon into the solution:** it used to come out of the laptop. On desktops it now sweeps in from the right (the existing path without the desk); on phones it crossed the copy diagonally on its way from the left edge to its lane, so it now crosses over out of sight and drops straight into the lane.
+
+Checked: 6 of 6 tests pass; 1440, 390 and the new section at both; no horizontal overflow, no console errors.
+
 # Riccardo · One brand across the site · 2 December 2026
 
 Paolo: make Riccardo's identity clear and cohesive on every page. The idea it all hangs on: **the ribbon starts plum (where you are) and ends coral (where you arrive)**. `brand.html` (noindex, not in the sitemap) is the reference for Riccardo and for every future page; the tokens in `css/styles.css` are the source.

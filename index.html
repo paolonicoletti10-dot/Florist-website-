@@ -182,147 +182,59 @@
 
       <div class="pin-space pin-space--proof" aria-hidden="true"></div>
 
-      <!-- The ribbon's knot (Paolo's video played backwards, as frames): the
-           two ends slide in and tie it; then the view dives into the knot,
-           which dissolves into the problem's dark (initKnot). Around it, after
-           Paolo's references (2026-10-15): a note pointing at the knot, thin
-           lines that draw as it ties, two headlines (the first while it
-           ties, the second once it is tied) and a cue to scroll on. -->
-      <div class="knot">
-        <div class="knot__stage">
-          <div class="knot__fill"></div>
-          <div class="knot__scene">
-            <p class="knot__note">Da qui nasce<br> il problema.<span class="knot__pin" aria-hidden="true"></span></p>
-            <div class="knot__art" aria-hidden="true">
-              <!-- In the frames' own pixels (1440 x 816), around them -->
-              <svg class="knot__decor" viewBox="-360 -245 2160 1306" focusable="false">
-                <circle class="knot__ring" cx="691" cy="487" r="313" pathLength="1" style="--a: .5; --l: .45"/>
-                <path class="knot__line" d="M-360 -40C-140 -30 40 30 170 150S290 270 330 300" pathLength="1" style="--a: .05; --l: .45"/>
-                <path class="knot__line is-faint" d="M-360 560C-100 600 130 760 340 905" pathLength="1" style="--a: .2; --l: .5"/>
-                <path class="knot__line" d="M1110 565C1260 590 1380 640 1450 700S1600 810 1800 905" pathLength="1" style="--a: .15; --l: .5"/>
-                <path class="knot__line is-coral" d="M1800 -110C1600 -70 1360 60 1185 230" pathLength="1" style="--a: .3; --l: .45"/>
-                <circle class="knot__dot" cx="170" cy="150" r="8"/>
-                <circle class="knot__dot" cx="1450" cy="700" r="8"/>
-              </svg>
-              <div class="knot__zoom"><canvas class="knot__canvas" width="1440" height="816"></canvas><div class="knot__depth"></div></div>
-            </div>
-            <div class="knot__copy">
-              <div class="knot__beat">
-                <h2 class="knot__title">Un sintomo tira l’altro,<br> <em>e il quadro si complica.</em></h2>
-                <p class="knot__body">Gonfiore, disturbi digestivi, poca energia e confusione alimentare spesso arrivano insieme, alimentandosi a vicenda. È un circolo che può sembrare difficile da spezzare, ma c’è un modo per uscirne.</p>
-              </div>
-              <div class="knot__beat">
-                <h2 class="knot__title">Il nodo è questo:<br> <em>non basta togliere il sintomo.</em></h2>
-                <p class="knot__body">La vera difficoltà è capire cosa sta realmente succedendo e cosa funziona davvero per te.</p>
-              </div>
-            </div>
-            <p class="knot__cue" aria-hidden="true"><span class="knot__cue-line"></span><span>Scorri</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></p>
-            <svg class="knot__sweep" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-              <path d="M-2 8C18 50 40 88 66 95S94 98 102 99"/>
+      <!-- 1. Ti riconosci? (brand pass, 2026-12-02: replaces the knot video
+           and the flower, off-brand and ~9 MB of frames). The knot is now the
+           brand's own drawing: the ribbon tangled in three loops that comes
+           out clean towards the coral, like the mark; the symptoms are
+           stickers around it. It draws in once, as it comes into view. -->
+      <section class="j-sec ache" id="problema" aria-labelledby="problem-title">
+        <div class="ache__head">
+          <div class="ache__intro">
+            <p class="eyebrow"><span class="chapter-num" aria-hidden="true">01</span>Ti riconosci?</p>
+            <h2 id="problem-title">Stai male, ma <em>non hai ancora capito perché.</em></h2>
+            <p class="lead">Gonfiore, digestione difficile, stipsi o diarrea, peso che non cambia: quando i sintomi si ripetono, i consigli generici spesso non bastano.</p>
+            <p class="ache__support">Sindrome dell’intestino irritabile (IBS), SIBO, gastrite, malattie infiammatorie croniche intestinali (MICI) e altri disturbi correlati.</p>
+          </div>
+          <figure class="ache__tangle" aria-hidden="true">
+            <svg class="ache__art" viewBox="0 0 640 380" focusable="false">
+              <defs><linearGradient id="ache-ribbon" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="620" y2="0"><stop offset="0" stop-color="#51394f"/><stop offset=".6" stop-color="#8d5a68"/><stop offset=".86" stop-color="#e87c61"/></linearGradient></defs>
+              <path class="ache__echo" d="M10 356C80 356 122 320 142 258" pathLength="1"/>
+              <path class="ache__echo" d="M560 226C590 228 610 228 640 228" pathLength="1"/>
+              <path class="ache__line" d="M10 330C70 330 110 290 130 230C150 160 250 130 262 196C274 262 160 276 172 196C184 116 300 70 336 140C364 196 268 230 284 158C300 90 424 76 444 150C458 206 384 222 394 168C406 110 486 118 520 160C548 194 590 200 630 200" pathLength="1"/>
+              <circle class="ache__dot" cx="630" cy="200" r="7"/>
             </svg>
-          </div>
+            <span class="sticker ache__tag" style="--x: 4%; --y: 18%; --r: -6deg; --i: 0">Gonfiore</span>
+            <span class="sticker sticker--blush ache__tag" style="--x: 36%; --y: 4%; --r: 3deg; --i: 1">Digestione difficile</span>
+            <span class="sticker ache__tag ache__tag--end" style="--x: 62%; --xe: 4%; --y: 70%; --r: 5deg; --i: 2">Poca energia</span>
+            <span class="sticker sticker--blush ache__tag" style="--x: 22%; --y: 80%; --r: -3deg; --i: 3">Diete che non durano</span>
+            <span class="sticker sticker--coral ache__tag ache__tag--end" style="--x: 74%; --xe: 0%; --y: 24%; --r: -4deg; --i: 4">Confusione alimentare</span>
+            <figcaption class="ache__note">Un sintomo tira l’altro.</figcaption>
+          </figure>
         </div>
-      </div>
-
-      <!-- 3. Problem: on the knot's dark. The screen holds still (the wall,
-           the flower) while the text moves up over it in three screens; each
-           headline slows down and rests level with the flower, then moves on.
-           The flower opens with them: closed, half open, open (initStage). -->
-      <section class="j-sec problem" id="problema" aria-labelledby="problem-title">
-        <!-- Riccardo's desk (Paolo, 2026-10-15): at the end of the problem the
-             view pulls back and its last screen becomes the screen of his
-             laptop (initStage); the ribbon comes out from under the laptop.
-             Behind the screen: the room, Riccardo, the desk and the books. -->
-        <!-- The dark the screen pulls back into, until the room's lights come up -->
-        <div class="problem__dark" aria-hidden="true"></div>
-        <div class="problem__desk" aria-hidden="true">
-          <img class="desk__riccardo" src="assets/img/desk-riccardo-01.webp" alt="" width="541" height="447" decoding="async">
-          <div class="desk__top"></div>
-          <div class="desk__fade"></div>
+        <div class="ache__beats">
+          <article class="ache__beat">
+            <h3>Il nodo è questo: <em>non basta togliere il sintomo.</em></h3>
+            <p>Gonfiore, disturbi digestivi, poca energia e confusione alimentare spesso arrivano insieme, alimentandosi a vicenda. La vera difficoltà è capire cosa sta realmente succedendo e cosa funziona davvero per te.</p>
+          </article>
+          <article class="ache__beat">
+            <p class="eyebrow">Non è solo nella tua testa</p>
+            <h3>Sentirti dire “è solo ansia” <em>non risolve il problema.</em></h3>
+            <p>Per anni ho avuto problemi gastrointestinali. So cosa significa raccontare i propri sintomi e sentirsi dire che non è niente.</p>
+            <figure class="ache__quote">
+              <blockquote>“So cosa significa non sentirsi ascoltati.”</blockquote>
+              <figcaption>Riccardo Lucioli</figcaption>
+            </figure>
+          </article>
         </div>
-        <div class="problem__wall" aria-hidden="true"></div>
-        <div class="problem__stage">
-          <!-- Thin lines across the stage and two quiet notes (after Paolo's
-               reference); they stay still with the wall -->
-          <div class="stage-decor" aria-hidden="true">
-            <!-- Petals out of focus, close to the lens (Paolo's flower, blurred) -->
-            <img class="stage-decor__petals stage-decor__petals--near" src="assets/img/stage-decor-petals-01.webp" alt="" width="420" height="420">
-            <img class="stage-decor__petals stage-decor__petals--far" src="assets/img/stage-decor-petals-01.webp" alt="" width="420" height="420">
-            <svg class="stage-decor__lines" viewBox="0 0 1440 900" preserveAspectRatio="none" focusable="false">
-              <path d="M178 250C230 170 300 110 430 50"/>
-              <path class="is-faint" d="M178 250C130 360 150 520 300 600"/>
-              <path class="is-coral" d="M1336 352C1336 440 1380 500 1460 520"/>
-            </svg>
-            <p class="stage-decor__note stage-decor__note--left">Ascolta<br> il tuo corpo</p>
-            <i class="stage-decor__dot stage-decor__dot--left"></i>
-            <p class="stage-decor__note stage-decor__note--right">Una salute<br> più profonda<br> è possibile</p>
-            <i class="stage-decor__dot stage-decor__dot--right"></i>
-          </div>
-          <!-- Paolo's flower: 72 frames in assets/flower (960, 600 and 320 px),
-               drawn on the canvas (initBloom) -->
-          <div class="bloom">
-            <div class="bloom__art" aria-hidden="true">
-              <!-- A ring around the flower's head and a long line passing
-                   behind its stem, out to both edges (after Paolo's reference;
-                   in the flower's own units, so they follow it at any size) -->
-              <svg class="bloom__lines" viewBox="0 0 100 100" focusable="false">
-                <defs>
-                  <linearGradient id="bloom-sweep" gradientUnits="userSpaceOnUse" x1="-80" y1="0" x2="226" y2="0">
-                    <stop offset="0" stop-color="#e87c61" stop-opacity="0"/>
-                    <stop offset=".22" stop-color="#e87c61" stop-opacity=".8"/>
-                    <stop offset=".7" stop-color="#e87c61" stop-opacity=".8"/>
-                    <stop offset="1" stop-color="#e87c61" stop-opacity="0"/>
-                  </linearGradient>
-                </defs>
-                <ellipse class="bloom__ring" cx="49" cy="38" rx="47" ry="30" transform="rotate(-11 49 38)"/>
-                <path class="bloom__sweep" d="M-80 46C-36 52 -6 70 34 74S110 80 150 88 210 96 226 98"/>
-              </svg>
-              <canvas class="bloom__canvas" width="960" height="960"></canvas>
-              <noscript><img class="bloom__canvas" src="assets/img/bloom-canvas-01.webp" alt="" width="960" height="960"></noscript>
-            </div>
-            <!-- A small anchor for the flower; its line draws as the flower
-                 opens, and it leaves once the flower is open -->
-            <p class="bloom__note">Ogni cambiamento<br> ha il <em>suo ritmo.</em><span class="bloom__rule" aria-hidden="true"></span></p>
-          </div>
-          <div class="problem__text">
-            <div class="problem__track">
-              <!-- 1. Closed flower: recognition -->
-              <article class="screen screen--recognise">
-                <p class="eyebrow"><span class="chapter-num" aria-hidden="true">01</span>Ti riconosci?</p>
-                <h2 class="screen__title" id="problem-title">Stai male, ma <em>non hai ancora capito perché.</em></h2>
-                <p class="screen__body">Gonfiore, digestione difficile, stipsi o diarrea, peso che non cambia: quando i sintomi si ripetono, i consigli generici spesso non bastano.</p>
-                <p class="screen__support">Sindrome dell’intestino irritabile (IBS), SIBO, gastrite, malattie infiammatorie croniche intestinali (MICI) e altri disturbi correlati.</p>
-                <a class="cue" href="#metodo"><span class="cue__ring" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>Scopri come</a>
-              </article>
-              <!-- 2. Half open: validation. Riccardo's own story (questionnaire, question 11) -->
-              <article class="screen screen--heard">
-                <p class="eyebrow">Non è solo nella tua testa</p>
-                <h3 class="screen__title">Sentirti dire “è solo ansia” <em>non risolve il problema.</em></h3>
-                <p class="screen__body">Per anni ho avuto problemi gastrointestinali. So cosa significa raccontare i propri sintomi e sentirsi dire che non è niente.</p>
-                <figure class="screen__quote">
-                  <blockquote>“So cosa significa non sentirsi ascoltati.”</blockquote>
-                  <figcaption>Riccardo Lucioli</figcaption>
-                </figure>
-              </article>
-              <!-- 3. Open: clarity, and the door to the solution -->
-              <article class="screen screen--clear">
-                <p class="eyebrow">Il punto è capire</p>
-                <h3 class="screen__title">Capire il perché <em>cambia tutto.</em></h3>
-                <p class="screen__body">Quando i sintomi continuano, togliere cibi o cambiare abitudini a caso non basta. Serve capire cosa sta succedendo nella tua situazione e costruire da lì le scelte giuste per te.</p>
-                <a class="screen__bridge" href="#metodo">Da qui comincia la soluzione <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
-              </article>
-            </div>
-          </div>
-        </div>
-        <!-- In front of the screen: the laptop's frame and base -->
-        <div class="problem__laptop" aria-hidden="true">
-          <div class="laptop__screen"></div>
-          <div class="laptop__base"></div>
+        <div class="ache__turn">
+          <h3>Capire il perché <em>cambia tutto.</em></h3>
+          <p>Quando i sintomi continuano, togliere cibi o cambiare abitudini a caso non basta. Serve capire cosa sta succedendo nella tua situazione e costruire da lì le scelte giuste per te.</p>
+          <a class="ache__bridge" href="#metodo">Da qui comincia la soluzione <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
         </div>
       </section>
 
       <!-- 4. Solution: what Riccardo offers (Paolo's brief, 2026-10-15). The
-           ribbon comes out from under the laptop and leads the way through it,
+           ribbon sweeps in from the right and leads the way through it,
            accompanies the service passage, then leads the four phases and stories. -->
       <section class="j-sec solution" id="metodo" aria-labelledby="solution-title">
         <div class="solution__intro">
@@ -673,7 +585,6 @@
 
 
 <script src="js/asset-path.js"></script>
-  <script src="js/01-scroll-motion.js"></script>
   <script src="js/02-offer-testimonials.js"></script>
   <script src="js/03-programme-geometry.js"></script>
   <script src="js/04-ribbon.js"></script>
