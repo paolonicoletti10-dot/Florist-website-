@@ -504,6 +504,43 @@
   // A straight run out of frame, in even steps: one long step followed by a
   // short one makes the spline overshoot well past its end, and the ribbon
   // would come back in only once the reading line had passed that dip.
+  // A lane that wanders (site plan, ribbon pass, 2026-12-02; after two26's
+  // line): two waves of different lengths make gentle curves with an uneven
+  // rhythm, still where the band must meet something exactly (`hold`: the
+  // knot's edges, the ends), and a small loop where one section hands over
+  // to the next (`loops`, the loop to the left of the lane; its extra length
+  // is also what makes the drawing hesitate, then rush on).
+  function meander(pts, x, y0, y1, w, amp, o) {
+    o = o || {};
+    var holds = (o.hold || []).concat([y0, y1]), loops = (o.loops || []).slice().sort(function (a, b) { return a - b; });
+    var r = o.r || Math.max(w * .9, 30), seed = o.seed || 0;
+    function env(y) {
+      var e = 1;
+      holds.forEach(function (h) { var t = Math.min(1, Math.abs(y - h) / 240); e = Math.min(e, t * t * (3 - 2 * t)); });
+      return e;
+    }
+    function xAt(y) {
+      var t = y - y0;
+      return x + amp * env(y) * (.68 * Math.sin(t / 290 + 1.3 + seed) + .32 * Math.sin(t / 113 + .4 + seed * 2));
+    }
+    for (var y = y0 + 110; y < y1 - 40; y += 110) {
+      if (loops.length && y >= loops[0] - 2 * r) {
+        var ly = loops.shift(), lx = xAt(ly);
+        pts.push([lx, ly - 2 * r, w, 1]);
+        for (var a = 0; a <= 12; a++) {
+          var th = a / 12 * Math.PI * 2;
+          pts.push([lx - r + r * Math.cos(th), ly + r * Math.sin(th), w, 1]);
+        }
+        pts.push([lx, ly + 2 * r, w, 1]);
+        y = ly + 2 * r;
+        continue;
+      }
+      pts.push([xAt(y), y, w, 1]);
+    }
+    pts.push([x, y1, w, 1]);
+    return pts;
+  }
+
   function offRun(x, y0, y1, w) {
     var pts = [], n = Math.max(1, Math.round((y1 - y0) / 500));
     for (var i = 0; i <= n; i++) pts.push([x, y0 + (y1 - y0) * i / n, w]);
@@ -677,7 +714,9 @@
       lane = { x: L, w: wl };
       pts = offRun(off, from.y + 160, y1, w).map(function (p) { return p.concat(1); });
       pts.push([W + wl * 2, y1 + 100, wl, 1], [L, y1 + 300, wl, 1]);
-      for (var ly = y1 + 700; ly < startY; ly += 500) pts.push([L, ly, wl, 1]);
+      var acheEl = J.querySelector("#problema"), mqEl = J.querySelector(".marquee"), holds = [];
+      if (acheEl) { var ar = rel(acheEl, J.o); holds.push(ar.top, ar.bottom); }
+      meander(pts, L, y1 + 300, startY, wl, W * .03, { hold: holds, loops: mqEl ? [rel(mqEl, J.o).top - 90] : [], r: 46, seed: .4 });
     } else {
       pts = offRun(off, from.y + 160, startY, w).map(function (p) { return p.concat(1); });
       pts.push([off, startY + 100, 0, 1]);
@@ -701,8 +740,16 @@
       // and down the right, past the client stories.
       onward([W * .955, cases.top + cases.height * .5], w);
     }
-    onward([W * .952, cases.top + cases.height * .6], calm);
-    onward([W * .95, fin.top + 20], calm);
+    // From the stories down to the final step: a wandering lane, with a
+    // loop where the questions begin.
+    var faqEl = J.querySelector("#domande"), fy0 = Math.max(pts[pts.length - 1][1] + 160, cases.top + cases.height * .6);
+    if (fy0 < fin.top - 300) {
+      pts.push([W * .95, fy0, calm, 1]);
+      meander(pts, W * .95, fy0, fin.top + 20, calm, W * .026, { loops: faqEl ? [rel(faqEl, J.o).top - 40] : [], r: Math.max(calm * .95, 56), seed: 1.7 });
+    } else {
+      onward([W * .952, cases.top + cases.height * .6], calm);
+      onward([W * .95, fin.top + 20], calm);
+    }
     // Down the right and one broad quarter turn into the button's row (a
     // tight elbow before), then along it; the rounded end peeks out to the
     // left of the button, as if pinned to it.
@@ -745,7 +792,9 @@
       var pf = rel(proofEl, J.o), y1 = Math.max(start.y + 300, pf.top - 160);
       pts = [[20, start.y + 90, w]].concat(offRun(off, start.y + 260, y1, w));
       pts.push([off, y1 + 20, 0], [W + w * 2, y1 + 40, 0], [W + w, y1 + 100, w], [entry, y1 + 220, w]);
-      for (var ly = y1 + 620; ly < startY; ly += 500) pts.push([entry, ly, w]);
+      var acheEl = J.querySelector("#problema"), holds = [];
+      if (acheEl) { var ar = rel(acheEl, J.o); holds.push(ar.top, ar.bottom); }
+      meander(pts, entry, y1 + 300, startY, w, 7, { hold: holds, seed: .9 });
       handover = { x: entry, w: w };
     } else {
       pts = [[20, start.y + 90, w]].concat(offRun(off, start.y + 260, startY, w));

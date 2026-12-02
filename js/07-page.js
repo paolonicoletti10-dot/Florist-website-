@@ -63,7 +63,32 @@
     // Down the lane to the questionnaire's section, then one turn into the
     // button's row, ending behind the button.
     var turn = Math.max(y0 + 240, b.top + b.height / 2 - 160), row = b.top + b.height / 2, end = b.left + b.width * .35;
-    d.push("L" + lx + " " + turn);
+    // The lane wanders (two waves of different lengths: gentle curves, an
+    // uneven rhythm) and ties a small loop at some of the hand-overs between
+    // sections, never at all of them. Still at both ends.
+    var y1 = y0 + 180, amp = wide ? W * .028 : 6, lr = wide ? 54 : 0;
+    var loops = [].map.call(main.querySelectorAll(".pg-sec"), function (sec) { return box(sec).top; })
+      .filter(function (y, i) { return lr && i % 2 === 0 && y > y1 + 300 && y < turn - 300; });
+    var env = function (y) { var e = Math.min(1, (y - y1) / 260, (turn - y) / 260); e = Math.max(0, e); return e * e * (3 - 2 * e); };
+    var xAt = function (y) { var t = y - y1; return lx + amp * env(y) * (.68 * Math.sin(t / 300 + 2.1) + .32 * Math.sin(t / 117 + .7)); };
+    var pts = [[lx, y1]];
+    for (var y = y1 + 110; y < turn - 40; y += 110) {
+      if (loops.length && y >= loops[0] - 2 * lr) {
+        var ly = loops.shift(), lxx = xAt(ly);
+        pts.push([lxx, ly - 2 * lr]);
+        for (var a = 1; a <= 12; a++) { var th = a / 12 * Math.PI * 2; pts.push([lxx - lr + lr * Math.cos(th), ly + lr * Math.sin(th)]); }
+        pts.push([lxx, ly + 2 * lr]);
+        y = ly + 2 * lr; continue;
+      }
+      pts.push([xAt(y), y]);
+    }
+    pts.push([lx, turn]);
+    // A smooth curve through the points (Catmull-Rom as Béziers).
+    for (var i = 0; i < pts.length - 1; i++) {
+      var p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+      d.push("C" + (p1[0] + (p2[0] - p0[0]) / 6).toFixed(1) + " " + (p1[1] + (p2[1] - p0[1]) / 6).toFixed(1) + " " +
+        (p2[0] - (p3[0] - p1[0]) / 6).toFixed(1) + " " + (p2[1] - (p3[1] - p1[1]) / 6).toFixed(1) + " " + p2[0].toFixed(1) + " " + p2[1].toFixed(1));
+    }
     d.push("C" + lx + " " + (row - 30) + " " + (lx - 60) + " " + row + " " + (lx - 160) + " " + row);
     d.push("L" + end + " " + row);
     var path = d.join("");

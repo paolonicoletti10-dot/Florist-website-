@@ -1082,6 +1082,17 @@ a.pg-card:hover .pg-card__go svg { transform: translateX(3px); }
   .pg-hero__photo { justify-self: start; max-width: 260px; }
 }
 
+/* Smooth scroll (Lenis): its own recommended rules. */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* Sections settle in (js/06-motion.js): copy, lists and cards rise a
+   little, staggered, as their section arrives. */
+.rise { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform 1s cubic-bezier(.2, .8, .2, 1); transition-delay: calc(var(--d, 0) * 90ms); }
+.rise.is-in { opacity: 1; transform: none; }
+
 /* Sticker: the brand's playful accent (brand.html, "Componenti"). A small,
    slightly tilted pill laid on a headline or a photo; two words at most,
    facts only. */

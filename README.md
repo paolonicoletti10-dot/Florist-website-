@@ -1,3 +1,15 @@
+# Riccardo · A ribbon with gentle curves, and sections that glide into each other · 2 December 2026
+
+Paolo: the ribbon's path should have gentle curves and an irregular pace, as two26.studio does it; each section should connect to the next with a smooth transition and scroll.
+
+What two26 does (read from their live page): one hand-drawn 16 px line across the whole services section, in wide unhurried curves with a small loop at each point of interest; a faint copy of the whole route under a darker copy drawn by the scroll; Lenis smooth scrolling.
+
+- **The lanes wander** (`meander()` in `js/04-ribbon.js`, the same idea in `js/07-page.js`): where the ribbon ran straight down a lane (beside the reviews, from the stories to the final step, on every inner page) it now follows two waves of different lengths, gentle curves with an uneven rhythm, still where it must meet something exactly (the knot's edges, the ends). A small loop ties each hand-over: before the marquee, where the questions begin, and at every other section on the inner pages. A loop's extra length makes the drawing hesitate, then rush on: the irregular pace.
+- **Smooth scroll** (`assets/vendor/lenis.min.js`, Lenis 1.1.20, MIT, self-hosted like the fonts): mouse and trackpad glide; touch stays native; off with reduced motion; it steps aside inside the questionnaire, the menu and the opening; in-page links (route map, «Da qui comincia la soluzione») glide too.
+- **Sections settle in:** copy, lists, cards and steps rise a little, staggered, as their section arrives (never the buttons the ribbons land on, which are measured).
+
+Checked: 6 of 6 tests pass; full walks of the home page at 1440 and 390; six inner pages at both sizes; no console errors, no horizontal overflow.
+
 # Riccardo · The inner pages · 2 December 2026
 
 Site plan, steps 4 and 5. Paolo: prices and the studio address are not shown; placeholders for the rest.

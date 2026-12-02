@@ -18,6 +18,50 @@
     nodes.forEach(function (n) { obs.observe(n); });
   }
 
+  /* ---------- Smooth scroll (after two26.studio; site plan, ribbon pass) ---------- */
+  // Lenis (assets/vendor, MIT) eases the wheel and the trackpad so one
+  // section glides into the next; touch keeps its own native feel. It steps
+  // aside inside the questionnaire, the menu and the opening, and with
+  // reduced motion it is not started at all. Scroll position, sticky stages
+  // and every scroll listener stay native.
+  var lenis = null;
+  if (!reduce && window.Lenis && window.matchMedia && window.matchMedia("(pointer: fine)").matches) {
+    lenis = new window.Lenis({ lerp: .09, wheelMultiplier: .9, prevent: function (node) { return !!(node && node.closest && node.closest("dialog, .site-menu, .opening")); } });
+    window.siteLenis = lenis;
+    var lenisRaf = function (t) { lenis.raf(t); requestAnimationFrame(lenisRaf); };
+    requestAnimationFrame(lenisRaf);
+    if (window.rlOpening) { lenis.stop(); window.rlOpening.then(function () { lenis.start(); }); }
+    // In-page links (the route map, «Da qui comincia la soluzione») glide too.
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a || a.hasAttribute("data-open-quiz")) return;
+      var id = a.getAttribute("href"), target = id.length > 1 && document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      lenis.scrollTo(target, { offset: -(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) || 72), duration: 1.4 });
+    });
+    // Modal dialogs keep the page still behind them.
+    var hold = function () {
+      if (document.querySelector("dialog[open]") || document.documentElement.classList.contains("is-menu-open")) lenis.stop(); else lenis.start();
+    };
+    new MutationObserver(hold).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    new MutationObserver(hold).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["open"] });
+  }
+
+  /* ---------- Sections settle in as they arrive ---------- */
+  // Body copy, lists and cards rise a little, staggered within their
+  // section. Never the buttons the ribbons land on (they are measured).
+  var risers = [].slice.call(document.querySelectorAll(
+    ".solution__intro .lead, .faq__head .lead, .final .lead, .final__small, " +
+    ".pg-sec > .lead, .pg-sec > .pg__p, .pg-sec > .pg__quote, .pg-sec > .pg__more, .pg-steps__item, .pg-cards > li, .pg-cols__col, .pg-story, .pg-cta > .lead, .pg-cta > .final__small"));
+  if (!reduce && io && risers.length) {
+    risers.forEach(function (n) {
+      var sibs = [].slice.call(n.parentNode.children).filter(function (c) { return risers.indexOf(c) >= 0; });
+      n.classList.add("rise"); n.style.setProperty("--d", Math.min(sibs.indexOf(n), 5));
+    });
+    onceIn(risers, .12, function (n) { n.classList.add("is-in"); });
+  }
+
   /* ---------- The menu (every page; the header's links below 1000px) ---------- */
   var menuBtn = document.querySelector(".menu-btn"), menu = document.getElementById("site-menu");
   if (menuBtn && menu) {

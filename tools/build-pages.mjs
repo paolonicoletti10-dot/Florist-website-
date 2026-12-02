@@ -179,6 +179,7 @@ ${p.sections.map((s, i) => section(s, root, i + 1)).join("\n\n")}
 
   ${footer(root)}
 
+  <script src="${root}assets/vendor/lenis.min.js"></script>
   <script src="${root}js/06-motion.js"></script>
   <script src="${root}js/07-page.js"></script>
 </body>
