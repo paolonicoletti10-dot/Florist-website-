@@ -5,7 +5,7 @@
  * runs through it, as progress p from 0 to 1:
  *   .02–.30  the words fill in one by one; the stickers land on theirs
  *   .34–.44  the words leave upwards
- *   .38–.56  the ribbon draws itself, tangled
+ *   .38–.58  the knot draws itself: the page's ribbon, from its lane
  *   .50      «Il nodo è questo»   .66 «è solo ansia»   .80 «Capire il perché»
  *   .80–.95  the tangle unties into one clean line towards the coral
  * Loaded before js/04-ribbon.js, so the section already has its final height
@@ -63,10 +63,9 @@
   var sec = document.querySelector(".ache");
   if (!sec || reduce) return;
   var pin = sec.querySelector(".ache__pin"), title = sec.querySelector(".ache__words");
-  var line = sec.querySelector(".ache__line"), dot = sec.querySelector(".ache__dot");
-  var stopMid = sec.querySelector(".ache__stop-mid"), stopEnd = sec.querySelector(".ache__stop-end");
   var beats = [].slice.call(sec.querySelectorAll(".ache__beat"));
-  if (!pin || !title || !line) return;
+  var core = sec.querySelector(".ache__line");
+  if (!pin || !title || !core) return;
   sec.classList.add("is-live");
 
   // Words into spans (the em keeps its own), then each sticker onto its word.
@@ -91,30 +90,99 @@
     if (w) { tag.setAttribute("aria-hidden", "true"); w.appendChild(tag); }
   });
 
-  // The tangle and its untied twin share one shape of path (M then nine
-  // C segments), so every number can travel from one to the other.
-  var from = line.getAttribute("d").match(/-?\d*\.?\d+/g).map(Number);
-  var segs = (from.length - 2) / 6, to = [10, 236];
+  /* The knot is the page's own ribbon (site plan, step 2). The section's
+     held screen covers the main ribbon's lane (js/04-ribbon.js hands over
+     its position, width and colours: window.ribbonLane), and draws that
+     same lane here: in at the top edge, across, three loops, then out at
+     the bottom edge into the lane again. Its untied twin keeps the same
+     shape of path (the same segments), so every point can travel. */
+  var NS = "http://www.w3.org/2000/svg";
+  function mk(name, attrs, parent) {
+    var n = document.createElementNS(NS, name);
+    for (var a in attrs) n.setAttribute(a, attrs[a]);
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  var svg = mk("svg", { "class": "ache__route", "aria-hidden": "true", focusable: "false" });
+  var grad = mk("linearGradient", { id: "ache-route", gradientUnits: "userSpaceOnUse", x1: 0, x2: 0, y1: 0 }, mk("defs", {}, svg));
+  var gTop = mk("stop", { offset: 0 }, grad), gMid = mk("stop", { offset: .5 }, grad), gEnd = mk("stop", { offset: 1 }, grad);
+  var line = mk("path", { "class": "ache__route-line", stroke: "url(#ache-route)" }, svg);
+  var here = mk("g", { "class": "ribbon__here", visibility: "hidden" }, svg);
+  mk("circle", { r: 18, "class": "ribbon__here-halo" }, here);
+  mk("circle", { r: 7.5, "class": "ribbon__here-dot" }, here);
+  pin.insertBefore(svg, pin.firstChild);
+
+  var CORE = core.getAttribute("d").match(/-?\d*\.?\d+/g).map(Number);  // M + 9 C, in a 640 × 380 box
+  var segs = (CORE.length - 2) / 6, UNTIED = [10, 236];
   for (var k = 1; k <= segs; k++) {
     var x0 = 10 + 620 * (k - 1) / segs, x1 = 10 + 620 * k / segs;
-    var y = function (x) { var t = (x - 10) / 620; return 236 - 36 * t + 18 * Math.sin(t * Math.PI * 2); };
-    to.push(x0 + (x1 - x0) / 3, y(x0 + (x1 - x0) / 3), x0 + 2 * (x1 - x0) / 3, y(x0 + 2 * (x1 - x0) / 3), x1, k === segs ? 200 : y(x1));
+    var wave = function (x) { var t = (x - 10) / 620; return 236 - 36 * t + 18 * Math.sin(t * Math.PI * 2); };
+    UNTIED.push(x0 + (x1 - x0) / 3, wave(x0 + (x1 - x0) / 3), x0 + 2 * (x1 - x0) / 3, wave(x0 + 2 * (x1 - x0) / 3), x1, k === segs ? 200 : wave(x1));
+  }
+  var geo = null, shownM = -1, stubLen = 0, total = 1;
+  function hexMix(a, b, t) {
+    var pa = a.match(/\w\w/g).map(function (h) { return parseInt(h, 16); }), pb = b.match(/\w\w/g).map(function (h) { return parseInt(h, 16); });
+    return "rgb(" + pa.map(function (v, i) { return Math.round(v + (pb[i] - v) * t); }).join(",") + ")";
+  }
+  function layout() {
+    var W = pin.clientWidth, H = pin.clientHeight, lane = window.ribbonLane;
+    if (!W || !H) return;
+    var J = document.getElementById("journey");
+    var lx = lane ? lane.x - (pin.getBoundingClientRect().left - (J ? J.getBoundingClientRect().left : 0)) : (W >= 760 ? W * .93 : W - 26);
+    var lw = lane ? lane.w : (W >= 760 ? 44 : 34), wide = W >= 760;
+    // On phones the band is as wide as on the page but the screen is narrow:
+    // the knot takes the width up to the lane and stands taller, so its
+    // loops stay open instead of closing into blots.
+    var bw = wide ? Math.min(W * .44, 620, H * .62 * 640 / 380) : Math.max(200, lx - lw - 20);
+    var bh = bw * 380 / 640 * (wide ? 1.08 : 1.75), bx = wide ? (W - bw) / 2 : 10, by = Math.max(H * .15, 96);
+    var mapX = function (x) { return bx + x / 640 * bw; }, mapY = function (y) { return by + y / 380 * bh; };
+    var c0 = [mapX(CORE[0]), mapY(CORE[1])], ce = [mapX(630), mapY(200)], sy = by * .72;
+    var p1 = [lx, by * .5], p2 = [lx - 80, sy], p3 = [Math.max(bx - 30, lw * .7), sy + 60], q1 = [lx, ce[1] + 160];
+    // Before the knot: in at the top edge, round, across and down to its start.
+    var pre = [lx, -12,
+      lx, by * .2, lx, by * .38, p1[0], p1[1],
+      lx, p1[1] + (sy - p1[1]) * .9, lx - 10, sy, p2[0], p2[1],
+      p2[0] - (p2[0] - p3[0]) * .6, sy, p3[0], sy, p3[0], p3[1],
+      p3[0], c0[1] - 80, c0[0] - 40, c0[1], c0[0], c0[1]];
+    // After it: out to the lane and down through the bottom edge.
+    var post = [ce[0] + (lx - ce[0]) * .6, ce[1], lx, ce[1] + 40, q1[0], q1[1],
+      lx, q1[1] + (H - q1[1]) * .33, lx, q1[1] + (H - q1[1]) * .66, lx, H + 12];
+    geo = { pre: pre, post: post, mapX: mapX, mapY: mapY };
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    line.setAttribute("stroke-width", lw);
+    grad.setAttribute("y2", H);
+    gTop.setAttribute("stop-color", lane ? lane.top : "#51394f");
+    gEnd.setAttribute("stop-color", lane ? lane.bottom : "#6a4a5e");
+    var probe = mk("path", { d: "M" + pre.slice(0, 2).join(" ") + "C" + pre.slice(2, 8).join(" ") }, svg);
+    stubLen = probe.getTotalLength(); svg.removeChild(probe);
+    shownM = -1;
   }
   function shape(m) {
-    var v = from.map(function (a, i) { return (a + (to[i] - a) * m).toFixed(1); }), d = "M" + v[0] + " " + v[1];
-    for (var i = 2; i < v.length; i += 6) d += "C" + v.slice(i, i + 6).join(" ");
+    var g = geo, d = "M" + g.pre[0].toFixed(1) + " " + g.pre[1].toFixed(1);
+    for (var i = 2; i < g.pre.length; i += 6) d += "C" + g.pre.slice(i, i + 6).map(function (v) { return v.toFixed(1); }).join(" ");
+    for (i = 2; i < CORE.length; i += 6) {
+      var seg = [];
+      for (var j = 0; j < 6; j += 2) {
+        var x = CORE[i + j] + (UNTIED[i + j] - CORE[i + j]) * m, y = CORE[i + j + 1] + (UNTIED[i + j + 1] - CORE[i + j + 1]) * m;
+        seg.push(g.mapX(x).toFixed(1), g.mapY(y).toFixed(1));
+      }
+      d += "C" + seg.join(" ");
+    }
+    for (i = 0; i < g.post.length; i += 6) d += "C" + g.post.slice(i, i + 6).map(function (v) { return v.toFixed(1); }).join(" ");
     return d;
   }
 
-  var top = 72, total = 1, raf = 0, shownM = -1;
+  var top = 72, run = 1, raf = 0;
   function measure() {
     top = parseFloat(getComputedStyle(pin).top) || 0;
-    total = Math.max(1, sec.offsetHeight - pin.offsetHeight);
+    run = Math.max(1, sec.offsetHeight - pin.offsetHeight);
+    layout();
   }
   function set(name, v) { sec.style.setProperty(name, v); }
   function frame() {
     raf = 0;
-    var p = clamp((top - sec.getBoundingClientRect().top) / total);
+    if (!geo) return;
+    var p = clamp((top - sec.getBoundingClientRect().top) / run);
     var n = words.length;
     for (var i = 0; i < n; i++) words[i].classList.toggle("is-on", p >= .02 + .28 * i / Math.max(1, n - 1));
     set("--cue-o", (1 - ramp(p, 0, .04)).toFixed(3));
@@ -122,24 +190,34 @@
     set("--words-o", (1 - out).toFixed(3));
     set("--words-y", (-70 * out).toFixed(1) + "px");
     set("--words-s", (1 - .06 * out).toFixed(3));
-    set("--tangle-o", ramp(p, .38, .44).toFixed(3));
-    set("--draw", (1 - ease(ramp(p, .40, .56))).toFixed(4));
-    set("--dot", ease(ramp(p, .54, .58)).toFixed(3));
     var m = ease(ramp(p, .80, .95));
     if (Math.abs(m - shownM) > .001) {
       shownM = m;
       line.setAttribute("d", shape(m));
-      if (stopMid) stopMid.setAttribute("offset", (.6 - .38 * m).toFixed(3));
-      if (stopEnd) stopEnd.setAttribute("offset", (.86 - .36 * m).toFixed(3));
+      total = line.getTotalLength();
+      gMid.setAttribute("stop-color", hexMix("8d5a68", "e87c61", m));
+    }
+    // Until the words have gone only the way in shows; then the knot draws.
+    var drawn = stubLen + (total - stubLen) * ease(ramp(p, .38, .58));
+    if (drawn < total - 1) {
+      line.setAttribute("stroke-dasharray", drawn.toFixed(1) + " " + (total + 40).toFixed(1));
+      var pt = line.getPointAtLength(drawn);
+      here.setAttribute("transform", "translate(" + pt.x.toFixed(1) + " " + pt.y.toFixed(1) + ")");
+      here.setAttribute("visibility", "visible");
+    } else {
+      line.removeAttribute("stroke-dasharray");
+      here.setAttribute("visibility", "hidden");
     }
     var on = p >= .80 ? 2 : p >= .66 ? 1 : p >= .50 ? 0 : -1;
     beats.forEach(function (b, j) { b.classList.toggle("is-on", j === on); b.classList.toggle("is-past", on > j); });
   }
   function ask() { if (!raf) raf = requestAnimationFrame(frame); }
+  function relayout() { measure(); ask(); }
   measure();
   frame();
   window.addEventListener("scroll", ask, { passive: true });
-  window.addEventListener("resize", function () { measure(); ask(); });
-  window.addEventListener("load", function () { measure(); ask(); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { measure(); ask(); });
+  window.addEventListener("resize", relayout);
+  window.addEventListener("load", relayout);
+  document.addEventListener("ribbon:lane", relayout);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
 })();

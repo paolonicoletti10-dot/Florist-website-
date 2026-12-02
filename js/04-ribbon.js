@@ -583,7 +583,7 @@
   // One wide return curve carries the three service landmarks. Its lower
   // turn descends centrally beside the method title, before the steps open
   // out again. Narrow/static layouts retain their clear reading-side lane.
-  function solutionPassage(W, w, lap, intro, service, entry, endY, wide, copy) {
+  function solutionPassage(W, w, lap, intro, service, entry, endY, wide, copy, lane) {
     var pts = [], markers = []; pts.markers = markers;
     copy = copy || service;
     function add(x, y, width) { pts.push([x, y, width, 1]); }
@@ -612,10 +612,10 @@
       // Out of the laptop it grows from nothing; without the desk (reduced
       // motion) it comes in whole from just past the right edge, rather than
       // as a needle growing out of the lane.
-      var x0=lap ? lap.base.cx : W+opening, y0=lap ? lap.base.top : topY-100, k=.55228475;
+      var x0=lap ? lap.base.cx : lane ? lane.x : W+opening, y0=lap ? lap.base.top : topY-100, k=.55228475;
       // The initial downwards tangent stays beside the preceding intro,
       // then opens into a horizontal sweep above the service composition.
-      cubic([x0,y0],[x0,topY],[turnX+(x0-turnX)*.55,topY],[turnX,topY],lap ? 0 : opening,opening);
+      cubic([x0,y0],[x0,topY],[turnX+(x0-turnX)*.55,topY],[turnX,topY],lap ? 0 : lane ? lane.w : opening,opening);
       cubic([turnX,topY],[turnX-k*r,topY],[left,cy-k*r],[left,cy],opening,band,.42);
       cubic([left,cy],[left,cy+k*r],[turnX-k*r,bottomY],[turnX,bottomY],band,band);
       // The third landmark remains on the broad curve before the taper.
@@ -666,9 +666,24 @@
     var p0 = plans[0], entry = p0 ? p0.entry : W * .96;
     var endY = p0 ? p0.top - 72 : sol.bottom - 72;
     var startY = lap ? lap.scr.top - 260 : sol.top - 360;
-    var pts = offRun(off, from.y + 160, startY, w).map(function (p) { return p.concat(1); });
-    pts.push([off, startY + 100, 0, 1]);
-    var passage = solutionPassage(W, w, lap, intro, service, entry, endY, true, copy);
+    // The lane (site plan, step 2, 2026-12-02): after the hero the ribbon
+    // comes back in from the right before the proof and runs down a slim
+    // lane by the right edge (behind the cards), through «Ti riconosci?»
+    // (whose held screen covers it and draws the knot with the same lane:
+    // js/05-ache.js) and on into the solution, so it never leaves you.
+    var proofEl = J.querySelector("#fiducia"), lane = null, pts;
+    if (!lap && proofEl) {
+      var pf = rel(proofEl, J.o), L = Math.round(W * .93), wl = 44, y1 = Math.max(from.y + 260, pf.top - 240);
+      lane = { x: L, w: wl };
+      pts = offRun(off, from.y + 160, y1, w).map(function (p) { return p.concat(1); });
+      pts.push([W + wl * 2, y1 + 100, wl, 1], [L, y1 + 300, wl, 1]);
+      for (var ly = y1 + 700; ly < startY; ly += 500) pts.push([L, ly, wl, 1]);
+    } else {
+      pts = offRun(off, from.y + 160, startY, w).map(function (p) { return p.concat(1); });
+      pts.push([off, startY + 100, 0, 1]);
+    }
+    J.lane = lane;
+    var passage = solutionPassage(W, w, lap, intro, service, entry, endY, true, copy, lane);
     J.serviceMarks = passage.markers; pts = pts.concat(passage);
     function onward(p, width) { if (p[1] > pts[pts.length - 1][1] + 60) pts.push([p[0], p[1], width, 1]); }
     if (plans.length) {
@@ -720,13 +735,24 @@
     var sol = q("#metodo"), intro = q(".solution__intro"), service = q(".solution__service"), copy = q(".solution__service-copy");
     var btn = q("[data-anchor=end]"), lap = laptopAt(J), p0 = plans[0];
     var startY = lap ? lap.scr.top - 260 : sol.top - 360;
-    var pts = [[20, start.y + 90, w]].concat(offRun(off, start.y + 260, startY, w));
-    pts.push([off, startY + 100, 0]);
-    // Without the laptop to come out of, cross over out of sight (zero
-    // width) to just past the right edge, so the ribbon drops straight into
-    // its lane instead of cutting across the copy above the solution.
-    if (!lap) pts.push([W + w * 2, startY + 140, 0]);
     var entry = p0 ? p0.entry : W - 26, endY = p0 ? p0.top - 72 : sol.bottom - 72;
+    // The lane (site plan, step 2): out of the hero on the left, the ribbon
+    // crosses over out of sight (zero width) just above the proof and comes
+    // back in from the right, then runs down its right-hand lane, the one it
+    // keeps through the solution, so it never leaves you.
+    var proofEl = J.querySelector("#fiducia"), handover = null, pts;
+    if (!lap && proofEl) {
+      var pf = rel(proofEl, J.o), y1 = Math.max(start.y + 300, pf.top - 160);
+      pts = [[20, start.y + 90, w]].concat(offRun(off, start.y + 260, y1, w));
+      pts.push([off, y1 + 20, 0], [W + w * 2, y1 + 40, 0], [W + w, y1 + 100, w], [entry, y1 + 220, w]);
+      for (var ly = y1 + 620; ly < startY; ly += 500) pts.push([entry, ly, w]);
+      handover = { x: entry, w: w };
+    } else {
+      pts = [[20, start.y + 90, w]].concat(offRun(off, start.y + 260, startY, w));
+      pts.push([off, startY + 100, 0]);
+      if (!lap) pts.push([W + w * 2, startY + 140, 0]);
+    }
+    J.lane = handover;
     var passage = solutionPassage(W, w, lap, intro, service, entry, endY, false, copy);
     J.serviceMarks = passage.markers; pts = pts.concat(passage);
     if (plans.length) {
@@ -901,6 +927,15 @@
     }
     var p = paint(svg, g, { tone: tone, gloss: gloss });
     backdrop(J);
+    // Hand the lane and its colours where «Ti riconosci?» begins and ends
+    // to the knot (js/05-ache.js), which draws the ribbon on that stretch.
+    var acheEl = J.querySelector("#problema.is-live");
+    if (J.lane && acheEl) {
+      var ar = rel(acheEl, J.o), colourAt = function (k) { k = Math.min(k, g.count - 1); return tone ? rgb(tone(k), 1) : mix(k / (g.count - 1), 1); };
+      window.ribbonLane = { x: J.lane.x, w: J.lane.w,
+        top: colourAt(tipForY(prefix, ar.top - pin.shift)), bottom: colourAt(tipForY(prefix, ar.bottom - pin.shift)) };
+    } else window.ribbonLane = null;
+    document.dispatchEvent(new CustomEvent("ribbon:lane", { detail: window.ribbonLane }));
     var heroEnd = heroCount ? Math.round(g.keyIdx[heroCount - 1]) : 0;
     // The solution's stretch: from where the band comes back in (out from
     // under the laptop) to where the method's stage takes it.

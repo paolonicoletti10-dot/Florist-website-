@@ -518,7 +518,13 @@ html.is-locked, html.is-locked body { overflow: hidden; }
 
 /* The held screen. */
 .ache.is-live { height: var(--ache-run, 460vh); padding: 0; }
-.ache.is-live .ache__pin { position: sticky; top: var(--header-h); height: calc(100vh - var(--header-h)); overflow: hidden; display: grid; place-items: center; padding: 0 6%; }
+.ache.is-live .ache__pin { position: sticky; top: var(--header-h); height: calc(100vh - var(--header-h)); overflow: hidden; display: grid; place-items: center; padding: 0 6%; background: var(--grain), var(--page-cream); }
+/* The knot drawn with the page's own ribbon (js/05-ache.js); the old
+   drawing stays for the plain chapter. */
+.ache__route { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.ache__route-line { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.ache.is-live .ache__tangle { display: none; }
+.ache.is-live .ache__phase--words, .ache.is-live .ache__beats, .ache.is-live .ache__eyebrow { position: relative; z-index: 1; }
 @supports (height: 100svh) { .ache.is-live .ache__pin { height: calc(100svh - var(--header-h)); } }
 .ache.is-live .ache__eyebrow { position: absolute; top: clamp(20px, 4vh, 44px); left: 50%; translate: -50% 0; margin: 0; white-space: nowrap; }
 .ache.is-live .ache__phase--words { grid-area: 1 / 1; text-align: center; opacity: var(--words-o, 1); transform: translateY(var(--words-y, 0px)) scale(var(--words-s, 1)); will-change: transform, opacity; }
@@ -543,7 +549,9 @@ html.is-locked, html.is-locked body { overflow: hidden; }
 @media (max-width: 759.98px) {
   .ache { padding-left: 24px; padding-right: 24px; }
   .ache.is-live { --ache-run: 420vh; }
-  .ache.is-live .ache__pin { padding: 0 20px; }
+  .ache.is-live .ache__pin { padding: 0 60px 0 20px; }
+  /* The marquee's band dips below its box on narrow screens: room before the chapter. */
+  .marquee { margin-bottom: 56px; }
   .ache.is-live .ache__tangle { width: min(100%, 52vh); margin-top: clamp(64px, 11vh, 96px); }
   .ache.is-live .ache__beat > p { font-size: var(--fs-body); }
   .ache .ache__tag { font-size: 11px; min-height: 24px; padding: 4px 9px; }

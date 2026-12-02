@@ -1,3 +1,14 @@
+# Riccardo · One continuous ribbon · 2 December 2026
+
+Site plan, step 2: the ribbon no longer leaves the screen between the hero and the solution.
+
+- **The lane** (`wideRoute` / `narrowRoute` in `js/04-ribbon.js`): after the hero the ribbon comes back in from the right just before the proof and runs down a slim lane by the right edge (44 px at 93% of the width on desktops; the phones' own right-hand lane), behind the banner and the review cards, under the marquee, and on into the solution's curve (`solutionPassage` now starts from the lane instead of from past the edge). On phones it crosses from the left out of sight (zero width) just above the proof.
+- **The knot is the page's ribbon** (`js/05-ache.js`): «Ti riconosci?»'s held screen covers the lane and draws that same lane itself, with the position, width and colours the ribbon hands over (`window.ribbonLane`, event `ribbon:lane`): in at the top edge, across, three loops, untied into coral, and out at the bottom edge into the lane again, like the method's and the stories' stages. The «tu sei qui» dot rides its tip while it draws. On phones the knot stands taller so its loops stay open.
+- **Fix found on the way:** the phone route's new variable shadowed its own `lane` (the right-hand x), which sent the method-to-stories stretch towards x = 0; renamed (`handover`). The reduced-motion test caught it.
+- The marquee has room below it on phones (its band dips below its box).
+
+Checked: 6 of 6 tests pass; full walks at 1440 and 390 and the story frame by frame at both; no console errors, no horizontal overflow.
+
 # Riccardo · The route: «tu sei qui», the route map, text and picture reveals · 2 December 2026
 
 Site plan, step 1 (the plan lives in a shared doc; the home page's sections and motion are listed there).
