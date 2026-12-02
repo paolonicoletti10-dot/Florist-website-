@@ -2206,10 +2206,12 @@
     if (journey) {
       var ribbon = initRibbon(journey, visibleHero, [initProcess(), initTales()].filter(Boolean));
       var stage = document.querySelector(".stage");
-      if (!("IntersectionObserver" in window) || !stage) ribbon.play();
+      // After the opening, when there is one (site plan, step 3).
+      var play = function () { if (window.rlOpening) window.rlOpening.then(function () { ribbon.play(); }); else ribbon.play(); };
+      if (!("IntersectionObserver" in window) || !stage) play();
       else {
         var io = new IntersectionObserver(function (entries) {
-          if (entries[0].isIntersecting) { io.disconnect(); ribbon.play(); }
+          if (entries[0].isIntersecting) { io.disconnect(); play(); }
         }, { threshold: .15 });
         io.observe(visibleHero() || stage);
       }
@@ -2260,7 +2262,8 @@
     function onScroll() { header.classList.toggle("is-scrolled", window.scrollY > 8); }
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
-    requestAnimationFrame(function () { document.body.classList.add("is-ready"); });
+    var ready = function () { requestAnimationFrame(function () { document.body.classList.add("is-ready"); }); };
+    if (window.rlOpening) window.rlOpening.then(ready); else ready();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

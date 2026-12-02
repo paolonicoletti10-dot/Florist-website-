@@ -1,3 +1,14 @@
+# Riccardo · The opening, «Domande» and the last marquee · 2 December 2026
+
+Site plan, step 3.
+
+- **The opening:** once per visit (sessionStorage), not with reduced motion: the ribbon draws the R on cream with his name, then the screen wipes up and the hero's ribbon and copy start only then (`window.rlOpening`, set in a small script in the `<head>` so the hero never flashes; `js/06-motion.js` times it, about 1.5 s; a click skips it; a 4 s fallback in the head lifts it if a script fails).
+- **«Domande»** (`#domande`, before the final step): the questions people search before booking, as a chat (the visitor's messages on the right, Riccardo's answers under his mark on the left), coming in message by message. **The answers are drafts** written only from what the site already says, marked `DA COMPLETARE` so `tools/check-placeholders.sh` blocks launch until Riccardo approves them; the price answer waits for his prices. FAQPage structured data once approved.
+- **A second marquee** before «Il primo passo»: «Il primo passo • Bastano pochi minuti • Poi ne parliamo insieme». The marquee script now handles any number of them.
+- **The route map** moved to the left edge (the ribbon keeps the right) and shows only from «01» coming into view to «05» being reached.
+
+Checked: 6 of 6 tests pass; the opening frame by frame and full walks at 1440 and 390; no console errors, no horizontal overflow.
+
 # Riccardo · One continuous ribbon · 2 December 2026
 
 Site plan, step 2: the ribbon no longer leaves the screen between the hero and the solution.

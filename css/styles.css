@@ -906,17 +906,17 @@ html.is-locked, html.is-locked body { overflow: hidden; }
 .has-pics .tale__shot--lead .pic { transition-delay: .18s; }
 
 /* The route map: the five chapters as checkpoints. Desktops: a small
-   vertical route at the right edge; the label shows on hover or focus.
+   vertical route at the left edge (the ribbon keeps the right); the label shows on hover or focus.
    Phones and tablets: a progress line under the header. */
-.route-map { position: fixed; right: 18px; top: 50%; z-index: 25; translate: 0 -50%; opacity: 0; pointer-events: none; transition: opacity .5s ease; }
+.route-map { position: fixed; left: 18px; top: 50%; z-index: 25; translate: 0 -50%; opacity: 0; pointer-events: none; transition: opacity .5s ease; }
 .route-map.is-on { opacity: 1; pointer-events: auto; }
 .route-map ol { position: relative; display: grid; gap: 30px; }
-.route-map__track { position: absolute; right: 21px; top: 10px; bottom: 10px; width: 2px; border-radius: 2px; background: rgba(81, 57, 79, .16); }
+.route-map__track { position: absolute; left: 5px; top: 10px; bottom: 10px; width: 2px; border-radius: 2px; background: rgba(81, 57, 79, .16); }
 .route-map__fill { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(var(--plum), var(--coral)); transform-origin: top; transform: scaleY(0); }
-.route-map a { position: relative; display: flex; align-items: center; justify-content: flex-end; gap: 8px; min-height: 22px; color: var(--plum); text-decoration: none; }
+.route-map a { position: relative; display: flex; align-items: center; justify-content: flex-start; gap: 8px; min-height: 22px; color: var(--plum); text-decoration: none; }
 .route-map__num { font: italic 400 15px/1 var(--serif); color: var(--muted); transition: color .3s; }
-.route-map__dot { order: 2; width: 12px; height: 12px; margin-right: 16px; border-radius: 50%; background: var(--page-cream); box-shadow: inset 0 0 0 2px rgba(81, 57, 79, .35); transition: background .3s, box-shadow .3s, transform .3s; }
-.route-map__label { position: absolute; right: 54px; white-space: nowrap; padding: 6px 12px; border-radius: 999px; background: var(--plum-deep); color: var(--cream); font-size: var(--fs-small); font-weight: 600; opacity: 0; translate: 6px 0; pointer-events: none; transition: opacity .25s, translate .25s; }
+.route-map__dot { width: 12px; height: 12px; border-radius: 50%; background: var(--page-cream); box-shadow: inset 0 0 0 2px rgba(81, 57, 79, .35); transition: background .3s, box-shadow .3s, transform .3s; }
+.route-map__label { position: absolute; left: 44px; white-space: nowrap; padding: 6px 12px; border-radius: 999px; background: var(--plum-deep); color: var(--cream); font-size: var(--fs-small); font-weight: 600; opacity: 0; translate: -6px 0; pointer-events: none; transition: opacity .25s, translate .25s; }
 .route-map a:hover .route-map__label, .route-map a:focus-visible .route-map__label { opacity: 1; translate: 0 0; }
 .route-map a.is-past .route-map__dot { background: var(--plum); box-shadow: none; }
 .route-map a.is-here .route-map__dot { background: var(--coral); box-shadow: 0 0 0 4px rgba(232, 124, 97, .25); transform: scale(1.15); }
@@ -926,6 +926,50 @@ html.is-locked, html.is-locked body { overflow: hidden; }
 @media (max-width: 1179.98px) { .route-map { display: none; } }
 @media (min-width: 1180px) { .route-bar { display: none; } }
 @media (prefers-reduced-motion: reduce) { .route-map, .route-map__label, .route-map__dot { transition: none; } }
+
+/* The opening (site plan, step 3): once per visit, the ribbon draws the R,
+   then the screen wipes up to the hero, whose ribbon starts drawing only
+   then. <html>.is-opening is set in the <head>; js/06-motion.js times the
+   rest. Not shown with reduced motion or on a second page view. */
+.opening { display: none; }
+.is-opening .opening { position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; justify-items: center; gap: 22px; background: var(--grain), var(--page-cream); clip-path: inset(0 0 0 0); transition: clip-path .7s cubic-bezier(.7, 0, .2, 1); }
+.is-opening body { overflow: hidden; }
+.opening__mark { width: clamp(92px, 11vw, 136px); height: auto; overflow: visible; }
+.opening__mark path { fill: none; stroke: url(#brand-ribbon); stroke-width: 7.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: opening-draw 1s cubic-bezier(.45, .05, .2, 1) .15s forwards; }
+.opening__name { font: 400 clamp(24px, 2.2vw, 32px)/1 var(--serif); color: var(--plum-deep); text-align: center; opacity: 0; animation: opening-name .6s ease .7s forwards; }
+.opening__name span { display: block; margin-top: 8px; font: 600 var(--fs-label)/1 var(--sans); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--coral-text); }
+.opening.is-leaving { clip-path: inset(0 0 100% 0); }
+.opening.is-leaving .opening__mark, .opening.is-leaving .opening__name { transition: transform .7s cubic-bezier(.7, 0, .2, 1), opacity .5s ease; transform: translateY(-40px); opacity: 0; }
+@keyframes opening-draw { to { stroke-dashoffset: 0; } }
+@keyframes opening-name { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* Domande: the questions people search before booking, as a chat with
+   Riccardo. The visitor's messages on the right, his answers on the left
+   under his mark; each one comes in as it is reached (js/06-motion.js). */
+.faq { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 6%; align-items: start; padding: clamp(96px, 10vw, 150px) 14% clamp(72px, 8vw, 120px) 8%; }
+.faq h2 { margin-top: 12px; }
+.faq .lead { margin-top: var(--gap-head-lead); max-width: 26em; color: var(--ink-soft); }
+.faq__head { position: sticky; top: calc(var(--header-h) + 48px); }
+.chat { display: grid; gap: 14px; }
+.chat li { display: flex; max-width: 88%; }
+.chat p { padding: 14px 18px; border-radius: 22px; font-size: var(--fs-body); line-height: 1.5; text-wrap: pretty; }
+.chat__q { justify-self: end; }
+.chat__q p { background: var(--plum); color: var(--cream); border-bottom-right-radius: 6px; font-weight: 500; }
+.chat__a { justify-self: start; align-items: flex-end; gap: 10px; margin-bottom: 14px; }
+.chat__a::before { content: ""; flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--surface) url("../assets/brand/mark.svg") center / 18px no-repeat; box-shadow: inset 0 0 0 1px var(--line); }
+.chat__a p { background: #fff; color: var(--plum-deep); border-bottom-left-radius: 6px; box-shadow: 0 10px 26px -18px rgba(57, 34, 54, .45); }
+@media (prefers-reduced-motion: no-preference) {
+  .has-chat .chat li { opacity: 0; translate: 0 14px; scale: .96; transition: opacity .45s ease, translate .6s cubic-bezier(.2, 1.3, .4, 1), scale .6s cubic-bezier(.2, 1.3, .4, 1); }
+  .has-chat .chat__q { transform-origin: 100% 100%; }
+  .has-chat .chat__a { transform-origin: 0 100%; transition-delay: .35s; }
+  .has-chat .chat li.is-in { opacity: 1; translate: none; scale: none; }
+}
+@media (max-width: 1179.98px) {
+  .faq { grid-template-columns: minmax(0, 1fr); gap: 40px; padding: 96px 64px 72px 24px; }
+  .faq__head { position: static; }
+  .chat li { max-width: 94%; }
+}
+.marquee--end { margin-top: 0; }
 
 /* Sticker: the brand's playful accent (brand.html, "Componenti"). A small,
    slightly tilted pill laid on a headline or a photo; two words at most,

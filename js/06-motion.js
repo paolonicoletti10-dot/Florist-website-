@@ -18,8 +18,31 @@
     nodes.forEach(function (n) { obs.observe(n); });
   }
 
+  /* ---------- The opening ---------- */
+  // <html>.is-opening is set in the <head> (once per visit, not with reduced
+  // motion). The R draws in about a second; then the screen wipes up and
+  // the hero's ribbon starts (window.rlOpening, which js/04-ribbon.js waits for).
+  var opening = document.querySelector(".opening"), root = document.documentElement;
+  if (opening && root.classList.contains("is-opening")) {
+    var done = false, finish = function () {
+      if (done) return; done = true;
+      opening.classList.add("is-leaving");
+      setTimeout(function () { if (window.rlOpened) window.rlOpened(); }, 250);
+      setTimeout(function () { root.classList.remove("is-opening"); }, 760);
+    };
+    setTimeout(finish, 1500);
+    opening.addEventListener("click", finish);
+  }
+
+  /* ---------- Domande: the chat comes in message by message ---------- */
+  var chat = document.querySelector(".chat");
+  if (chat && !reduce && io) {
+    chat.classList.add("has-chat");
+    onceIn([].slice.call(chat.children), .6, function (li) { li.classList.add("is-in"); });
+  }
+
   /* ---------- Headlines, line by line ---------- */
-  var heads = [].slice.call(document.querySelectorAll("#solution-title, #service-title, #process-title, #tales-title, #final-title, .voices__heading"));
+  var heads = [].slice.call(document.querySelectorAll("#solution-title, #service-title, #process-title, #tales-title, #faq-title, #final-title, .voices__heading"));
   function splitLines(h) {
     if (!h.hasAttribute("data-lines-src")) h.setAttribute("data-lines-src", h.innerHTML);
     else h.innerHTML = h.getAttribute("data-lines-src");
@@ -126,8 +149,11 @@
     });
     var max = document.documentElement.scrollHeight - window.innerHeight;
     bar.style.transform = "scaleX(" + Math.max(0, Math.min(1, window.scrollY / Math.max(1, max))).toFixed(4) + ")";
-    var on = window.scrollY > window.innerHeight * .6;
-    nav.classList.toggle("is-on", on); bar.classList.toggle("is-on", on);
+    // The map shows from the first chapter coming into view until the last
+    // one has been reached (the hero and the final step have ribbons of their
+    // own at the left edge); the phones' progress line once the hero is passed.
+    var vh = window.innerHeight, mapOn = window.scrollY + vh > tops[0] && y < tops[n - 1] + vh * .15;
+    nav.classList.toggle("is-on", mapOn); bar.classList.toggle("is-on", window.scrollY > vh * .6);
   }
   function ask() { if (!raf) raf = requestAnimationFrame(frame); }
   measure(); frame();

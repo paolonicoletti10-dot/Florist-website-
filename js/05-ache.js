@@ -19,9 +19,8 @@
   function ramp(p, a, b) { return clamp((p - a) / (b - a)); }
   function ease(t) { return t * t * (3 - 2 * t); }
 
-  /* ---------- The marquee ---------- */
-  var mq = document.querySelector(".marquee");
-  if (mq) {
+  /* ---------- The marquees ---------- */
+  [].forEach.call(document.querySelectorAll(".marquee"), function (mq) {
     var svg = mq.querySelector("svg"), band = mq.querySelector(".marquee__band"), tp = mq.querySelector("textPath");
     var text = mq.querySelector(".marquee__text"), period = 0, shown = false, last = 0, drift = 0, raf = 0;
     var lay = function () {
@@ -57,7 +56,7 @@
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(function (e) { shown = e[e.length - 1].isIntersecting; go(); }).observe(mq);
     }
-  }
+  });
 
   /* ---------- The story ---------- */
   var sec = document.querySelector(".ache");

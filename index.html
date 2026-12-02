@@ -3,6 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The opening (site plan, step 3): once per visit, not with reduced
+       motion. Decided before the first paint so the hero never flashes. -->
+  <script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!sessionStorage.getItem("rl-opened")){document.documentElement.classList.add("is-opening");sessionStorage.setItem("rl-opened","1");window.rlOpening=new Promise(function(r){window.rlOpened=r;});setTimeout(function(){document.documentElement.classList.remove("is-opening");window.rlOpened();},4000);}}catch(e){}</script>
   <title>Riccardo Lucioli · Nutrizionista a Siena e online</title>
   <meta name="description" content="Riccardo Lucioli, nutrizionista a Siena e online in tutta Italia. Percorsi su misura per IBS, SIBO, gonfiore e disturbi digestivi, con supporto continuo.">
   <meta name="robots" content="index,follow,max-image-preview:large">
@@ -53,6 +56,10 @@
          on a coral node (like the hero's and the notes' dots). -->
     <symbol id="sprig" viewBox="-10 -14 140 260"><path vector-effect="non-scaling-stroke" d="M58 236C50 196 26 168 34 128C40 96 84 88 92 116C100 146 54 156 46 124C38 92 66 58 82 30C88 18 90 6 88 -4"/><path vector-effect="non-scaling-stroke" d="M66 236C58 198 36 170 42 130"/><circle cx="88" cy="-4" r="4" fill="#e87c61" stroke="none"/></symbol>
   </svg>
+  <div class="opening" aria-hidden="true">
+    <svg class="opening__mark" viewBox="9 5 54 56" focusable="false"><path d="M15 55C13 34 21 11 35 11C49 11 50 32 33 33C27 33 26 37 30 41C36 47 46 51 56 51" pathLength="1"/></svg>
+    <p class="opening__name">Riccardo Lucioli <span>Nutrizionista</span></p>
+  </div>
   <header class="site-header">
     <div class="site-header__inner">
       <a class="brand" href="#top" aria-label="Riccardo Lucioli, Nutrizionista">
@@ -443,6 +450,36 @@
           <p class="tales__position" aria-hidden="true"><span data-story-position>01</span><span class="tales__position-rule"></span>04</p>
         </div>
       </section>
+
+      <!-- Domande (site plan, step 3): the questions people search before
+           booking, as a chat with Riccardo. DA COMPLETARE: the answers are
+           drafts written from what the site already says; Riccardo approves
+           or rewrites them (and the price answer, once his prices are known).
+           Then add FAQPage structured data. -->
+      <section class="j-sec faq" id="domande" aria-labelledby="faq-title">
+        <div class="faq__head">
+          <p class="eyebrow">Domande frequenti</p>
+          <h2 id="faq-title">Prima di scrivermi, <em>le domande di tutti.</em></h2>
+          <p class="lead">Se la tua non c’è, scrivimela nel questionario: rispondo a tutte.</p>
+        </div>
+        <ol class="chat">
+          <li class="chat__q"><p>Posso fare il percorso online?</p></li>
+          <li class="chat__a"><p>Sì. Seguo persone in studio a Siena e online in tutta Italia: si parte allo stesso modo, dal questionario e da una prima call.</p></li>
+          <li class="chat__q"><p>Cosa succede dopo il questionario?</p></li>
+          <li class="chat__a"><p>Mi arriva su WhatsApp quando premi invia: prima non parte nulla. Ti ricontatto e ci sentiamo in call per capire la tua situazione e decidere insieme come procedere.</p></li>
+          <li class="chat__q"><p>Quanto dura un percorso?</p></li>
+          <li class="chat__a"><p>Dipende da te. Il percorso ha quattro fasi, dall’individuare i trigger fino a stabilizzare e gestire da solo: ogni cambiamento ha il suo ritmo.</p></li>
+          <li class="chat__q"><p>Quanto costa?</p></li>
+          <li class="chat__a"><p>Dipende dal percorso che ti serve: te lo dico chiaramente nella prima call, prima di iniziare.</p></li>
+        </ol>
+      </section>
+
+      <div class="marquee marquee--end" aria-hidden="true">
+        <svg class="marquee__art" focusable="false">
+          <path class="marquee__band" id="marquee-path-end" d="M0 0" style="stroke: url(#marquee-ribbon)"/>
+          <text class="marquee__text"><textPath href="#marquee-path-end">Il primo passo • Bastano pochi minuti • Poi ne parliamo insieme • Il primo passo • Bastano pochi minuti • Poi ne parliamo insieme • Il primo passo • Bastano pochi minuti • Poi ne parliamo insieme •</textPath></text>
+        </svg>
+      </div>
 
       <!-- 8. Final CTA: the ribbon calms down and ends here -->
       <section class="j-sec final" id="parliamone" aria-labelledby="final-title">
