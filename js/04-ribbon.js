@@ -1529,7 +1529,9 @@
     var st = null, current = null, lastTick = null, shownCam = "", shown = [], at = { top: 0, run: 1 };
     function measure() {
       at.top = sec.getBoundingClientRect().top + window.scrollY;
-      at.run = Math.max(1, sec.offsetHeight - pin.clientHeight);
+      // (A section that the next one covers as a panel holds one more
+      // screen after its own run: data-cover.)
+      at.run = Math.max(1, sec.offsetHeight - pin.clientHeight * (sec.hasAttribute("data-cover") ? 2 : 1));
     }
     function frame(now) {
       if (!st) return;
@@ -1938,6 +1940,9 @@
     var items = [].slice.call(sec.querySelectorAll(".tale"));
     if (!pin || !track || !under || !svg || !items.length) return null;
     sec.classList.add("is-pinned");
+    // (Paolo, 2026-12-05) Once the gallery is done it holds still while
+    // «La soluzione» lifts up over it as a panel (css: .tales[data-cover]).
+    sec.setAttribute("data-cover", "");
     sec.style.setProperty("--n", items.length);
     // Only eight small WebPs; eager loading prevents native lazy loading
     // from overlooking photographs translated outside the viewport.
@@ -2016,10 +2021,14 @@
           if(n&&sel===".note--gap")n.dataset.side=up?"down":"up";
         });
       }
-      var exit=W*(wide?.92:.94),worldW=Math.ceil(exit-camEnd[0]+W*.2);
+      // The band leaves through the right edge (2026-12-05), out of sight
+      // before the next section lifts up over the gallery.
+      var exit=W+bandWidth(w||40,wide)*3,worldW=Math.ceil(exit-camEnd[0]+W*.2);
       track.style.width=worldW+"px";
+      // The page ribbon takes over where the covering panel begins, a
+      // screen before the section's end.
       var box=rel(sec,J.o);
-      return {top:box.top,bottom:box.bottom,V:V,W:W,worldW:worldW,worldH:V-camEnd[1]+V*.1,wide:wide,
+      return {top:box.top,bottom:box.bottom-V,V:V,W:W,worldW:worldW,worldH:V-camEnd[1]+V*.1,wide:wide,
         nodes:stories.map(function(st){return st.node;}).concat(voice?[voice.node]:[]),stories:stories,cams:cams,voice:voice,
         camEnd:camEnd,s:Math.round(.065*V),entry:wide?W*.90:W*.94,exit:exit,
         // The band's width here (the method hands it over at this width) and
@@ -2063,11 +2072,12 @@
         // behind it instead and comes out of its lower edge.)
         if(!plan.wide||x1-ax<.15*W){ax=vn.x;ay=vn.y;}
       }
-      // ...and goes down to the edge in one broad quarter turn (it ran flat
-      // to the right and dropped at a right angle before), onto the straight
-      // run the page ribbon continues.
-      var rx=Math.max(24,x1-ax),ry=Math.max(60,top-ay);
-      for(var a=ax===last.x&&ay===last.y?1:0;a<6;a++){var t=Math.PI/2*a/6;pts.push([x1-rx+rx*Math.sin(t),top-ry*Math.cos(t),a<3?wi:wi+(half-wi)*(a-2)/3]);}
+      // ...and runs on out through the right edge in one gentle descent
+      // (2026-12-05: it used to turn down to the bottom edge); out of sight
+      // it drops to the corner where the page ribbon takes over.
+      var xr=W-plan.camEnd[0],ym=Math.max(ay+.04*V,Math.min(ay+.14*V,top-.3*V));
+      if(!(ax===last.x&&ay===last.y))pts.push([ax,ay,wi]);
+      pts.push([ax+(xr-ax)*.5,ay+(ym-ay)*.45,wi],[xr+wi*1.2,ym,wi],[x1,ym+.08*V,wi],[x1,top-.08*V,wi],[x1,top,half]);
       var endAt = voices ? .995 : .97;
       var startAt = TALES.camera.start * (voices ? voiceTiming.photoScale : 1);
       var cameraEnd = voices ? voiceTiming.arrive : TALES.camera.end;

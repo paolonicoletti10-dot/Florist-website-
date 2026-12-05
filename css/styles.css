@@ -745,6 +745,18 @@ html.is-locked, html.is-locked body { overflow: hidden; }
 .tales:not(.is-pinned) .tale__shot img { max-width: 100%; }
 
 .tales.is-pinned { --run: 300vh; height: calc(100vh + var(--run)); padding: 0; }
+/* (2026-12-05) The gallery holds one more screen once it is done, while
+   «La soluzione» lifts up over it on a panel. The gallery goes under the
+   page ribbon's layer (the ribbon is hidden while it plays), the panel
+   between the two, so the ribbon still runs over the desk on the panel. */
+.tales.is-pinned[data-cover] { --cover: 100vh; height: calc(100vh + var(--run) + var(--cover)); z-index: -1; }
+.tales.is-pinned[data-cover] + .solution { margin-top: calc(-1 * var(--lift, 100vh)); }
+.tales.is-pinned[data-cover] + .solution::before {
+  content: ""; position: absolute; z-index: -1; inset: 0 0 -1px; pointer-events: none;
+  border-radius: clamp(24px, 3vw, 44px) clamp(24px, 3vw, 44px) 0 0;
+  background: var(--grain), var(--page-cream);
+  box-shadow: 0 -28px 60px -30px rgba(57, 34, 54, .28), 0 -1px 0 rgba(81, 57, 79, .06);
+}
 .is-pinned .tales__pin { position: sticky; top: 0; height: 100vh; overflow: hidden; isolation: isolate; background: var(--grain), var(--page-cream); }
 /* Quiet edge light, with no animated filter or full-viewport blur. */
 .is-pinned .tales__pin::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 15% 48%, rgba(205,193,219,.18), transparent 57%), radial-gradient(ellipse at 90% 72%, rgba(217,119,99,.09), transparent 62%); }
@@ -768,6 +780,8 @@ html.is-locked, html.is-locked body { overflow: hidden; }
 .tales__position-rule { width: 38px; height: 1px; background: var(--line); }
 @supports (height: 100svh) {
   .tales.is-pinned { --run: 300svh; height: calc(100svh + var(--run)); }
+  .tales.is-pinned[data-cover] { --cover: 100svh; height: calc(100svh + var(--run) + var(--cover)); }
+  .tales.is-pinned[data-cover] + .solution { --lift: 100svh; }
   .is-pinned .tales__pin { height: 100svh; }
 }
 
