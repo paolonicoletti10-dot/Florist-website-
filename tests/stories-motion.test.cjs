@@ -12,7 +12,7 @@ function node() {
     addEventListener(k,fn){(events[k]??=[]).push(fn);},
     dispatch(k){(events[k]||[]).forEach(fn=>fn());},
     classList: {add(k) {cl.add(k);}, toggle(k,on) {if(on)cl.add(k);else cl.delete(k);}, contains:k=>cl.has(k)},
-    setAttribute(k,v) {values[k]=v;}, removeAttribute(k) {delete values[k];},
+    setAttribute(k,v) {values[k]=v;}, hasAttribute(k) {return k in values;}, removeAttribute(k) {delete values[k];},
     appendChild(n) {this.children.push(n);}, get firstChild(){return this.children[0];},removeChild(n){this.children.splice(this.children.indexOf(n),1);} };
 }
 function fixture(W,H,config={}) {
@@ -30,7 +30,8 @@ function fixture(W,H,config={}) {
   const voice=config.voices?node():null, cube=node(), focus=node(), wash=node(), nav=node(), prev=node(), next=node();
   const faces=Array.from({length:4},(_,i)=>{const face=node(),button=node(),video={pauses:0,pause(){this.pauses++;}};face.video=video;face.querySelector=q=>i>0?(q==='video'?video:q==='.vid'?button:null):null;return face;});
   if(voice){voice.querySelector=q=>({'.voices__cube':cube,'.voices__focus':focus,'.voices__heading':node(),'.voices__nav':nav,'[data-voice-caption]':node(),'[data-voice-prev]':prev,'[data-voice-next]':next}[q]);voice.querySelectorAll=()=>faces;}
-  const height=(config.voices?7:4)*H, run=height-H;
+  // (The gallery holds one more screen while the next section covers it.)
+  const height=(config.voices?7:4)*H+H, run=height-2*H;
   sec.querySelector=q=>({'.tales__pin':pin,'.tales__track':track,'.tales__under':under,'.tales__path':svg,'.tales__head':head,'[data-story-position]':counter,'.voices':voice,'.tales__isolation':wash}[q]);
   sec.querySelectorAll=()=>items; sec.offsetHeight=height;
   const win={scrollY:config.initial??top-H*2,innerHeight:H,addEventListener(k,fn){(events[k]??=[]).push(fn);},scrollTo(o){this.requested=o;this.scrollY=o.top;(events.scroll||[]).forEach(fn=>fn());}};
