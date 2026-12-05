@@ -93,17 +93,29 @@
 
   /* ---------- The opening ---------- */
   // <html>.is-opening is set in the <head> (once per visit, not with reduced
-  // motion). The R draws in about a second; then the screen wipes up and
+  // motion). Four bands sweep up, the ribbon writes the R and the name rises
+  // (2.5s); then the bands leave upwards in reverse order and
   // the hero's ribbon starts (window.rlOpening, which js/04-ribbon.js waits for).
   var opening = document.querySelector(".opening"), root = document.documentElement;
   if (opening && root.classList.contains("is-opening")) {
+    // The name rises letter by letter (its label stays one piece).
+    var nameEl = opening.querySelector(".opening__name"), c = 0;
+    if (nameEl && nameEl.firstChild && nameEl.firstChild.nodeType === 3) {
+      var txt = nameEl.firstChild.nodeValue, frag = document.createDocumentFragment();
+      txt.split("").forEach(function (ch) {
+        if (ch === " ") { frag.appendChild(document.createTextNode(" ")); return; }
+        var sp = document.createElement("span"); sp.className = "opening__ch"; sp.textContent = ch;
+        sp.style.setProperty("--c", c++); frag.appendChild(sp);
+      });
+      nameEl.replaceChild(frag, nameEl.firstChild);
+    }
     var done = false, finish = function () {
       if (done) return; done = true;
       opening.classList.add("is-leaving");
-      setTimeout(function () { if (window.rlOpened) window.rlOpened(); }, 250);
-      setTimeout(function () { root.classList.remove("is-opening"); }, 760);
+      setTimeout(function () { if (window.rlOpened) window.rlOpened(); }, 420);
+      setTimeout(function () { root.classList.remove("is-opening"); }, 1000);
     };
-    setTimeout(finish, 1500);
+    setTimeout(finish, 2500);
     opening.addEventListener("click", finish);
   }
 
@@ -190,7 +202,7 @@
 
   /* ---------- The route map ---------- */
   var stops = [
-    ["#fiducia", "01", "Storie reali"], ["#problema", "02", "Ti riconosci?"], ["#metodo", "03", "La soluzione"],
+    ["#fiducia", "01", "Recensioni"], ["#problema", "02", "Ti riconosci?"], ["#casi", "03", "La soluzione"],
     ["#percorso", "04", "Il percorso"], ["#parliamone", "05", "Il primo passo"]
   ].filter(function (s) { return document.querySelector(s[0]); });
   if (stops.length < 2) return;

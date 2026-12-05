@@ -525,6 +525,19 @@ html.is-locked, html.is-locked body { overflow: hidden; }
 .ache__route-line { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .ache.is-live .ache__tangle { display: none; }
 .ache.is-live .ache__phase--words, .ache.is-live .ache__beats, .ache.is-live .ache__eyebrow { position: relative; z-index: 1; }
+.ache__twirl { display: none; }
+.ache.is-live .ache__twirl { display: block; position: absolute; z-index: 0; width: clamp(150px, 15vw, 230px); height: auto; overflow: visible; opacity: var(--words-o, 1); pointer-events: none; }
+.ache__twirl path { fill: none; stroke-width: 20; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--twirl, 0)); }
+.ache__twirl--l { left: 0; top: 12%; }
+.ache__twirl--l path { stroke: var(--coral); }
+.ache__twirl--r { right: 0; bottom: 6%; transform: scaleX(-1); }
+.ache__twirl--r path { stroke: var(--plum); stroke-dashoffset: calc(1 - var(--twirl-r, 0)); }
+@media (max-width: 759px) {
+  .ache.is-live .ache__twirl { width: 108px; }
+  .ache__twirl path { stroke-width: 24; }
+  .ache__twirl--l { top: 4%; }
+  .ache__twirl--r { bottom: 2%; }
+}
 @supports (height: 100svh) { .ache.is-live .ache__pin { height: calc(100svh - var(--header-h)); } }
 .ache.is-live .ache__eyebrow { position: absolute; top: clamp(20px, 4vh, 44px); left: 50%; translate: -50% 0; margin: 0; white-space: nowrap; }
 .ache.is-live .ache__phase--words { grid-area: 1 / 1; text-align: center; opacity: var(--words-o, 1); transform: translateY(var(--words-y, 0px)) scale(var(--words-s, 1)); will-change: transform, opacity; }
@@ -931,16 +944,30 @@ html.is-locked, html.is-locked body { overflow: hidden; }
    then. <html>.is-opening is set in the <head>; js/06-motion.js times the
    rest. Not shown with reduced motion or on a second page view. */
 .opening { display: none; }
-.is-opening .opening { position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; justify-items: center; gap: 22px; background: var(--grain), var(--page-cream); clip-path: inset(0 0 0 0); transition: clip-path .7s cubic-bezier(.7, 0, .2, 1); }
+/* Two26's way in (Paolo, 2026-12-05), in Riccardo's colours: four bands
+   sweep up one after another (plum, coral, blush, cream), the ribbon writes
+   the R on the cream and the name rises letter by letter; then the bands
+   leave upwards in the opposite order and the page is there. */
+.is-opening .opening { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; overflow: hidden; background: var(--page-cream); }
+.opening.is-leaving { background: transparent; }
 .is-opening body { overflow: hidden; }
-.opening__mark { width: clamp(92px, 11vw, 136px); height: auto; overflow: visible; }
-.opening__mark path { fill: none; stroke: url(#brand-ribbon); stroke-width: 7.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: opening-draw 1s cubic-bezier(.45, .05, .2, 1) .15s forwards; }
-.opening__name { font: 400 clamp(24px, 2.2vw, 32px)/1 var(--serif); color: var(--plum-deep); text-align: center; opacity: 0; animation: opening-name .6s ease .7s forwards; }
-.opening__name span { display: block; margin-top: 8px; font: 600 var(--fs-label)/1 var(--sans); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--coral-text); }
-.opening.is-leaving { clip-path: inset(0 0 100% 0); }
-.opening.is-leaving .opening__mark, .opening.is-leaving .opening__name { transition: transform .7s cubic-bezier(.7, 0, .2, 1), opacity .5s ease; transform: translateY(-40px); opacity: 0; }
+.opening__bands i { position: absolute; inset: 0; transform: translateY(101%); animation: opening-band .72s cubic-bezier(.72, 0, .18, 1) calc(var(--i) * .1s) forwards; }
+.opening__bands i:nth-child(1) { background: var(--plum-deep); }
+.opening__bands i:nth-child(2) { background: var(--coral); }
+.opening__bands i:nth-child(3) { background: var(--blush-pale); }
+.opening__bands i:nth-child(4) { background: var(--grain), var(--page-cream); }
+.opening__card { position: relative; display: grid; justify-items: center; gap: 22px; }
+.opening__mark { width: clamp(104px, 12vw, 150px); height: auto; overflow: visible; }
+.opening__mark path { fill: none; stroke: url(#brand-ribbon); stroke-width: 8.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: opening-draw .95s cubic-bezier(.5, 0, .2, 1) .78s forwards; }
+.opening__name { font: 400 clamp(26px, 2.4vw, 34px)/1 var(--serif); color: var(--plum-deep); text-align: center; }
+.opening__name .opening__ch { display: inline-block; opacity: 0; transform: translateY(.55em); animation: opening-name .5s cubic-bezier(.2, .7, .2, 1) calc(1.25s + var(--c) * 28ms) forwards; }
+.opening__name span:not(.opening__ch) { display: block; margin-top: 10px; font: 600 var(--fs-label)/1 var(--sans); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--coral-text); opacity: 0; animation: opening-name .5s ease 1.75s forwards; }
+.opening.is-leaving .opening__bands i { animation: opening-band-out .7s cubic-bezier(.72, 0, .18, 1) calc((3 - var(--i)) * .09s) both; transform: none; }
+.opening.is-leaving .opening__card { transition: transform .62s cubic-bezier(.72, 0, .18, 1), opacity .4s ease; transform: translateY(-36vh); opacity: 0; }
+@keyframes opening-band { to { transform: none; } }
+@keyframes opening-band-out { from { transform: none; } to { transform: translateY(-101%); } }
 @keyframes opening-draw { to { stroke-dashoffset: 0; } }
-@keyframes opening-name { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes opening-name { to { opacity: 1; transform: none; } }
 
 /* Domande: the questions people search before booking, as a chat with
    Riccardo. The visitor's messages on the right, his answers on the left
@@ -1598,3 +1625,32 @@ html.lenis, html.lenis body { height: auto; }
 .quiz__nav [hidden] { display: none !important; }
 
 .site-footer__legal a { color: inherit; text-decoration: underline; text-underline-offset: 3px; display: inline-block; padding: 12px 0; }
+
+/* The compact method (Paolo, 2026-12-05: the four steps took too much room;
+   after two26's services list). No held stage: the steps stand in a short
+   zigzag and the page ribbon runs through their nodes with a twirl between
+   each (js/04-ribbon.js, twirlRun). Wide screens: the nodes alternate
+   between two columns, the words on the outer side of each; narrower ones
+   keep the lane list (the nodes on the right, the words to their left). */
+@media (min-width: 1180px) {
+  .process.is-compact { padding: clamp(80px, 9vh, 112px) 0 clamp(64px, 8vh, 96px); }
+  .process.is-compact .process__pin { width: min(1180px, 86%); margin: 0 auto; }
+  .process.is-compact .programme-switch { margin: 0 0 28px; }
+  .process.is-compact .process__head { max-width: 600px; }
+  .process.is-compact .process__steps { display: block; gap: 0; margin-top: 24px; }
+  .process.is-compact .pstep { position: relative; height: 176px; --nx: 36%; }
+  .process.is-compact .pstep:nth-child(even) { --nx: 66%; }
+  .process.is-compact .pstep__node { position: absolute; left: var(--nx); top: 50%; translate: -50% -50%; z-index: 2; }
+  .process.is-compact .pstep__text { position: absolute; top: 50%; translate: 0 -50%; width: min(30ch, 30%); }
+  .process.is-compact .pstep:nth-child(odd) .pstep__text { right: calc(100% - var(--nx) + var(--node) / 2 + 28px); text-align: right; }
+  .process.is-compact .pstep:nth-child(odd) .pstep__text p { margin-left: auto; }
+  .process.is-compact .pstep:nth-child(even) .pstep__text { left: calc(var(--nx) + var(--node) / 2 + 28px); }
+  .process.is-compact .pstep h3 { font-size: clamp(28px, 2.3vw, 34px); }
+  .process.is-compact .pstep p { margin-top: 6px; font-size: var(--fs-body, 17px); line-height: 1.45; }
+  .process.is-compact .note--step { display: none; }
+  .process.is-compact .process__end { margin-top: 40px; max-width: 640px; }
+}
+@media (max-width: 1179.98px) {
+  .process.is-compact .process__steps { gap: 128px; }
+  .process.is-compact .note--step { display: none; }
+}

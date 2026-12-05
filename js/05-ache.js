@@ -216,6 +216,9 @@
     var n = words.length;
     for (var i = 0; i < n; i++) words[i].classList.toggle("is-on", p >= .02 + .28 * i / Math.max(1, n - 1));
     set("--cue-o", (1 - ramp(p, 0, .04)).toFixed(3));
+    // The twirls beside the words draw with the first stretch of scroll.
+    set("--twirl", ease(ramp(p, 0, .2)).toFixed(3));
+    set("--twirl-r", ease(ramp(p, .06, .28)).toFixed(3));
     var out = ease(ramp(p, .34, .44));
     set("--words-o", (1 - out).toFixed(3));
     set("--words-y", (-70 * out).toFixed(1) + "px");

@@ -14,7 +14,7 @@ const {geometry, solutionPassage, seamRun} = ctx.api;
 const motion = require('../js/03-programme-geometry.js');
 // Include the production global branches too: reduced motion never initializes
 // a pinned method plan, and must still join the readable static list safely.
-vm.runInContext(source.slice(source.indexOf('  function offRun('), source.indexOf('  // Into each pinned stage')) +
+vm.runInContext(source.slice(source.indexOf('  function meander('), source.indexOf('  // Into each pinned stage')) +
   source.slice(source.indexOf('  function laneRun('), source.indexOf('  function solutionPassage(')) +
   source.slice(source.indexOf('  function wideRoute('), source.indexOf('  /* ---------- One ribbon for the whole page')) +
   '\nthis.staticApi={wideRoute,narrowRoute};',ctx);
@@ -71,7 +71,8 @@ function staticRoute(f) {
   const sol=box(0,intro.top,W,plan.top-intro.top);
   const head=box(wide?W*.10:24,plan.top+120,wide?Math.min(670,W*.64):W-88,wide?220:340);
   // Unpinned/reduced motion retains its readable right-hand list lane.
-  const nodes=Array.from({length:4},(_,i)=>({cx:wide?.96*W:W-26,cy:head.bottom+84+i*240}));
+  // (The compact method, 2026-12-05: 128px between steps on phones, a twirl in each gap.)
+  const nodes=Array.from({length:4},(_,i)=>({cx:wide?.96*W:W-26,cy:head.bottom+84+i*(wide?240:340)}));
   const stepCopy=nodes.map(n=>box(head.left,n.cy-18,wide?Math.min(480,head.width):head.width,wide?160:210));
   const end=box(head.left,nodes[3].cy+110,head.width,64);
   const proc=box(0,plan.top,W,end.bottom-plan.top+(wide?112:56));

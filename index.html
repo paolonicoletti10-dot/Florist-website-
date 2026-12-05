@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- The opening (site plan, step 3): once per visit, not with reduced
        motion. Decided before the first paint so the hero never flashes. -->
-  <script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!sessionStorage.getItem("rl-opened")){document.documentElement.classList.add("is-opening");sessionStorage.setItem("rl-opened","1");window.rlOpening=new Promise(function(r){window.rlOpened=r;});setTimeout(function(){document.documentElement.classList.remove("is-opening");window.rlOpened();},4000);}}catch(e){}</script>
+  <script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!sessionStorage.getItem("rl-opened")){document.documentElement.classList.add("is-opening");sessionStorage.setItem("rl-opened","1");window.rlOpening=new Promise(function(r){window.rlOpened=r;});setTimeout(function(){document.documentElement.classList.remove("is-opening");window.rlOpened();},5200);}}catch(e){}</script>
   <title>Riccardo Lucioli · Nutrizionista a Siena e online</title>
   <meta name="description" content="Riccardo Lucioli, nutrizionista a Siena e online in tutta Italia. Percorsi su misura per IBS, SIBO, gonfiore e disturbi digestivi, con supporto continuo.">
   <meta name="robots" content="index,follow,max-image-preview:large">
@@ -57,8 +57,11 @@
     <symbol id="sprig" viewBox="-10 -14 140 260"><path vector-effect="non-scaling-stroke" d="M58 236C50 196 26 168 34 128C40 96 84 88 92 116C100 146 54 156 46 124C38 92 66 58 82 30C88 18 90 6 88 -4"/><path vector-effect="non-scaling-stroke" d="M66 236C58 198 36 170 42 130"/><circle cx="88" cy="-4" r="4" fill="#e87c61" stroke="none"/></symbol>
   </svg>
   <div class="opening" aria-hidden="true">
-    <svg class="opening__mark" viewBox="9 5 54 56" focusable="false"><path d="M15 55C13 34 21 11 35 11C49 11 50 32 33 33C27 33 26 37 30 41C36 47 46 51 56 51" pathLength="1"/></svg>
-    <p class="opening__name">Riccardo Lucioli <span>Nutrizionista</span></p>
+    <div class="opening__bands"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i></div>
+    <div class="opening__card">
+      <svg class="opening__mark" viewBox="9 5 54 56" focusable="false"><path d="M15 55C13 34 21 11 35 11C49 11 50 32 33 33C27 33 26 37 30 41C36 47 46 51 56 51" pathLength="1"/></svg>
+      <p class="opening__name">Riccardo Lucioli <span>Nutrizionista</span></p>
+    </div>
   </div>
 <!-- header:start (written by tools/build-pages.mjs) -->
   <header class="site-header">
@@ -183,9 +186,9 @@
           <path pathLength="1" d="M-80 790 C 226 732, 524 860, 822 890 C 1084 916, 1304 862, 1520 792"/>
         </svg>
         <div class="proof__head">
-          <p class="eyebrow"><span class="chapter-num" aria-hidden="true">01</span>Storie reali</p>
-          <h2 id="proof-title">Chi ci è passato <em>prima di te.</em></h2>
-          <p class="lead">Le parole e le storie di chi ha fatto il percorso.</p>
+          <p class="eyebrow">Recensioni</p>
+          <h2 id="proof-title">Storie reali di chi <em>si è fatto coraggio.</em></h2>
+          <p class="lead">Le parole di chi ha fatto il primo passo, prima di te.</p>
         </div>
         <div class="banner" data-banner>
           <svg class="banner__art" viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true" focusable="false"></svg>
@@ -216,7 +219,69 @@
 
       <div class="pin-space pin-space--proof" aria-hidden="true"></div>
 
-      <!-- Client photographs supplied with the project and documented as usable
+      <!-- The way in: two26's curved marquee in the brand's own terms, words
+           running along a ribbon (js/05-ache.js lays the path to the screen
+           width and moves the words with the scroll). -->
+      <div class="marquee" aria-hidden="true">
+        <svg class="marquee__art" focusable="false">
+          <defs><linearGradient id="marquee-ribbon" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#51394f"/><stop offset=".6" stop-color="#8d5a68"/><stop offset="1" stop-color="#e87c61"/></linearGradient></defs>
+          <path class="marquee__band" id="marquee-path" d="M0 0"/>
+          <text class="marquee__text"><textPath href="#marquee-path">Intestino e digestione • Ormoni e dimagrimento • Siena e online • Un passo alla volta • Intestino e digestione • Ormoni e dimagrimento • Siena e online • Un passo alla volta • Intestino e digestione • Ormoni e dimagrimento • Siena e online • Un passo alla volta •</textPath></text>
+        </svg>
+      </div>
+
+      <!-- 1. Ti riconosci? (brand pass, 2026-12-02: replaces the knot video
+           and the flower). A scroll story on one held screen (js/05-ache.js):
+           the words fill in and the symptoms stick to them; the ribbon draws
+           itself in a tangle; two beats; then the tangle unties into a clean
+           line towards the coral and the solution begins. Without the script,
+           or with reduced motion, the same content simply stands in order. -->
+      <section class="j-sec ache" id="problema" aria-labelledby="problem-title">
+        <div class="ache__pin">
+          <p class="eyebrow ache__eyebrow"><span class="chapter-num" aria-hidden="true">02</span>Ti riconosci?</p>
+          <!-- Twirls (Paolo, 2026-12-05, after two26): the ribbon curls in from
+               either edge beside the words and draws with the scroll. -->
+          <svg class="ache__twirl ache__twirl--l" viewBox="0 0 260 420" aria-hidden="true" focusable="false"><path pathLength="1" d="M-30 70C70 66 168 92 196 168C222 238 172 296 120 284C66 272 70 196 130 186C196 176 230 262 196 330C170 382 96 400 -30 392"/></svg>
+          <svg class="ache__twirl ache__twirl--r" viewBox="0 0 260 420" aria-hidden="true" focusable="false"><path pathLength="1" d="M-30 70C70 66 168 92 196 168C222 238 172 296 120 284C66 272 70 196 130 186C196 176 230 262 196 330C170 382 96 400 -30 392"/></svg>
+          <div class="ache__phase ache__phase--words">
+            <h2 class="ache__words" id="problem-title">Gonfiore dopo ogni pasto, crampi, un intestino che non sai mai come si comporterà. <em>E nessuno che ti spieghi perché.</em></h2>
+            <span class="sticker ache__tag" data-word="0" style="--r: -7deg">Ogni giorno</span>
+            <span class="sticker sticker--blush ache__tag" data-word="3" style="--r: 4deg">Da mesi</span>
+            <span class="sticker sticker--coral ache__tag ache__tag--below" data-word="last" style="--r: -4deg">Non è solo ansia</span>
+            <p class="ache__cue" aria-hidden="true">Scorri <svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></p>
+          </div>
+          <figure class="ache__tangle" aria-hidden="true">
+            <svg class="ache__art" viewBox="0 0 640 380" focusable="false">
+              <defs><linearGradient id="ache-ribbon" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="620" y2="0"><stop offset="0" stop-color="#51394f"/><stop class="ache__stop-mid" offset=".6" stop-color="#8d5a68"/><stop class="ache__stop-end" offset=".86" stop-color="#e87c61"/></linearGradient></defs>
+              <path class="ache__line" d="M10 330C70 330 110 290 130 230C150 160 250 130 262 196C274 262 160 276 172 196C184 116 300 70 336 140C364 196 268 230 284 158C300 90 424 76 444 150C458 206 384 222 394 168C406 110 486 118 520 160C548 194 590 200 630 200" pathLength="1"/>
+              <circle class="ache__dot" cx="630" cy="200" r="9"/>
+            </svg>
+          </figure>
+          <div class="ache__beats">
+            <article class="ache__beat" data-beat="0">
+              <h3>Il problema non è un cibo. <em>È non sapere quale.</em></h3>
+              <p>Togli il glutine, poi il lattosio, poi la frutta: l’elenco si allunga e i sintomi restano. Sindrome dell’intestino irritabile (IBS), SIBO, gastrite, MICI: quando i sintomi si ripetono, i consigli generici spesso non bastano.</p>
+            </article>
+            <article class="ache__beat" data-beat="1">
+              <h3>E intanto paghi un prezzo, <em>ogni giorno.</em></h3>
+              <p>Cene fuori rimandate, vestiti scelti in base alla pancia, l’energia che finisce a metà giornata, la paura di sedersi a tavola. Non è solo l’intestino: è la tua giornata che si restringe.</p>
+            </article>
+            <article class="ache__beat" data-beat="2">
+              <h3>Sentirti dire “è solo ansia” <em>non risolve il problema.</em></h3>
+              <p>Per anni ho avuto problemi gastrointestinali. So cosa significa raccontare i propri sintomi e sentirsi dire che non è niente.</p>
+              <p class="ache__sign">Riccardo Lucioli</p>
+            </article>
+            <article class="ache__beat" data-beat="3">
+              <h3>Capire il perché <em>cambia tutto.</em></h3>
+              <p>Togliere cibi o cambiare abitudini a caso non basta. Serve capire cosa sta succedendo nella tua situazione e costruire da lì le scelte giuste per te.</p>
+              <a class="ache__bridge" href="#metodo">Da qui comincia la soluzione <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03. The way out of the knot (2026-12-05): the before/after gallery opens
+           the solution. Client photographs supplied with the project and documented as usable
            in tools/prep_stories.py. No new names, conditions, outcomes or quotes.
            Only the supplied before/after photography is shown; no inferred descriptions. -->
       <section class="j-sec tales" id="casi" aria-label="Storie reali: prima e dopo, poi le loro voci">
@@ -322,65 +387,8 @@
             </div>
 
           </div>
-          <p class="stage-mark stage-mark--tales" aria-hidden="true"><b>01</b><i></i>Storie reali</p>
+          <p class="stage-mark stage-mark--tales" aria-hidden="true"><b>03</b><i></i>La soluzione</p>
           <p class="tales__position" aria-hidden="true"><span data-story-position>01</span><span class="tales__position-rule"></span>04</p>
-        </div>
-      </section>
-
-      <!-- The way in: two26's curved marquee in the brand's own terms, words
-           running along a ribbon (js/05-ache.js lays the path to the screen
-           width and moves the words with the scroll). -->
-      <div class="marquee" aria-hidden="true">
-        <svg class="marquee__art" focusable="false">
-          <defs><linearGradient id="marquee-ribbon" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#51394f"/><stop offset=".6" stop-color="#8d5a68"/><stop offset="1" stop-color="#e87c61"/></linearGradient></defs>
-          <path class="marquee__band" id="marquee-path" d="M0 0"/>
-          <text class="marquee__text"><textPath href="#marquee-path">Intestino e digestione • Ormoni e dimagrimento • Siena e online • Un passo alla volta • Intestino e digestione • Ormoni e dimagrimento • Siena e online • Un passo alla volta • Intestino e digestione • Ormoni e dimagrimento • Siena e online • Un passo alla volta •</textPath></text>
-        </svg>
-      </div>
-
-      <!-- 1. Ti riconosci? (brand pass, 2026-12-02: replaces the knot video
-           and the flower). A scroll story on one held screen (js/05-ache.js):
-           the words fill in and the symptoms stick to them; the ribbon draws
-           itself in a tangle; two beats; then the tangle unties into a clean
-           line towards the coral and the solution begins. Without the script,
-           or with reduced motion, the same content simply stands in order. -->
-      <section class="j-sec ache" id="problema" aria-labelledby="problem-title">
-        <div class="ache__pin">
-          <p class="eyebrow ache__eyebrow"><span class="chapter-num" aria-hidden="true">02</span>Ti riconosci?</p>
-          <div class="ache__phase ache__phase--words">
-            <h2 class="ache__words" id="problem-title">Gonfiore dopo ogni pasto, crampi, un intestino che non sai mai come si comporterà. <em>E nessuno che ti spieghi perché.</em></h2>
-            <span class="sticker ache__tag" data-word="0" style="--r: -7deg">Ogni giorno</span>
-            <span class="sticker sticker--blush ache__tag" data-word="3" style="--r: 4deg">Da mesi</span>
-            <span class="sticker sticker--coral ache__tag ache__tag--below" data-word="last" style="--r: -4deg">Non è solo ansia</span>
-            <p class="ache__cue" aria-hidden="true">Scorri <svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></p>
-          </div>
-          <figure class="ache__tangle" aria-hidden="true">
-            <svg class="ache__art" viewBox="0 0 640 380" focusable="false">
-              <defs><linearGradient id="ache-ribbon" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="620" y2="0"><stop offset="0" stop-color="#51394f"/><stop class="ache__stop-mid" offset=".6" stop-color="#8d5a68"/><stop class="ache__stop-end" offset=".86" stop-color="#e87c61"/></linearGradient></defs>
-              <path class="ache__line" d="M10 330C70 330 110 290 130 230C150 160 250 130 262 196C274 262 160 276 172 196C184 116 300 70 336 140C364 196 268 230 284 158C300 90 424 76 444 150C458 206 384 222 394 168C406 110 486 118 520 160C548 194 590 200 630 200" pathLength="1"/>
-              <circle class="ache__dot" cx="630" cy="200" r="9"/>
-            </svg>
-          </figure>
-          <div class="ache__beats">
-            <article class="ache__beat" data-beat="0">
-              <h3>Il problema non è un cibo. <em>È non sapere quale.</em></h3>
-              <p>Togli il glutine, poi il lattosio, poi la frutta: l’elenco si allunga e i sintomi restano. Sindrome dell’intestino irritabile (IBS), SIBO, gastrite, MICI: quando i sintomi si ripetono, i consigli generici spesso non bastano.</p>
-            </article>
-            <article class="ache__beat" data-beat="1">
-              <h3>E intanto paghi un prezzo, <em>ogni giorno.</em></h3>
-              <p>Cene fuori rimandate, vestiti scelti in base alla pancia, l’energia che finisce a metà giornata, la paura di sedersi a tavola. Non è solo l’intestino: è la tua giornata che si restringe.</p>
-            </article>
-            <article class="ache__beat" data-beat="2">
-              <h3>Sentirti dire “è solo ansia” <em>non risolve il problema.</em></h3>
-              <p>Per anni ho avuto problemi gastrointestinali. So cosa significa raccontare i propri sintomi e sentirsi dire che non è niente.</p>
-              <p class="ache__sign">Riccardo Lucioli</p>
-            </article>
-            <article class="ache__beat" data-beat="3">
-              <h3>Capire il perché <em>cambia tutto.</em></h3>
-              <p>Togliere cibi o cambiare abitudini a caso non basta. Serve capire cosa sta succedendo nella tua situazione e costruire da lì le scelte giuste per te.</p>
-              <a class="ache__bridge" href="#metodo">Da qui comincia la soluzione <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
-            </article>
-          </div>
         </div>
       </section>
 

@@ -39,7 +39,7 @@
   // reference image; widths are smoothed along the ribbon afterwards.
   var HERO = {
     desktop: {
-      speed: 400, // viewBox units per second, constant
+      speed: 700, // viewBox units per second, constant (was 400; faster, Paolo 2026-12-05)
       ring: 40,
       lineHeight: 23,
       points: [
@@ -77,7 +77,7 @@
       portraitClip: [23, 29]
     },
     mobile: {
-      speed: 190,
+      speed: 330,
       ring: 30,
       lineHeight: 18,
       points: [
@@ -546,6 +546,29 @@
     for (var i = 0; i <= n; i++) pts.push([x, y0 + (y1 - y0) * i / n, w]);
     return pts;
   }
+  // From node to node with a twirl halfway (the compact method, after
+  // two26's services list): a small loop tangent to the way between them,
+  // on alternating sides. `nodes` are [x, y]; the first is where it starts.
+  // `back`: the loop sits that far before the next node instead of halfway
+  // (phones: in the gap above the next step, clear of the words).
+  function twirlRun(pts, nodes, w, r, firstSide, oneSide, back) {
+    var side = firstSide || 1;
+    for (var i = 1; i < nodes.length; i++) {
+      var a = nodes[i - 1], b = nodes[i], dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy) || 1;
+      var d = [dx / len, dy / len], n = [-d[1] * side, d[0] * side], m = back ? [b[0] - d[0] * back, b[1] - d[1] * back] : [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+      if (len > 4.6 * r) {
+        pts.push([m[0] - d[0] * 2.2 * r, m[1] - d[1] * 2.2 * r, w, 1]);
+        for (var k = 0; k <= 14; k++) {
+          var th = k / 14 * Math.PI * 2;
+          pts.push([m[0] + d[0] * r * Math.sin(th) + n[0] * r * (1 - Math.cos(th)), m[1] + d[1] * r * Math.sin(th) + n[1] * r * (1 - Math.cos(th)), w, 1]);
+        }
+        pts.push([m[0] + d[0] * 2.2 * r, m[1] + d[1] * 2.2 * r, w, 1]);
+      }
+      pts.push([b[0], b[1], w, 1]);
+      if (!oneSide) side = -side;
+    }
+  }
+
 
   // Where the laptop on Riccardo's desk is on the page when the problem's
   // stage lets go of it (it is sticky until then, so it is measured from
@@ -682,7 +705,10 @@
       return pts;
     }
     if (!lap) {
-      line(entry,intro.top-90,entry,endY,w,w);
+      // (Out of the gallery, which ends right above, it starts below it.)
+      var ys=lane&&lane.y?Math.max(intro.top-90,lane.y+90):intro.top-90;
+      if (lane&&lane.y) line(lane.x,ys,entry,ys+140,w,w), line(entry,ys+140,entry,endY,w,w);
+      else line(entry,ys,entry,endY,w,w);
     } else {
       var sc=lap.scr, x0=sc.cx, y0=sc.top+sc.h*.40;
       var y3=Math.min(endY,intro.top-48), h=Math.max(1,y3-y0), dx=entry-x0;
@@ -711,58 +737,59 @@
     // lane by the right edge (behind the cards), through «Ti riconosci?»
     // (whose held screen covers it and draws the knot with the same lane:
     // js/05-ache.js) and on into the solution, so it never leaves you.
-    var proofEl = J.querySelector("#fiducia"), lane = null, pts;
-    if (!lap && proofEl) {
-      var pf = rel(proofEl, J.o), L = Math.round(W * .93), wl = 44, y1 = Math.max(from.y + 260, pf.top - 240);
+    // The cut (Paolo, 2026-12-05): after the hero's cards the ribbon leaves
+    // the screen and stays away past the reviews. It comes back in from the
+    // right under the marquee and runs down a lane into «Ti riconosci?»
+    // (whose held screen covers it and draws the knot with the same lane:
+    // js/05-ache.js). The knot lets go of it exactly where the before/after
+    // gallery takes it (the lane is the gallery's entry), and out of the
+    // gallery it carries on beside the solution.
+    var acheEl = J.querySelector("#problema"), mqEl = J.querySelector(".marquee"), lane = null, pts, from2 = null;
+    if (!lap && acheEl) {
+      var ar = rel(acheEl, J.o), L = Math.round(W * .93), wl = 44, e0 = early[0];
+      var knotIn = !!e0 && Math.abs(e0.top - ar.bottom) < 60;
+      if (knotIn) { L = Math.round(e0.entry); wl = Math.round(e0.seamW || wl); e0.fromLane = true; }
       lane = { x: L, w: wl };
+      var back = mqEl ? rel(mqEl, J.o).bottom - 60 : ar.top - 320, y1 = Math.max(from.y + 260, back - 300);
       pts = offRun(off, from.y + 160, y1, w).map(function (p) { return p.concat(1); });
       pts.push([W + wl * 2, y1 + 100, wl, 1], [L, y1 + 300, wl, 1]);
-      var acheEl = J.querySelector("#problema"), mqEl = J.querySelector(".marquee"), holds = [];
-      if (acheEl) { var ar = rel(acheEl, J.o); holds.push(ar.top, ar.bottom); }
       var laneY = y1 + 300;
-      if (early.length) {
-        // Down the lane beside the reviews, then a long easy curve over to
-        // the stories' entry; out of them, back over to the lane.
-        var e0 = early[0];
-        if (e0.top - 460 > laneY + 200) meander(pts, L, laneY, e0.top - 460, wl, W * .03, { seed: .4 });
-        pts.push([L + (e0.entry - L) * .45, e0.top - 250, (wl + w) / 2, 1], [e0.entry, e0.top - 36, w, 1]);
-        var ey = seamRun(pts, early, w), ex = pts[pts.length - 1][0];
-        pts.push([ex + (L - ex) * .55, ey + 200, (wl + w) / 2, 1], [L, ey + 400, wl, 1]);
-        laneY = ey + 400;
+      if (knotIn) {
+        meander(pts, L, laneY, ar.bottom - 140, wl, W * .03, { hold: [ar.top], seed: 1.1 });
+        var ey = seamRun(pts, early, w);
+        from2 = { x: pts[pts.length - 1][0], y: ey, w: w };
+        var passY = intro.bottom + 112 * .70 - 100;
+        if (passY - 160 > ey + 220) meander(pts, from2.x, ey, passY - 160, w, W * .02, { seed: 2.3 });
+      } else {
+        meander(pts, L, laneY, startY, wl, W * .03, { hold: [ar.top, ar.bottom], seed: 1.1 });
       }
-      var mqTop = mqEl ? rel(mqEl, J.o).top - 90 : -1;
-      meander(pts, L, laneY, startY, wl, W * .03, { hold: holds, loops: mqTop > laneY + 200 ? [mqTop] : [], r: 46, seed: 1.1 });
     } else {
       pts = offRun(off, from.y + 160, startY, w).map(function (p) { return p.concat(1); });
       pts.push([off, startY + 100, 0, 1]);
     }
     J.lane = lane;
-    var passage = solutionPassage(W, w, lap, intro, service, entry, endY, true, copy, lane);
+    var passage = solutionPassage(W, w, lap, intro, service, entry, endY, true, copy, from2 || lane);
     J.serviceMarks = passage.markers; pts = pts.concat(passage);
     function onward(p, width) { if (p[1] > pts[pts.length - 1][1] + 60) pts.push([p[0], p[1], width, 1]); }
     if (late.length) {
       pts.push([p0.entry, p0.top - 36, w, 1]);
       seamRun(pts, late, w);
     } else {
-      // The unpinned list keeps its numbered nodes in the same right lane,
-      // so the ribbon never has to cross the heading or reading copy.
-      var last = nums[nums.length - 1], end = q(".process__end");
-      pts.push([entry, head.top, w, 1], [entry, head.bottom + 20, w, 1], [nums[0].cx, Math.max(head.bottom + 40, nums[0].cy - 55), w, 1]);
-      nums.forEach(function (nu) { pts.push([nu.cx, nu.cy, w, 1]); });
-      // The compact static handoff continues in its clear right lane;
-      // no detour across the incoming stories heading is needed.
-      pts.push([last.cx, end.bottom + 32, w, 1], [W * .96, proc.bottom, w, 1], [W * .955, proc.bottom + 60, w, 1]);
-      // and down the right, past the client stories.
-      onward([W * .955, cases.top + cases.height * .5], w);
+      // The compact method (2026-12-05): down beside the heading, then
+      // through the zigzag of steps with a twirl between each, and out to
+      // the right past the closing lines.
+      var last = nums[nums.length - 1], end = q(".process__end"), tw = Math.max(26, Math.round(w * .36));
+      pts.push([entry, head.top, w, 1], [entry, head.bottom, (w + tw) / 2, 1]);
+      twirlRun(pts, [[entry, head.bottom]].concat(nums.map(function (nu) { return [nu.cx, nu.cy]; })), tw, Math.max(52, tw * 1.8), -1);
+      pts.push([last.cx + W * .06, last.cy + 150, tw, 1], [W * .93, Math.max(last.cy + 300, end.top + 60), (tw + calm) / 2, 1], [W * .95, proc.bottom, calm, 1]);
     }
-    // From the stories down to the final step: a wandering lane, with a
+    // From the method down to the final step: a wandering lane, with a
     // loop where the questions begin.
-    var faqEl = J.querySelector("#domande"), fy0 = Math.max(pts[pts.length - 1][1] + 160, cases.top + cases.height * .6);
+    var faqEl = J.querySelector("#domande"), fy0 = Math.max(pts[pts.length - 1][1] + 160, proc.bottom);
     if (fy0 < fin.top - 300) {
       pts.push([W * .95, fy0, calm, 1]);
       meander(pts, W * .95, fy0, fin.top + 20, calm, W * .026, { loops: faqEl ? [rel(faqEl, J.o).top - 40] : [], r: Math.max(calm * .95, 56), seed: 1.7 });
     } else {
-      onward([W * .952, cases.top + cases.height * .6], calm);
       onward([W * .95, fin.top + 20], calm);
     }
     // Down the right and one broad quarter turn into the button's row (a
@@ -803,33 +830,31 @@
     // crosses over out of sight (zero width) just above the proof and comes
     // back in from the right, then runs down its right-hand lane, the one it
     // keeps through the solution, so it never leaves you.
-    var proofEl = J.querySelector("#fiducia"), handover = null, pts;
-    if (!lap && proofEl) {
-      var pf = rel(proofEl, J.o), y1 = Math.max(start.y + 300, pf.top - 160);
+    // The cut (2026-12-05): out of the hero on the left, the ribbon stays out
+    // of sight past the reviews, crosses over (zero width) above the marquee
+    // and comes back in from the right, down its lane into the knot, which
+    // lets go of it at the gallery's entry.
+    var acheEl = J.querySelector("#problema"), mqEl = J.querySelector(".marquee"), handover = null, pts, from2 = null;
+    if (!lap && acheEl) {
+      var ar = rel(acheEl, J.o), e0 = early[0], knotIn = !!e0 && Math.abs(e0.top - ar.bottom) < 60;
+      var back = mqEl ? rel(mqEl, J.o).top - 40 : ar.top - 300, y1 = Math.max(start.y + 300, back - 240);
+      var L = knotIn ? e0.entry : entry, slim = knotIn ? Math.round(e0.seamW || w * .7) : Math.round(w * .7);
       pts = [[20, start.y + 90, w]].concat(offRun(off, start.y + 260, y1, w));
-      pts.push([off, y1 + 20, 0], [W + w * 2, y1 + 40, 0], [W + w, y1 + 100, w], [entry, y1 + 220, w]);
-      var acheEl = J.querySelector("#problema"), holds = [];
-      if (acheEl) { var ar = rel(acheEl, J.o); holds.push(ar.top, ar.bottom); }
-      // Slimmer here (70%), gradually: the knot it hands over to needs room
-      // for open loops on a phone.
-      var laneY = y1 + 300, slim = Math.round(w * .7);
-      if (early.length) {
-        var e0 = early[0];
-        if (e0.top - 360 > laneY + 160) meander(pts, entry, laneY, e0.top - 360, w, 7, { seed: .9 });
-        pts.push([entry + (e0.entry - entry) * .45, e0.top - 200, w, 1], [e0.entry, e0.top - 36, w, 1]);
-        var ey = seamRun(pts, early, w), ex = pts[pts.length - 1][0];
-        pts.push([ex + (entry - ex) * .55, ey + 160, w, 1], [entry, ey + 320, w, 1]);
-        laneY = ey + 320;
-      }
-      meander(pts, entry, laneY, startY, slim, 7, { hold: holds, seed: .9 });
-      handover = { x: entry, w: Math.round(w * .7) };
+      pts.push([off, y1 + 20, 0], [W + w * 2, y1 + 40, 0], [W + w, y1 + 100, slim], [L, y1 + 220, slim]);
+      var laneY = y1 + 300;
+      if (knotIn) {
+        meander(pts, L, laneY, ar.bottom - 120, slim, 7, { hold: [ar.top], seed: .9 });
+        var ey = seamRun(pts, early, w);
+        from2 = { x: pts[pts.length - 1][0], y: ey };
+      } else meander(pts, L, laneY, startY, slim, 7, { hold: [ar.top, ar.bottom], seed: .9 });
+      handover = { x: L, w: slim };
     } else {
       pts = [[20, start.y + 90, w]].concat(offRun(off, start.y + 260, startY, w));
       pts.push([off, startY + 100, 0]);
       if (!lap) pts.push([W + w * 2, startY + 140, 0]);
     }
     J.lane = handover;
-    var passage = solutionPassage(W, w, lap, intro, service, entry, endY, false, copy);
+    var passage = solutionPassage(W, w, lap, intro, service, entry, endY, false, copy, from2);
     J.serviceMarks = passage.markers; pts = pts.concat(passage);
     if (late.length) {
       pts.push([p0.entry, p0.top - 36, w]);
@@ -840,12 +865,15 @@
       }
       laneRun(pts, lane, y + 200, btn.cy - 160, w, []);
     } else {
-      // Native/reduced-motion keeps the existing readable list and its nodes.
+      // The compact method: the nodes stand in the lane, a small twirl
+      // between each, the words to their left.
       var proc = q(".process"), head = q(".process__head"), end = q(".process__end");
       var nums = [].map.call(J.querySelectorAll(".pstep__node"), function(n) { return rel(n,J.o); });
-      pts.push([entry, head.top, w], [entry, head.bottom + 12, w], [nums[0].cx, Math.max(head.bottom + 30, nums[0].cy - 25), w]);
-      nums.forEach(function(n) { pts.push([n.cx,n.cy,w]); });
-      pts.push([nums[3].cx, end.bottom + 40, w], [lane, Math.max(end.bottom + 120, proc.bottom + 20), w]);
+      // (A thinner band here, every twirl on the left: the right is the edge.)
+      var tw = Math.max(18, Math.round(w * .62));
+      pts.push([entry, head.top, w], [entry, head.bottom + 12, tw]);
+      twirlRun(pts, [[entry, head.bottom + 12]].concat(nums.map(function (n) { return [n.cx, n.cy]; })), tw, Math.max(32, tw * 1.3), 1, true, 84);
+      pts.push([nums[3].cx, end.bottom + 40, tw], [lane, Math.max(end.bottom + 120, proc.bottom + 20), w]);
       laneRun(pts, lane, pts[pts.length - 1][1] + 180, btn.cy - 160, w, []);
     }
     // One quarter turn into the button's row, ending under its right end.
@@ -1628,7 +1656,11 @@
     duration: 720, cameraResponse: .085, ribbonResponse: .17
   };
 
-  function initProcess() {
+  // `opts.compact` (Paolo, 2026-12-05: the four steps took too much room):
+  // no held stage; the steps stand in a short zigzag and the page ribbon
+  // itself runs through their nodes with a twirl between each (wideRoute,
+  // narrowRoute). The programme switch still changes the words.
+  function initProcess(opts) {
     var sec = document.querySelector(".process"), M = window.RiccardoProgrammeMotion;
     if (!sec || !M) return null;
     var pin = sec.querySelector(".process__pin"), world = sec.querySelector(".process__world");
@@ -1684,6 +1716,7 @@
     });
     copy();
     // A real static list still has a working, keyboard-accessible selector.
+    if (opts && opts.compact) { sec.classList.add("is-compact"); return null; }
     if (!animated) return null;
     sec.classList.add("is-pinned");
     items.forEach(function (li) { li.querySelector(".pstep__node").classList.remove("station"); });
@@ -2027,7 +2060,7 @@
       // left and right again around it): on wide screens straight on along
       // the method's diagonal, on narrow ones bending gently off the edge.
       var first=sts[0].anchors[0],x0=plan.entry,mi=plan.entrySlope||0,mid=(2*s+first.y)/2;
-      pts.push([mi ? x0+mi*mid : x0+(first.x-x0)*.3,mid,plan.joined?wi:half]);
+      pts.push([mi ? x0+mi*mid : x0+(first.x-x0)*.3,mid,plan.joined||plan.fromLane?wi:half]);
       // (Where the first photograph stands left of the lane, the band dives
       // behind its upper part and turns there, out of sight, so from the
       // photograph on it only ever runs on to the right.)
@@ -2280,7 +2313,7 @@
     }
     var journey = document.getElementById("journey");
     if (journey) {
-      var ribbon = initRibbon(journey, visibleHero, [initProcess(), initTales()].filter(Boolean));
+      var ribbon = initRibbon(journey, visibleHero, [initProcess({ compact: true }), initTales()].filter(Boolean));
       var stage = document.querySelector(".stage");
       // After the opening, when there is one (site plan, step 3).
       var play = function () { if (window.rlOpening) window.rlOpening.then(function () { ribbon.play(); }); else ribbon.play(); };
