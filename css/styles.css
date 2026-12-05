@@ -1664,11 +1664,16 @@ html.lenis, html.lenis body { height: auto; }
 .sol__crescent { fill: url(#sol-ring-grad); }
 .sol__hairline { fill: none; stroke: rgba(232, 124, 97, .4); stroke-width: .5; stroke-dasharray: 2 3; }
 /* The cut-out's frame reaches above the box; the mask keeps the circle
-   below its centre and everything above it. */
+   below its centre and, above it, everything (his head and shoulders come
+   out over the rim, the shoulders fading as they leave the circle). He
+   stands a little in front of it: the whole cut-out casts one soft shadow
+   down and to the right, over the circle and the crescent (the shadow is
+   on the wrapper, so it takes the masked shape). */
+.sol__lift { position: absolute; inset: 0; z-index: 1; filter: drop-shadow(16px 22px 16px rgba(57, 34, 54, .28)) drop-shadow(4px 6px 4px rgba(57, 34, 54, .16)); }
 .sol__cut { position: absolute; left: 0; right: 0; bottom: 6%; height: 124%;
-  -webkit-mask-image: radial-gradient(44% 35.5% at 50% 64.5%, #000 99.4%, transparent 100%), linear-gradient(#000 64.5%, transparent 64.5%);
-  mask-image: radial-gradient(44% 35.5% at 50% 64.5%, #000 99.4%, transparent 100%), linear-gradient(#000 64.5%, transparent 64.5%); }
-.sol__cut img { position: absolute; left: 50%; bottom: -14%; width: 132%; max-width: none; height: auto; translate: -50% 0; }
+  -webkit-mask-image: radial-gradient(44% 35.5% at 50% 64.5%, #000 99.4%, transparent 100%), linear-gradient(#000 66%, transparent 84%);
+  mask-image: radial-gradient(44% 35.5% at 50% 64.5%, #000 99.4%, transparent 100%), linear-gradient(#000 66%, transparent 84%); }
+.sol__cut img { position: absolute; left: 47%; bottom: -15%; width: 142%; max-width: none; height: auto; translate: -50% 0; }
 
 /* The contact bar the portrait stands on. */
 .sol__bar { position: relative; z-index: 2; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 28px; max-width: 1280px; margin: 0 auto; padding: 20px clamp(20px, 3vw, 40px); border-radius: 18px; color: var(--cream); background: linear-gradient(100deg, var(--plum-deep), #6a4562 60%, #8d5a68); box-shadow: 0 30px 50px -36px rgba(57, 34, 54, .8); }
