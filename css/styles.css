@@ -1580,24 +1580,57 @@ html.lenis, html.lenis body { height: auto; }
 
 /* Le loro voci (2026-12-05): the three video testimonials in a short row of
    their own, staggered like prints on a table. */
-.videos { padding: clamp(96px, 10vw, 150px) 12% clamp(80px, 9vw, 130px) 8%; }
-.videos__head { max-width: 38em; margin: 0 auto clamp(44px, 5vw, 72px); text-align: center; }
-.videos__head h2 { margin-top: 12px; }
-.videos__head .lead { margin: var(--gap-head-lead) auto 0; max-width: 30em; color: var(--ink-soft); }
-.videos__row { display: flex; justify-content: center; align-items: flex-start; gap: clamp(20px, 3.2vw, 48px); }
-.videos__item { flex: 0 1 auto; }
-.videos__item:nth-child(1) { rotate: -2.5deg; }
-.videos__item:nth-child(2) { margin-top: clamp(40px, 5vw, 72px); rotate: 1.5deg; }
-.videos__item:nth-child(3) { rotate: -1deg; margin-top: 16px; }
-.videos .vid { width: clamp(190px, 20vw, 270px); }
-@media (max-width: 759px) {
-  .videos { padding-left: 24px; padding-right: 60px; }
-  .videos__row { flex-direction: column; align-items: center; gap: 28px; }
-  .videos__item:nth-child(n) { margin-top: 0; }
-  .videos__item:nth-child(1) { align-self: flex-start; }
-  .videos__item:nth-child(3) { align-self: flex-end; }
-  .videos .vid { width: min(62vw, 250px); }
+/* Le loro voci (2026-12-05, after Paolo's reference): a cube of portrait
+   cards turning a quarter at a time (three videos and a brand card), over
+   their words running large behind it. */
+.videos { padding: clamp(96px, 10vw, 150px) 0 clamp(80px, 9vw, 130px); }
+.videos__head { max-width: 38em; margin: 0 auto; padding: 0 24px; text-align: center; }
+.videos__head .lead { margin: 14px auto 0; max-width: 30em; color: var(--ink-soft); }
+.reel { --cw: clamp(230px, 22vw, 320px); position: relative; overflow: hidden; padding: clamp(40px, 5vw, 72px) 0 0; }
+.reel__words { position: absolute; left: 0; top: calc(clamp(40px, 5vw, 72px) + var(--cw) * 16 / 9 / 2); translate: 0 -50%; display: flex; width: max-content; margin: 0; white-space: nowrap; font-family: var(--serif); font-size: clamp(84px, 12.5vw, 210px); line-height: 1; letter-spacing: -.03em; color: var(--plum-deep); pointer-events: none; user-select: none; }
+.reel__words span { display: flex; align-items: center; padding-right: .35em; }
+.reel__words i { display: inline-block; width: .16em; height: .16em; margin: 0 .35em; border-radius: 50%; background: var(--coral); }
+@media (prefers-reduced-motion: no-preference) {
+  .reel__words { animation: reel-words 60s linear infinite; }
 }
+@keyframes reel-words { to { transform: translateX(-50%); } }
+.reel__stage { position: relative; z-index: 1; perspective: 950px; perspective-origin: 50% 45%; }
+.reel__cube { --turn: 0; position: relative; width: var(--cw); aspect-ratio: 9 / 16; margin: 0 auto; transform-style: preserve-3d; transform: translateZ(calc(var(--cw) / -2)) rotateY(calc(var(--turn) * -90deg)); transition: transform 1.15s cubic-bezier(.76, 0, .24, 1); }
+.reel__face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; transform: rotateY(calc(var(--i) * 90deg)) translateZ(calc(var(--cw) / 2)); }
+.reel__face:nth-child(1) { --i: 0; } .reel__face:nth-child(2) { --i: 1; } .reel__face:nth-child(3) { --i: 2; } .reel__face:nth-child(4) { --i: 3; }
+.reel .vid { width: 100%; height: 100%; aspect-ratio: auto; border-radius: 14px; box-shadow: 0 40px 60px -40px rgba(57, 34, 54, .7); }
+.reel .vid:hover { transform: none; }
+.reel .vid__label { position: absolute; left: 16px; right: 16px; bottom: 16px; z-index: 1; font-family: var(--serif); font-size: 22px; line-height: 1.1; color: var(--cream); text-align: left; text-shadow: 0 1px 12px rgba(0, 0, 0, .35); }
+.reel .vid.has-video .vid__fallback, .reel .vid__fallback { display: none; }
+.reel__face--brand { display: grid; align-content: space-between; padding: 26px 24px; border-radius: 14px; color: var(--cream); background: radial-gradient(120% 70% at 30% 0%, #6a4562, var(--plum-deep) 60%); box-shadow: 0 40px 60px -40px rgba(57, 34, 54, .7); }
+.reel__face--brand svg { width: 44px; height: auto; --mark-paint: url(#brand-ribbon-dark); }
+.reel__face--brand p { font-family: var(--serif); font-size: clamp(30px, 2.6vw, 40px); line-height: 1.02; letter-spacing: -.01em; }
+.reel__face--brand em { display: block; color: #f0a088; }
+.reel__face--brand span { font-size: var(--fs-label); letter-spacing: .14em; text-transform: uppercase; opacity: .7; }
+.reel__cursor { position: absolute; left: 0; top: 0; z-index: 3; display: grid; place-items: center; width: 92px; height: 92px; border-radius: 50%; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--cream); background: var(--coral); pointer-events: none; transform: translate(var(--cx, 50%), var(--cy, 50%)) translate(-50%, -50%); scale: 0; transition: scale .35s cubic-bezier(.34, 1.5, .64, 1); }
+@media (hover: hover) and (pointer: fine) {
+  .reel .vid__play { display: none; }
+  .reel.is-aiming .reel__cursor { scale: 1; }
+  .reel.is-aiming .vid { cursor: none; }
+}
+@media not ((hover: hover) and (pointer: fine)) { .reel__cursor { display: none; } }
+.reel__nav { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 22px; margin-top: clamp(28px, 3vw, 44px); }
+.reel__arrow { display: grid; place-items: center; width: 52px; height: 52px; border: 1px solid rgba(81, 57, 79, .22); border-radius: 50%; color: var(--plum-deep); background: var(--page-cream); cursor: pointer; transition: background-color .25s, color .25s; }
+.reel__arrow:hover { background: var(--plum-deep); color: var(--cream); }
+.reel__arrow svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.reel__count { min-width: 5.5em; text-align: center; font-size: var(--fs-label); letter-spacing: .16em; color: var(--muted); font-variant-numeric: tabular-nums; }
+.reel__count b { font-weight: 600; color: var(--plum-deep); }
+/* With reduced motion the cards change without turning. */
+@media (prefers-reduced-motion: reduce) {
+  .reel__cube { transform: none; transition: none; }
+  .reel__face { transform: none; opacity: 0; visibility: hidden; transition: opacity .3s; }
+  .reel__face.is-front { opacity: 1; visibility: visible; }
+}
+/* The player grows in from the card. */
+@media (prefers-reduced-motion: no-preference) {
+  .lightbox[open] video { animation: lightbox-grow .6s cubic-bezier(.2, .8, .2, 1); }
+}
+@keyframes lightbox-grow { from { scale: .7; opacity: 0; } }
 .ache__talk { margin-top: 24px; }
 
 /* La soluzione (Paolo, 2026-12-05: "an award winning composition"). On its

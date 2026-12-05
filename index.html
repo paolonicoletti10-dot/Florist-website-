@@ -424,43 +424,62 @@
       </section>
 
 
-      <!-- Le loro voci (Paolo, 2026-12-05): the three video testimonials, out of
-           the gallery (which now lands straight on the solution) into a short
-           section of their own before the questions. -->
+      <!-- Le loro voci (Paolo, 2026-12-05, after a reference he sent): the
+           three video testimonials on the faces of a turning cube, with a
+           brand card as the fourth face, over their words running large
+           behind. It turns by itself while in view (not on hover or focus,
+           nor with reduced motion); the arrows turn it too; the front card
+           opens the video (js/04-ribbon.js: initReel, initGallery). -->
       <section class="j-sec videos" id="recensioni" aria-labelledby="videos-title">
         <div class="videos__head">
           <p class="eyebrow">Video testimonianze</p>
-          <h2 id="videos-title">Le loro parole. <em>La loro voce.</em></h2>
+          <h2 id="videos-title" class="sr-only">Le loro parole. La loro voce.</h2>
           <p class="lead">Tre persone che hanno fatto il percorso lo raccontano con parole loro.</p>
         </div>
-        <div class="videos__row">
-          <article class="videos__item" aria-label="Video testimonianza 1">
-                    <noscript><a class="vid__nojs" href="assets/video/video-1.mp4">Guarda la video testimonianza 1 (video MP4, 1 minuto e 18 secondi)</a></noscript>
-                    <button class="vid" type="button" data-src="assets/video/video-1.mp4" data-title="Video testimonianza 1" aria-label="Guarda la video testimonianza 1, durata 1 minuto e 18 secondi">
-                      <video muted playsinline preload="none" poster="assets/img/video-poster-01.webp" data-src="assets/video/video-1.mp4"></video>
-                      <span class="vid__fallback" aria-hidden="true">Testimonianza 01</span>
-                      <span class="vid__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-                      <span class="vid__label">Ascolta la sua storia</span>
-                    </button>
-                  </article>
-          <article class="videos__item" aria-label="Video testimonianza 2">
-                    <noscript><a class="vid__nojs" href="assets/video/video-2.mp4">Guarda la video testimonianza 2 (video MP4, 2 minuti e 11 secondi)</a></noscript>
-                    <button class="vid" type="button" data-src="assets/video/video-2.mp4" data-title="Video testimonianza 2" aria-label="Guarda la video testimonianza 2, durata 2 minuti e 11 secondi">
-                      <video muted playsinline preload="none" poster="assets/img/video-poster-02.webp" data-src="assets/video/video-2.mp4"></video>
-                      <span class="vid__fallback" aria-hidden="true">Testimonianza 02</span>
-                      <span class="vid__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-                      <span class="vid__label">Ascolta la sua storia</span>
-                    </button>
-                  </article>
-          <article class="videos__item" aria-label="Video testimonianza 3">
-                    <noscript><a class="vid__nojs" href="assets/video/video-3.mp4">Guarda la video testimonianza 3 (video MP4, 1 minuto e 6 secondi)</a></noscript>
-                    <button class="vid" type="button" data-src="assets/video/video-3.mp4" data-title="Video testimonianza 3" aria-label="Guarda la video testimonianza 3, durata 1 minuto e 6 secondi">
-                      <video muted playsinline preload="none" poster="assets/img/video-poster-03.webp" data-src="assets/video/video-3.mp4"></video>
-                      <span class="vid__fallback" aria-hidden="true">Testimonianza 03</span>
-                      <span class="vid__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-                      <span class="vid__label">Ascolta la sua storia</span>
-                    </button>
-                  </article>
+        <div class="reel" data-reel>
+          <p class="reel__words" aria-hidden="true"><span>Le loro parole <i></i> La loro voce <i></i> Le loro parole <i></i> La loro voce <i></i> </span><span>Le loro parole <i></i> La loro voce <i></i> Le loro parole <i></i> La loro voce <i></i> </span></p>
+          <div class="reel__stage">
+            <div class="reel__cube">
+          <article class="reel__face" data-face="0" aria-label="Video testimonianza 1">
+              <noscript><a class="vid__nojs" href="assets/video/video-1.mp4">Guarda la video testimonianza 1 (video MP4, 1 minuto e 18 secondi)</a></noscript>
+              <button class="vid" type="button" data-src="assets/video/video-1.mp4" data-title="Video testimonianza 1" aria-label="Guarda la video testimonianza 1, durata 1 minuto e 18 secondi">
+              <video muted playsinline preload="none" poster="assets/img/video-poster-01.webp" data-src="assets/video/video-1.mp4"></video>
+              <span class="vid__fallback" aria-hidden="true">Testimonianza 01</span>
+              <span class="vid__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+              <span class="vid__label">Ascolta la sua storia</span>
+              </button>
+            </article>
+          <article class="reel__face" data-face="1" aria-label="Video testimonianza 2">
+              <noscript><a class="vid__nojs" href="assets/video/video-2.mp4">Guarda la video testimonianza 2 (video MP4, 2 minuti e 11 secondi)</a></noscript>
+              <button class="vid" type="button" data-src="assets/video/video-2.mp4" data-title="Video testimonianza 2" aria-label="Guarda la video testimonianza 2, durata 2 minuti e 11 secondi">
+              <video muted playsinline preload="none" poster="assets/img/video-poster-02.webp" data-src="assets/video/video-2.mp4"></video>
+              <span class="vid__fallback" aria-hidden="true">Testimonianza 02</span>
+              <span class="vid__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+              <span class="vid__label">Ascolta la sua storia</span>
+              </button>
+            </article>
+          <article class="reel__face" data-face="2" aria-label="Video testimonianza 3">
+              <noscript><a class="vid__nojs" href="assets/video/video-3.mp4">Guarda la video testimonianza 3 (video MP4, 1 minuto e 6 secondi)</a></noscript>
+              <button class="vid" type="button" data-src="assets/video/video-3.mp4" data-title="Video testimonianza 3" aria-label="Guarda la video testimonianza 3, durata 1 minuto e 6 secondi">
+              <video muted playsinline preload="none" poster="assets/img/video-poster-03.webp" data-src="assets/video/video-3.mp4"></video>
+              <span class="vid__fallback" aria-hidden="true">Testimonianza 03</span>
+              <span class="vid__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+              <span class="vid__label">Ascolta la sua storia</span>
+              </button>
+            </article>
+            <div class="reel__face reel__face--brand" data-face="3" aria-hidden="true">
+                <svg viewBox="9 5 54 56" focusable="false"><use href="#mark"/></svg>
+                <p>Storie vere, <em>raccontate da loro.</em></p>
+                <span>Riccardo Lucioli · Nutrizionista</span>
+              </div>
+            </div>
+            <span class="reel__cursor" aria-hidden="true">Guarda</span>
+          </div>
+          <div class="reel__nav">
+            <button class="reel__arrow" type="button" data-reel-prev aria-label="Video precedente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M10 6l-6 6 6 6"/></svg></button>
+            <p class="reel__count" aria-live="polite"><b data-reel-now>01</b> / <span data-reel-total>03</span></p>
+            <button class="reel__arrow" type="button" data-reel-next aria-label="Video successivo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></button>
+          </div>
         </div>
       </section>
 

@@ -2111,6 +2111,82 @@
 
   /* ---------- Testimonial videos ---------- */
 
+  // The cube of video cards (2026-12-05, after Paolo's reference): it turns
+  // a quarter at a time, always the same way, by itself while it is on
+  // screen and nobody is pointing at it or in it (not with reduced motion),
+  // and with the arrows or a swipe. Only the front card can be played or
+  // reached with the keyboard (data-visible, which initGallery honours).
+  // The arrows go from video to video; the brand card only comes round on
+  // the cube's own turns. A round «Guarda» follows the pointer on the front.
+  function initReel() {
+    var reel = document.querySelector("[data-reel]");
+    if (!reel) return;
+    var cube = reel.querySelector(".reel__cube"), stage = reel.querySelector(".reel__stage");
+    var faces = [].slice.call(reel.querySelectorAll(".reel__face")), n = faces.length;
+    var now = reel.querySelector("[data-reel-now]"), total = reel.querySelector("[data-reel-total]");
+    var cursor = reel.querySelector(".reel__cursor");
+    var videoCount = faces.filter(function (f) { return f.querySelector(".vid"); }).length;
+    if (total) total.textContent = ("0" + videoCount).slice(-2);
+    var turn = 0, inView = false, held = false, timer = 0;
+    function mod(k) { return ((k % n) + n) % n; }
+    function isVideo(k) { return !!faces[mod(k)].querySelector(".vid"); }
+    function apply() {
+      var front = mod(turn);
+      cube.style.setProperty("--turn", turn);
+      faces.forEach(function (face, i) {
+        var on = i === front, btn = face.querySelector(".vid");
+        face.classList.toggle("is-front", on);
+        face.inert = !on;
+        if (!btn) return;
+        btn.dataset.visible = on ? "true" : "false";
+        if (!on) { var v = btn.querySelector("video"); if (v) v.pause(); }
+      });
+      if (now && isVideo(front)) now.textContent = ("0" + (faces.slice(0, front + 1).filter(function (f) { return f.querySelector(".vid"); }).length)).slice(-2);
+    }
+    function step(dir, skipBrand) {
+      turn += dir;
+      if (skipBrand) while (!isVideo(turn)) turn += dir;
+      apply(); schedule();
+    }
+    function schedule() {
+      clearTimeout(timer);
+      if (reduceMotion || !inView || held || document.hidden || document.querySelector("dialog[open]")) return;
+      timer = setTimeout(function () { step(1, false); }, 3600);
+    }
+    function hold(on) { held = on; schedule(); }
+    reel.querySelector("[data-reel-next]").addEventListener("click", function () { step(1, true); });
+    reel.querySelector("[data-reel-prev]").addEventListener("click", function () { step(-1, true); });
+    stage.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") hold(true); });
+    stage.addEventListener("pointerleave", function () { reel.classList.remove("is-aiming"); hold(reel.contains(document.activeElement)); });
+    reel.addEventListener("focusin", function () { hold(true); });
+    reel.addEventListener("focusout", function () { setTimeout(function () { hold(reel.contains(document.activeElement)); }, 0); });
+    // The round «Guarda» on the front card.
+    stage.addEventListener("pointermove", function (e) {
+      if (e.pointerType !== "mouse" || !cursor) return;
+      var r = reel.getBoundingClientRect(), front = faces[mod(turn)].getBoundingClientRect();
+      cursor.style.setProperty("--cx", (e.clientX - r.left).toFixed(1) + "px");
+      cursor.style.setProperty("--cy", (e.clientY - r.top).toFixed(1) + "px");
+      var over = isVideo(turn) && e.clientX > front.left && e.clientX < front.right && e.clientY > front.top && e.clientY < front.bottom;
+      reel.classList.toggle("is-aiming", over);
+    });
+    // A swipe turns it on touch screens.
+    var x0 = null;
+    stage.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse") x0 = e.clientX; });
+    stage.addEventListener("pointerup", function (e) {
+      if (x0 === null) return;
+      var dx = e.clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1, true);
+    });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) { inView = entries[0].isIntersecting; schedule(); }, { threshold: .45 }).observe(stage);
+    }
+    document.addEventListener("visibilitychange", schedule);
+    // (A dialog closing starts the turns again.)
+    new MutationObserver(schedule).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["open"] });
+    apply();
+  }
+
+
   function initGallery() {
     var box = document.getElementById("video-lightbox");
     var buttons = [].slice.call(document.querySelectorAll(".vid"));
@@ -2341,6 +2417,7 @@
     if (banner) drawBanner(banner);
     initReviews();
     initRise();
+    initReel();
     initGallery();
     initQuiz();
 
