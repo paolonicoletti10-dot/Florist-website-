@@ -1740,7 +1740,7 @@ html.lenis, html.lenis body { height: auto; }
   .start__end { margin-top: -40px; padding-left: calc(20% + 46px); }
 }
 @media (max-width: 759.98px) {
-  .start { padding: 150px 20px 140px; }
+  .start { padding: 196px 20px 140px; }
   .start__step { position: relative; padding: 0 0 64px 64px; }
   .start__node { position: absolute; left: 6px; top: 0; width: 42px; height: 42px; }
   .start__end { padding-left: 64px; }

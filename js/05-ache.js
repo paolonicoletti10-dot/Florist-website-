@@ -137,50 +137,79 @@
         var cy = a[1] + (b[1] - a[1]) * k, cx = a[0] - r * (wide ? 1.15 : .9);
         [0, 45, 90, 135, 180, 225, 270, 315].forEach(function (deg) { var t = deg * Math.PI / 180; pts.push([cx + r * Math.cos(t), cy + r * Math.sin(t)]); });
       }
-      var d;
+      // Waypoints [x, y, direction in degrees (0 = right, 90 = down), handle
+      // in, handle out]; handles default to a share of the gap. A ring() is
+      // four quarter points of a true circle with the exact arc handles, so
+      // the loops come out round rather than hand-drawn.
+      var K = .5523;
+      function ring(cx, cy, r, from, turn) {
+        // from: the angle (deg) where the line meets the circle; turn: +1
+        // clockwise on screen, -1 the other way. Returns five points, the
+        // last one back where it started, once round.
+        var out = [];
+        for (var k = 0; k <= 4; k++) {
+          var a = (from + turn * 90 * k) * Math.PI / 180;
+          out.push([cx + r * Math.cos(a), cy + r * Math.sin(a), from + turn * 90 * k + turn * 90, K * r, K * r]);
+        }
+        return out;
+      }
+      function trace(way) {
+        var d = "M" + way[0][0].toFixed(1) + " " + way[0][1].toFixed(1);
+        for (var i = 1; i < way.length; i++) {
+          var p = way[i - 1], q = way[i], g = Math.hypot(q[0] - p[0], q[1] - p[1]) * .38;
+          var ho = p[4] != null ? p[4] : g, hi = q[3] != null ? q[3] : g;
+          var ap = p[2] * Math.PI / 180, aq = q[2] * Math.PI / 180;
+          d += "C" + [p[0] + Math.cos(ap) * ho, p[1] + Math.sin(ap) * ho, q[0] - Math.cos(aq) * hi, q[1] - Math.sin(aq) * hi, q[0], q[1]].map(function (v) { return v.toFixed(1); }).join(" ");
+        }
+        return d;
+      }
+      var d, way;
       if (wide) {
-        var n1 = c[0], n2 = c[1], n3 = c[2], n4 = c[3], lx = n4[0] + W * .14, ly = n3[1] + 150;
-        // Waypoints with the direction the ribbon travels through each (in
-        // degrees, 0 = right, 90 = down): long even sweeps and clean loops.
-        var way = [
-          [W + 40, n1[1] - 230, 162],
-          [n1[0], n1[1], 112],                        // 01, in from the upper right
-          [n1[0] - 24, n1[1] + 108, 92],              // a teardrop under it
-          [n1[0] + 6, n1[1] + 152, 0],
-          [n1[0] + 34, n1[1] + 106, -92],
-          [n1[0] - 6, n1[1] + 64, 180],               // over its own way, then left
+        var n1 = c[0], n2 = c[1], n3 = c[2], n4 = c[3];
+        // A small ring under 01: down its left side, round anticlockwise
+        // on screen, and away left from its top, across the way in.
+        var r1 = W < 1200 ? 32 : 40, c1x = n1[0] + r1 - 6, c1y = n1[1] + 128;
+        var a1 = ring(c1x, c1y, r1, 180, -1);
+        // One big ring before 04: in along its bottom heading left, up the
+        // left side, over the top and down the right side, through the way in.
+        var r2 = 96, c2x = n4[0] + W * .1, c2y = n3[1] + 70;
+        var a2 = ring(c2x, c2y, r2, 90, 1);
+        way = [
+          [W + 40, n1[1] - (W < 1200 ? 170 : 230), 162],
+          [n1[0], n1[1], 98],                         // 01, in from the upper right
+          a1[0], a1[1], a1[2], a1[3],                 // the small ring
+          [a1[3][0], a1[3][1], 180, K * r1, null],    // its top, and away left
           [n2[0] - W * .025, n2[1] - 105, 100],       // the long sweep ends falling into 02
           [n2[0], n2[1], 72],
           [n2[0] + W * .13, n2[1] + 158, 0],          // under 02 and away right
           [n3[0] + W * .055, n3[1] - 108, 105],
           [n3[0], n3[1], 116],                        // 03, in from the upper right
-          [n3[0] - W * .1, ly + 4, 184],              // back left, low
-          [lx - 86, ly - 96, -76],                    // up into one tall loop
-          [lx - 30, ly - 200, 4],
-          [lx + 20, ly - 104, 96],
-          [lx + 8, ly + 24, 112],                     // down through its own way
-          [n4[0], n4[1], 132],                        // 04
+          [c2x + W * .07, c2y + r2, 180, null, null], // back left, low
+          [a2[0][0], a2[0][1], 180, null, K * r2],    // the big ring
+          a2[1], a2[2], a2[3],
+          [a2[3][0], a2[3][1], 90, K * r2, null],     // down its right side, through the way in
+          [n4[0], n4[1], 128],                        // 04
           [W * .016, n4[1] + 150, 180]                // to the left edge, and a disc
         ];
-        pts = way;
-        d = "M" + way[0][0].toFixed(1) + " " + way[0][1].toFixed(1);
-        for (var i = 1; i < way.length; i++) {
-          var p = way[i - 1], q = way[i], h = Math.hypot(q[0] - p[0], q[1] - p[1]) * .38;
-          var ap = p[2] * Math.PI / 180, aq = q[2] * Math.PI / 180;
-          d += "C" + [p[0] + Math.cos(ap) * h, p[1] + Math.sin(ap) * h, q[0] - Math.cos(aq) * h, q[1] - Math.sin(aq) * h, q[0], q[1]].map(function (v) { return v.toFixed(1); }).join(" ");
-        }
       } else {
-        var x = c[0][0], eb = er ? er.bottom - sr.top : c[3][1] + 160;
-        pts.push([x, c[0][1] - 54], c[0], c[1]);
-        loop(c[1], c[2], .5);
-        pts.push(c[2], c[3], [x, eb - 30], [x + 34, eb + 34], [W * .62, eb + 46], [W + 40, eb + 24]);
-        d = curve(pts);
+        var x = c[0][0], eb = er ? er.bottom - sr.top : c[3][1] + 160, rp = 21;
+        var cy = c[1][1] + (c[2][1] - c[1][1]) * .5;
+        var ap = ring(x - rp, cy, rp, 0, 1);         // a ring off the gutter, round once
+        way = [
+          [x, c[0][1] - 54, 90], [c[0][0], c[0][1], 90], [c[1][0], c[1][1], 90],
+          [ap[0][0], ap[0][1], 90, null, K * rp], ap[1], ap[2], ap[3],
+          [x + 2, cy + rp * 2.4, 90, K * rp * 2, null],
+          [c[2][0], c[2][1], 90], [c[3][0], c[3][1], 90],
+          [x, eb - 30, 90], [x + 40, eb + 36, 10], [W * .62, eb + 44, -4], [W + 40, eb + 20, -6]
+        ];
       }
+      pts = way;
+      d = trace(way);
       svg.setAttribute("width", W); svg.setAttribute("height", H);
       svg.setAttribute("viewBox", "0 0 " + W.toFixed(0) + " " + H.toFixed(0));
       grad.setAttribute("y1", c[0][1]); grad.setAttribute("y2", c[3][1] + 200);
-      var sw = wide ? 12 : 8, last = pts[pts.length - 1];
-      dot.setAttribute("cx", last[0]); dot.setAttribute("cy", last[1]); dot.setAttribute("r", wide ? sw * 1.25 : 0);
+      var sw = wide ? 18 : 11, last = pts[pts.length - 1];
+      dot.setAttribute("cx", last[0]); dot.setAttribute("cy", last[1]); dot.setAttribute("r", wide ? sw * 1.15 : 0);
       track.setAttribute("d", d); rib.setAttribute("d", d);
       track.setAttribute("stroke-width", sw); rib.setAttribute("stroke-width", sw);
       L = rib.getTotalLength();
