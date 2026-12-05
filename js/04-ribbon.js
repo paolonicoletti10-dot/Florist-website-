@@ -2111,42 +2111,72 @@
 
   /* ---------- Testimonial videos ---------- */
 
-  // The cube of video cards (2026-12-05, after Paolo's reference): it turns
-  // a quarter at a time, always the same way, by itself while it is on
-  // screen and nobody is pointing at it or in it (not with reduced motion),
-  // and with the arrows or a swipe. Only the front card can be played or
-  // reached with the keyboard (data-visible, which initGallery honours).
-  // The arrows go from video to video; the brand card only comes round on
-  // the cube's own turns. A round «Guarda» follows the pointer on the front.
+  // The video cards (2026-12-05, after Paolo's reference): three at a time,
+  // like a folding screen. The front one faces you; the one before and the
+  // one after are hinged to its edges and folded back; the fourth waits
+  // behind. A turn swings the next card round to the front and folds the
+  // others on, always the same way: by itself while it is on screen and
+  // nobody is pointing at it or in it (not with reduced motion), with the
+  // arrows (video to video), a swipe, or a click on a side card. Only the
+  // front card can be played or reached with the keyboard (data-visible,
+  // which initGallery honours). A round «Guarda» follows the pointer on it.
   function initReel() {
     var reel = document.querySelector("[data-reel]");
     if (!reel) return;
-    var cube = reel.querySelector(".reel__cube"), stage = reel.querySelector(".reel__stage");
+    var stage = reel.querySelector(".reel__stage");
     var faces = [].slice.call(reel.querySelectorAll(".reel__face")), n = faces.length;
     var now = reel.querySelector("[data-reel-now]"), total = reel.querySelector("[data-reel-total]");
     var cursor = reel.querySelector(".reel__cursor");
     var videoCount = faces.filter(function (f) { return f.querySelector(".vid"); }).length;
     if (total) total.textContent = ("0" + videoCount).slice(-2);
-    var turn = 0, inView = false, held = false, timer = 0;
+    var active = 0, inView = false, held = false, timer = 0, FOLD = 74;
+    var slots = faces.map(function () { return null; });
     function mod(k) { return ((k % n) + n) % n; }
     function isVideo(k) { return !!faces[mod(k)].querySelector(".vid"); }
+    // A card hinged at the front card's edge (side -1 left, 1 right),
+    // folded back by `deg`; 0 is the front itself.
+    function pose(side, deg) {
+      var half = "calc(var(--cw) / 2 * " + side + ")";
+      return "translateX(" + half + ") rotateY(" + (side * deg) + "deg) translateX(" + half + ")";
+    }
+    function place(face, slot, from) {
+      if (reduceMotion) return;
+      // Out of sight behind, a card folds on past the side it leaves by,
+      // and comes in folded past the side it arrives at.
+      if (slot === "back") { face.style.transform = pose(from === "left" ? -1 : 1, 170); return; }
+      var side = slot === "left" ? -1 : slot === "right" ? 1 : 0;
+      if (from === "back") {
+        face.style.transition = "none";
+        face.style.transform = pose(side, 170);
+        void face.offsetWidth;
+        face.style.transition = "";
+      }
+      face.style.transform = pose(side, side ? FOLD : 0);
+    }
     function apply() {
-      var front = mod(turn);
-      cube.style.setProperty("--turn", turn);
       faces.forEach(function (face, i) {
-        var on = i === front, btn = face.querySelector(".vid");
+        var d = mod(i - active), slot = d === 0 ? "front" : d === 1 ? "right" : d === n - 1 ? "left" : "back";
+        var was = slots[i];
+        place(face, slot, was === "back" ? "back" : slot === "back" ? was : null);
+        slots[i] = slot;
+        var on = slot === "front", btn = face.querySelector(".vid");
+        face.dataset.slot = slot;
         face.classList.toggle("is-front", on);
         face.inert = !on;
         if (!btn) return;
         btn.dataset.visible = on ? "true" : "false";
         if (!on) { var v = btn.querySelector("video"); if (v) v.pause(); }
       });
-      if (now && isVideo(front)) now.textContent = ("0" + (faces.slice(0, front + 1).filter(function (f) { return f.querySelector(".vid"); }).length)).slice(-2);
+      if (now && isVideo(active)) now.textContent = ("0" + (faces.slice(0, mod(active) + 1).filter(function (f) { return f.querySelector(".vid"); }).length)).slice(-2);
     }
+    // (Past the brand card the arrows take two turns, one after the other,
+    // so no card ever jumps two places through the others.)
+    var chain = 0;
     function step(dir, skipBrand) {
-      turn += dir;
-      if (skipBrand) while (!isVideo(turn)) turn += dir;
+      clearTimeout(chain);
+      active += dir;
       apply(); schedule();
+      if (skipBrand && !isVideo(active)) chain = setTimeout(function () { step(dir, true); }, 420);
     }
     function schedule() {
       clearTimeout(timer);
@@ -2156,6 +2186,14 @@
     function hold(on) { held = on; schedule(); }
     reel.querySelector("[data-reel-next]").addEventListener("click", function () { step(1, true); });
     reel.querySelector("[data-reel-prev]").addEventListener("click", function () { step(-1, true); });
+    // A side card comes to the front when clicked (it is inert, so the
+    // click lands on the stage: find whose place it was).
+    stage.addEventListener("click", function (e) {
+      faces.forEach(function (face) {
+        var slot = face.dataset.slot, r = face.getBoundingClientRect();
+        if ((slot === "left" || slot === "right") && e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom) step(slot === "left" ? -1 : 1, false);
+      });
+    });
     stage.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") hold(true); });
     stage.addEventListener("pointerleave", function () { reel.classList.remove("is-aiming"); hold(reel.contains(document.activeElement)); });
     reel.addEventListener("focusin", function () { hold(true); });
@@ -2163,10 +2201,10 @@
     // The round «Guarda» on the front card.
     stage.addEventListener("pointermove", function (e) {
       if (e.pointerType !== "mouse" || !cursor) return;
-      var r = reel.getBoundingClientRect(), front = faces[mod(turn)].getBoundingClientRect();
+      var r = reel.getBoundingClientRect(), front = faces[mod(active)].getBoundingClientRect();
       cursor.style.setProperty("--cx", (e.clientX - r.left).toFixed(1) + "px");
       cursor.style.setProperty("--cy", (e.clientY - r.top).toFixed(1) + "px");
-      var over = isVideo(turn) && e.clientX > front.left && e.clientX < front.right && e.clientY > front.top && e.clientY < front.bottom;
+      var over = isVideo(active) && e.clientX > front.left && e.clientX < front.right && e.clientY > front.top && e.clientY < front.bottom;
       reel.classList.toggle("is-aiming", over);
     });
     // A swipe turns it on touch screens.
@@ -2185,7 +2223,6 @@
     new MutationObserver(schedule).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["open"] });
     apply();
   }
-
 
   function initGallery() {
     var box = document.getElementById("video-lightbox");
