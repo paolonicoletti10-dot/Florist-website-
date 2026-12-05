@@ -2,12 +2,14 @@
  * into it (brand pass, 2026-12-02).
  *
  * The section holds one screen still (CSS: .ache.is-live) while the scroll
- * runs through it, as progress p from 0 to 1:
+ * runs through it, as progress p from 0 to 1 (concept C «Il filo da seguire», 2026-12-05):
  *   .02–.30  the words fill in one by one; the stickers land on theirs
  *   .34–.44  the words leave upwards
- *   .38–.58  the knot draws itself: the page's ribbon, from its lane
- *   .48–.80  the beats take turns (the problem, its cost, «è solo ansia», «Capire il perché»)
- *   .80–.95  the tangle unties into one clean line towards the coral
+ *   .42–.60  the symptoms land scattered, joined by faint aimless lines
+ *   .48–.80  the beats take turns (the problem, its cost, «è solo ansia», «Capire il perché»);
+ *            with the cost, the evenings put off land too («rimandata»)
+ *   .62–.88  the ribbon threads them one by one and they fall into one calm line
+ *   .90–.97  the stickers let go; the ribbon leaves in its lane, into the gallery
  * Loaded before js/04-ribbon.js, so the section already has its final height
  * when the ribbon measures its route. Without the script, or with reduced
  * motion, the content stands in order and the marquee holds still.
@@ -89,12 +91,15 @@
     if (w) { tag.setAttribute("aria-hidden", "true"); w.appendChild(tag); }
   });
 
-  /* The knot is the page's own ribbon (site plan, step 2). The section's
-     held screen covers the main ribbon's lane (js/04-ribbon.js hands over
-     its position, width and colours: window.ribbonLane), and draws that
-     same lane here: in at the top edge, across, three loops, then out at
-     the bottom edge into the lane again. Its untied twin keeps the same
-     shape of path (the same segments), so every point can travel. */
+  /* «Il filo da seguire» (Paolo, 2026-12-05: concept C, with concept B's
+     «rimandato» stickers). The symptoms land scattered across the screen,
+     joined only by faint, aimless lines; the cost beat adds the evenings that
+     got put off. Then the page's own ribbon (window.ribbonLane hands over its
+     position, width and colours) comes in at the top edge and threads them
+     one by one, and as it does they fall into one calm line: the path a
+     specialist follows. It leaves at the bottom edge in its lane, where the
+     before/after gallery picks it up. On wide screens the line runs across;
+     on narrow ones it runs down, so the stickers keep their room. */
   var NS = "http://www.w3.org/2000/svg";
   function mk(name, attrs, parent) {
     var n = document.createElementNS(NS, name);
@@ -105,21 +110,39 @@
   var svg = mk("svg", { "class": "ache__route", "aria-hidden": "true", focusable: "false" });
   var grad = mk("linearGradient", { id: "ache-route", gradientUnits: "userSpaceOnUse", x1: 0, x2: 0, y1: 0 }, mk("defs", {}, svg));
   var gTop = mk("stop", { offset: 0 }, grad), gMid = mk("stop", { offset: .5 }, grad), gEnd = mk("stop", { offset: 1 }, grad);
+  var scribble = mk("path", { "class": "ache__scribble", pathLength: 1 }, svg);
   var line = mk("path", { "class": "ache__route-line", stroke: "url(#ache-route)" }, svg);
   var here = mk("g", { "class": "ribbon__here", visibility: "hidden" }, svg);
   mk("circle", { r: 18, "class": "ribbon__here-halo" }, here);
   mk("circle", { r: 7.5, "class": "ribbon__here-dot" }, here);
   pin.insertBefore(svg, pin.firstChild);
 
-  var CORE_WIDE = core.getAttribute("d").match(/-?\d*\.?\d+/g).map(Number);  // M + 9 C, in a 640 × 380 box
-  // Phones: two bigger loops instead of three, so they stay open at a
-  // phone's width (same start, end and box).
-  var CORE_PHONE = "M10 330C80 330 120 285 140 205C165 100 330 70 345 175C360 290 175 300 195 185C215 75 420 45 485 140C535 215 455 300 425 225C400 160 560 150 630 200".match(/-?\d*\.?\d+/g).map(Number);
-  var CORE = CORE_WIDE;
+  // The stickers. `late` ones arrive with the cost beat (concept B). Their
+  // scattered places are fractions of the free space: across, and down
+  // between the eyebrow and the beats. `wide` places on wide screens,
+  // `tall` on narrow ones (null: not shown there).
+  var SYMS = [
+    { t: "Gonfiore", wide: [.04, .34], tall: [.2, .02] },
+    { t: "Crampi", wide: [.22, .88], tall: [.72, .2] },
+    { t: "Cena fuori", late: "rimandata", wide: [.3, .06], tall: [.24, .4] },
+    { t: "Stanchezza", wide: [.5, .6], tall: [.74, .58] },
+    { t: "Pancia gonfia la sera", wide: [.62, .14], tall: null },
+    { t: "Aperitivo", late: "rimandato", wide: [.82, .92], tall: [.26, .78] },
+    { t: "Paura di mangiare fuori", wide: [.96, .42], tall: [.66, .98] }
+  ];
+  var tags = SYMS.map(function (s) {
+    var el = document.createElement("span");
+    el.className = "sticker ache__sym" + (s.late ? " ache__sym--late" : "");
+    el.setAttribute("aria-hidden", "true");
+    el.textContent = s.t;
+    if (s.late) { var em = document.createElement("em"); em.textContent = s.late; el.appendChild(document.createTextNode(" ")); el.appendChild(em); }
+    pin.appendChild(el);
+    return { s: s, el: el, w: 0, h: 0 };
+  });
+
   // A smooth curve through points, as cubic Béziers (Catmull-Rom). `before`
   // and `after` are phantom points that set the tangent at each end, so a
-  // curve meets its neighbours without a corner. Returns the segments only
-  // (six numbers each), starting from the first point.
+  // curve meets its neighbours without a corner. Six numbers per segment.
   function smooth(pts, before, after) {
     var out = [], all = [before || pts[0]].concat(pts, [after || pts[pts.length - 1]]);
     for (var i = 1; i < all.length - 2; i++) {
@@ -128,78 +151,85 @@
     }
     return out;
   }
-  // The untied knot: the same start and end as the tangle (so nothing moves
-  // where it joins the ribbon before and after) and the same number of
-  // segments (so every point can travel), one long gentle wave between.
-  function untied(segs) {
-    var wavePts = [];
-    for (var k = 0; k <= segs; k++) {
-      var t = k / segs, e = t * t * (3 - 2 * t);
-      wavePts.push([10 + 620 * t, 330 - 130 * e - 26 * Math.sin(t * Math.PI)]);
+  function segLen(x0, y0, s, i) {
+    var L = 0, px = x0, py = y0;
+    for (var k = 1; k <= 12; k++) {
+      var t = k / 12, u = 1 - t;
+      var x = u * u * u * x0 + 3 * u * u * t * s[i] + 3 * u * t * t * s[i + 2] + t * t * t * s[i + 4];
+      var y = u * u * u * y0 + 3 * u * u * t * s[i + 1] + 3 * u * t * t * s[i + 3] + t * t * t * s[i + 5];
+      L += Math.hypot(x - px, y - py); px = x; py = y;
     }
-    return [10, 330].concat(smooth(wavePts, [-50, 330], [690, 200]));
+    return L;
   }
-  var UNTIED_WIDE = untied((CORE_WIDE.length - 2) / 6), UNTIED_PHONE = untied((CORE_PHONE.length - 2) / 6), UNTIED = UNTIED_WIDE;
-  var geo = null, shownM = -1, stubLen = 0, total = 1;
   function hexMix(a, b, t) {
     var pa = a.match(/\w\w/g).map(function (h) { return parseInt(h, 16); }), pb = b.match(/\w\w/g).map(function (h) { return parseInt(h, 16); });
     return "rgb(" + pa.map(function (v, i) { return Math.round(v + (pb[i] - v) * t); }).join(",") + ")";
   }
+
+  var geo = null, shown = "";
   function layout() {
     var W = pin.clientWidth, H = pin.clientHeight, lane = window.ribbonLane;
     if (!W || !H) return;
     var J = document.getElementById("journey");
     var lx = lane ? lane.x - (pin.getBoundingClientRect().left - (J ? J.getBoundingClientRect().left : 0)) : (W >= 760 ? W * .93 : W - 26);
-    var lw = lane ? lane.w : (W >= 760 ? 44 : 24), wide = W >= 760;
-    CORE = wide ? CORE_WIDE : CORE_PHONE; UNTIED = wide ? UNTIED_WIDE : UNTIED_PHONE;
-    // On phones the band is as wide as on the page but the screen is narrow:
-    // the knot takes the width up to the lane and stands taller, so its
-    // loops stay open instead of closing into blots.
-    var bw = wide ? Math.min(W * .44, 620, H * .62 * 640 / 380) : Math.max(200, lx - lw - 100);
-    var bh = bw * 380 / 640 * (wide ? 1.08 : 1.6), bx = wide ? (W - bw) / 2 : 50, by = Math.max(H * .15, 96);
-    var mapX = function (x) { return bx + x / 640 * bw; }, mapY = function (y) { return by + y / 380 * bh; };
-    var c0 = [mapX(CORE[0]), mapY(CORE[1])], ce = [mapX(630), mapY(200)], sy = by * (wide ? .84 : .66);
-    var c1 = [mapX(CORE[2]), mapY(CORE[3])];
-    var left = Math.max(bx - (wide ? 70 : 18), lw * .8);
-    // Before the knot (gentle curves only, Paolo 2026-12-02): in at the top
-    // edge, a long arc across the top, a wide turn down the left and round
-    // into the knot's start, arriving the way the knot sets off (to the right).
-    // (On phones there is no room for an arc and a turn: one long diagonal
-    // curve from the lane down to the left, then round into the start.)
-    var inPts = wide
-      ? [[lx, -12], [lx - 26, sy * .58], [lx - W * .14, sy + 6], [W * .5, sy - 4],
-        [left + (c0[0] - left) * .9 + 60, sy + 2], [left, sy + (c0[1] - sy) * .45], [left + 18, c0[1] - 30], c0]
-      : [[lx, -12], [lx - 8, by * .5], [W * .5, by * 1.05], [left + 6, by + (c0[1] - by) * .55], [left + 14, c0[1] - 22], c0];
-    var pre = [lx, -12].concat(smooth(inPts, [lx, -80], [c0[0] + (c1[0] - c0[0]) * 2, c0[1] + (c1[1] - c0[1]) * 2]));
-    pre.splice(0, 2); pre = [lx, -12].concat(pre);
-    // After it: a wide curve out to the lane and down through the bottom edge.
-    // (Reaching the lane over a long, gradual approach: no elbow where they meet.)
-    var outPts = [ce, [ce[0] + (lx - ce[0]) * .45, ce[1] + (wide ? 30 : 30)], [lx - (wide ? 24 : 6), ce[1] + (H - ce[1]) * .42],
-      [lx, ce[1] + (H - ce[1]) * .74], [lx, H + 12]];
-    var post = smooth(outPts, [ce[0] - 60, ce[1]], [lx, H + 80]);
-    geo = { pre: pre, post: post, mapX: mapX, mapY: mapY };
+    var lw = lane ? lane.w : (W >= 760 ? 44 : 24), across = W >= 1000;
+    // The free space: below the eyebrow, above the tallest beat.
+    var bt = H, pr = pin.getBoundingClientRect();
+    beats.forEach(function (b) { bt = Math.min(bt, b.getBoundingClientRect().top - pr.top); });
+    var eb = sec.querySelector(".ache__eyebrow"), et = eb ? eb.getBoundingClientRect().bottom - pr.top : 60;
+    var zt = Math.max(et + 34, H * .12), zb = Math.max(zt + 160, bt - (across ? 40 : 30));
+    tags.forEach(function (g) { g.w = g.el.offsetWidth; g.h = g.el.offsetHeight; });
+    var list = tags.filter(function (g) { return across ? g.s.wide : g.s.tall; }), n = list.length;
+    var x0, x1, ax, a, pts, before, after, ln = [], sc = [], side = [];
+    if (across) {
+      x0 = Math.max(W * .13, 40 + list[0].w / 2); x1 = Math.min(W * .84, lx - lw / 2 - 26 - list[n - 1].w / 2);
+      var ly = zt + (zb - zt) * .5, xs = x1 - x0;
+      list.forEach(function (g, i) {
+        ln.push([x0 + xs * i / (n - 1), ly]);
+        sc.push([x0 + xs * g.s.wide[0], zt + g.h / 2 + (zb - zt - g.h) * g.s.wide[1]]);
+        side.push([0, (i % 2 ? 1 : -1) * (lw / 2 + 12 + g.h / 2)]);
+      });
+      a = zt * .62;
+      var c0 = [x0 - Math.min(W * .035, 44), ly], left = Math.max(c0[0] - 50, 62 + lw / 2);
+      pts = { pre: [[lx, -12], [lx - 26, a * .58], [lx - W * .14, a + 6], [W * .5, a - 4], [left + 90, a + 2], [left, a + (ly - a) * .5], c0],
+        post: [[x1 + Math.min(W * .05, 60), ly], [x1 + (lx - x1) * .7, ly + 34], [lx - 18, ly + (H - ly) * .45], [lx, ly + (H - ly) * .78], [lx, H + 12]] };
+      before = [lx, -80]; after = [lx, H + 80];
+    } else {
+      // Down the middle of the space left of the lane; labels either side.
+      ax = Math.min(W * .46, (lx - lw / 2) * .5 + 4);
+      var y0 = zt + 22, y1 = zb - 56, ys = y1 - y0, room = lx - lw / 2 - 8;
+      list.forEach(function (g, i) {
+        ln.push([ax, y0 + ys * i / (n - 1)]);
+        var fx = 12 + g.w / 2 + (room - 24 - g.w) * g.s.tall[0];
+        sc.push([fx, zt + g.h / 2 + (zb - zt - g.h) * g.s.tall[1]]);
+        // Long labels on the side with room for them.
+        var right = ax + lw / 2 + 10 + g.w <= room, l = ax - lw / 2 - 10 - g.w >= 6;
+        var s = (i % 2 ? 1 : -1); if (s > 0 && !right) s = -1; if (s < 0 && !l) s = 1;
+        side.push([s * (lw / 2 + 10 + g.w / 2), 0]);
+      });
+      a = zt * .5;
+      pts = { pre: [[lx, -12], [lx - 6, a * .7], [ax + (lx - ax) * .55, a + 10], [ax, y0 - 30]],
+        post: [[ax, y1 + 26], [ax + (lx - ax) * .55, y1 + 60], [lx - 4, y1 + 120], [lx, H + 12]] };
+      before = [lx, -80]; after = [lx, H + 80];
+    }
+    // The aimless lines between the scattered stickers (fixed, faint).
+    var seed = 11, rnd = function () { return (seed = seed * 16807 % 2147483647) / 2147483647; };
+    var order = [0, 3, 1, 5, 2, 6, 4].filter(function (i) { return i < n; }), mp = [];
+    order.forEach(function (i) { mp.push(sc[i], [W * (.08 + rnd() * .76), zt + (zb - zt) * rnd()]); });
+    var ms = smooth(mp), md = "M" + mp[0][0].toFixed(1) + " " + mp[0][1].toFixed(1);
+    for (var k = 0; k < ms.length; k += 6) md += "C" + ms.slice(k, k + 6).map(function (v) { return v.toFixed(1); }).join(" ");
+    scribble.setAttribute("d", md);
+    geo = { list: list, ln: ln, sc: sc, side: side, pts: pts, before: before, after: after, pre: pts.pre.length };
+    // The first stretch (in at the top edge) is all that shows until the
+    // stickers are threaded.
+    var s0 = smooth(pts.pre.slice(0, 2), before, pts.pre[2]);
+    geo.stub = segLen(lx, -12, s0, 0);
     svg.setAttribute("viewBox", "0 0 " + W + " " + H);
     line.setAttribute("stroke-width", lw);
     grad.setAttribute("y2", H);
     gTop.setAttribute("stop-color", lane ? lane.top : "#51394f");
     gEnd.setAttribute("stop-color", lane ? lane.bottom : "#6a4a5e");
-    var probe = mk("path", { d: "M" + pre.slice(0, 2).join(" ") + "C" + pre.slice(2, 8).join(" ") }, svg);
-    stubLen = probe.getTotalLength(); svg.removeChild(probe);
-    shownM = -1;
-  }
-  function shape(m) {
-    var g = geo, d = "M" + g.pre[0].toFixed(1) + " " + g.pre[1].toFixed(1);
-    for (var i = 2; i < g.pre.length; i += 6) d += "C" + g.pre.slice(i, i + 6).map(function (v) { return v.toFixed(1); }).join(" ");
-    for (i = 2; i < CORE.length; i += 6) {
-      var seg = [];
-      for (var j = 0; j < 6; j += 2) {
-        var x = CORE[i + j] + (UNTIED[i + j] - CORE[i + j]) * m, y = CORE[i + j + 1] + (UNTIED[i + j + 1] - CORE[i + j + 1]) * m;
-        seg.push(g.mapX(x).toFixed(1), g.mapY(y).toFixed(1));
-      }
-      d += "C" + seg.join(" ");
-    }
-    for (i = 0; i < g.post.length; i += 6) d += "C" + g.post.slice(i, i + 6).map(function (v) { return v.toFixed(1); }).join(" ");
-    return d;
+    shown = "";
   }
 
   var top = 72, run = 1, raf = 0;
@@ -223,17 +253,37 @@
     set("--words-o", (1 - out).toFixed(3));
     set("--words-y", (-70 * out).toFixed(1) + "px");
     set("--words-s", (1 - .06 * out).toFixed(3));
-    var m = ease(ramp(p, .80, .95));
-    if (Math.abs(m - shownM) > .001) {
-      shownM = m;
-      line.setAttribute("d", shape(m));
-      total = line.getTotalLength();
-      gMid.setAttribute("stop-color", hexMix("8d5a68", "e87c61", m));
+
+    var g = geo, list = g.list, m = list.length;
+    // .44–.60 the faint lines wander between the stickers; they fade as the
+    // ribbon arrives. The ribbon threads from .62 to .86, and the stickers
+    // fall into line from .68 to .88; at the end they let the ribbon go on alone.
+    set("--scribble", (ease(ramp(p, .44, .6))).toFixed(3));
+    set("--eyebrow-o", (1 - ease(ramp(p, .6, .66))).toFixed(3));
+    set("--scribble-o", (1 - ease(ramp(p, .6, .74))).toFixed(3));
+    var pull = ease(ramp(p, .68, .88)), thread = ease(ramp(p, .62, .86)), gone = ease(ramp(p, .9, .97));
+    var at = g.pre - 1, all = g.pts.pre.slice(), places = [];
+    for (i = 0; i < m; i++) {
+      var q = [g.sc[i][0] + (g.ln[i][0] - g.sc[i][0]) * pull, g.sc[i][1] + (g.ln[i][1] - g.sc[i][1]) * pull];
+      all.push(q); places.push(q);
     }
-    // Until the words have gone only the way in shows; then the knot draws.
-    var drawn = stubLen + (total - stubLen) * ease(ramp(p, .38, .58));
-    if (drawn < total - 1) {
-      line.setAttribute("stroke-dasharray", drawn.toFixed(1) + " " + (total + 40).toFixed(1));
+    all = all.concat(g.pts.post);
+    var key = pull.toFixed(4);
+    if (key !== shown) {
+      shown = key;
+      var segs = smooth(all, g.before, g.after), d = "M" + all[0][0].toFixed(1) + " " + all[0][1].toFixed(1), cum = [0], L = 0;
+      for (var k = 0; k < segs.length; k += 6) {
+        d += "C" + segs.slice(k, k + 6).map(function (v) { return v.toFixed(1); }).join(" ");
+        L += segLen(all[k / 6][0], all[k / 6][1], segs, k); cum.push(L);
+      }
+      line.setAttribute("d", d);
+      g.total = line.getTotalLength();
+      g.cum = cum.map(function (c) { return c * g.total / (L || 1); });
+      gMid.setAttribute("stop-color", hexMix("8d5a68", "e87c61", pull));
+    }
+    var drawn = g.stub + (g.total - g.stub) * thread;
+    if (drawn < g.total - 1) {
+      line.setAttribute("stroke-dasharray", drawn.toFixed(1) + " " + (g.total + 40).toFixed(1));
       var pt = line.getPointAtLength(drawn);
       here.setAttribute("transform", "translate(" + pt.x.toFixed(1) + " " + pt.y.toFixed(1) + ")");
       here.setAttribute("visibility", "visible");
@@ -241,11 +291,24 @@
       line.removeAttribute("stroke-dasharray");
       here.setAttribute("visibility", "hidden");
     }
+    tags.forEach(function (t) { if (list.indexOf(t) < 0) t.el.style.display = "none"; else t.el.style.display = ""; });
+    list.forEach(function (t, j) {
+      var from = t.s.late ? .58 : .42, span = t.s.late ? .06 : .1;
+      var inAt = from + span * j / Math.max(1, m - 1);
+      var on = p >= inAt, threaded = drawn >= g.cum[at + 1 + j] - 4;
+      var x = places[j][0] + g.side[j][0] * pull, y = places[j][1] + g.side[j][1] * pull;
+      var r = (1 - pull) * (j % 2 ? 5 : -6);
+      t.el.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px) translate(-50%,-50%) rotate(" + r.toFixed(1) + "deg)";
+      t.el.style.opacity = on ? (1 - gone).toFixed(3) : "";
+      t.el.classList.toggle("is-on", on);
+      t.el.classList.toggle("is-threaded", threaded && thread > 0);
+    });
+
     // The beats take turns from .48 to .80 (the last one stays while the
-    // knot unties), however many there are.
-    var on = -1, nb = beats.length;
-    for (var bi = 0; bi < nb; bi++) if (p >= .48 + (nb > 1 ? .32 * bi / (nb - 1) : 0)) on = bi;
-    beats.forEach(function (b, j) { b.classList.toggle("is-on", j === on); b.classList.toggle("is-past", on > j); });
+    // line settles), however many there are.
+    var onB = -1, nb = beats.length;
+    for (var bi = 0; bi < nb; bi++) if (p >= .48 + (nb > 1 ? .32 * bi / (nb - 1) : 0)) onB = bi;
+    beats.forEach(function (b, j) { b.classList.toggle("is-on", j === onB); b.classList.toggle("is-past", onB > j); });
   }
   function ask() { if (!raf) raf = requestAnimationFrame(frame); }
   function relayout() { measure(); ask(); }
