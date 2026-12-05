@@ -1683,8 +1683,12 @@
     var selector = sec.querySelector(".programme-switch"), buttons = [].slice.call(sec.querySelectorAll("[data-programme]"));
     var status = sec.querySelector(".process__status");
     if (!pin || !world || !svg || !head || items.length !== 4) return null;
+    // «Come iniziare» (2026-12-05): fixed words, no programmes to switch.
+    if (opts && opts.compact && !sec.querySelector("[data-programme]")) { sec.classList.add("is-compact"); return null; }
     var animated = !reduceMotion && window.innerHeight >= 480;
     var choice = "intestino", mix = 0, morph = null, copyAt = null, plan = null;
+    // (A pathway page shows one programme: its shape and words, no switch.)
+    if (opts && opts.fixed && M.data[opts.fixed]) { choice = opts.fixed; mix = choice === "ormoni" ? 1 : 0; }
     var band = null, samples = null, current = null, tipY = null, lastTick = null, cameraKeys = null;
     var revealFull = null, revealFaint = null, revealEnd = null, shownAhead = "";
     var at = {top:0, run:1}, lastShape = "", lastCamera = "", active = -1, fades = [];
@@ -2330,7 +2334,30 @@
 
   /* ---------- Boot ---------- */
 
+  // The pathway pages (2026-12-05): the programme's animated path on its own,
+  // without the home page's ribbon. Its band comes in and leaves in the lane
+  // of the inner pages' ribbon (js/07-page.js), which runs on beneath it.
+  function initPageProcess() {
+    var sec = document.querySelector(".process[data-programme-fixed]");
+    if (!sec) return;
+    var proc = initProcess({ fixed: sec.getAttribute("data-programme-fixed") });
+    if (!proc) return;
+    function lay() {
+      var W = sec.clientWidth, wide = W >= 1180;
+      if (!W) return;
+      var plan = proc.layout({ o: sec.getBoundingClientRect() }, W, wide);
+      var lane = W >= 1000 ? W * .92 : W - 26;
+      plan.entry = lane; plan.exit = lane;
+      proc.path(null, plan, W >= 1000 ? 44 : 28, [81, 57, 79]);
+    }
+    lay();
+    onPageResize(lay);
+    window.addEventListener("load", lay);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(lay);
+  }
+
   function init() {
+    if (document.querySelector(".pg")) { initPageProcess(); return; }
     document.documentElement.classList.add("has-ribbon");
     var heroes = [].slice.call(document.querySelectorAll("svg[data-ribbon]"));
     function visibleHero() {

@@ -204,8 +204,9 @@ const short=fixture(844,390);assert.equal(short.api,null);
 function cadence(hz){const f=fixture(1440,900);f.move(.2);f.settle();f.set(.4);for(let i=0;i<hz/2;i++)f.flush(1000/hz);return f.cam();}
 assert.ok(Math.abs(cadence(30)-cadence(120))<1,'refresh-rate-independent travel');
 const html=fs.readFileSync(require('node:path').join(__dirname,'../index.html'),'utf8');
-// Page order since 2026-12-05 (Paolo's second pass): proof → problem → stories (the gallery opens the solution) → solution → process.
-assert.ok(html.indexOf('id="fiducia"')<html.indexOf('id="problema"')&&html.indexOf('id="problema"')<html.indexOf('id="casi"')&&html.indexOf('id="casi"')<html.indexOf('id="metodo"')&&html.indexOf('id="metodo"')<html.indexOf('id="percorso"'),'proof → problem → stories → solution → process');
+// Page order since 2026-12-05 (Paolo's third pass): proof → problem → stories (the gallery lands on the solution) → solution → how to start → video testimonials.
+const at=id=>html.indexOf('id="'+id+'"');
+assert.ok(['fiducia','problema','casi','metodo','come-iniziare','recensioni','domande'].every((id,i,a)=>at(id)>0&&(!i||at(a[i-1])<at(id))),'proof → problem → stories → solution → how to start → videos → questions');
 const photographs=html.slice(html.indexOf('<ol class="tales__list">'),html.indexOf('</ol>',html.indexOf('<ol class="tales__list">')));
 const expected=[1,2,3,4].flatMap(n=>['story-'+n+'-before.webp','story-'+n+'-after.webp']);
 assert.deepEqual(Array.from(photographs.matchAll(/src="assets\/img\/(story-[^"]+)"/g)).map(m=>m[1]),expected,'all eight approved source photographs remain in original order');

@@ -94,7 +94,46 @@ export function footer(root, home = false) {
 
 const esc = (s) => s.replace(/<[^>]+>/g, "").replace(/&/g, "&amp;").replace(/"/g, "&quot;");
 
+// The programme's four phases as the animated path (Paolo, 2026-12-05: moved
+// here from the home page). js/04-ribbon.js runs it with the programme fixed;
+// without motion it is the same list along the ribbon.
+function processSection(s, i) {
+  const CHECK = '<svg class="pstep__check" viewBox="0 0 24 24"><path d="M6.5 12.5l3.6 3.6 7.4-8"/></svg>';
+  const steps = s.steps.map((st, j) => {
+    const n = String(j + 1).padStart(2, "0");
+    return `              <li class="pstep">
+                <span class="pstep__big" aria-hidden="true">${n}</span><span class="pstep__node station" aria-hidden="true"><span class="pstep__num">${n}</span>${CHECK}</span>
+                <div class="pstep__text">
+                  <h3>${st.title}</h3>
+                  <p>${st.body}</p>
+                </div>
+              </li>`;
+  }).join("\n");
+  return `      <section class="j-sec process process--page" id="percorso" data-programme-fixed="${s.programme}" aria-labelledby="s${i}">
+        <div class="process__pin">
+          <p class="process__status sr-only" aria-live="polite" aria-atomic="true"></p>
+          <div class="process__world">
+            <svg class="process__under" aria-hidden="true" focusable="false"></svg>
+            <svg class="process__path" aria-hidden="true" focusable="false"></svg>
+            <div class="process__head">
+              <p class="eyebrow">${s.eyebrow}</p>
+              <h2 id="s${i}">${s.title}</h2>${s.lead ? `\n              <p class="lead">${s.lead}</p>` : ""}
+            </div>
+            <ol class="process__steps">
+${steps}
+            </ol>
+            <div class="process__end">
+              <p class="eyebrow">Come si inizia</p>
+              <h2>Iniziare è semplice. <em>La prima call è gratuita.</em></h2>
+              <p class="lead">Compili il questionario in pochi minuti, ci sentiamo in una call gratuita e senza impegno, poi decidi tu se iniziare.</p>
+            </div>
+          </div>
+        </div>
+      </section>`;
+}
+
 function section(s, root, i) {
+  if (s.programme) return processSection(s, i);
   const head = `<p class="eyebrow">${s.eyebrow}</p>\n        <h2 data-lines>${s.title}</h2>${s.lead ? `\n        <p class="lead">${s.lead}</p>` : ""}`;
   const fix = (html) => html.replace(/href="(?!https?:|#|mailto:|tel:)([^"]*)"/g, (m, h) => `href="${root}${h}"`);
   let body = "";
@@ -183,7 +222,9 @@ ${p.sections.map((s, i) => section(s, root, i + 1)).join("\n\n")}
 
   ${footer(root)}
 
-  <script src="${root}assets/vendor/lenis.min.js"></script>
+${p.sections.some((s) => s.programme) ? `  <script src="${root}js/03-programme-geometry.js"></script>
+  <script src="${root}js/04-ribbon.js"></script>
+` : ""}  <script src="${root}assets/vendor/lenis.min.js"></script>
   <script src="${root}js/06-motion.js"></script>
   <script src="${root}js/07-page.js"></script>
 </body>

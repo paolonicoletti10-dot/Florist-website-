@@ -122,7 +122,7 @@ export const pages = [
         { href: "intestino/sibo/", title: "SIBO", body: "Sovracrescita batterica dell’intestino tenue" },
         { href: "intestino/gastrite/", title: "Gastrite e reflusso", body: "Acidità, bruciore, digestione lenta" },
         { href: "intestino/mici/", title: "MICI", body: "Malattie infiammatorie croniche intestinali" } ] },
-      { type: "steps", eyebrow: "Il percorso", title: "Quattro passi per <em>fare chiarezza.</em>", lead: "Un percorso guidato, costruito sulla tua situazione e adattato nel tempo.", steps: INTESTINO_STEPS },
+      { type: "steps", eyebrow: "Il percorso", title: "Quattro passi per <em>fare chiarezza.</em>", lead: "Un percorso guidato, costruito sulla tua situazione e adattato nel tempo.", steps: INTESTINO_STEPS, programme: "intestino" },
       { type: "text", eyebrow: "Una storia", title: "Ogni storia parte <em>da un punto diverso.</em>", body: [ph("la storia di un paziente con un disturbo intestinale, con il suo consenso scritto")], quote: { text: "So cosa significa non sentirsi ascoltati.", by: "Riccardo Lucioli" } },
       { type: "chat", eyebrow: "Domande", title: "Prima di scrivermi, <em>le domande di tutti.</em>", items: FAQ_BASE.slice(0, 3) },
     ],
@@ -141,7 +141,7 @@ export const pages = [
     lead: "Un percorso di dimagrimento costruito sulla tua situazione individuale, con un ritmo sostenibile e indicazioni aggiornate.",
     sections: [
       { type: "text", eyebrow: "Per chi è", title: "Quando il peso <em>non cambia.</em>", body: [ph("per chi è questo percorso: quali situazioni ormonali segui e quando serve il medico")] },
-      { type: "steps", eyebrow: "Il percorso", title: "Quattro fasi, <em>un ritmo sostenibile.</em>", steps: ORMONI_STEPS },
+      { type: "steps", eyebrow: "Il percorso", title: "Quattro fasi, <em>un ritmo sostenibile.</em>", lead: "Un percorso guidato, costruito sulla tua situazione e adattato nel tempo.", steps: ORMONI_STEPS, programme: "ormoni" },
       { type: "list", eyebrow: "In pratica", title: "Cosa ricevi, <em>in pratica.</em>", columns: RICEVI },
     ],
   },

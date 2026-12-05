@@ -9,7 +9,7 @@
  *   .48–.80  the beats take turns (the problem, its cost, «è solo ansia», «Capire il perché»);
  *            with the cost, the evenings put off land too («rimandata»)
  *   .62–.88  the ribbon threads them one by one and they fall into one calm line
- *   .90–.97  the stickers let go; the ribbon leaves in its lane, into the gallery
+ *   .90–.97  the stickers let go; .92–1 the ribbon slides out through the right edge
  * Loaded before js/04-ribbon.js, so the section already has its final height
  * when the ribbon measures its route. Without the script, or with reduced
  * motion, the content stands in order and the marquee holds still.
@@ -59,6 +59,33 @@
       new IntersectionObserver(function (e) { shown = e[e.length - 1].isIntersecting; go(); }).observe(mq);
     }
   });
+
+  /* ---------- The printed tapes in «Come iniziare» ---------- */
+  // Each curls in from its edge as it comes into view (a mask draws along
+  // its path) and its words keep running along it with the scroll.
+  var tapes = [].slice.call(document.querySelectorAll(".tape")).map(function (t) {
+    return { el: t, tp: t.querySelector("textPath"), text: t.querySelector(".tape__text"), period: 0 };
+  });
+  if (tapes.length) {
+    var tapeRaf = 0;
+    var tapeFrame = function () {
+      tapeRaf = 0;
+      var vh = window.innerHeight;
+      tapes.forEach(function (t, i) {
+        var r = t.el.getBoundingClientRect();
+        if (!r.height) return;
+        if (!t.period) t.period = t.text.getComputedTextLength() / 4;
+        var k = reduce ? 1 : ease(clamp((vh * .92 - r.top) / (vh * .55)));
+        t.el.style.setProperty("--tape", k.toFixed(3));
+        if (t.period && !reduce) t.tp.setAttribute("startOffset", (-((window.scrollY * .3 + i * 90) % t.period)).toFixed(1));
+      });
+    };
+    var tapeAsk = function () { if (!tapeRaf) tapeRaf = requestAnimationFrame(tapeFrame); };
+    window.addEventListener("scroll", tapeAsk, { passive: true });
+    window.addEventListener("resize", tapeAsk);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { tapes.forEach(function (t) { t.period = 0; }); tapeAsk(); });
+    tapeAsk();
+  }
 
   /* ---------- The story ---------- */
   var sec = document.querySelector(".ache");
@@ -279,13 +306,21 @@
       gMid.setAttribute("stop-color", hexMix("6a4a5e", "a8606a", pull));
     }
     var drawn = g.stub + (g.total - g.stub) * thread;
-    if (drawn < g.total - 1) {
+    // Once flat, it slides on out through the right edge, so the screen
+    // lets go clean and the gallery's ribbon comes back in from the left.
+    var leave = ease(ramp(p, .92, 1));
+    if (leave > 0) {
+      line.setAttribute("stroke-dasharray", g.total.toFixed(1) + " " + (g.total + 40).toFixed(1));
+      line.setAttribute("stroke-dashoffset", (-leave * (g.total + 20)).toFixed(1));
+      here.setAttribute("visibility", "hidden");
+    } else if (drawn < g.total - 1) {
+      line.removeAttribute("stroke-dashoffset");
       line.setAttribute("stroke-dasharray", drawn.toFixed(1) + " " + (g.total + 40).toFixed(1));
       var pt = line.getPointAtLength(drawn);
       here.setAttribute("transform", "translate(" + pt.x.toFixed(1) + " " + pt.y.toFixed(1) + ")");
       here.setAttribute("visibility", "visible");
     } else {
-      line.removeAttribute("stroke-dasharray");
+      line.removeAttribute("stroke-dasharray"); line.removeAttribute("stroke-dashoffset");
       here.setAttribute("visibility", "hidden");
     }
     tags.forEach(function (t) { if (list.indexOf(t) < 0) t.el.style.display = "none"; else t.el.style.display = ""; });

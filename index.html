@@ -47,6 +47,7 @@
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
       <linearGradient id="brand-ribbon" gradientUnits="userSpaceOnUse" x1="14" y1="54" x2="56" y2="50"><stop offset="0" stop-color="#51394f"/><stop offset=".55" stop-color="#8d5a68"/><stop offset="1" stop-color="#e87c61"/></linearGradient>
+      <linearGradient id="tape-grad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="300" y2="520"><stop offset="0" stop-color="#51394f"/><stop offset=".55" stop-color="#8d5a68"/><stop offset="1" stop-color="#e87c61"/></linearGradient>
       <linearGradient id="brand-ribbon-dark" gradientUnits="userSpaceOnUse" x1="14" y1="54" x2="56" y2="50"><stop offset="0" stop-color="#fff8ee"/><stop offset=".55" stop-color="#f2d8ce"/><stop offset="1" stop-color="#e87c61"/></linearGradient>
     </defs>
     <!-- The mark: the ribbon drawn as an R, one loop (the knot) and then a
@@ -275,7 +276,7 @@
             <article class="ache__beat" data-beat="3">
               <h3>Capire il perché <em>cambia tutto.</em></h3>
               <p>Togliere cibi o cambiare abitudini a caso non basta. Serve capire cosa sta succedendo nella tua situazione e costruire da lì le scelte giuste per te.</p>
-              <a class="ache__bridge" href="#metodo">Da qui comincia la soluzione <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+              <a class="btn btn--talk ache__talk" href="#questionario" data-open-quiz>Parliamone <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg><span class="btn__hover" aria-hidden="true">Parliamone <svg viewBox="0 0 24 24"><path d="M4 12h15M14 6l6 6-6 6"/></svg></span></a>
             </article>
           </div>
         </div>
@@ -332,61 +333,6 @@
               </li>
             </ol>
             <div class="tales__isolation" aria-hidden="true"></div>
-            <div class="voices" id="recensioni" aria-label="Il percorso e le video testimonianze">
-              <span class="note note--offer" aria-hidden="true">Poi, le loro parole.<small>Tre video testimonianze</small><svg class="note__arrow" viewBox="0 0 140 40" focusable="false"><path d="M2 20 H124 M110 8 L126 20 L110 32"/></svg></span>
-              <p class="voices__heading">Le loro parole. <em>La loro voce.</em></p>
-              <div class="voices__focus">
-                <div class="voices__cube">
-                  <article class="voice-face voice-face--offer" aria-labelledby="offer-title">
-                    <div class="offer-card">
-                      <p class="eyebrow">Il tuo percorso</p>
-                      <h3 id="offer-title">Cosa ricevi<br><em>in pratica.</em></h3>
-                      <ul class="offer-card__list">
-                        <li>Piano nutrizionale su misura</li>
-                        <li>Monitoraggio e revisioni</li>
-                        <li>Supporto nel tempo</li>
-                      </ul>
-                      <a class="offer-card__details" href="#offerta-dettagli" data-open-offer>Tutti i dettagli <span aria-hidden="true">↗</span></a>
-                      <span class="sprig-box sprig--card" aria-hidden="true"><svg class="sprig" focusable="false"><use href="#sprig"/></svg></span>
-                      <p class="offer-card__cue">Scorri per ascoltare le loro storie <span aria-hidden="true">↓</span></p>
-                    </div>
-                  </article>
-                  <article class="voice-face voice-face--video" aria-label="Video testimonianza 1">
-                    <noscript><a class="vid__nojs" href="assets/video/video-1.mp4">Guarda la video testimonianza 1 (video MP4, 1 minuto e 18 secondi)</a></noscript>
-                    <button class="vid" type="button" data-src="assets/video/video-1.mp4" data-title="Video testimonianza 1" aria-label="Guarda la video testimonianza 1, durata 1 minuto e 18 secondi">
-                      <video muted playsinline preload="none" poster="assets/img/video-poster-01.webp" data-src="assets/video/video-1.mp4"></video>
-                      <span class="vid__fallback" aria-hidden="true">Testimonianza 01</span>
-                      <span class="vid__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-                      <span class="vid__label">Ascolta la sua storia</span>
-                    </button>
-                  </article>
-                  <article class="voice-face voice-face--video" aria-label="Video testimonianza 2">
-                    <noscript><a class="vid__nojs" href="assets/video/video-2.mp4">Guarda la video testimonianza 2 (video MP4, 2 minuti e 11 secondi)</a></noscript>
-                    <button class="vid" type="button" data-src="assets/video/video-2.mp4" data-title="Video testimonianza 2" aria-label="Guarda la video testimonianza 2, durata 2 minuti e 11 secondi">
-                      <video muted playsinline preload="none" poster="assets/img/video-poster-02.webp" data-src="assets/video/video-2.mp4"></video>
-                      <span class="vid__fallback" aria-hidden="true">Testimonianza 02</span>
-                      <span class="vid__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-                      <span class="vid__label">Ascolta la sua storia</span>
-                    </button>
-                  </article>
-                  <article class="voice-face voice-face--video" aria-label="Video testimonianza 3">
-                    <noscript><a class="vid__nojs" href="assets/video/video-3.mp4">Guarda la video testimonianza 3 (video MP4, 1 minuto e 6 secondi)</a></noscript>
-                    <button class="vid" type="button" data-src="assets/video/video-3.mp4" data-title="Video testimonianza 3" aria-label="Guarda la video testimonianza 3, durata 1 minuto e 6 secondi">
-                      <video muted playsinline preload="none" poster="assets/img/video-poster-03.webp" data-src="assets/video/video-3.mp4"></video>
-                      <span class="vid__fallback" aria-hidden="true">Testimonianza 03</span>
-                      <span class="vid__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-                      <span class="vid__label">Ascolta la sua storia</span>
-                    </button>
-                  </article>
-                </div>
-              </div>
-              <div class="voices__nav">
-                <button type="button" data-voice-prev aria-label="Torna alla faccia precedente">←</button>
-                <p data-voice-caption>Il tuo percorso, in pratica.</p>
-                <button type="button" data-voice-next aria-label="Vai alla testimonianza successiva">→</button>
-              </div>
-            </div>
-
           </div>
           <p class="stage-mark stage-mark--tales" aria-hidden="true"><b>03</b><i></i>La soluzione</p>
           <p class="tales__position" aria-hidden="true"><span data-story-position>01</span><span class="tales__position-rule"></span>04</p>
@@ -397,6 +343,17 @@
            ribbon sweeps in from the right and leads the way through it,
            accompanies the service passage, then leads the four phases and stories. -->
       <section class="j-sec solution" id="metodo" aria-labelledby="solution-title">
+        <!-- Riccardo at his desk (Paolo, 2026-12-05: "put back the picture with
+             Riccardo and his computer"): his photo behind a laptop seen from
+             the back, on a desk edge, with two notes. -->
+        <figure class="solution__desk">
+          <span class="desk__halo" aria-hidden="true"></span>
+          <img class="desk__ric" src="assets/img/desk-riccardo-01.webp" alt="Riccardo Lucioli alla sua scrivania" width="541" height="447" loading="lazy" decoding="async">
+          <span class="desk__laptop" aria-hidden="true"><svg viewBox="9 5 54 56" focusable="false"><use href="#mark"/></svg></span>
+          <span class="desk__top" aria-hidden="true"></span>
+          <span class="sticker sticker--coral desk__tag desk__tag--a" aria-hidden="true">Siena e online</span>
+          <span class="sticker desk__tag desk__tag--b" aria-hidden="true">Prima chiamata gratuita</span>
+        </figure>
         <div class="solution__intro">
           <p class="eyebrow"><span class="chapter-num" aria-hidden="true">03</span>La soluzione</p>
           <h2 id="solution-title">Per questo non mi fermo <em>all’apparenza.</em></h2>
@@ -413,6 +370,7 @@
           <div class="solution__service-copy">
             <h3 id="service-title">Un piano nutrizionale su misura.<br><em>Una guida nel tempo.</em></h3>
             <p>Costruisco il tuo piano alimentare per intestino e digestione, te lo spiego e lo adatto nel tempo.</p>
+            <a class="solution__details" href="#offerta-dettagli" data-open-offer>Cosa comprende, nel dettaglio <span aria-hidden="true">↗</span></a>
           </div>
           <ul class="solution__essentials" aria-label="Cosa comprende il percorso">
             <li class="service-mark" data-service-mark="0">
@@ -432,71 +390,101 @@
 
       </section>
 
-      <!-- 5. The method (Paolo's brief, 2026-10-16): one path, one step at a
-           time. With motion the stage holds the screen while the scroll draws
-           the ribbon from step to step and the view follows it (initProcess
-           in js/ribbon.js); without it, the steps are a list along the ribbon.
-           Programme wording from the approved planning study, 2026-10-17. -->
-      <section class="j-sec process" id="percorso" aria-labelledby="process-title">
+      <!-- 4. Come iniziare (Paolo, 2026-12-05, after the "Four steps" reference):
+           how simple it is to get in touch, in four steps along the page's
+           ribbon (it twirls between the nodes: wideRoute / narrowRoute), with
+           two printed ribbon tapes curling in from the edges (js/05-ache.js).
+           The programme's own four phases live on the pathway pages now. -->
+      <section class="j-sec process process--start" id="come-iniziare" aria-labelledby="process-title">
+        <svg class="tape tape--a" viewBox="0 0 300 520" aria-hidden="true" focusable="false"><defs><mask id="tape-a-m" maskUnits="userSpaceOnUse" x="-60" y="-60" width="420" height="640"><path class="tape__reveal" pathLength="1" d="M340 36C220 8 92 54 104 150C116 246 262 250 252 168C242 88 96 118 78 230C60 342 160 420 250 452C292 467 320 482 352 500"/></mask></defs><g mask="url(#tape-a-m)"><path class="tape__band" d="M340 36C220 8 92 54 104 150C116 246 262 250 252 168C242 88 96 118 78 230C60 342 160 420 250 452C292 467 320 482 352 500"/><text class="tape__text"><textPath href="#tape-a-p" startOffset="0">PRIMA CHIAMATA GRATUITA • UN PASSO ALLA VOLTA • SIENA E ONLINE • PRIMA CHIAMATA GRATUITA • UN PASSO ALLA VOLTA • SIENA E ONLINE • PRIMA CHIAMATA GRATUITA • UN PASSO ALLA VOLTA • SIENA E ONLINE • PRIMA CHIAMATA GRATUITA • UN PASSO ALLA VOLTA • SIENA E ONLINE • </textPath></text></g><path id="tape-a-p" class="tape__guide" d="M340 36C220 8 92 54 104 150C116 246 262 250 252 168C242 88 96 118 78 230C60 342 160 420 250 452C292 467 320 482 352 500"/></svg>
+        <svg class="tape tape--b" viewBox="0 0 300 520" aria-hidden="true" focusable="false"><defs><mask id="tape-b-m" maskUnits="userSpaceOnUse" x="-60" y="-60" width="420" height="640"><path class="tape__reveal" pathLength="1" d="M-40 36C80 8 208 54 196 150C184 246 38 250 48 168C58 88 204 118 222 230C240 342 140 420 50 452C8 467 -20 482 -52 500"/></mask></defs><g mask="url(#tape-b-m)"><path class="tape__band" d="M-40 36C80 8 208 54 196 150C184 246 38 250 48 168C58 88 204 118 222 230C240 342 140 420 50 452C8 467 -20 482 -52 500"/><text class="tape__text"><textPath href="#tape-b-p" startOffset="0">PRIMA CHIAMATA GRATUITA • UN PASSO ALLA VOLTA • SIENA E ONLINE • PRIMA CHIAMATA GRATUITA • UN PASSO ALLA VOLTA • SIENA E ONLINE • PRIMA CHIAMATA GRATUITA • UN PASSO ALLA VOLTA • SIENA E ONLINE • PRIMA CHIAMATA GRATUITA • UN PASSO ALLA VOLTA • SIENA E ONLINE • </textPath></text></g><path id="tape-b-p" class="tape__guide" d="M-40 36C80 8 208 54 196 150C184 246 38 250 48 168C58 88 204 118 222 230C240 342 140 420 50 452C8 467 -20 482 -52 500"/></svg>
         <div class="process__pin">
-          <div class="programme-switch">
-            <p class="programme-switch__label" id="programme-label">Il tuo percorso</p>
-            <div class="programme-switch__options" role="radiogroup" aria-labelledby="programme-label">
-              <button type="button" role="radio" data-programme="intestino" aria-checked="true" tabindex="0">Intestino</button>
-              <button type="button" role="radio" data-programme="ormoni" aria-checked="false" tabindex="-1">Ormoni e dimagrimento</button>
-            </div>
-          </div>
-          <p class="stage-mark stage-mark--process" aria-hidden="true"><b>04</b><i></i>Il percorso</p>
-          <p class="process__status sr-only" aria-live="polite" aria-atomic="true">Percorso Intestino.</p>
           <div class="process__world">
             <svg class="process__under" aria-hidden="true" focusable="false"></svg>
             <svg class="process__path" aria-hidden="true" focusable="false"></svg>
             <div class="process__head">
-              <p class="eyebrow"><span class="chapter-num" aria-hidden="true">04</span>Il percorso</p>
-              <h2 id="process-title">Quattro passi per <em>fare chiarezza.</em></h2>
-              <p class="lead">Un percorso guidato, costruito sulla tua situazione e adattato nel tempo.</p>
+              <p class="eyebrow"><span class="chapter-num" aria-hidden="true">04</span>Come iniziare</p>
+              <h2 id="process-title">Quattro passi, <em>e si parte.</em></h2>
+              <p class="lead">Dal primo messaggio al tuo piano: ecco cosa succede, un passo alla volta.</p>
             </div>
             <ol class="process__steps">
               <li class="pstep">
-                <span class="pstep__big" aria-hidden="true">01</span><span class="pstep__node station" aria-hidden="true"><span class="pstep__num">01</span><svg class="pstep__check" viewBox="0 0 24 24"><path d="M6.5 12.5l3.6 3.6 7.4-8"/></svg></span>
+                <span class="pstep__node" aria-hidden="true"><span class="pstep__num">01</span></span>
                 <div class="pstep__text">
-                  <h3>Individuare i trigger</h3>
-                  <p>Individuazione dei fattori alimentari coinvolti e modifiche iniziali personalizzate.</p>
+                  <h3>Compili il questionario</h3>
+                  <p>Poche domande sulla tua situazione, in pochi minuti. Da qui capisco da dove partire.</p>
                 </div>
               </li>
               <li class="pstep">
-                <span class="pstep__big" aria-hidden="true">02</span><span class="pstep__node station" aria-hidden="true"><span class="pstep__num">02</span><svg class="pstep__check" viewBox="0 0 24 24"><path d="M6.5 12.5l3.6 3.6 7.4-8"/></svg></span>
+                <span class="pstep__node" aria-hidden="true"><span class="pstep__num">02</span></span>
                 <div class="pstep__text">
-                  <h3>Reintrodurre e osservare</h3>
-                  <p>Reintroduzioni guidate per osservare la risposta ai diversi alimenti e preparare la fase successiva.</p>
+                  <h3>Ci sentiamo, gratis</h3>
+                  <p>Una call gratuita e senza impegno per conoscerci e capire se posso aiutarti. Poi decidi tu.</p>
                 </div>
               </li>
               <li class="pstep">
-                <span class="pstep__big" aria-hidden="true">03</span><span class="pstep__node station" aria-hidden="true"><span class="pstep__num">03</span><svg class="pstep__check" viewBox="0 0 24 24"><path d="M6.5 12.5l3.6 3.6 7.4-8"/></svg></span>
+                <span class="pstep__node" aria-hidden="true"><span class="pstep__num">03</span></span>
                 <div class="pstep__text">
-                  <h3>Ampliare e consolidare</h3>
-                  <p>Combinazioni alimentari e aumento graduale delle fibre, adattati alla risposta individuale.</p>
+                  <h3>La prima visita</h3>
+                  <p>Ricostruiamo insieme sintomi, abitudini e storia, in studio a Siena o online. [DA COMPLETARE: durata della prima visita]</p>
                 </div>
-                <!-- Margin note: placeholder wording, to be approved by Riccardo. -->
-                <span class="note note--step" aria-hidden="true"><svg class="note__lead" viewBox="0 0 200 80" focusable="false"><path d="M4 70 C 60 70, 130 58, 196 8"/><circle cx="196" cy="8" r="3.5"/></svg>Un passo alla volta.</span>
               </li>
               <li class="pstep">
-                <span class="pstep__big" aria-hidden="true">04</span><span class="pstep__node station" aria-hidden="true"><span class="pstep__num">04</span><svg class="pstep__check" viewBox="0 0 24 24"><path d="M6.5 12.5l3.6 3.6 7.4-8"/></svg></span>
+                <span class="pstep__node" aria-hidden="true"><span class="pstep__num">04</span></span>
                 <div class="pstep__text">
-                  <h3>Stabilizzare e gestire</h3>
-                  <p>Consolidamento del percorso e indicazioni per gestire l’alimentazione nella quotidianità con maggiore autonomia.</p>
+                  <h3>Il tuo piano, in 24–48 ore</h3>
+                  <p>Ricevi il piano su misura con una call per spiegarti tutto. Da lì ti seguo, con almeno un contatto a settimana.</p>
                 </div>
               </li>
             </ol>
             <div class="process__end">
-              <p class="eyebrow">Come si inizia</p>
-              <h2 id="start-title">Iniziare è semplice. <em>La prima call è gratuita.</em></h2>
-              <p class="lead">Compili il questionario in pochi minuti, ci sentiamo in una call gratuita e senza impegno, poi decidi tu se iniziare.</p>
+              <a class="btn btn--talk" href="#questionario" data-open-quiz>Inizia dal primo passo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg><span class="btn__hover" aria-hidden="true">Inizia dal primo passo <svg viewBox="0 0 24 24"><path d="M4 12h15M14 6l6 6-6 6"/></svg></span></a>
+              <p class="process__note">La prima call è gratuita e senza impegno.</p>
             </div>
           </div>
         </div>
       </section>
 
+
+      <!-- Le loro voci (Paolo, 2026-12-05): the three video testimonials, out of
+           the gallery (which now lands straight on the solution) into a short
+           section of their own before the questions. -->
+      <section class="j-sec videos" id="recensioni" aria-labelledby="videos-title">
+        <div class="videos__head">
+          <p class="eyebrow">Video testimonianze</p>
+          <h2 id="videos-title">Le loro parole. <em>La loro voce.</em></h2>
+          <p class="lead">Tre persone che hanno fatto il percorso lo raccontano con parole loro.</p>
+        </div>
+        <div class="videos__row">
+          <article class="videos__item" aria-label="Video testimonianza 1">
+                    <noscript><a class="vid__nojs" href="assets/video/video-1.mp4">Guarda la video testimonianza 1 (video MP4, 1 minuto e 18 secondi)</a></noscript>
+                    <button class="vid" type="button" data-src="assets/video/video-1.mp4" data-title="Video testimonianza 1" aria-label="Guarda la video testimonianza 1, durata 1 minuto e 18 secondi">
+                      <video muted playsinline preload="none" poster="assets/img/video-poster-01.webp" data-src="assets/video/video-1.mp4"></video>
+                      <span class="vid__fallback" aria-hidden="true">Testimonianza 01</span>
+                      <span class="vid__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+                      <span class="vid__label">Ascolta la sua storia</span>
+                    </button>
+                  </article>
+          <article class="videos__item" aria-label="Video testimonianza 2">
+                    <noscript><a class="vid__nojs" href="assets/video/video-2.mp4">Guarda la video testimonianza 2 (video MP4, 2 minuti e 11 secondi)</a></noscript>
+                    <button class="vid" type="button" data-src="assets/video/video-2.mp4" data-title="Video testimonianza 2" aria-label="Guarda la video testimonianza 2, durata 2 minuti e 11 secondi">
+                      <video muted playsinline preload="none" poster="assets/img/video-poster-02.webp" data-src="assets/video/video-2.mp4"></video>
+                      <span class="vid__fallback" aria-hidden="true">Testimonianza 02</span>
+                      <span class="vid__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+                      <span class="vid__label">Ascolta la sua storia</span>
+                    </button>
+                  </article>
+          <article class="videos__item" aria-label="Video testimonianza 3">
+                    <noscript><a class="vid__nojs" href="assets/video/video-3.mp4">Guarda la video testimonianza 3 (video MP4, 1 minuto e 6 secondi)</a></noscript>
+                    <button class="vid" type="button" data-src="assets/video/video-3.mp4" data-title="Video testimonianza 3" aria-label="Guarda la video testimonianza 3, durata 1 minuto e 6 secondi">
+                      <video muted playsinline preload="none" poster="assets/img/video-poster-03.webp" data-src="assets/video/video-3.mp4"></video>
+                      <span class="vid__fallback" aria-hidden="true">Testimonianza 03</span>
+                      <span class="vid__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+                      <span class="vid__label">Ascolta la sua storia</span>
+                    </button>
+                  </article>
+        </div>
+      </section>
 
       <!-- Domande (site plan, step 3): the questions people search before
            booking, as a chat with Riccardo. DA COMPLETARE: the answers are
