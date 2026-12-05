@@ -640,88 +640,52 @@
     for (; y < end; y += 200) pts.push([x + (pts.length % 2 ? 4 : -4), y, w]);
   }
 
-  // One wide return curve carries the three service landmarks. Its lower
-  // turn descends centrally beside the method title, before the steps open
-  // out again. Narrow/static layouts retain their clear reading-side lane.
-  function solutionPassage(W, w, lap, intro, service, entry, endY, wide, copy, lane) {
-    var pts = [], markers = []; pts.markers = markers;
-    copy = copy || service;
-    function add(x, y, width) { pts.push([x, y, width, 1]); }
-    function cubic(a, b, c, d, wa, wb, taperAt) {
-      var length = Math.hypot(b[0]-a[0],b[1]-a[1]) + Math.hypot(c[0]-b[0],c[1]-b[1]) + Math.hypot(d[0]-c[0],d[1]-c[1]);
-      var steps = Math.max(12, Math.ceil(length / 3)), last = a;
-      if (!pts.length) add(a[0],a[1],wa);
-      for (var i=1; i<=steps; i++) {
-        var t=i/steps, u=1-t, x=u*u*u*a[0]+3*u*u*t*b[0]+3*u*t*t*c[0]+t*t*t*d[0];
-        var y=u*u*u*a[1]+3*u*u*t*b[1]+3*u*t*t*c[1]+t*t*t*d[1];
-        if (i===steps || Math.hypot(x-last[0],y-last[1])>=24) {
-          var widthT=Math.min(1,t/(taperAt || 1));
-          add(x,y,wa+(wb-wa)*widthT*widthT*(3-2*widthT)); last=[x,y];
-        }
+  // Out of the gallery into «La soluzione» (Paolo, 2026-12-05: "a
+  // composition like the hero, where the ribbon passes a little over the
+  // photo"): down beside Riccardo at his desk, round and across the front
+  // of the desk, over the laptop's lower edge, then on past the photo. On
+  // phones, where the photo stands above the words, it crosses the desk and
+  // leaves through the left edge (`off` tells the route to carry on there).
+  function deskPassage(W, w, desk, from) {
+    var pts = [];
+    function add(x, y) { pts.push([x, y, w, 1]); }
+    function cubic(a, b, c, d) {
+      var length = Math.hypot(b[0] - a[0], b[1] - a[1]) + Math.hypot(c[0] - b[0], c[1] - b[1]) + Math.hypot(d[0] - c[0], d[1] - c[1]);
+      var steps = Math.max(8, Math.ceil(length / 24));
+      for (var i = 1; i <= steps; i++) {
+        var t = i / steps, u = 1 - t;
+        add(u * u * u * a[0] + 3 * u * u * t * b[0] + 3 * u * t * t * c[0] + t * t * t * d[0],
+          u * u * u * a[1] + 3 * u * u * t * b[1] + 3 * u * t * t * c[1] + t * t * t * d[1]);
       }
     }
-    function line(x0,y0,x1,y1,wa,wb) {
-      cubic([x0,y0],[x0+(x1-x0)/3,y0+(y1-y0)/3],[x0+(x1-x0)*2/3,y0+(y1-y0)*2/3],[x1,y1],wa,wb);
-    }
-    if (wide) {
-      // The icons sit on the ribbon while their words stay in the cream
-      // pockets inside the broad return. A calmer width opens the curves.
-      var band=112, opening=86, topY=Math.max(intro.bottom+band*.70,lap ? lap.base.bottom+band*.80 : 0);
-      var bottomY=Math.max(copy.bottom+w/2+40,topY+band*2);
-      var r=(bottomY-topY)/2, left=W*.14, turnX=left+r, cy=topY+r;
-      // Out of the laptop it grows from nothing; without the desk (reduced
-      // motion) it comes in whole from just past the right edge, rather than
-      // as a needle growing out of the lane.
-      var x0=lap ? lap.base.cx : lane ? lane.x : W+opening, y0=lap ? lap.base.top : topY-100, k=.55228475;
-      // The initial downwards tangent stays beside the preceding intro,
-      // then opens into a horizontal sweep above the service composition.
-      cubic([x0,y0],[x0,topY],[turnX+(x0-turnX)*.55,topY],[turnX,topY],lap ? 0 : lane ? lane.w : opening,opening);
-      cubic([turnX,topY],[turnX-k*r,topY],[left,cy-k*r],[left,cy],opening,band,.42);
-      cubic([left,cy],[left,cy+k*r],[turnX-k*r,bottomY],[turnX,bottomY],band,band);
-      // The third landmark remains on the broad curve before the taper.
-      markers.push({x:left+r*(1-Math.SQRT1_2),y:cy-r*Math.SQRT1_2,labelShift:r*.32});
-      markers.push({x:left,y:cy});
-      markers.push({x:left+r*(1-Math.SQRT1_2),y:cy+r*Math.SQRT1_2,labelShift:-r*.32});
-      if (entry < W*.7) {
-        // The annotated direction: an early, broad central descent. Both
-        // ends share the neighbouring tangents; no extra branch or loop.
-        var dx=entry-turnX, dy=endY-bottomY;
-        // Wide, short windows need a longer vertical handle so the thick
-        // band's inner edge stays open at the bottom of the bend.
-        var aspect=Math.max(0,Math.min(1,(dx/Math.max(1,dy)-2.5)/1.5));
-        var handle=.60+.40*aspect*aspect*(3-2*aspect);
-        cubic([turnX,bottomY],[turnX+dx*.66,bottomY],
-          [entry,endY-dy*handle],[entry,endY],band,w,.72);
-        return pts;
-      }
-      var rr=Math.max(w*.65,Math.min(120,endY-bottomY-48)), cornerX=entry-rr;
-      var run=cornerX-turnX, n=Math.max(1,Math.ceil(run/24)), returnY=bottomY+24;
-      for (var i=1;i<=n;i++) {
-        var t=i/n, x=turnX+run*t, taper=Math.min(1,(x-turnX)/Math.max(180,W*.14));
-        add(x,bottomY+24*t*t*(3-2*t),band+(w-band)*taper*taper*(3-2*taper));
-      }
-      cubic([cornerX,returnY],[cornerX+k*rr,returnY],[entry,returnY+rr-k*rr],[entry,returnY+rr],w,w);
-      line(entry,returnY+rr,entry,endY,w,w);
+    var h = desk.height, x0 = from.x, y0 = from.y, crossY = desk.bottom - h * .07;
+    pts.side = desk.left > W * .42;
+    if (pts.side) {
+      // Beside the words: down the right of the photo, then right to left.
+      // Then a round turn under the photo and away through the right edge,
+      // where the route carries on out of sight («Come iniziare» draws its own).
+      var rx = Math.min(W - w * .6, desk.right + w * .35), R = w * 1.35, lx = desk.left + w * .25;
+      var top = Math.max(y0 + 80, crossY - h * .42), by = crossY + 2 * R, k = .5523;
+      cubic([x0, y0], [x0, y0 + (top - y0) * .45], [rx, y0 + (top - y0) * .55], [rx, top]);
+      cubic([rx, top], [rx, crossY - h * .08], [desk.right - desk.width * .08, crossY], [desk.cx, crossY]);
+      cubic([desk.cx, crossY], [lx + (desk.cx - lx) * .45, crossY], [lx, crossY + R * (1 - k)], [lx, crossY + R]);
+      cubic([lx, crossY + R], [lx, crossY + R * (1 + k)], [lx + R * (1 - k), by], [lx + R, by]);
+      cubic([lx + R, by], [lx + R + (W - lx) * .45, by], [W * .96, by + 60], [W + w * 3, by + 220]);
+      pts.away = true;
       return pts;
     }
-    if (!lap) {
-      // (Out of the gallery, which ends right above, it starts below it.)
-      var ys=lane&&lane.y?Math.max(intro.top-90,lane.y+90):intro.top-90;
-      if (lane&&lane.y) line(lane.x,ys,entry,ys+140,w,w), line(entry,ys+140,entry,endY,w,w);
-      else line(entry,ys,entry,endY,w,w);
-    } else {
-      var sc=lap.scr, x0=sc.cx, y0=sc.top+sc.h*.40;
-      var y3=Math.min(endY,intro.top-48), h=Math.max(1,y3-y0), dx=entry-x0;
-      cubic([x0,y0],[x0+dx*.64,y0],[entry,y3-h*.44],[entry,y3],0,w);
-      line(entry,y3,entry,endY,w,w);
-    }
-    for (var j=0;j<3;j++) markers.push({x:entry,y:copy.bottom+65+j*100});
+    // Above the words (phones): in from the right and out through the left.
+    var ry = Math.max(y0 + 60, crossY - h * .5);
+    cubic([x0, y0], [x0, y0 + (ry - y0) * .5], [x0, ry], [x0, ry + 1]);
+    cubic([x0, ry + 1], [x0, crossY - h * .1], [desk.right - desk.width * .1, crossY], [desk.cx, crossY]);
+    cubic([desk.cx, crossY], [desk.left, crossY], [-w * 1.2, crossY + w * .6], [-w * 3, crossY + w * 1.4]);
+    pts.off = -w * 3;
     return pts;
   }
 
   function wideRoute(J, W, w, from, plans) {
     var q = function (sel) { return rel(J.querySelector(sel), J.o); };
-    var sol = q("#metodo"), intro = q(".solution__intro"), service = q(".solution__service"), copy = q(".solution__service-copy");
+    var sol = q("#metodo"), intro = q(".solution__intro");
     var hasProc = !!J.querySelector(".process"), proc = hasProc ? q(".process") : null, head = hasProc ? q(".process__head") : null;
     var startEl = J.querySelector("#come-iniziare.start"), start = startEl ? rel(startEl, J.o) : null;
     var cases = q("#casi"), fin = q("#parliamone"), btn = q("[data-anchor=end]");
@@ -765,8 +729,6 @@
         e0.entry = offL; e0.fromLeft = true; e0.fromLane = false; lane.x = offL;
         var ey = seamRun(pts, early, w);
         from2 = { x: pts[pts.length - 1][0], y: ey, w: w };
-        var passY = intro.bottom + 112 * .70 - 100;
-        if (passY - 160 > ey + 220) meander(pts, from2.x, ey, passY - 160, w, W * .02, { seed: 2.3 });
       } else {
         var back = mqEl ? rel(mqEl, J.o).bottom - 60 : ar.top - 320, y1 = Math.max(from.y + 260, back - 300);
         pts = offRun(off, from.y + 160, y1, w).map(function (p) { return p.concat(1); });
@@ -778,8 +740,8 @@
       pts.push([off, startY + 100, 0, 1]);
     }
     J.lane = lane;
-    var passage = solutionPassage(W, w, lap, intro, service, entry, endY, true, copy, from2 || lane);
-    J.serviceMarks = passage.markers; pts = pts.concat(passage);
+    var last = pts[pts.length - 1];
+    pts = pts.concat(deskPassage(W, w, q(".solution__desk"), from2 || { x: last[0], y: last[1] }));
     function onward(p, width) { if (p[1] > pts[pts.length - 1][1] + 60) pts.push([p[0], p[1], width, 1]); }
     if (late.length) {
       pts.push([p0.entry, p0.top - 36, w, 1]);
@@ -841,7 +803,7 @@
   function narrowRoute(J, W, start, w, plans) {
     var q = function (sel) { return rel(J.querySelector(sel), J.o); };
     var lane = W * .94, off = -w * 3;
-    var sol = q("#metodo"), intro = q(".solution__intro"), service = q(".solution__service"), copy = q(".solution__service-copy");
+    var sol = q("#metodo"), intro = q(".solution__intro");
     var early = plans.filter(function (pl) { return pl.top < sol.top; }), late = plans.filter(function (pl) { return pl.top >= sol.top; });
     var btn = q("[data-anchor=end]"), lap = laptopAt(J), p0 = late[0];
     var startY = lap ? lap.scr.top - 260 : sol.top - 360;
@@ -879,8 +841,21 @@
       if (!lap) pts.push([W + w * 2, startY + 140, 0]);
     }
     J.lane = handover;
-    var passage = solutionPassage(W, w, lap, intro, service, entry, endY, false, copy, from2);
-    J.serviceMarks = passage.markers; pts = pts.concat(passage);
+    var tail = pts[pts.length - 1], startFrom = from2 && from2.x > 0 ? from2 : { x: lane, y: tail[1] };
+    if (tail[0] < 0) {
+      // Out of sight on the left after the gallery: over to the right lane unseen.
+      pts.push([tail[0], tail[1] + 60, 0], [W + w * 3, tail[1] + 120, 0], [lane, tail[1] + 260, w]);
+      startFrom = { x: lane, y: tail[1] + 260 };
+    }
+    var passage = deskPassage(W, w, q(".solution__desk"), startFrom);
+    pts = pts.concat(passage);
+    if (passage.off !== undefined) {
+      // (Phones) out on the left; across to the right unseen before «Come iniziare».
+      var oy = pts[pts.length - 1][1], st0 = J.querySelector("#come-iniziare") ? q("#come-iniziare").top : oy + 600;
+      offRun(passage.off, oy + 200, Math.max(oy + 260, st0 - 360), w).forEach(function (p) { pts.push(p); });
+      var cy0 = pts[pts.length - 1][1];
+      pts.push([passage.off, cy0 + 60, 0], [W + w * 3, cy0 + 120, 0], [W + w * 3, cy0 + 200, w]);
+    }
     if (late.length) {
       pts.push([p0.entry, p0.top - 36, w]);
       var y = seamRun(pts, late, w), last = late[late.length - 1];
@@ -970,9 +945,6 @@
   function build(J, heroSvg, stages) {
     // Apply layout before measuring; no scroll-time DOM reads are needed
     // for the three landmarks, even when fonts or viewport dimensions change.
-    J.classList.add("has-service-ribbon");
-    var serviceList = J.querySelector(".solution__essentials");
-    serviceList.classList.toggle("service-marks--outside", J.clientWidth < 1180);
     var svg = J.querySelector(".journey__ribbon");
     while (svg.firstChild) svg.removeChild(svg.firstChild);
     var pin = slowStretch(J, J.clientWidth >= 1180);
@@ -1086,15 +1058,6 @@
     var lineMarks = flowLines(J, g, heroEnd, W, passage);
     var marks = map ? heroDecor(svg, g, cfg, map, p.layer, p.defs, heroSvg.getAttribute("data-portrait")) : [];
     marks = marks.concat(lineMarks);
-    var listBox = rel(serviceList, J.o);
-    J.querySelectorAll("[data-service-mark]").forEach(function(node,i) {
-      var location = J.serviceMarks[i], k = g.nearest(location.x,location.y-pin.shift), f=g.frames[k];
-      node.style.left = (f.x-listBox.left).toFixed(2)+"px";
-      node.style.top = (f.y+pin.shift-listBox.top).toFixed(2)+"px";
-      node.style.setProperty("--label-shift",wide?(location.labelShift||0).toFixed(2)+"px":"0px");
-      // Wait for the ribbon to pass the whole icon, not only its centre.
-      marks.push({k:Math.min(g.count-1,k+Math.ceil((wide?72:24)/g.step)),el:node});
-    });
 
     // The hero draws itself until the ribbon leaves the first screen; from
     // there the scroll takes over.
@@ -2392,10 +2355,21 @@
       var play = function () { if (window.rlOpening) window.rlOpening.then(function () { ribbon.play(); }); else ribbon.play(); };
       if (!("IntersectionObserver" in window) || !stage) play();
       else {
+        var watched = visibleHero() || stage, started = false;
+        var start = function () {
+          if (started) return; started = true;
+          io.disconnect(); window.removeEventListener("scroll", past); play();
+        };
         var io = new IntersectionObserver(function (entries) {
-          if (entries[0].isIntersecting) { io.disconnect(); play(); }
+          if (entries[0].isIntersecting) start();
         }, { threshold: .15 });
-        io.observe(visibleHero() || stage);
+        // A jump past the hero (a menu link, a restored scroll position)
+        // never shows it: start it anyway, so it finishes out of sight and
+        // the rest of the ribbon is drawn.
+        var past = function () { if (watched.getBoundingClientRect().bottom < 0) start(); };
+        window.addEventListener("scroll", past, { passive: true });
+        io.observe(watched);
+        past();
       }
     }
     // The numbers on the right of the hero count up once they are on screen.
