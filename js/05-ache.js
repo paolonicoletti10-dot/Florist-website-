@@ -112,6 +112,7 @@
     el("stop", { offset: ".6", "stop-color": "#8d5a68" }, grad);
     el("stop", { offset: "1", "stop-color": "#e87c61" }, grad);
     var track = el("path", { "class": "start__track" }), rib = el("path", { "class": "start__ribbon" });
+    var dot = el("circle", { "class": "start__end-dot", r: 0 });
     var L = 0, samp = [], marks = [], raf = 0;
 
     function curve(pts) {
@@ -136,24 +137,50 @@
         var cy = a[1] + (b[1] - a[1]) * k, cx = a[0] - r * (wide ? 1.15 : .9);
         [0, 45, 90, 135, 180, 225, 270, 315].forEach(function (deg) { var t = deg * Math.PI / 180; pts.push([cx + r * Math.cos(t), cy + r * Math.sin(t)]); });
       }
+      var d;
       if (wide) {
-        var n1 = c[0], n4 = c[3];
-        pts.push([-80, n1[1] + 90], [W * .1, n1[1] - 34], [n1[0] - W * .08, n1[1] - 58], n1);
-        // Steeply down from 01, clear of its words, then on to 02.
-        pts.push([n1[0] + 18, n1[1] + 130], c[1]);
-        loop(c[1], c[2], .5);
-        pts.push(c[2], n4);
-        pts.push([n4[0] - 6, n4[1] + 110], [n4[0] + W * .09, n4[1] + 220], [W * .84, n4[1] + 190], [W + 80, n4[1] + 70]);
+        var n1 = c[0], n2 = c[1], n3 = c[2], n4 = c[3], lx = n4[0] + W * .14, ly = n3[1] + 150;
+        // Waypoints with the direction the ribbon travels through each (in
+        // degrees, 0 = right, 90 = down): long even sweeps and clean loops.
+        var way = [
+          [W + 40, n1[1] - 230, 162],
+          [n1[0], n1[1], 112],                        // 01, in from the upper right
+          [n1[0] - 24, n1[1] + 108, 92],              // a teardrop under it
+          [n1[0] + 6, n1[1] + 152, 0],
+          [n1[0] + 34, n1[1] + 106, -92],
+          [n1[0] - 6, n1[1] + 64, 180],               // over its own way, then left
+          [n2[0] - W * .025, n2[1] - 105, 100],       // the long sweep ends falling into 02
+          [n2[0], n2[1], 72],
+          [n2[0] + W * .13, n2[1] + 158, 0],          // under 02 and away right
+          [n3[0] + W * .055, n3[1] - 108, 105],
+          [n3[0], n3[1], 116],                        // 03, in from the upper right
+          [n3[0] - W * .1, ly + 4, 184],              // back left, low
+          [lx - 86, ly - 96, -76],                    // up into one tall loop
+          [lx - 30, ly - 200, 4],
+          [lx + 20, ly - 104, 96],
+          [lx + 8, ly + 24, 112],                     // down through its own way
+          [n4[0], n4[1], 132],                        // 04
+          [W * .016, n4[1] + 150, 180]                // to the left edge, and a disc
+        ];
+        pts = way;
+        d = "M" + way[0][0].toFixed(1) + " " + way[0][1].toFixed(1);
+        for (var i = 1; i < way.length; i++) {
+          var p = way[i - 1], q = way[i], h = Math.hypot(q[0] - p[0], q[1] - p[1]) * .38;
+          var ap = p[2] * Math.PI / 180, aq = q[2] * Math.PI / 180;
+          d += "C" + [p[0] + Math.cos(ap) * h, p[1] + Math.sin(ap) * h, q[0] - Math.cos(aq) * h, q[1] - Math.sin(aq) * h, q[0], q[1]].map(function (v) { return v.toFixed(1); }).join(" ");
+        }
       } else {
         var x = c[0][0], eb = er ? er.bottom - sr.top : c[3][1] + 160;
         pts.push([x, c[0][1] - 54], c[0], c[1]);
         loop(c[1], c[2], .5);
         pts.push(c[2], c[3], [x, eb - 30], [x + 34, eb + 34], [W * .62, eb + 46], [W + 40, eb + 24]);
+        d = curve(pts);
       }
       svg.setAttribute("width", W); svg.setAttribute("height", H);
       svg.setAttribute("viewBox", "0 0 " + W.toFixed(0) + " " + H.toFixed(0));
       grad.setAttribute("y1", c[0][1]); grad.setAttribute("y2", c[3][1] + 200);
-      var d = curve(pts), sw = wide ? 18 : 10;
+      var sw = wide ? 12 : 8, last = pts[pts.length - 1];
+      dot.setAttribute("cx", last[0]); dot.setAttribute("cy", last[1]); dot.setAttribute("r", wide ? sw * 1.25 : 0);
       track.setAttribute("d", d); rib.setAttribute("d", d);
       track.setAttribute("stroke-width", sw); rib.setAttribute("stroke-width", sw);
       L = rib.getTotalLength();
@@ -170,19 +197,25 @@
       rib.style.strokeDasharray = L.toFixed(1) + " " + (L + 10).toFixed(1);
       ask();
     }
+    // The draw leads: it reaches for a line low on the screen, and the
+    // ribbon eases after it rather than jumping with each scroll step.
+    var shown = -1;
     function frame() {
       raf = 0;
       if (!L) return;
-      var drawn = L;
+      var want = L;
       if (!reduce) {
-        var line = window.innerHeight * .62 - sec.getBoundingClientRect().top;
+        var line = window.innerHeight * .9 - sec.getBoundingClientRect().top;
         var a = 0, b = samp.length - 1;
-        if (samp[0][1] > line) drawn = 0;
-        else if (samp[b][1] <= line) drawn = L;
-        else { while (b - a > 1) { var m = (a + b) >> 1; if (samp[m][1] <= line) a = m; else b = m; } drawn = samp[a][0]; }
+        if (samp[0][1] > line) want = 0;
+        else if (samp[b][1] <= line) want = L;
+        else { while (b - a > 1) { var m = (a + b) >> 1; if (samp[m][1] <= line) a = m; else b = m; } want = samp[a][0]; }
       }
-      rib.style.strokeDashoffset = (L - drawn).toFixed(1);
-      steps.forEach(function (s, i) { s.classList.toggle("is-reached", drawn >= marks[i] - 2); });
+      shown = shown < 0 || reduce ? want : shown + (want - shown) * .12;
+      if (Math.abs(want - shown) < .5) shown = want; else ask();
+      rib.style.strokeDashoffset = (L - shown).toFixed(1);
+      dot.style.opacity = shown >= L - 1 ? 1 : 0;
+      steps.forEach(function (s, i) { s.classList.toggle("is-reached", shown >= marks[i] - 2); });
     }
     function ask() { if (!raf) raf = requestAnimationFrame(frame); }
     var lw = window.innerWidth;
