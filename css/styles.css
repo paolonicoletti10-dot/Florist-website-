@@ -528,15 +528,16 @@ html.is-locked, html.is-locked body { overflow: hidden; }
 .ache__twirl { display: none; }
 .ache.is-live .ache__twirl { display: block; position: absolute; z-index: 0; width: clamp(210px, 21vw, 340px); height: auto; overflow: visible; pointer-events: none; }
 .ache__twirl path { fill: none; stroke-width: 20; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--twirl, 0) - var(--twirl-out, 0)); }
-.ache__twirl--l { left: 0; top: 12%; }
+.ache__twirl--l { left: 0; top: 4%; }
 .ache__twirl--l path { stroke: var(--coral); }
-.ache__twirl--r { right: 0; bottom: 6%; transform: scaleX(-1); }
+.ache__twirl--r { right: 0; bottom: 0; transform: scaleX(-1); }
+.ache.is-live .ache__twirl--r { width: clamp(240px, 25vw, 400px); }
 .ache__twirl--r path { stroke: var(--plum); stroke-dashoffset: calc(1 - var(--twirl-r, 0) - var(--twirl-out, 0)); }
 @media (max-width: 759px) {
-  .ache.is-live .ache__twirl { width: 150px; }
+  .ache.is-live .ache__twirl { width: 140px; }
   .ache__twirl path { stroke-width: 24; }
-  .ache__twirl--l { top: 4%; }
-  .ache__twirl--r { bottom: 2%; }
+  .ache__twirl--l { top: 2%; }
+  .ache.is-live .ache__twirl--r { width: 180px; }
 }
 /* «Il filo da seguire» (concept C, 2026-12-05): the symptoms as stickers the
    ribbon threads into one line (placed by js/05-ache.js). */
@@ -564,9 +565,22 @@ html.is-locked, html.is-locked body { overflow: hidden; }
 .ache.is-live .ache__line { stroke-dasharray: 1; stroke-dashoffset: var(--draw, 1); }
 .ache.is-live .ache__dot { transform-box: fill-box; transform-origin: center; transform: scale(var(--dot, 0)); }
 .ache.is-live .ache__beats { grid-area: 1 / 1; align-self: end; margin: 0 0 clamp(40px, 8vh, 88px); display: grid; max-width: 36em; text-align: center; }
-.ache.is-live .ache__beat { grid-area: 1 / 1; opacity: 0; transform: translateY(28px); transition: opacity .5s ease, transform .7s cubic-bezier(.2, .8, .2, 1); pointer-events: none; }
-.ache.is-live .ache__beat.is-on { opacity: 1; transform: none; pointer-events: auto; }
-.ache.is-live .ache__beat.is-past { opacity: 0; transform: translateY(-28px); }
+/* One beat clearly after another (Paolo, 2026-12-05): the old one leaves
+   first, quickly and upwards; then the new one's lines rise in turn. A row of
+   four dashes says which of the four is on. */
+.ache__steps { display: none; }
+.ache.is-live .ache__steps { display: flex; justify-content: center; gap: 8px; grid-row: 1; margin: 0 0 22px; opacity: 0; transition: opacity .4s ease; }
+.ache.is-live .ache__steps.is-shown { opacity: 1; }
+.ache.is-live .ache__steps span { width: 26px; height: 3px; border-radius: 2px; background: rgba(81, 57, 79, .16); transition: background-color .5s ease, width .5s cubic-bezier(.2, .8, .2, 1); }
+.ache.is-live .ache__steps span.is-past { background: rgba(81, 57, 79, .42); }
+.ache.is-live .ache__steps span.is-on { width: 44px; background: var(--coral); }
+.ache.is-live .ache__beat { grid-area: 2 / 1; pointer-events: none; visibility: hidden; transition: visibility 0s linear .3s; }
+.ache.is-live .ache__beat.is-on { pointer-events: auto; visibility: visible; transition: none; }
+.ache.is-live .ache__beat > * { opacity: 0; transform: translateY(22px); transition: opacity .26s ease, transform .3s ease-in; }
+.ache.is-live .ache__beat.is-past > * { transform: translateY(-22px); }
+.ache.is-live .ache__beat.is-on > * { opacity: 1; transform: none; transition: opacity .55s ease .3s, transform .8s cubic-bezier(.2, .8, .2, 1) .3s; }
+.ache.is-live .ache__beat.is-on > :nth-child(2) { transition-delay: .42s; }
+.ache.is-live .ache__beat.is-on > :nth-child(3) { transition-delay: .52s; }
 .ache.is-live .ache__beat > p { margin-left: auto; margin-right: auto; max-width: 32em; }
 @media (max-width: 759.98px) {
   .ache { padding-left: 24px; padding-right: 24px; }

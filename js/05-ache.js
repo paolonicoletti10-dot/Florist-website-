@@ -258,7 +258,7 @@
   var sec = document.querySelector(".ache");
   if (!sec || reduce) return;
   var pin = sec.querySelector(".ache__pin"), title = sec.querySelector(".ache__words");
-  var beats = [].slice.call(sec.querySelectorAll(".ache__beat"));
+  var beats = [].slice.call(sec.querySelectorAll(".ache__beat")), steps = [].slice.call(sec.querySelectorAll(".ache__steps span"));
   var core = sec.querySelector(".ache__line");
   if (!pin || !title || !core) return;
   sec.classList.add("is-live");
@@ -367,7 +367,7 @@
     var lw = lane ? lane.w : (W >= 760 ? 44 : 24), across = W >= 1000;
     // The free space: below the eyebrow, above the tallest beat.
     var bt = H, pr = pin.getBoundingClientRect();
-    beats.forEach(function (b) { bt = Math.min(bt, b.getBoundingClientRect().top - pr.top); });
+    beats.concat(steps.length ? [steps[0].parentNode] : []).forEach(function (b) { bt = Math.min(bt, b.getBoundingClientRect().top - pr.top); });
     var eb = sec.querySelector(".ache__eyebrow"), et = eb ? eb.getBoundingClientRect().bottom - pr.top : 60;
     var zt = Math.max(et + 34, H * .12), zb = Math.max(zt + 160, bt - (across ? 40 : 30));
     tags.forEach(function (g) { g.w = g.el.offsetWidth; g.h = g.el.offsetHeight; });
@@ -512,6 +512,8 @@
     var onB = -1, nb = beats.length;
     for (var bi = 0; bi < nb; bi++) if (p >= .48 + (nb > 1 ? .32 * bi / (nb - 1) : 0)) onB = bi;
     beats.forEach(function (b, j) { b.classList.toggle("is-on", j === onB); b.classList.toggle("is-past", onB > j); });
+    if (steps.length) steps[0].parentNode.classList.toggle("is-shown", onB >= 0);
+    steps.forEach(function (d, j) { d.classList.toggle("is-on", j === onB); d.classList.toggle("is-past", onB > j); });
   }
   function ask() { if (!raf) raf = requestAnimationFrame(frame); }
   function relayout() { measure(); ask(); }

@@ -1490,8 +1490,12 @@
       if (Math.abs(target - current) < .000015) current = target;
       lastTick = current === target ? null : now;
       var p = current;
+      // (A stage whose ribbon comes in from the left edge, kEdge, draws it
+      // in from that edge as the stage arrives, not by height.)
+      var come = Math.max(0, Math.min(1, 1 - (at.top - ticker.y) / (st.V * .62)));
       var tip = raw <= 0 && p === 0
-        ? Math.min(st.kStart, tipForY(st.prefix, READ * st.V - (at.top - ticker.y)))
+        ? (st.kEdge != null ? st.kEdge + (st.kStart - st.kEdge) * come * come * (3 - 2 * come)
+          : Math.min(st.kStart, tipForY(st.prefix, READ * st.V - (at.top - ticker.y))))
         : keyed(st.tip, p);
       var camAt = st.cameraProgress ? p : tip;
       var cam = [keyed(st.cam[0], camAt), keyed(st.cam[1], camAt)];
@@ -1558,7 +1562,7 @@
         var side = o.lines ? sideLines(el("g", { "class": "lines lines--stage" }, svg), function (k) { return g.frames[k]; }, kIn, kEnd, o.lines) : null;
         var band = paint(svg, g, { tone: function (k) { return o.tone(k, K, kIn); }, flat: true });
         var t = o.timeline(K, kEnd, g);
-        st = { prefix: prefix, band: band, side: side, K: K, tip: t.tip, cam: t.cam, leave: t.leave, kStart: t.kStart, V: V, after: o.after, cameraProgress: !!t.cameraProgress };
+        st = { prefix: prefix, band: band, side: side, K: K, tip: t.tip, cam: t.cam, leave: t.leave, kStart: t.kStart, kEdge: t.kEdge, V: V, after: o.after, cameraProgress: !!t.cameraProgress };
         current = null; shownCam = ""; shown = [];
         measure();
         kick();
@@ -1995,7 +1999,8 @@
         // the opening note, then on to the first photograph. It is drawn up
         // to the note's end as the gallery scrolls in; the rest with the hold.
         var nb=V*(plan.wide?.34:.3)+(plan.wide?118:86);
-        pts.push([x0*.5,nb-80,wi],[W*.02,nb-14,wi],[W*.14,nb+10,wi]);
+        // (It tapers in from the edge, a ribbon's tail, not a cut end.)
+        pts.push([x0*.5,nb-80,wi*.3],[W*.02,nb-30,wi*.45],[W*.14,nb+4,wi*.85]);
         startPt=[W*(plan.wide?.3:.5),nb+(plan.wide?2:6)];
         pts.push([startPt[0],startPt[1],wi]);
       }
@@ -2046,7 +2051,9 @@
         lines: { n: plan.wide ? 2 : 1, first: plan.wide ? 18 : 12, gap: 16, opacity: [.2, .12], chunk: 45 },
         timeline: function (K, kEnd, g) {
           var kStart = startPt ? g.nearest(startPt[0], startPt[1]) : g.nearest(pts[0][0], pts[0][1]);
-          var tip = [[0,kStart],[startAt,kStart]];
+          var tip = [[0,kStart],[startAt,kStart]], kEdge = null;
+          // From the left: the first frame on screen, where the drawing starts.
+          if (startPt) for (var e = 0; e < kStart; e++) if (g.frames[e].x >= 0 && g.frames[e].y > 0) { kEdge = Math.max(0, e - 2); break; }
           var cx = [[0,0],[startAt,0],[cameraEnd,plan.camEnd[0],talesCruise],[1,plan.camEnd[0]]];
           var cy = [[0,0],[startAt,0],[cameraEnd,plan.camEnd[1],talesCruise],[1,plan.camEnd[1]]];
           var visits = [];
@@ -2080,7 +2087,7 @@
           } else { tip.push([endAt,kEnd]); talesPace(tip); }
           tip.push([1,kEnd]);
           plan.ribbonVisits=visits;
-          return { tip: tip, cam: [cx, cy], cameraProgress: true, leave: [], kStart: kStart };
+          return { tip: tip, cam: [cx, cy], cameraProgress: true, leave: [], kStart: kStart, kEdge: kEdge };
         },
         after: function (p, reached, tip, onscreen) {
           var active = -1, closest = W*.38, cameraX = plan.camEnd[0]*cameraProgress(p);
