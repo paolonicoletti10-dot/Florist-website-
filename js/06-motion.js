@@ -217,9 +217,12 @@
   bar.className = "route-bar"; bar.setAttribute("aria-hidden", "true");
   document.body.appendChild(nav); document.body.appendChild(bar);
   var links = [].slice.call(nav.querySelectorAll("a")), fill = nav.querySelector(".route-map__fill");
-  var tops = [], raf = 0;
+  var tops = [], raf = 0, max = 1;
   function measure() {
     tops = stops.map(function (s) { return document.querySelector(s[0]).getBoundingClientRect().top + window.scrollY; });
+    // (Read here, not in every frame: after the frame's writes it forced a
+    // fresh layout of the whole page on each scroll.)
+    max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
   }
   function frame() {
     raf = 0;
@@ -233,8 +236,7 @@
       a.classList.toggle("is-here", j === at);
       if (j === at) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current");
     });
-    var max = document.documentElement.scrollHeight - window.innerHeight;
-    bar.style.transform = "scaleX(" + Math.max(0, Math.min(1, window.scrollY / Math.max(1, max))).toFixed(4) + ")";
+    bar.style.transform = "scaleX(" + Math.max(0, Math.min(1, window.scrollY / max)).toFixed(4) + ")";
     // The map shows from the first chapter coming into view until the last
     // one has been reached (the hero and the final step have ribbons of their
     // own at the left edge); the phones' progress line once the hero is passed.

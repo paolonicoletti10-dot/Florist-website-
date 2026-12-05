@@ -71,9 +71,12 @@
     var tapeFrame = function () {
       tapeRaf = 0;
       var vh = window.innerHeight;
+      // All the reads first, then the writes (a read after a write forces a
+      // layout); tapes out of sight are left alone.
+      var rects = tapes.map(function (t) { return t.el.getBoundingClientRect(); });
       tapes.forEach(function (t, i) {
-        var r = t.el.getBoundingClientRect();
-        if (!r.height) return;
+        var r = rects[i];
+        if (!r.height || r.bottom < -100 || r.top > vh + 100) return;
         if (!t.period) t.period = t.text.getComputedTextLength() / 4;
         var k = reduce ? 1 : ease(clamp((vh * .92 - r.top) / (vh * .55)));
         t.el.style.setProperty("--tape", k.toFixed(3));
@@ -408,6 +411,7 @@
     for (var k = 0; k < ms.length; k += 6) md += "C" + ms.slice(k, k + 6).map(function (v) { return v.toFixed(1); }).join(" ");
     scribble.setAttribute("d", md);
     geo = { list: list, ln: ln, sc: sc, side: side, pts: pts, before: before, after: after, pre: pts.pre.length };
+    lastP = -1; // (a new layout is drawn even where the scroll has not moved)
     // The first stretch (in at the top edge) is all that shows until the
     // stickers are threaded.
     geo.stub = 0;
@@ -419,7 +423,7 @@
     shown = "";
   }
 
-  var top = 72, run = 1, raf = 0;
+  var top = 72, run = 1, raf = 0, lastP = -1;
   function measure() {
     top = parseFloat(getComputedStyle(pin).top) || 0;
     run = Math.max(1, sec.offsetHeight - pin.offsetHeight);
@@ -430,6 +434,9 @@
     raf = 0;
     if (!geo) return;
     var p = clamp((top - sec.getBoundingClientRect().top) / run);
+    // Before or after its stage nothing changes: skip the writes.
+    if (p === lastP && (p === 0 || p === 1)) return;
+    lastP = p;
     var n = words.length;
     for (var i = 0; i < n; i++) words[i].classList.toggle("is-on", p >= .02 + .28 * i / Math.max(1, n - 1));
     set("--cue-o", (1 - ramp(p, 0, .04)).toFixed(3));

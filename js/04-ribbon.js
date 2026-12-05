@@ -283,14 +283,11 @@
   // and sit behind the rest; where the front begins or ends, and at the tip
   // while it draws, the band is rounded off like a soft fold.
   // Options: `tone` gives the colour at each sample, instead of the page's
-  // plum along the whole band; `gloss` how strong the sheen is there (0 to
-  // 1). `flat` leaves out the blurred shadow and sheen: each blurred group
-  // becomes a layer of its own, and on the method's stage (one moving layer,
-  // a screen wide and three tall) those layers were more than a phone's
-  // tile memory holds; its CSS drop shadow stands in for them there.
+  // plum along the whole band. `flat` leaves out the shadow (the method's
+  // stage has a CSS drop shadow instead).
   function paint(svg, g, opts) {
-    var tone = opts && opts.tone, gloss = opts && opts.gloss, flat = opts && opts.flat;
-    var defs = el("defs", {}, svg), filters = 0;
+    var tone = opts && opts.tone, flat = opts && opts.flat;
+    var defs = el("defs", {}, svg);
     // The route ahead (brand pass, 2026-12-02): a dotted line along the
     // ribbon's centre, under everything. The band covers it as it is drawn,
     // so what stays visible is only the way still to go. Stretches the band
@@ -305,24 +302,22 @@
       }
       if (route) el("path", { d: route, "class": "ribbon__route" }, svg);
     }
-    // Each blurred group gets its own filter: when one piece of the band
-    // appears, only its own group is blurred again, not every group sharing
-    // the filter along the page (which phones felt on every scroll).
-    function blurred(parent, std, pad, attrs) {
-      var id = "ribbon-blur-" + filters++;
-      el("feGaussianBlur", { stdDeviation: std }, el("filter", { id: id, x: -pad + "%", y: -pad + "%", width: 100 + 2 * pad + "%", height: 100 + 2 * pad + "%" }, defs));
-      attrs = attrs || {};
-      attrs.filter = "url(#" + id + ")";
-      return el("g", attrs, parent);
-    }
+    // (Performance pass, 2026-12-05: the shadow and a satin sheen used to
+    // be blurred with SVG filters, one per group. On a page-tall SVG each
+    // filtered group became a compositing layer of its own, and sorting
+    // them out took most of every scrolled frame. The shadow is now a soft
+    // stack of plain shapes; the sheen, barely visible, is gone.)
 
-    // Drop shadow: its own blurred layer under the band, so neighbouring
-    // pieces never darken each other's fill.
-    var shadowLayer = el("g", { transform: "translate(0 18)", opacity: .34 }, svg);
+    // Drop shadow: its own layer under the band. Each piece is a small
+    // stack of widening, fainter outlines (a soft edge without a filter).
+    var shadowLayer = el("g", { transform: "translate(0 16)" }, svg);
     var shadows = [], sChunk = null;
+    var falloff = [[1.4, .025], [1.22, .03], [1.06, .035], [.9, .04]];
     for (var s = 0, m = 0; !flat && s < g.count - 1; s += 12, m++) {
-      if (m % 40 === 0) sChunk = blurred(shadowLayer, 15, 60);
-      shadows.push({ k: s, el: el("polygon", { points: outline(g, s, s + 13, .92), fill: "#392236", visibility: "hidden" }, sChunk) });
+      if (m % 40 === 0) sChunk = el("g", {}, shadowLayer);
+      var stack = el("g", { visibility: "hidden" }, sChunk);
+      falloff.forEach(function (f) { el("polygon", { points: outline(g, s, s + 12, f[0]), fill: "#392236", "fill-opacity": f[1] }, stack); });
+      shadows.push({ k: s, el: stack });
     }
 
     var backLayer = el("g", {}, svg), layer = el("g", {}, svg);
@@ -337,18 +332,6 @@
       if (c[1]++ % chunkSize === 0) c[0] = el("g", {}, front(k + 1) ? layer : backLayer);
       slices.push({ k: k, el: el("polygon", { points: outline(g, k, k + slice + 1), fill: colour(k + 1), visibility: "hidden" }, c[0]) });
     }
-    // Satin sheen along the middle of the front of the band (in blurred
-    // groups of a few pieces each, like the shadow).
-    var sheen = el("g", { opacity: .07 }, layer), sheenGroup = null;
-    var sheenParts = [];
-    for (k = 0; !flat && k < g.count - 1; k += 60) {
-      if (!front(k) || !front(k + 60)) continue;
-      var shine = gloss ? gloss(k + 30) : 1;
-      if (shine <= 0) continue;
-      if (sheenParts.length % 6 === 0) sheenGroup = blurred(sheen, 6, 20);
-      sheenParts.push({ k: k, el: el("polygon", { points: outline(g, k, k + 61, .3), fill: "#fff", "fill-opacity": +shine.toFixed(2), visibility: "hidden" }, sheenGroup) });
-    }
-
     function cap(k, dir) { return halfDisc(g.frames[k], dir); }
     // Rounded folds where the front starts or ends.
     var folds = [];
@@ -378,7 +361,7 @@
       while (i < list.length && list[i].k + (pad || 0) < limit) i++;
       return i;
     }
-    var st = { slices: { n: 0 }, shadows: { n: 0 }, sheen: { n: 0 } }, shownEnd = -1;
+    var st = { slices: { n: 0 }, shadows: { n: 0 } }, shownEnd = -1;
 
     return {
       defs: defs, layer: layer,
@@ -391,7 +374,6 @@
         shownEnd = end;
         sync(slices, upTo(slices, end), st.slices);
         sync(shadows, upTo(shadows, end), st.shadows);
-        sync(sheenParts, upTo(sheenParts, end, 60), st.sheen);
         folds.forEach(function (f) {
           var on = f.k <= end;
           if (on !== f.on) { f.on = on; f.el.setAttribute("visibility", on ? "visible" : "hidden"); }
@@ -753,9 +735,9 @@
       var sx = pts[pts.length - 1][0];
       onward([sx, start.top - 280], w);
       pts.push([W + w * 3, start.top + 60, w, 1]);
-      offRun(W + w * 3, start.top + 500, start.bottom - 260, w).forEach(function (p) { pts.push(p.concat(1)); });
-      pts.push([W * .95, start.bottom + 120, calm, 1]);
-      proc = start;
+      // (2026-12-05) The page ribbon ends here: below the four steps the
+      // page goes on without it.
+      return pts;
     } else {
       // The compact method (2026-12-05): down beside the heading, then
       // through the zigzag of steps with a twirl between each, and out to
@@ -870,9 +852,8 @@
       var st = q("#come-iniziare"), ly = pts[pts.length - 1][1];
       if (st.top - 200 > ly + 60) pts.push([lane, st.top - 200, w]);
       pts.push([W + w * 3, st.top + 60, w]);
-      offRun(W + w * 3, st.top + 400, st.bottom - 200, w).forEach(function (p) { pts.push(p); });
-      pts.push([lane, st.bottom + 100, w]);
-      laneRun(pts, lane, st.bottom + 300, btn.cy - 160, w, []);
+      // (2026-12-05) The page ribbon ends here, as on wide screens.
+      return pts.map(function (p) { return [p[0], p[1], p[2], 1]; });
     } else {
       // The compact method: the nodes stand in the lane, a small twirl
       // between each, the words to their left.
@@ -1001,7 +982,7 @@
     // it has where it comes in (this ribbon's, or the stage's before) to the
     // stage's own at its exit, and this one comes out of the last edge in
     // that colour and goes back to its plum over a screen.
-    var hide = [], releases = [], covers = [], tone = null, gloss = null, chainTop = 0;
+    var hide = [], releases = [], covers = [], tone = null, chainTop = 0;
     if (plans.length) {
       var settle = window.innerHeight * .9 / g.step, ends = [], colour = null;
       var base = function (k) { return blend(FROM, TO, Math.max(0, Math.min(1, k / (g.count - 1)))); };
@@ -1027,15 +1008,8 @@
         ends.forEach(function (x) { if (k >= x.to - 6) e = x; });
         return e ? blend(e.colour, b, ease((k - e.to) / settle)) : b;
       };
-      // Its sheen fades out before each stage and back in after it (the
-      // stages' ribbons have none, so it would start or stop at the edges).
-      gloss = function (k) {
-        var t = 1;
-        ends.forEach(function (x) { t = Math.min(t, k < x.from ? (x.from - k) / settle : k > x.to ? (k - x.to) / settle : 0); });
-        return ease(t);
-      };
     }
-    var p = paint(svg, g, { tone: tone, gloss: gloss });
+    var p = paint(svg, g, { tone: tone });
     backdrop(J);
     // Hand the lane and its colours where «Ti riconosci?» begins and ends
     // to the knot (js/05-ache.js), which draws the ribbon on that stretch.
@@ -2415,7 +2389,8 @@
     initQuiz();
 
     var header = document.querySelector(".site-header");
-    function onScroll() { header.classList.toggle("is-scrolled", window.scrollY > 8); }
+    var scrolled = null;
+    function onScroll() { var on = window.scrollY > 8; if (on !== scrolled) { scrolled = on; header.classList.toggle("is-scrolled", on); } }
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
     var ready = function () { requestAnimationFrame(function () { document.body.classList.add("is-ready"); }); };
