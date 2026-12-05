@@ -622,49 +622,6 @@
     for (; y < end; y += 200) pts.push([x + (pts.length % 2 ? 4 : -4), y, w]);
   }
 
-  // Out of the gallery into «La soluzione» (Paolo, 2026-12-05: "a
-  // composition like the hero, where the ribbon passes a little over the
-  // photo"): down beside Riccardo at his desk, round and across the front
-  // of the desk, over the laptop's lower edge, then on past the photo. On
-  // phones, where the photo stands above the words, it crosses the desk and
-  // leaves through the left edge (`off` tells the route to carry on there).
-  function deskPassage(W, w, desk, from) {
-    var pts = [];
-    function add(x, y) { pts.push([x, y, w, 1]); }
-    function cubic(a, b, c, d) {
-      var length = Math.hypot(b[0] - a[0], b[1] - a[1]) + Math.hypot(c[0] - b[0], c[1] - b[1]) + Math.hypot(d[0] - c[0], d[1] - c[1]);
-      var steps = Math.max(8, Math.ceil(length / 24));
-      for (var i = 1; i <= steps; i++) {
-        var t = i / steps, u = 1 - t;
-        add(u * u * u * a[0] + 3 * u * u * t * b[0] + 3 * u * t * t * c[0] + t * t * t * d[0],
-          u * u * u * a[1] + 3 * u * u * t * b[1] + 3 * u * t * t * c[1] + t * t * t * d[1]);
-      }
-    }
-    var h = desk.height, x0 = from.x, y0 = from.y, crossY = desk.bottom - h * .07;
-    pts.side = desk.left > W * .42;
-    if (pts.side) {
-      // Beside the words: down the right of the photo, then right to left.
-      // Then a round turn under the photo and away through the right edge,
-      // where the route carries on out of sight («Come iniziare» draws its own).
-      var rx = Math.min(W - w * .6, desk.right + w * .35), R = w * 1.35, lx = desk.left + w * .25;
-      var top = Math.max(y0 + 80, crossY - h * .42), by = crossY + 2 * R, k = .5523;
-      cubic([x0, y0], [x0, y0 + (top - y0) * .45], [rx, y0 + (top - y0) * .55], [rx, top]);
-      cubic([rx, top], [rx, crossY - h * .08], [desk.right - desk.width * .08, crossY], [desk.cx, crossY]);
-      cubic([desk.cx, crossY], [lx + (desk.cx - lx) * .45, crossY], [lx, crossY + R * (1 - k)], [lx, crossY + R]);
-      cubic([lx, crossY + R], [lx, crossY + R * (1 + k)], [lx + R * (1 - k), by], [lx + R, by]);
-      cubic([lx + R, by], [lx + R + (W - lx) * .45, by], [W * .96, by + 60], [W + w * 3, by + 220]);
-      pts.away = true;
-      return pts;
-    }
-    // Above the words (phones): in from the right and out through the left.
-    var ry = Math.max(y0 + 60, crossY - h * .5);
-    cubic([x0, y0], [x0, y0 + (ry - y0) * .5], [x0, ry], [x0, ry + 1]);
-    cubic([x0, ry + 1], [x0, crossY - h * .1], [desk.right - desk.width * .1, crossY], [desk.cx, crossY]);
-    cubic([desk.cx, crossY], [desk.left, crossY], [-w * 1.2, crossY + w * .6], [-w * 3, crossY + w * 1.4]);
-    pts.off = -w * 3;
-    return pts;
-  }
-
   function wideRoute(J, W, w, from, plans) {
     var q = function (sel) { return rel(J.querySelector(sel), J.o); };
     var sol = q("#metodo"), intro = q(".solution__intro");
@@ -722,8 +679,10 @@
       pts.push([off, startY + 100, 0, 1]);
     }
     J.lane = lane;
-    var last = pts[pts.length - 1];
-    pts = pts.concat(deskPassage(W, w, q(".solution__desk"), from2 || { x: last[0], y: last[1] }));
+    // (Paolo, 2026-12-05) The page ribbon ends with the gallery: its own
+    // band leaves through the right edge and «La soluzione» lifts over it
+    // on a panel of its own, with no ribbon.
+    if (from2) return pts;
     function onward(p, width) { if (p[1] > pts[pts.length - 1][1] + 60) pts.push([p[0], p[1], width, 1]); }
     if (late.length) {
       pts.push([p0.entry, p0.top - 36, w, 1]);
@@ -823,21 +782,8 @@
       if (!lap) pts.push([W + w * 2, startY + 140, 0]);
     }
     J.lane = handover;
-    var tail = pts[pts.length - 1], startFrom = from2 && from2.x > 0 ? from2 : { x: lane, y: tail[1] };
-    if (tail[0] < 0) {
-      // Out of sight on the left after the gallery: over to the right lane unseen.
-      pts.push([tail[0], tail[1] + 60, 0], [W + w * 3, tail[1] + 120, 0], [lane, tail[1] + 260, w]);
-      startFrom = { x: lane, y: tail[1] + 260 };
-    }
-    var passage = deskPassage(W, w, q(".solution__desk"), startFrom);
-    pts = pts.concat(passage);
-    if (passage.off !== undefined) {
-      // (Phones) out on the left; across to the right unseen before «Come iniziare».
-      var oy = pts[pts.length - 1][1], st0 = J.querySelector("#come-iniziare") ? q("#come-iniziare").top : oy + 600;
-      offRun(passage.off, oy + 200, Math.max(oy + 260, st0 - 360), w).forEach(function (p) { pts.push(p); });
-      var cy0 = pts[pts.length - 1][1];
-      pts.push([passage.off, cy0 + 60, 0], [W + w * 3, cy0 + 120, 0], [W + w * 3, cy0 + 200, w]);
-    }
+    // (2026-12-05) The page ribbon ends with the gallery, as on wide screens.
+    if (from2) return pts.map(function (p) { return [p[0], p[1], p[2], 1]; });
     if (late.length) {
       pts.push([p0.entry, p0.top - 36, w]);
       var y = seamRun(pts, late, w), last = late[late.length - 1];

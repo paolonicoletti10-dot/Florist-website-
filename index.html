@@ -343,33 +343,44 @@
            ribbon sweeps in from the right and leads the way through it,
            accompanies the service passage, then leads the four phases and stories. -->
       <section class="j-sec solution" id="metodo" aria-labelledby="solution-title">
-        <!-- Riccardo at his desk (Paolo, 2026-12-05: "put back the picture with
-             Riccardo and his computer"): his photo behind a laptop seen from
-             the back, on a desk edge, with two notes. Out of the gallery the
-             page ribbon comes down beside him and across the front of the
-             desk, a little over the photo, as in the hero (js/04-ribbon.js,
-             deskPassage). The service card under it is gone (same day). -->
-        <figure class="solution__desk">
-          <span class="desk__halo" aria-hidden="true"></span>
-          <img class="desk__ric" src="assets/img/desk-riccardo-01.webp" alt="Riccardo Lucioli alla sua scrivania" width="541" height="447" loading="lazy" decoding="async">
-          <span class="desk__laptop" aria-hidden="true"><svg viewBox="9 5 54 56" focusable="false"><use href="#mark"/></svg></span>
-          <span class="desk__top" aria-hidden="true"></span>
-          <span class="sticker sticker--coral desk__tag desk__tag--a" aria-hidden="true">Siena e online</span>
-          <span class="sticker desk__tag desk__tag--b" aria-hidden="true">Prima chiamata gratuita</span>
-        </figure>
-        <div class="solution__intro">
+        <!-- La soluzione on its panel (Paolo, 2026-12-05: "an award winning
+             composition", no ribbon here): it lifts up over the finished
+             gallery. An editorial spread: a meta row, the headline set large
+             beside Riccardo in an arch with a slowly turning badge, and the
+             four promises as a numbered row along a hairline. -->
+        <header class="sol__meta">
           <p class="eyebrow"><span class="chapter-num" aria-hidden="true">03</span>La soluzione</p>
-          <h2 id="solution-title">Per questo non mi fermo <em>all’apparenza.</em></h2>
-          <p class="lead">Partiamo dal tuo problema reale e capiamo insieme cosa lo sta alimentando. Poi costruisco un intervento nutrizionale su misura, te lo spiego e lo adatto nel tempo, con monitoraggio e contatto continuo: per arrivare a una situazione più stabile e gestibile.</p>
-          <ul class="benefits">
-            <li><span class="benefits__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><b>Inizi subito</b><span>La prima dieta entro 24–48 ore, con una call per spiegarti tutto.</span></li>
-            <li><span class="benefits__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 6.5h15v9h-8l-4 3.5v-3.5h-3z"/></svg></span><b>Mai da solo</b><span>Almeno un contatto a settimana e WhatsApp, con risposta entro 24 ore.</span></li>
-            <li><span class="benefits__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 17c3-1 4.5-4 7-4s4 3 7 4M7 9.5a2 2 0 1 0 0 .01M12 7a2 2 0 1 0 0 .01M17 9.5a2 2 0 1 0 0 .01"/></svg></span><b>Più cibi, non meno</b><span>Reintroduzioni guidate, per tornare a mangiare con serenità un passo alla volta.</span></li>
-            <li><span class="benefits__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 18.5h15M6.5 15l3.5-4 3 2.5 4.5-6"/></svg></span><b>Progressi che vedi</b><span>Un’app dedicata al monitoraggio, e revisioni del piano quando servono.</span></li>
-          </ul>
-          <a class="btn btn--talk" href="#questionario" data-open-quiz>Parliamone <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg><span class="btn__hover" aria-hidden="true">Parliamone <svg viewBox="0 0 24 24"><path d="M4 12h15M14 6l6 6-6 6"/></svg></span></a>
-          <a class="solution__details" href="#offerta-dettagli" data-open-offer>Cosa comprende, nel dettaglio <span aria-hidden="true">↗</span></a>
+          <p class="sol__where" aria-hidden="true">Siena e online <i></i> Prima chiamata gratuita</p>
+        </header>
+        <div class="sol__spread">
+          <div class="solution__intro">
+            <h2 id="solution-title">Per questo non mi fermo <em>all’apparenza.</em></h2>
+            <p class="lead">Partiamo dal tuo problema reale e capiamo insieme cosa lo sta alimentando. Poi costruisco un intervento nutrizionale su misura, te lo spiego e lo adatto nel tempo, con monitoraggio e contatto continuo: per arrivare a una situazione più stabile e gestibile.</p>
+            <div class="sol__actions">
+              <a class="btn btn--talk" href="#questionario" data-open-quiz>Parliamone <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg><span class="btn__hover" aria-hidden="true">Parliamone <svg viewBox="0 0 24 24"><path d="M4 12h15M14 6l6 6-6 6"/></svg></span></a>
+              <a class="solution__details" href="#offerta-dettagli" data-open-offer>Cosa comprende, nel dettaglio <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <figure class="sol__portrait">
+            <span class="sol__arch-line" aria-hidden="true"></span>
+            <span class="sol__arch">
+              <img src="assets/img/desk-riccardo-01.webp" alt="Riccardo Lucioli, nutrizionista" width="541" height="447" loading="lazy" decoding="async" data-pic="up">
+            </span>
+            <svg class="sol__badge" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+              <defs><path id="sol-badge-ring" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1 -88 0"/></defs>
+              <circle cx="60" cy="60" r="58"/>
+              <text><textPath href="#sol-badge-ring" textLength="272" lengthAdjust="spacing">PRIMA CHIAMATA GRATUITA • SIENA E ONLINE •</textPath></text>
+              <use href="#mark" x="44" y="43" width="32" height="34"/>
+            </svg>
+            <figcaption>Riccardo Lucioli <span>Nutrizionista</span></figcaption>
+          </figure>
         </div>
+        <ol class="sol__promises">
+          <li><span class="sol__num" aria-hidden="true">01</span><b>Inizi subito</b><span>La prima dieta entro 24–48 ore, con una call per spiegarti tutto.</span></li>
+          <li><span class="sol__num" aria-hidden="true">02</span><b>Mai da solo</b><span>Almeno un contatto a settimana e WhatsApp, con risposta entro 24 ore.</span></li>
+          <li><span class="sol__num" aria-hidden="true">03</span><b>Più cibi, non meno</b><span>Reintroduzioni guidate, per tornare a mangiare con serenità un passo alla volta.</span></li>
+          <li><span class="sol__num" aria-hidden="true">04</span><b>Progressi che vedi</b><span>Un’app dedicata al monitoraggio, e revisioni del piano quando servono.</span></li>
+        </ol>
       </section>
 
       <!-- 4. Come iniziare (Paolo, 2026-12-05, after the "Four steps" reference):
