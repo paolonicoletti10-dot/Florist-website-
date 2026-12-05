@@ -1646,35 +1646,39 @@ html.lenis, html.lenis body { height: auto; }
 .sol__meta, .sol__spread, .sol__promises { position: relative; z-index: 1; max-width: 1280px; margin-left: auto; margin-right: auto; }
 .sol__meta { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
 .sol__meta .eyebrow { margin: 0; }
-.sol__where { display: flex; align-items: center; gap: 12px; font-size: var(--fs-label); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-.sol__where i { width: 5px; height: 5px; border-radius: 50%; background: var(--coral); }
-.sol__spread { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: clamp(40px, 6vw, 110px); align-items: center; margin-top: clamp(48px, 6vw, 96px); }
-.solution h2 { font-size: clamp(50px, 6.6vw, 112px); line-height: .94; letter-spacing: -.025em; text-wrap: balance; }
+.sol__spread { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(32px, 5vw, 90px); align-items: center; margin-top: clamp(40px, 5vw, 80px); }
+.sol__spread .solution__intro { padding-bottom: clamp(32px, 4vw, 64px); }
+.solution h2 { font-size: clamp(48px, 5.8vw, 100px); line-height: .94; letter-spacing: -.025em; text-wrap: balance; }
 .solution h2 em { display: block; padding-left: .9em; }
 .solution .lead { margin-top: clamp(28px, 3vw, 44px); max-width: 33em; font-size: clamp(18px, 1.35vw, 21px); line-height: 1.55; color: var(--ink-soft); }
 .sol__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 30px; margin-top: clamp(28px, 3vw, 40px); }
 .solution__details { display: inline-flex; gap: 8px; font-size: var(--fs-small); font-weight: 600; color: var(--plum-deep); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 .solution__details span { color: var(--coral-text); text-decoration: none; }
 
-.sol__portrait { position: relative; justify-self: end; width: min(100%, 420px); margin: 0; }
-.sol__arch, .sol__arch-line { display: block; aspect-ratio: 4 / 5; border-radius: 999px 999px 26px 26px; }
-.sol__arch { position: relative; overflow: hidden; isolation: isolate; background: radial-gradient(120% 80% at 50% 18%, #f6ddd2 0%, var(--blush-pale) 45%, #e8b9a8 100%); box-shadow: 0 40px 70px -46px rgba(57, 34, 54, .55); }
-.sol__arch::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(60% 40% at 50% 100%, rgba(232, 124, 97, .35), transparent 70%); }
-.sol__arch img { position: absolute; left: 50%; bottom: -7%; width: 150%; max-width: none; height: auto; translate: -50% 0; }
-.sol__arch-line { position: absolute; inset: 0; translate: 22px -22px; border: 1px solid rgba(232, 124, 97, .55); pointer-events: none; }
-.sol__badge { position: absolute; left: -46px; top: 18%; z-index: 2; width: clamp(104px, 9vw, 132px); height: auto; overflow: visible; }
-.sol__badge circle { fill: var(--plum-deep); }
-.sol__badge text { font-size: 10px; font-weight: 600; fill: var(--cream); }
-.sol__badge text, .sol__badge defs { transform-origin: 60px 60px; }
-.sol__badge use { --mark-paint: url(#brand-ribbon-dark); }
-@media (prefers-reduced-motion: no-preference) {
-  .sol__badge text { animation: sol-spin 26s linear infinite; }
-}
-@keyframes sol-spin { to { transform: rotate(360deg); } }
-.sol__portrait figcaption { display: flex; justify-content: space-between; gap: 12px; margin-top: 16px; font-family: var(--serif); font-size: clamp(19px, 1.5vw, 23px); color: var(--plum-deep); }
-.sol__portrait figcaption span { font-family: var(--sans); font-size: var(--fs-label); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); align-self: center; }
+/* Riccardo rises out of a soft circle (after the clinic poster Paolo sent):
+   the circle's lower rim cuts him, his head stands above its top, and a
+   coral crescent runs round its right side. He stands on the contact bar. */
+.sol__portrait { position: relative; z-index: 1; align-self: end; justify-self: end; width: min(100%, 520px); aspect-ratio: 1; margin: 0 0 -34px; }
+.sol__disc { position: absolute; inset: 6% 6% 6% 6%; border-radius: 50%; background: radial-gradient(circle at 42% 34%, #fbe9e1 0%, var(--blush-pale) 48%, #efc7b8 100%); }
+.sol__ring { position: absolute; inset: 1%; width: 98%; height: 98%; overflow: visible; }
+.sol__crescent { fill: url(#sol-ring-grad); }
+.sol__hairline { fill: none; stroke: rgba(232, 124, 97, .4); stroke-width: .5; stroke-dasharray: 2 3; }
+/* The cut-out's frame reaches above the box; the mask keeps the circle
+   below its centre and everything above it. */
+.sol__cut { position: absolute; left: 0; right: 0; bottom: 6%; height: 124%;
+  -webkit-mask-image: radial-gradient(44% 35.5% at 50% 64.5%, #000 99.4%, transparent 100%), linear-gradient(#000 64.5%, transparent 64.5%);
+  mask-image: radial-gradient(44% 35.5% at 50% 64.5%, #000 99.4%, transparent 100%), linear-gradient(#000 64.5%, transparent 64.5%); }
+.sol__cut img { position: absolute; left: 50%; bottom: -14%; width: 132%; max-width: none; height: auto; translate: -50% 0; }
 
-.sol__promises { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(64px, 8vw, 120px); border-top: 1px solid var(--line); }
+/* The contact bar the portrait stands on. */
+.sol__bar { position: relative; z-index: 2; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 28px; max-width: 1280px; margin: 0 auto; padding: 20px clamp(20px, 3vw, 40px); border-radius: 18px; color: var(--cream); background: linear-gradient(100deg, var(--plum-deep), #6a4562 60%, #8d5a68); box-shadow: 0 30px 50px -36px rgba(57, 34, 54, .8); }
+.sol__bar li { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.sol__bar svg { flex: none; width: 38px; height: 38px; padding: 8px; border-radius: 50%; background: rgba(255, 248, 238, .12); fill: none; stroke: #f0a088; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.sol__bar span { display: grid; gap: 2px; font-size: var(--fs-label); letter-spacing: .12em; text-transform: uppercase; color: rgba(255, 248, 238, .66); }
+.sol__bar b, .sol__bar a { font-size: var(--fs-small); font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--cream); }
+.sol__bar a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+
+.sol__promises { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(48px, 6vw, 96px); }
 .sol__promises li { display: grid; align-content: start; gap: 10px; padding: clamp(22px, 2.2vw, 32px) clamp(14px, 2vw, 32px) 0 0; }
 .sol__promises li + li { padding-left: clamp(14px, 2vw, 32px); border-left: 1px solid var(--line); }
 .sol__num { font-family: var(--serif); font-style: italic; font-size: clamp(34px, 3.2vw, 52px); line-height: 1; color: var(--coral-ink); }
@@ -1682,16 +1686,15 @@ html.lenis, html.lenis body { height: auto; }
 .sol__promises li > span:last-child { font-size: var(--fs-small); line-height: 1.55; color: var(--ink-soft); text-wrap: pretty; max-width: 26ch; }
 
 @media (max-width: 999.98px) {
-  .sol__spread { grid-template-columns: minmax(0, 1fr); }
-  .sol__portrait { justify-self: start; width: min(78%, 380px); margin-left: 22px; order: -1; }
+  .sol__spread { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .sol__spread .solution__intro { padding-bottom: 0; }
+  .sol__portrait { justify-self: center; width: min(100%, 460px); }
+  .sol__bar { grid-template-columns: minmax(0, 1fr); padding: 18px 20px; }
   .sol__promises { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
   .sol__promises li:nth-child(3) { padding-left: 0; border-left: 0; }
 }
 @media (max-width: 599.98px) {
-  .sol__where { display: none; }
   .solution h2 em { padding-left: 0; }
-  .sol__portrait { width: calc(100% - 40px); margin-left: 18px; }
-  .sol__badge { left: -26px; top: auto; bottom: 16%; }
   .sol__promises { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
   .sol__promises li, .sol__promises li + li { padding: 22px 0; border-left: 0; border-bottom: 1px solid var(--line); }
   .sol__promises li { grid-template-columns: 56px 1fr; column-gap: 8px; }
