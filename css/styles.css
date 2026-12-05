@@ -1710,17 +1710,16 @@ html.lenis, html.lenis body { height: auto; }
    grey until the ribbon reaches them; two printed ribbon tapes at the edges. */
 .start { position: relative; overflow: hidden; padding: clamp(96px, 10vw, 150px) 8% clamp(150px, 14vw, 220px); }
 .start__path { position: absolute; left: 0; top: 0; z-index: 0; overflow: visible; pointer-events: none; }
-.start__track { fill: none; stroke: rgba(232, 124, 97, .24); stroke-linecap: round; stroke-linejoin: round; }
+.start__track { fill: none; stroke: rgba(81, 57, 79, .11); stroke-linecap: round; stroke-linejoin: round; }
 .start__ribbon { fill: none; stroke: url(#start-grad); stroke-linecap: round; stroke-linejoin: round; }
 .start__head, .start__steps, .start__end { position: relative; z-index: 1; max-width: 1180px; margin-left: auto; margin-right: auto; }
 .start__head h2 { margin-top: 12px; }
 .start__head .lead { margin-top: 16px; color: var(--ink-soft); }
 .start__steps { list-style: none; padding: 0; margin-top: clamp(40px, 5vw, 72px); }
-.start__node { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: #cdc2c6; color: var(--cream); font-size: var(--fs-small); font-weight: 600; letter-spacing: .04em; font-variant-numeric: tabular-nums; transition: background-color .45s ease, scale .5s cubic-bezier(.2, 1.6, .4, 1); }
-.start__step.is-reached .start__node { background: var(--plum-deep); scale: 1.06; }
-.start__text h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 2.8vw, 42px); line-height: 1.05; color: var(--plum-deep); }
-.start__text p { display: inline-block; margin-top: 12px; padding: 12px 22px; border: 1.5px solid rgba(232, 124, 97, .55); border-radius: 30px; background: rgba(255, 252, 247, .8); font-size: var(--fs-small); line-height: 1.4; color: var(--plum); text-wrap: pretty; rotate: -2.5deg; transform-origin: 0 50%; }
-.start__step:nth-child(even) .start__text p { rotate: 2deg; }
+.start__node { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: #9a8f94; color: var(--cream); font-family: var(--serif); font-size: 20px; font-variant-numeric: tabular-nums; scale: .72; transition: background-color .45s ease, color .45s ease, scale .55s cubic-bezier(.2, 1.5, .4, 1); }
+.start__step.is-reached .start__node { background: var(--plum-deep); color: #f0a088; scale: 1; }
+.start__text h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 3vw, 46px); line-height: 1.02; letter-spacing: -.01em; color: var(--plum-deep); }
+.start__text p { margin-top: 14px; font-size: var(--fs-body); line-height: 1.45; color: var(--ink-soft); text-wrap: pretty; }
 .start__end-dot { fill: #e87c61; }
 .start.is-live .start__text { opacity: .35; transition: opacity .5s ease; }
 .start.is-live .start__step.is-reached .start__text { opacity: 1; }
@@ -1731,13 +1730,14 @@ html.lenis, html.lenis body { height: auto; }
   .start__head .eyebrow, .start__head h2 { grid-column: 1; }
   .start__head .lead { grid-column: 2; grid-row: 1 / span 2; margin: 0; font-size: var(--fs-body); }
   /* Far right, far left, right, left: the zig-zag of the reference. */
-  .start__step { position: relative; height: clamp(300px, 42vh, 390px); --nx: 62%; }
-  .start__step:nth-child(2) { --nx: 14%; }
-  .start__step:nth-child(3) { --nx: 58%; }
-  .start__step:nth-child(4) { --nx: 20%; }
-  .start__node { position: absolute; left: var(--nx); top: 40%; translate: -50% -50%; }
-  .start__text { position: absolute; top: calc(40% - 30px); left: calc(var(--nx) + 46px); width: min(38ch, 40%); }
-  .start__end { margin-top: -40px; padding-left: calc(20% + 46px); }
+  .start__step { position: relative; height: clamp(300px, 25vw, 420px); --nx: 29%; }
+  .start__step:nth-child(2) { --nx: 45%; height: clamp(400px, 34vw, 540px); }
+  .start__step:nth-child(3) { --nx: 68%; }
+  .start__step:nth-child(4) { --nx: 60%; }
+  .start__node { position: absolute; left: var(--nx); top: 30%; translate: -50% -50%; width: clamp(60px, 5.6vw, 82px); height: clamp(60px, 5.6vw, 82px); font-size: clamp(22px, 2vw, 30px); }
+  .start__text { position: absolute; top: calc(30% - .5em - 10px); left: calc(var(--nx) + clamp(80px, 9vw, 150px)); width: min(30ch, 36%); }
+  .start__step:nth-child(n+3) .start__text { width: min(520px, 46%); left: auto; right: calc(100% - var(--nx) + clamp(60px, 5.5vw, 90px)); text-align: right; }
+  .start__end { margin-top: 0; padding-right: 40%; }
 }
 @media (max-width: 759.98px) {
   .start { padding: 196px 20px 140px; }
@@ -1747,8 +1747,8 @@ html.lenis, html.lenis body { height: auto; }
 }
 .tape { display: none; }
 .start .tape { display: block; position: absolute; z-index: 3; width: clamp(170px, 19vw, 290px); height: auto; overflow: visible; pointer-events: none; }
-.tape--a { right: -1%; top: 31%; }
-.tape--b { left: -1%; top: 12%; }
+.tape--a { right: -1%; top: 15%; }
+.tape--b { left: -1%; top: 60%; }
 .tape__band { fill: none; stroke: url(#tape-grad); stroke-width: 36; stroke-linecap: round; stroke-linejoin: round; }
 .tape__guide { fill: none; stroke: none; }
 .tape__reveal { fill: none; stroke: #fff; stroke-width: 44; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--tape, 0)); }

@@ -166,33 +166,29 @@
       var d, way;
       if (wide) {
         var n1 = c[0], n2 = c[1], n3 = c[2], n4 = c[3];
-        // A small ring under 01: down its left side, round anticlockwise
-        // on screen, and away left from its top, across the way in.
-        var r1 = W < 1200 ? 32 : 40, c1x = n1[0] + r1 - 6, c1y = n1[1] + 128;
-        var a1 = ring(c1x, c1y, r1, 180, -1);
-        // One big ring before 04: in along its bottom heading left, up the
-        // left side, over the top and down the right side, through the way in.
-        var r2 = 96, c2x = n4[0] + W * .1, c2y = n3[1] + 70;
-        var a2 = ring(c2x, c2y, r2, 90, 1);
+        // One big round loop between 02 and 03, off to the left: straight
+        // down from 02 along its right side, round under and up the left,
+        // over the top, and out across its own way towards 03.
+        var R = Math.max(80, Math.min(150, W * .095)), lcx = n2[0] - R, lcy = n2[1] + Math.max(R * 1.75, R + 150);
+        var lp = ring(lcx, lcy, R, 0, 1);
         way = [
-          [W + 40, n1[1] - (W < 1200 ? 170 : 230), 162],
-          [n1[0], n1[1], 98],                         // 01, in from the upper right
-          a1[0], a1[1], a1[2], a1[3],                 // the small ring
-          [a1[3][0], a1[3][1], 180, K * r1, null],    // its top, and away left
-          [n2[0] - W * .025, n2[1] - 105, 100],       // the long sweep ends falling into 02
-          [n2[0], n2[1], 72],
-          [n2[0] + W * .13, n2[1] + 158, 0],          // under 02 and away right
-          [n3[0] + W * .055, n3[1] - 108, 105],
-          [n3[0], n3[1], 116],                        // 03, in from the upper right
-          [c2x + W * .07, c2y + r2, 180, null, null], // back left, low
-          [a2[0][0], a2[0][1], 180, null, K * r2],    // the big ring
-          a2[1], a2[2], a2[3],
-          [a2[3][0], a2[3][1], 90, K * r2, null],     // down its right side, through the way in
-          [n4[0], n4[1], 128],                        // 04
-          [W * .016, n4[1] + 150, 180]                // to the left edge, and a disc
+          [-60, n1[1] + W * .03, -52],                // in from the left edge
+          [W * .15, n1[1] - W * .075, 0],             // a wide arc over
+          [n1[0], n1[1], 58],                         // 01
+          [n2[0], n2[1], 88],                         // 02
+          [lp[0][0], lp[0][1], 90, null, K * R],      // the loop
+          lp[1], lp[2], lp[3],
+          [lp[3][0], lp[3][1], 0, K * R, null],
+          [n2[0] + W * .11, lcy - R + W * .085, 48],  // down the diagonal into 03
+          [n3[0], n3[1], 86],
+          [n3[0] + W * .022, n3[1] + W * .095, 108],
+          [n4[0], n4[1], 114],                        // 04
+          [n4[0] + W * .03, n4[1] + W * .12, 60],     // a wide U
+          [n4[0] + W * .2, n4[1] + W * .19, -4],
+          [W + 60, n4[1] + W * .085, -26]             // out through the right edge
         ];
       } else {
-        var x = c[0][0], eb = er ? er.bottom - sr.top : c[3][1] + 160, rp = 21;
+        var x = c[0][0], eb = er ? er.bottom - sr.top : c[3][1] + 160, rp = 15;
         var cy = c[1][1] + (c[2][1] - c[1][1]) * .5;
         var ap = ring(x - rp, cy, rp, 0, 1);         // a ring off the gutter, round once
         way = [
@@ -208,8 +204,8 @@
       svg.setAttribute("width", W); svg.setAttribute("height", H);
       svg.setAttribute("viewBox", "0 0 " + W.toFixed(0) + " " + H.toFixed(0));
       grad.setAttribute("y1", c[0][1]); grad.setAttribute("y2", c[3][1] + 200);
-      var sw = wide ? 18 : 11, last = pts[pts.length - 1];
-      dot.setAttribute("cx", last[0]); dot.setAttribute("cy", last[1]); dot.setAttribute("r", wide ? sw * 1.15 : 0);
+      var sw = wide ? Math.max(24, Math.min(40, W * .026)) : 16, last = pts[pts.length - 1];
+      dot.setAttribute("cx", last[0]); dot.setAttribute("cy", last[1]); dot.setAttribute("r", 0);
       track.setAttribute("d", d); rib.setAttribute("d", d);
       track.setAttribute("stroke-width", sw); rib.setAttribute("stroke-width", sw);
       L = rib.getTotalLength();
