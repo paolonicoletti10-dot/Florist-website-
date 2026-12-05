@@ -1,3 +1,16 @@
+# Riccardo · The home page in a persuasion order · 5 December 2026
+
+Paolo: keep the hero's design, rewrite its message as the end result the visitor wants without the thing they fear, then social proof with results, the problem and its real cost, the solution (features, benefits, visuals), the path that removes the fear of commitment, FAQ, final call, a footer with every link. Quieter than two26 (this is health), but one cohesive, moving system with the ribbon as the path followed with a specialist. His answers: «a calm gut, without impossible diets»; the first call is free; the proof we have plus placeholders; the dark plum stays as the dark neutral.
+
+New order: **Hero** «Un intestino tranquillo, senza diete impossibili.» (the lead kept to three lines; the numbers stay, flagged for Riccardo to confirm) → **01 Storie reali** (a heading, the credentials banner, honest reviews: Maria V.'s review as one review, the other cards flagged placeholders; then the before/after stage and the videos, moved up from below the method) → marquee → **02 Ti riconosci?** (the sentence, then four beats: the problem is not a food but not knowing which; the real cost, every day; «è solo ansia»; «capire il perché») → **03 La soluzione** (with four features and what each means for you: inizi subito, mai da solo, più cibi non meno, progressi che vedi) → **04 Il percorso** (the four steps, ending on «Iniziare è semplice. La prima call è gratuita.») → **Domande** (with «La prima call è gratuita?») → **05 Il primo passo** → footer with a full «Il sito» column.
+
+- The ribbon's route now passes stages above the solution too (`early` / `late` plans in `wideRoute` and `narrowRoute`): down the lane beside the reviews, a long curve into the stories, back to the lane, the marquee's loop, the knot, the solution, the method.
+- The knot takes any number of beats (`js/05-ache.js`) and a little more scroll for four.
+- Route map, chapter numbers and stage marks follow the new order. The free first call is also on the inner pages (FAQ, Come funziona, Online, the closing call).
+- `tests/stories-motion.test.cjs` asserted the old page order (solution → method → stories); it now asserts the new one.
+
+Checked: 6 of 6 tests pass; full walks at 1440 and 390; the hero at 1919, 1440, 1280 and 390 (lead on three lines); no console errors, no horizontal overflow.
+
 # Riccardo · The knot's route: gentle curves only · 2 December 2026
 
 Paolo (screenshot): the route into and out of «Ti riconosci?» had very sharp turns, not gentle curves.

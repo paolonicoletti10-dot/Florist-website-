@@ -700,7 +700,10 @@
     var cases = q("#casi"), fin = q("#parliamone"), btn = q("[data-anchor=end]");
     var calm = w * .85, off = W + w * 3, lap = laptopAt(J);
     var nums = [].map.call(J.querySelectorAll(".pstep__node"), function (n) { return rel(n, J.o); });
-    var p0 = plans[0], entry = p0 ? p0.entry : W * .96;
+    // Stages above the solution (the stories, since 2026-12-05) are passed on
+    // the lane down from the proof; those below it (the method) after it.
+    var early = plans.filter(function (pl) { return pl.top < sol.top; }), late = plans.filter(function (pl) { return pl.top >= sol.top; });
+    var p0 = late[0], entry = p0 ? p0.entry : W * .96;
     var endY = p0 ? p0.top - 72 : sol.bottom - 72;
     var startY = lap ? lap.scr.top - 260 : sol.top - 360;
     // The lane (site plan, step 2, 2026-12-02): after the hero the ribbon
@@ -716,7 +719,19 @@
       pts.push([W + wl * 2, y1 + 100, wl, 1], [L, y1 + 300, wl, 1]);
       var acheEl = J.querySelector("#problema"), mqEl = J.querySelector(".marquee"), holds = [];
       if (acheEl) { var ar = rel(acheEl, J.o); holds.push(ar.top, ar.bottom); }
-      meander(pts, L, y1 + 300, startY, wl, W * .03, { hold: holds, loops: mqEl ? [rel(mqEl, J.o).top - 90] : [], r: 46, seed: .4 });
+      var laneY = y1 + 300;
+      if (early.length) {
+        // Down the lane beside the reviews, then a long easy curve over to
+        // the stories' entry; out of them, back over to the lane.
+        var e0 = early[0];
+        if (e0.top - 460 > laneY + 200) meander(pts, L, laneY, e0.top - 460, wl, W * .03, { seed: .4 });
+        pts.push([L + (e0.entry - L) * .45, e0.top - 250, (wl + w) / 2, 1], [e0.entry, e0.top - 36, w, 1]);
+        var ey = seamRun(pts, early, w), ex = pts[pts.length - 1][0];
+        pts.push([ex + (L - ex) * .55, ey + 200, (wl + w) / 2, 1], [L, ey + 400, wl, 1]);
+        laneY = ey + 400;
+      }
+      var mqTop = mqEl ? rel(mqEl, J.o).top - 90 : -1;
+      meander(pts, L, laneY, startY, wl, W * .03, { hold: holds, loops: mqTop > laneY + 200 ? [mqTop] : [], r: 46, seed: 1.1 });
     } else {
       pts = offRun(off, from.y + 160, startY, w).map(function (p) { return p.concat(1); });
       pts.push([off, startY + 100, 0, 1]);
@@ -725,9 +740,9 @@
     var passage = solutionPassage(W, w, lap, intro, service, entry, endY, true, copy, lane);
     J.serviceMarks = passage.markers; pts = pts.concat(passage);
     function onward(p, width) { if (p[1] > pts[pts.length - 1][1] + 60) pts.push([p[0], p[1], width, 1]); }
-    if (plans.length) {
+    if (late.length) {
       pts.push([p0.entry, p0.top - 36, w, 1]);
-      seamRun(pts, plans, w);
+      seamRun(pts, late, w);
     } else {
       // The unpinned list keeps its numbered nodes in the same right lane,
       // so the ribbon never has to cross the heading or reading copy.
@@ -780,7 +795,8 @@
     var q = function (sel) { return rel(J.querySelector(sel), J.o); };
     var lane = W * .94, off = -w * 3;
     var sol = q("#metodo"), intro = q(".solution__intro"), service = q(".solution__service"), copy = q(".solution__service-copy");
-    var btn = q("[data-anchor=end]"), lap = laptopAt(J), p0 = plans[0];
+    var early = plans.filter(function (pl) { return pl.top < sol.top; }), late = plans.filter(function (pl) { return pl.top >= sol.top; });
+    var btn = q("[data-anchor=end]"), lap = laptopAt(J), p0 = late[0];
     var startY = lap ? lap.scr.top - 260 : sol.top - 360;
     var entry = p0 ? p0.entry : W - 26, endY = p0 ? p0.top - 72 : sol.bottom - 72;
     // The lane (site plan, step 2): out of the hero on the left, the ribbon
@@ -796,7 +812,16 @@
       if (acheEl) { var ar = rel(acheEl, J.o); holds.push(ar.top, ar.bottom); }
       // Slimmer here (70%), gradually: the knot it hands over to needs room
       // for open loops on a phone.
-      meander(pts, entry, y1 + 300, startY, Math.round(w * .7), 7, { hold: holds, seed: .9 });
+      var laneY = y1 + 300, slim = Math.round(w * .7);
+      if (early.length) {
+        var e0 = early[0];
+        if (e0.top - 360 > laneY + 160) meander(pts, entry, laneY, e0.top - 360, w, 7, { seed: .9 });
+        pts.push([entry + (e0.entry - entry) * .45, e0.top - 200, w, 1], [e0.entry, e0.top - 36, w, 1]);
+        var ey = seamRun(pts, early, w), ex = pts[pts.length - 1][0];
+        pts.push([ex + (entry - ex) * .55, ey + 160, w, 1], [entry, ey + 320, w, 1]);
+        laneY = ey + 320;
+      }
+      meander(pts, entry, laneY, startY, slim, 7, { hold: holds, seed: .9 });
       handover = { x: entry, w: Math.round(w * .7) };
     } else {
       pts = [[20, start.y + 90, w]].concat(offRun(off, start.y + 260, startY, w));
@@ -806,9 +831,9 @@
     J.lane = handover;
     var passage = solutionPassage(W, w, lap, intro, service, entry, endY, false, copy);
     J.serviceMarks = passage.markers; pts = pts.concat(passage);
-    if (plans.length) {
+    if (late.length) {
       pts.push([p0.entry, p0.top - 36, w]);
-      var y = seamRun(pts, plans, w), last = plans[plans.length - 1];
+      var y = seamRun(pts, late, w), last = late[late.length - 1];
       if (Math.abs(last.exit - lane) > 1) {
         pts.push([(last.exit + lane) / 2, y + .14 * last.V, w], [lane, y + .26 * last.V, w]);
         y += .26 * last.V;

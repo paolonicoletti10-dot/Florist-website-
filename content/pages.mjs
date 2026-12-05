@@ -24,9 +24,10 @@ const RICEVI = [
 ];
 const FAQ_BASE = [
   ["Posso fare il percorso online?", "Sì. Seguo persone in studio a Siena e online in tutta Italia: si parte allo stesso modo, dal questionario e da una prima call."],
-  ["Cosa succede dopo il questionario?", "Mi arriva su WhatsApp quando premi invia: prima non parte nulla. Ti ricontatto e ci sentiamo in call per capire la tua situazione e decidere insieme come procedere."],
+  ["Cosa succede dopo il questionario?", "Mi arriva su WhatsApp quando premi invia: prima non parte nulla. Ti ricontatto e ci sentiamo in una prima call, gratuita, per capire la tua situazione e decidere insieme come procedere."],
+  ["La prima call è gratuita?", "Sì, gratuita e senza impegno. Capiamo la tua situazione e poi decidi tu se iniziare."],
   ["Quanto dura un percorso?", "Dipende da te. Il percorso ha quattro fasi, dall’individuare i trigger fino a stabilizzare e gestire da solo: ogni cambiamento ha il suo ritmo."],
-  ["Quanto costa?", "Dipende dal percorso che ti serve: te lo dico chiaramente nella prima call, prima di iniziare."],
+  ["Quanto costa?", "Dipende dal percorso che ti serve: te lo dico chiaramente nella prima call, che è gratuita, prima di iniziare."],
 ];
 const PERCORSI = { href: "intestino/", label: "Percorso Intestino" };
 
@@ -85,10 +86,10 @@ export const pages = [
       { type: "steps", eyebrow: "Il primo passo", title: "Dal questionario <em>alla prima call.</em>", steps: [
         { title: "Compili il questionario", body: "Bastano pochi minuti: il disturbo principale, da quanto tempo, quanto incide sulla tua giornata." },
         { title: "Me lo mandi su WhatsApp", body: "Le risposte partono solo quando premi invia su WhatsApp. Le leggo di persona." },
-        { title: "Ci sentiamo in call", body: "Capiamo la tua situazione e decidiamo insieme come procedere." },
+        { title: "Una call gratuita", body: "Senza impegno: capiamo la tua situazione e poi decidi tu se iniziare." },
         { title: "Inizia il percorso", body: "La prima dieta entro 24–48 ore, poi una call per spiegarti tutto." } ] },
       { type: "list", eyebrow: "In pratica", title: "Cosa ricevi, <em>in pratica.</em>", columns: RICEVI },
-      { type: "text", eyebrow: "Costi", title: "E i costi? <em>Te li dico prima di iniziare.</em>", body: ["Il costo dipende dal percorso che ti serve. Nella prima call ti spiego tutto, chiaramente, prima di iniziare."] },
+      { type: "text", eyebrow: "Costi", title: "E i costi? <em>Te li dico prima di iniziare.</em>", body: ["Il costo dipende dal percorso che ti serve. Nella prima call, che è gratuita e senza impegno, ti spiego tutto chiaramente, prima di iniziare."] },
       { type: "text", eyebrow: "In studio o online", title: "A Siena o da casa: <em>lo stesso percorso.</em>", body: ["Seguo persone in studio a Siena e online in tutta Italia: si parte allo stesso modo, dal questionario e da una prima call."], link: { href: "online/", label: "Come funziona online" } },
     ],
   },
@@ -156,7 +157,7 @@ export const pages = [
     sections: [
       { type: "steps", eyebrow: "Come funziona online", title: "Lo stesso percorso, <em>a distanza.</em>", steps: [
         { title: "Il questionario", body: "Bastano pochi minuti; me lo mandi su WhatsApp." },
-        { title: "La prima call", body: "Capiamo la tua situazione e decidiamo insieme come procedere." },
+        { title: "La prima call, gratuita", body: "Capiamo la tua situazione e decidiamo insieme come procedere, senza impegno." },
         { title: "Il tuo piano", body: "La prima dieta entro 24–48 ore, poi una call per spiegarti tutto." },
         { title: "Il contatto nel tempo", body: "Almeno un contatto a settimana, WhatsApp e un’app dedicata al monitoraggio." } ] },
       { type: "text", eyebrow: "Gli strumenti", title: "Cosa ti serve: <em>poco.</em>", body: [ph("con quale app fai le videochiamate e cosa serve al paziente")] },

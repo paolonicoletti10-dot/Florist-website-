@@ -517,7 +517,7 @@ html.is-locked, html.is-locked body { overflow: hidden; }
 .ache__bridge:hover svg { transform: translateY(3px); }
 
 /* The held screen. */
-.ache.is-live { height: var(--ache-run, 460vh); padding: 0; }
+.ache.is-live { height: var(--ache-run, 540vh); padding: 0; }
 .ache.is-live .ache__pin { position: sticky; top: var(--header-h); height: calc(100vh - var(--header-h)); overflow: hidden; display: grid; place-items: center; padding: 0 6%; background: var(--grain), var(--page-cream); }
 /* The knot drawn with the page's own ribbon (js/05-ache.js); the old
    drawing stays for the plain chapter. */
@@ -548,7 +548,7 @@ html.is-locked, html.is-locked body { overflow: hidden; }
 .ache.is-live .ache__beat > p { margin-left: auto; margin-right: auto; max-width: 32em; }
 @media (max-width: 759.98px) {
   .ache { padding-left: 24px; padding-right: 24px; }
-  .ache.is-live { --ache-run: 420vh; }
+  .ache.is-live { --ache-run: 500vh; }
   .ache.is-live .ache__pin { padding: 0 60px 0 20px; }
   /* The marquee's band dips below its box on narrow screens: room before the chapter. */
   .marquee { margin-bottom: 56px; }
@@ -790,7 +790,7 @@ html.is-locked, html.is-locked body { overflow: hidden; }
 /* The footer is the brand's signature, the same on every page: the lockup on
    plum with its line, then the ways to reach Riccardo. */
 .site-footer { position: relative; z-index: 1; background: var(--plum-deep); color: rgba(255, 248, 243, .78); font-size: var(--fs-small); line-height: 1.6; }
-.site-footer__inner { max-width: 1240px; margin: 0 auto; padding: clamp(48px, 6vw, 72px) clamp(20px, 4vw, 48px) 28px; display: grid; grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr)); gap: 32px 48px; align-items: start; }
+.site-footer__inner { max-width: 1240px; margin: 0 auto; padding: clamp(48px, 6vw, 72px) clamp(20px, 4vw, 48px) 28px; display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: 32px 48px; align-items: start; }
 .site-footer__sign { display: grid; gap: 22px; justify-items: start; }
 .site-footer .brand__name { color: var(--cream); }
 .site-footer .brand__role { color: var(--coral-on-dark); }
@@ -1092,6 +1092,20 @@ html.lenis, html.lenis body { height: auto; }
    little, staggered, as their section arrives. */
 .rise { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform 1s cubic-bezier(.2, .8, .2, 1); transition-delay: calc(var(--d, 0) * 90ms); }
 .rise.is-in { opacity: 1; transform: none; }
+
+/* 01 Storie reali: the reviews' heading, then the credentials banner. */
+.proof__head { position: relative; z-index: 1; max-width: 40em; margin: 0 auto clamp(40px, 5vw, 64px); text-align: center; padding: 0 24px; }
+.proof__head h2 { margin-top: 12px; }
+.proof__head .lead { margin: var(--gap-head-lead) auto 0; max-width: 30em; color: var(--ink-soft); }
+
+/* 03 La soluzione: four features, each with what it means for you. */
+.benefits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 28px; margin-top: 30px; max-width: 34em; }
+.benefits li { display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; align-items: start; }
+.benefits__icon { grid-row: span 2; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--blush-pale); color: var(--plum); }
+.benefits__icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.benefits b { font-weight: 600; color: var(--plum-deep); font-size: var(--fs-body); }
+.benefits li > span:last-child { margin-top: 4px; font-size: var(--fs-small); line-height: 1.5; color: var(--ink-soft); }
+@media (max-width: 759.98px) { .benefits { grid-template-columns: minmax(0, 1fr); } }
 
 /* Sticker: the brand's playful accent (brand.html, "Componenti"). A small,
    slightly tilted pill laid on a headline or a photo; two words at most,

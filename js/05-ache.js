@@ -6,7 +6,7 @@
  *   .02–.30  the words fill in one by one; the stickers land on theirs
  *   .34–.44  the words leave upwards
  *   .38–.58  the knot draws itself: the page's ribbon, from its lane
- *   .50      «Il nodo è questo»   .66 «è solo ansia»   .80 «Capire il perché»
+ *   .48–.80  the beats take turns (the problem, its cost, «è solo ansia», «Capire il perché»)
  *   .80–.95  the tangle unties into one clean line towards the coral
  * Loaded before js/04-ribbon.js, so the section already has its final height
  * when the ribbon measures its route. Without the script, or with reduced
@@ -238,7 +238,10 @@
       line.removeAttribute("stroke-dasharray");
       here.setAttribute("visibility", "hidden");
     }
-    var on = p >= .80 ? 2 : p >= .66 ? 1 : p >= .50 ? 0 : -1;
+    // The beats take turns from .48 to .80 (the last one stays while the
+    // knot unties), however many there are.
+    var on = -1, nb = beats.length;
+    for (var bi = 0; bi < nb; bi++) if (p >= .48 + (nb > 1 ? .32 * bi / (nb - 1) : 0)) on = bi;
     beats.forEach(function (b, j) { b.classList.toggle("is-on", j === on); b.classList.toggle("is-past", on > j); });
   }
   function ask() { if (!raf) raf = requestAnimationFrame(frame); }

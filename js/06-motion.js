@@ -115,7 +115,7 @@
   });
 
   /* ---------- Headlines, line by line ---------- */
-  var heads = [].slice.call(document.querySelectorAll("#solution-title, #service-title, #process-title, #tales-title, #faq-title, #final-title, .voices__heading, [data-lines]"));
+  var heads = [].slice.call(document.querySelectorAll("#proof-title, #solution-title, #service-title, #process-title, #faq-title, #final-title, .voices__heading, [data-lines]"));
   function splitLines(h) {
     if (!h.hasAttribute("data-lines-src")) h.setAttribute("data-lines-src", h.innerHTML);
     else h.innerHTML = h.getAttribute("data-lines-src");
@@ -190,8 +190,8 @@
 
   /* ---------- The route map ---------- */
   var stops = [
-    ["#problema", "01", "Ti riconosci?"], ["#metodo", "02", "La soluzione"], ["#percorso", "03", "Il mio approccio"],
-    ["#casi", "04", "Storie reali"], ["#parliamone", "05", "Il primo passo"]
+    ["#fiducia", "01", "Storie reali"], ["#problema", "02", "Ti riconosci?"], ["#metodo", "03", "La soluzione"],
+    ["#percorso", "04", "Il percorso"], ["#parliamone", "05", "Il primo passo"]
   ].filter(function (s) { return document.querySelector(s[0]); });
   if (stops.length < 2) return;
   var nav = document.createElement("nav");

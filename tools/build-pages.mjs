@@ -79,6 +79,10 @@ export function footer(root, home = false) {
         <p><a href="${root}intestino/">Intestino e digestione</a><br><a href="${root}ormoni-dimagrimento/">Ormoni e dimagrimento</a><br><a href="${root}online/">Online in tutta Italia</a></p>
       </div>
       <div class="site-footer__col">
+        <p class="site-footer__label">Il sito</p>
+        <p><a href="${root}come-funziona/">Come funziona</a><br><a href="${root}chi-sono/">Chi sono</a><br><a href="${root}storie/">Storie reali</a><br><a href="${root}domande-frequenti/">Domande frequenti</a><br><a href="${root}guide/">Guide</a></p>
+      </div>
+      <div class="site-footer__col">
         <p class="site-footer__label">Scrivimi</p>
         <p><a href="https://wa.me/393513123512" target="_blank" rel="noopener">WhatsApp <span class="nowrap">+39 351 312 3512</span></a><br><a href="https://www.instagram.com/dottor_glutine/" target="_blank" rel="noopener">Instagram @dottor_glutine</a><br><a href="${root}contatti/">Contatti</a></p>
       </div>
@@ -171,7 +175,7 @@ ${p.sections.map((s, i) => section(s, root, i + 1)).join("\n\n")}
       <section class="pg-cta" aria-labelledby="pg-cta-title">
         <p class="eyebrow">Il primo passo</p>
         <h2 id="pg-cta-title" data-lines>Capiamo insieme <em>da dove partire.</em></h2>
-        <p class="lead">Compila il questionario, bastano pochi minuti. Poi ci sentiamo in call per approfondire la tua situazione e decidere come procedere.</p>
+        <p class="lead">Compila il questionario, bastano pochi minuti. Poi ci sentiamo in una prima call gratuita e senza impegno, per capire la tua situazione e decidere insieme come procedere.</p>
         <a class="btn btn--large pg-cta__btn" href="${root}#questionario">Compila il questionario ${ARROW}</a>
         <p class="final__small">Preferisci scrivere? WhatsApp: ${WA}</p>
       </section>
