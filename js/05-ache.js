@@ -170,8 +170,6 @@
   function layout() {
     var W = pin.clientWidth, H = pin.clientHeight, lane = window.ribbonLane;
     if (!W || !H) return;
-    var J = document.getElementById("journey");
-    var lx = lane ? lane.x - (pin.getBoundingClientRect().left - (J ? J.getBoundingClientRect().left : 0)) : (W >= 760 ? W * .93 : W - 26);
     var lw = lane ? lane.w : (W >= 760 ? 44 : 24), across = W >= 1000;
     // The free space: below the eyebrow, above the tallest beat.
     var bt = H, pr = pin.getBoundingClientRect();
@@ -182,22 +180,21 @@
     var list = tags.filter(function (g) { return across ? g.s.wide : g.s.tall; }), n = list.length;
     var x0, x1, ax, a, pts, before, after, ln = [], sc = [], side = [];
     if (across) {
-      x0 = Math.max(W * .13, 40 + list[0].w / 2); x1 = Math.min(W * .84, lx - lw / 2 - 26 - list[n - 1].w / 2);
+      x0 = Math.max(W * .13, 40 + list[0].w / 2); x1 = Math.min(W * .86, W - 60 - list[n - 1].w / 2);
       var ly = zt + (zb - zt) * .5, xs = x1 - x0;
       list.forEach(function (g, i) {
         ln.push([x0 + xs * i / (n - 1), ly]);
         sc.push([x0 + xs * g.s.wide[0], zt + g.h / 2 + (zb - zt - g.h) * g.s.wide[1]]);
         side.push([0, (i % 2 ? 1 : -1) * (lw / 2 + 12 + g.h / 2)]);
       });
-      a = zt * .62;
-      var c0 = [x0 - Math.min(W * .035, 44), ly], left = Math.max(c0[0] - 50, 62 + lw / 2);
-      pts = { pre: [[lx, -12], [lx - 26, a * .58], [lx - W * .14, a + 6], [W * .5, a - 4], [left + 90, a + 2], [left, a + (ly - a) * .5], c0],
-        post: [[x1 + Math.min(W * .05, 60), ly], [x1 + (lx - x1) * .7, ly + 34], [lx - 18, ly + (H - ly) * .45], [lx, ly + (H - ly) * .78], [lx, H + 12]] };
-      before = [lx, -80]; after = [lx, H + 80];
+      // In at the left edge, out at the right (Paolo, 2026-12-05).
+      pts = { pre: [[-lw * 2, ly - 46], [x0 * .45, ly - 12]],
+        post: [[x1 + (W - x1) * .45, ly], [W + lw * 2, ly]] };
+      before = [-lw * 2 - 120, ly - 70]; after = [W + lw * 2 + 120, ly];
     } else {
       // Down the middle of the space left of the lane; labels either side.
-      ax = Math.min(W * .46, (lx - lw / 2) * .5 + 4);
-      var y0 = zt + 22, y1 = zb - 56, ys = y1 - y0, room = lx - lw / 2 - 8;
+      ax = Math.round(W * .5);
+      var y0 = zt + 64, y1 = zb - 56, ys = y1 - y0, room = W - 10;
       list.forEach(function (g, i) {
         ln.push([ax, y0 + ys * i / (n - 1)]);
         var fx = 12 + g.w / 2 + (room - 24 - g.w) * g.s.tall[0];
@@ -207,10 +204,10 @@
         var s = (i % 2 ? 1 : -1); if (s > 0 && !right) s = -1; if (s < 0 && !l) s = 1;
         side.push([s * (lw / 2 + 10 + g.w / 2), 0]);
       });
-      a = zt * .5;
-      pts = { pre: [[lx, -12], [lx - 6, a * .7], [ax + (lx - ax) * .55, a + 10], [ax, y0 - 30]],
-        post: [[ax, y1 + 26], [ax + (lx - ax) * .55, y1 + 60], [lx - 4, y1 + 120], [lx, H + 12]] };
-      before = [lx, -80]; after = [lx, H + 80];
+      // In at the left edge, down the column, out at the right.
+      pts = { pre: [[-lw * 2, y0 - 70], [ax * .5, y0 - 58]],
+        post: [[ax + 16, y1 + 44], [ax + (W - ax) * .55, y1 + 70], [W + lw * 2, y1 + 76]] };
+      before = [-lw * 2 - 100, y0 - 74]; after = [W + lw * 2 + 100, y1 + 76];
     }
     // The aimless lines between the scattered stickers (fixed, faint).
     var seed = 11, rnd = function () { return (seed = seed * 16807 % 2147483647) / 2147483647; };
@@ -222,13 +219,12 @@
     geo = { list: list, ln: ln, sc: sc, side: side, pts: pts, before: before, after: after, pre: pts.pre.length };
     // The first stretch (in at the top edge) is all that shows until the
     // stickers are threaded.
-    var s0 = smooth(pts.pre.slice(0, 2), before, pts.pre[2]);
-    geo.stub = segLen(lx, -12, s0, 0);
+    geo.stub = 0;
     svg.setAttribute("viewBox", "0 0 " + W + " " + H);
     line.setAttribute("stroke-width", lw);
-    grad.setAttribute("y2", H);
+    grad.setAttribute("x2", W); grad.setAttribute("y2", 0);
     gTop.setAttribute("stop-color", lane ? lane.top : "#51394f");
-    gEnd.setAttribute("stop-color", lane ? lane.bottom : "#6a4a5e");
+    gEnd.setAttribute("stop-color", "#e87c61");
     shown = "";
   }
 
@@ -249,6 +245,8 @@
     // The twirls beside the words draw with the first stretch of scroll.
     set("--twirl", ease(ramp(p, 0, .2)).toFixed(3));
     set("--twirl-r", ease(ramp(p, .06, .28)).toFixed(3));
+    // ...and as the words leave they unwind, running out at their far end.
+    set("--twirl-out", ease(ramp(p, .3, .46)).toFixed(3));
     var out = ease(ramp(p, .34, .44));
     set("--words-o", (1 - out).toFixed(3));
     set("--words-y", (-70 * out).toFixed(1) + "px");
@@ -259,7 +257,6 @@
     // ribbon arrives. The ribbon threads from .62 to .86, and the stickers
     // fall into line from .68 to .88; at the end they let the ribbon go on alone.
     set("--scribble", (ease(ramp(p, .44, .6))).toFixed(3));
-    set("--eyebrow-o", (1 - ease(ramp(p, .6, .66))).toFixed(3));
     set("--scribble-o", (1 - ease(ramp(p, .6, .74))).toFixed(3));
     var pull = ease(ramp(p, .68, .88)), thread = ease(ramp(p, .62, .86)), gone = ease(ramp(p, .9, .97));
     var at = g.pre - 1, all = g.pts.pre.slice(), places = [];
@@ -279,7 +276,7 @@
       line.setAttribute("d", d);
       g.total = line.getTotalLength();
       g.cum = cum.map(function (c) { return c * g.total / (L || 1); });
-      gMid.setAttribute("stop-color", hexMix("8d5a68", "e87c61", pull));
+      gMid.setAttribute("stop-color", hexMix("6a4a5e", "a8606a", pull));
     }
     var drawn = g.stub + (g.total - g.stub) * thread;
     if (drawn < g.total - 1) {

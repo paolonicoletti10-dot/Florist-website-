@@ -526,14 +526,14 @@ html.is-locked, html.is-locked body { overflow: hidden; }
 .ache.is-live .ache__tangle { display: none; }
 .ache.is-live .ache__phase--words, .ache.is-live .ache__beats, .ache.is-live .ache__eyebrow { position: relative; z-index: 1; }
 .ache__twirl { display: none; }
-.ache.is-live .ache__twirl { display: block; position: absolute; z-index: 0; width: clamp(150px, 15vw, 230px); height: auto; overflow: visible; opacity: var(--words-o, 1); pointer-events: none; }
-.ache__twirl path { fill: none; stroke-width: 20; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--twirl, 0)); }
+.ache.is-live .ache__twirl { display: block; position: absolute; z-index: 0; width: clamp(210px, 21vw, 340px); height: auto; overflow: visible; pointer-events: none; }
+.ache__twirl path { fill: none; stroke-width: 20; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--twirl, 0) - var(--twirl-out, 0)); }
 .ache__twirl--l { left: 0; top: 12%; }
 .ache__twirl--l path { stroke: var(--coral); }
 .ache__twirl--r { right: 0; bottom: 6%; transform: scaleX(-1); }
-.ache__twirl--r path { stroke: var(--plum); stroke-dashoffset: calc(1 - var(--twirl-r, 0)); }
+.ache__twirl--r path { stroke: var(--plum); stroke-dashoffset: calc(1 - var(--twirl-r, 0) - var(--twirl-out, 0)); }
 @media (max-width: 759px) {
-  .ache.is-live .ache__twirl { width: 108px; }
+  .ache.is-live .ache__twirl { width: 150px; }
   .ache__twirl path { stroke-width: 24; }
   .ache__twirl--l { top: 4%; }
   .ache__twirl--r { bottom: 2%; }
@@ -548,7 +548,7 @@ html.is-locked, html.is-locked body { overflow: hidden; }
 .ache.is-live .ache__scribble { display: inline; fill: none; stroke: rgba(81, 57, 79, .3); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--scribble, 0)); opacity: var(--scribble-o, 1); }
 @media (max-width: 759px) { .ache.is-live .ache__sym { font-size: 11px; min-height: 24px; padding: 4px 9px; } }
 @supports (height: 100svh) { .ache.is-live .ache__pin { height: calc(100svh - var(--header-h)); } }
-.ache.is-live .ache__eyebrow { opacity: var(--eyebrow-o, 1); position: absolute; top: clamp(20px, 4vh, 44px); left: 50%; translate: -50% 0; margin: 0; white-space: nowrap; }
+.ache.is-live .ache__eyebrow { position: absolute; top: clamp(20px, 4vh, 44px); left: 50%; translate: -50% 0; margin: 0; white-space: nowrap; }
 .ache.is-live .ache__phase--words { grid-area: 1 / 1; text-align: center; opacity: var(--words-o, 1); transform: translateY(var(--words-y, 0px)) scale(var(--words-s, 1)); will-change: transform, opacity; }
 .ache.is-live .ache__words { margin: 0 auto; }
 .ache.is-live .ache__w { color: #e2cdc6; transition: color .35s ease; }

@@ -750,18 +750,27 @@
       var knotIn = !!e0 && Math.abs(e0.top - ar.bottom) < 60;
       if (knotIn) { L = Math.round(e0.entry); wl = Math.round(e0.seamW || wl); e0.fromLane = true; }
       lane = { x: L, w: wl };
-      var back = mqEl ? rel(mqEl, J.o).bottom - 60 : ar.top - 320, y1 = Math.max(from.y + 260, back - 300);
-      pts = offRun(off, from.y + 160, y1, w).map(function (p) { return p.concat(1); });
-      pts.push([W + wl * 2, y1 + 100, wl, 1], [L, y1 + 300, wl, 1]);
-      var laneY = y1 + 300;
       if (knotIn) {
-        meander(pts, L, laneY, ar.bottom - 140, wl, W * .03, { hold: [ar.top], seed: 1.1 });
+        // (Paolo, 2026-12-05: no ribbon beside the marquee or the words.)
+        // Out of sight on the right past the marquee and into «Ti riconosci?»,
+        // whose held screen draws its own ribbon (in from the left, out to
+        // the right); behind that screen it crosses over (zero width) and
+        // comes down out of sight on the left, where the gallery takes it:
+        // in from the left edge, under the opening note, to the first photo.
+        var offL = -Math.round((e0.seamW || w) * 3), cy = ar.top + 500, sw = e0.seamW || w;
+        pts = offRun(off, from.y + 160, cy, w).map(function (p) { return p.concat(1); });
+        pts.push([off, cy + 60, 0, 1], [off, cy + 120, 0, 1], [offL, cy + 180, 0, 1], [offL, cy + 240, 0, 1], [offL, cy + 400, sw, 1]);
+        offRun(offL, cy + 900, e0.top - 400, sw).forEach(function (p) { if (p[1] > cy + 500) pts.push(p.concat(1)); });
+        e0.entry = offL; e0.fromLeft = true; e0.fromLane = false; lane.x = offL;
         var ey = seamRun(pts, early, w);
         from2 = { x: pts[pts.length - 1][0], y: ey, w: w };
         var passY = intro.bottom + 112 * .70 - 100;
         if (passY - 160 > ey + 220) meander(pts, from2.x, ey, passY - 160, w, W * .02, { seed: 2.3 });
       } else {
-        meander(pts, L, laneY, startY, wl, W * .03, { hold: [ar.top, ar.bottom], seed: 1.1 });
+        var back = mqEl ? rel(mqEl, J.o).bottom - 60 : ar.top - 320, y1 = Math.max(from.y + 260, back - 300);
+        pts = offRun(off, from.y + 160, y1, w).map(function (p) { return p.concat(1); });
+        pts.push([W + wl * 2, y1 + 100, wl, 1], [L, y1 + 300, wl, 1]);
+        meander(pts, L, y1 + 300, startY, wl, W * .03, { hold: [ar.top, ar.bottom], seed: 1.1 });
       }
     } else {
       pts = offRun(off, from.y + 160, startY, w).map(function (p) { return p.concat(1); });
@@ -839,15 +848,20 @@
       var ar = rel(acheEl, J.o), e0 = early[0], knotIn = !!e0 && Math.abs(e0.top - ar.bottom) < 60;
       var back = mqEl ? rel(mqEl, J.o).top - 40 : ar.top - 300, y1 = Math.max(start.y + 300, back - 240);
       var L = knotIn ? e0.entry : entry, slim = knotIn ? Math.round(e0.seamW || w * .7) : Math.round(w * .7);
-      pts = [[20, start.y + 90, w]].concat(offRun(off, start.y + 260, y1, w));
-      pts.push([off, y1 + 20, 0], [W + w * 2, y1 + 40, 0], [W + w, y1 + 100, slim], [L, y1 + 220, slim]);
-      var laneY = y1 + 300;
       if (knotIn) {
-        meander(pts, L, laneY, ar.bottom - 120, slim, 7, { hold: [ar.top], seed: .9 });
+        // (2026-12-05: out of sight on the left all the way down to the
+        // gallery, which brings it in from the left edge.)
+        pts = [[20, start.y + 90, w]].concat(offRun(off, start.y + 260, e0.top - 300, w));
+        e0.entry = off; e0.fromLeft = true; e0.fromLane = false;
         var ey = seamRun(pts, early, w);
         from2 = { x: pts[pts.length - 1][0], y: ey };
-      } else meander(pts, L, laneY, startY, slim, 7, { hold: [ar.top, ar.bottom], seed: .9 });
-      handover = { x: L, w: slim };
+        handover = { x: off, w: slim };
+      } else {
+        pts = [[20, start.y + 90, w]].concat(offRun(off, start.y + 260, y1, w));
+        pts.push([off, y1 + 20, 0], [W + w * 2, y1 + 40, 0], [W + w, y1 + 100, slim], [L, y1 + 220, slim]);
+        meander(pts, L, y1 + 300, startY, slim, 7, { hold: [ar.top, ar.bottom], seed: .9 });
+        handover = { x: L, w: slim };
+      }
     } else {
       pts = [[20, start.y + 90, w]].concat(offRun(off, start.y + 260, startY, w));
       pts.push([off, startY + 100, 0]);
@@ -2059,8 +2073,17 @@
       // Into the first photograph without the old hook (it ran right, back
       // left and right again around it): on wide screens straight on along
       // the method's diagonal, on narrow ones bending gently off the edge.
-      var first=sts[0].anchors[0],x0=plan.entry,mi=plan.entrySlope||0,mid=(2*s+first.y)/2;
-      pts.push([mi ? x0+mi*mid : x0+(first.x-x0)*.3,mid,plan.joined||plan.fromLane?wi:half]);
+      var first=sts[0].anchors[0],x0=plan.entry,mi=plan.entrySlope||0,mid=(2*s+first.y)/2,startPt=null;
+      if(plan.fromLeft){
+        // In from the left edge (Paolo, 2026-12-05), one gentle curve under
+        // the opening note, then on to the first photograph. It is drawn up
+        // to the note's end as the gallery scrolls in; the rest with the hold.
+        var nb=V*(plan.wide?.34:.3)+(plan.wide?118:86);
+        pts.push([x0*.5,nb-80,wi],[W*.02,nb-14,wi],[W*.14,nb+10,wi]);
+        startPt=[W*(plan.wide?.3:.5),nb+(plan.wide?2:6)];
+        pts.push([startPt[0],startPt[1],wi]);
+      }
+      else pts.push([mi ? x0+mi*mid : x0+(first.x-x0)*.3,mid,plan.joined||plan.fromLane?wi:half]);
       // (Where the first photograph stands left of the lane, the band dives
       // behind its upper part and turns there, out of sight, so from the
       // photograph on it only ever runs on to the right.)
@@ -2105,7 +2128,7 @@
         fade: [2 * s, .5 * V], noTrack: true,
         lines: { n: plan.wide ? 2 : 1, first: plan.wide ? 18 : 12, gap: 16, opacity: [.2, .12], chunk: 45 },
         timeline: function (K, kEnd, g) {
-          var kStart = g.nearest(pts[0][0], pts[0][1]);
+          var kStart = startPt ? g.nearest(startPt[0], startPt[1]) : g.nearest(pts[0][0], pts[0][1]);
           var tip = [[0,kStart],[startAt,kStart]];
           var cx = [[0,0],[startAt,0],[cameraEnd,plan.camEnd[0],talesCruise],[1,plan.camEnd[0]]];
           var cy = [[0,0],[startAt,0],[cameraEnd,plan.camEnd[1],talesCruise],[1,plan.camEnd[1]]];
@@ -2118,6 +2141,9 @@
           // In the fallback without videos the last photo stays centred;
           // leave room for the ribbon to finish visiting its right edge.
           if(!voices)visits[visits.length-1].p=Math.min(.945,Math.max(visits[visits.length-2].p+.025,.93));
+          // (From the left the way to the first photograph is long: it is
+          // drawn over the hold's first stretch, not all at once.)
+          if(startPt&&visits.length>1)visits[0].p=Math.max(visits[0].p,Math.min(startAt+.06,(startAt+visits[1].p)/2));
           visits.forEach(function(v,j) {
             var prev=j?visits[j-1]:{p:startAt,k:kStart};
             var next=j<visits.length-1?visits[j+1]:{p:voices?cameraEnd:endAt,k:voices?K[K.length-1]:kEnd};
