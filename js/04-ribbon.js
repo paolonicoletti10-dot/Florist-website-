@@ -722,7 +722,8 @@
   function wideRoute(J, W, w, from, plans) {
     var q = function (sel) { return rel(J.querySelector(sel), J.o); };
     var sol = q("#metodo"), intro = q(".solution__intro"), service = q(".solution__service"), copy = q(".solution__service-copy");
-    var proc = q(".process"), head = q(".process__head");
+    var hasProc = !!J.querySelector(".process"), proc = hasProc ? q(".process") : null, head = hasProc ? q(".process__head") : null;
+    var startEl = J.querySelector("#come-iniziare.start"), start = startEl ? rel(startEl, J.o) : null;
     var cases = q("#casi"), fin = q("#parliamone"), btn = q("[data-anchor=end]");
     var calm = w * .85, off = W + w * 3, lap = laptopAt(J);
     var nums = [].map.call(J.querySelectorAll(".pstep__node"), function (n) { return rel(n, J.o); });
@@ -783,6 +784,16 @@
     if (late.length) {
       pts.push([p0.entry, p0.top - 36, w, 1]);
       seamRun(pts, late, w);
+    } else if (!hasProc && start) {
+      // «Come iniziare» draws its own ribbon (js/05-ache.js, after the
+      // reference): the page ribbon slips out through the right edge above
+      // it and comes back in from the right below it.
+      var sx = pts[pts.length - 1][0];
+      onward([sx, start.top - 280], w);
+      pts.push([W + w * 3, start.top + 60, w, 1]);
+      offRun(W + w * 3, start.top + 500, start.bottom - 260, w).forEach(function (p) { pts.push(p.concat(1)); });
+      pts.push([W * .95, start.bottom + 120, calm, 1]);
+      proc = start;
     } else {
       // The compact method (2026-12-05): down beside the heading, then
       // through the zigzag of steps with a twirl between each, and out to
@@ -878,6 +889,15 @@
         y += .26 * last.V;
       }
       laneRun(pts, lane, y + 200, btn.cy - 160, w, []);
+    } else if (!J.querySelector(".process") && J.querySelector("#come-iniziare.start")) {
+      // «Come iniziare» draws its own ribbon: out through the right edge
+      // above it, back in from the right below it.
+      var st = q("#come-iniziare"), ly = pts[pts.length - 1][1];
+      if (st.top - 200 > ly + 60) pts.push([lane, st.top - 200, w]);
+      pts.push([W + w * 3, st.top + 60, w]);
+      offRun(W + w * 3, st.top + 400, st.bottom - 200, w).forEach(function (p) { pts.push(p); });
+      pts.push([lane, st.bottom + 100, w]);
+      laneRun(pts, lane, st.bottom + 300, btn.cy - 160, w, []);
     } else {
       // The compact method: the nodes stand in the lane, a small twirl
       // between each, the words to their left.

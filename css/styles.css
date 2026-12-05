@@ -1704,31 +1704,59 @@ html.lenis, html.lenis body { height: auto; }
   .solution__desk { position: absolute; right: 13%; top: clamp(150px, 16vh, 200px); width: min(34vw, 500px); margin: 0; }
 }
 
-/* «Come iniziare» (2026-12-05): the reference's layout (title left, a short
-   line right), roomier steps, and two printed ribbon tapes. */
-.process--start { position: relative; overflow: hidden; }
-.process--start .process__end { text-align: center; margin-left: auto; margin-right: auto; }
-.process__note { margin-top: 14px; font-size: var(--fs-small); color: var(--ink-soft); }
-@media (min-width: 1180px) {
-  .process--start.is-compact .process__head { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 22em); column-gap: 8%; align-items: end; }
-  .process--start.is-compact .process__head .eyebrow, .process--start.is-compact .process__head h2 { grid-column: 1; }
-  .process--start.is-compact .process__head .lead { grid-column: 2; grid-row: 1 / span 2; align-self: end; margin: 0; font-size: var(--fs-body); }
-  .process--start.is-compact .process__steps { margin-top: 56px; }
-  .process--start.is-compact .pstep { height: 210px; }
-  .process--start.is-compact .process__end { margin-top: 64px; max-width: 520px; }
+/* «Come iniziare» (2026-12-05, after Paolo's "Four steps" reference): title
+   left and a short line right; four steps along a ribbon of its own over a
+   pale track (js/05-ache.js draws both from the nodes' places), the nodes
+   grey until the ribbon reaches them; two printed ribbon tapes at the edges. */
+.start { position: relative; overflow: hidden; padding: clamp(96px, 10vw, 150px) 8% clamp(150px, 14vw, 220px); }
+.start__path { position: absolute; left: 0; top: 0; z-index: 0; overflow: visible; pointer-events: none; }
+.start__track { fill: none; stroke: rgba(81, 57, 79, .1); stroke-linecap: round; stroke-linejoin: round; }
+.start__ribbon { fill: none; stroke: url(#start-grad); stroke-linecap: round; stroke-linejoin: round; }
+.start__head, .start__steps, .start__end { position: relative; z-index: 1; max-width: 1180px; margin-left: auto; margin-right: auto; }
+.start__head h2 { margin-top: 12px; }
+.start__head .lead { margin-top: 16px; color: var(--ink-soft); }
+.start__steps { list-style: none; padding: 0; margin-top: clamp(40px, 5vw, 72px); }
+.start__node { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: #cdc2c6; color: var(--cream); font-size: var(--fs-small); font-weight: 600; letter-spacing: .04em; font-variant-numeric: tabular-nums; transition: background-color .45s ease, scale .5s cubic-bezier(.2, 1.6, .4, 1); }
+.start__step.is-reached .start__node { background: var(--plum-deep); scale: 1.06; }
+.start__text h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 2.4vw, 36px); line-height: 1.05; color: var(--plum-deep); }
+.start__text p { margin-top: 8px; font-size: var(--fs-body); line-height: 1.45; color: var(--muted); text-wrap: pretty; }
+.start.is-live .start__text { opacity: .35; transition: opacity .5s ease; }
+.start.is-live .start__step.is-reached .start__text { opacity: 1; }
+.start__end { margin-top: 24px; }
+.start__note { margin-top: 14px; font-size: var(--fs-small); color: var(--ink-soft); }
+@media (min-width: 760px) {
+  .start__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 21em); column-gap: 8%; align-items: end; }
+  .start__head .eyebrow, .start__head h2 { grid-column: 1; }
+  .start__head .lead { grid-column: 2; grid-row: 1 / span 2; margin: 0; font-size: var(--fs-body); }
+  .start__step { position: relative; height: clamp(230px, 30vh, 290px); --nx: 30%; }
+  .start__step:nth-child(2) { --nx: 42%; }
+  .start__step:nth-child(3) { --nx: 64%; }
+  .start__step:nth-child(4) { --nx: 56%; }
+  .start__node { position: absolute; left: var(--nx); top: 50%; translate: -50% -50%; }
+  .start__text { position: absolute; top: calc(50% - 22px); width: min(30ch, 30%); }
+  .start__step:nth-child(-n+2) .start__text { left: calc(var(--nx) + 50px); }
+  .start__step:nth-child(n+3) .start__text { right: calc(100% - var(--nx) + 50px); text-align: right; }
+  .start__step:nth-child(n+3) .start__text p { margin-left: auto; }
+  .start__end { margin-top: 8px; }
+}
+@media (min-width: 760px) and (max-width: 1099.98px) { .start__end { margin-top: 72px; } }
+@media (max-width: 759.98px) {
+  .start { padding: 150px 20px 140px; }
+  .start__step { position: relative; padding: 0 0 64px 64px; }
+  .start__node { position: absolute; left: 6px; top: 0; width: 42px; height: 42px; }
+  .start__end { padding-left: 64px; }
 }
 .tape { display: none; }
-.process--start.is-compact .tape { display: block; position: absolute; z-index: 3; width: clamp(170px, 19vw, 290px); height: auto; overflow: visible; pointer-events: none; }
-.tape--a { right: -1%; top: 26%; }
-.tape--b { left: -1%; top: 58%; }
+.start .tape { display: block; position: absolute; z-index: 3; width: clamp(170px, 19vw, 290px); height: auto; overflow: visible; pointer-events: none; }
+.tape--a { right: -1%; top: 24%; }
+.tape--b { left: -1%; top: 60%; }
 .tape__band { fill: none; stroke: url(#tape-grad); stroke-width: 36; stroke-linecap: round; stroke-linejoin: round; }
 .tape__guide { fill: none; stroke: none; }
 .tape__reveal { fill: none; stroke: #fff; stroke-width: 44; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--tape, 0)); }
 .tape__text { font: 700 13px/1 var(--sans); letter-spacing: .16em; fill: var(--cream); dominant-baseline: central; }
-@media (max-width: 1179.98px) {
-  .process--start.is-compact { padding-top: 150px; }
-  .process--start.is-compact .tape { width: 120px; }
-  .tape--a { top: 0; right: auto; left: 38%; }
+@media (max-width: 759.98px) {
+  .start .tape { width: 120px; }
+  .tape--a { top: 0; right: auto; left: 40%; }
   .tape--b { display: none !important; }
 }
 

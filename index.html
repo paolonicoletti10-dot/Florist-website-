@@ -391,57 +391,42 @@
       </section>
 
       <!-- 4. Come iniziare (Paolo, 2026-12-05, after the "Four steps" reference):
-           how simple it is to get in touch, in four steps along the page's
-           ribbon (it twirls between the nodes: wideRoute / narrowRoute), with
-           two printed ribbon tapes curling in from the edges (js/05-ache.js).
+           how simple it is to get in touch, in four steps along a ribbon of
+           its own that fills in with the scroll over its pale track (one loop
+           on the way, out to the right in a wide U), with two printed ribbon
+           tapes curling in from the edges (js/05-ache.js). The page ribbon
+           steps aside off-screen meanwhile (wideRoute / narrowRoute).
            The programme's own four phases live on the pathway pages now. -->
-      <section class="j-sec process process--start" id="come-iniziare" aria-labelledby="process-title">
+      <section class="j-sec start" id="come-iniziare" aria-labelledby="start-title">
         <svg class="tape tape--a" viewBox="0 0 300 520" aria-hidden="true" focusable="false"><defs><mask id="tape-a-m" maskUnits="userSpaceOnUse" x="-60" y="-60" width="420" height="640"><path class="tape__reveal" pathLength="1" d="M340 36C220 8 92 54 104 150C116 246 262 250 252 168C242 88 96 118 78 230C60 342 160 420 250 452C292 467 320 482 352 500"/></mask></defs><g mask="url(#tape-a-m)"><path class="tape__band" d="M340 36C220 8 92 54 104 150C116 246 262 250 252 168C242 88 96 118 78 230C60 342 160 420 250 452C292 467 320 482 352 500"/><text class="tape__text"><textPath href="#tape-a-p" startOffset="0">PRIMA CHIAMATA GRATUITA • UN PASSO ALLA VOLTA • SIENA E ONLINE • PRIMA CHIAMATA GRATUITA • UN PASSO ALLA VOLTA • SIENA E ONLINE • PRIMA CHIAMATA GRATUITA • UN PASSO ALLA VOLTA • SIENA E ONLINE • PRIMA CHIAMATA GRATUITA • UN PASSO ALLA VOLTA • SIENA E ONLINE • </textPath></text></g><path id="tape-a-p" class="tape__guide" d="M340 36C220 8 92 54 104 150C116 246 262 250 252 168C242 88 96 118 78 230C60 342 160 420 250 452C292 467 320 482 352 500"/></svg>
         <svg class="tape tape--b" viewBox="0 0 300 520" aria-hidden="true" focusable="false"><defs><mask id="tape-b-m" maskUnits="userSpaceOnUse" x="-60" y="-60" width="420" height="640"><path class="tape__reveal" pathLength="1" d="M-40 36C80 8 208 54 196 150C184 246 38 250 48 168C58 88 204 118 222 230C240 342 140 420 50 452C8 467 -20 482 -52 500"/></mask></defs><g mask="url(#tape-b-m)"><path class="tape__band" d="M-40 36C80 8 208 54 196 150C184 246 38 250 48 168C58 88 204 118 222 230C240 342 140 420 50 452C8 467 -20 482 -52 500"/><text class="tape__text"><textPath href="#tape-b-p" startOffset="0">PRIMA CHIAMATA GRATUITA • UN PASSO ALLA VOLTA • SIENA E ONLINE • PRIMA CHIAMATA GRATUITA • UN PASSO ALLA VOLTA • SIENA E ONLINE • PRIMA CHIAMATA GRATUITA • UN PASSO ALLA VOLTA • SIENA E ONLINE • PRIMA CHIAMATA GRATUITA • UN PASSO ALLA VOLTA • SIENA E ONLINE • </textPath></text></g><path id="tape-b-p" class="tape__guide" d="M-40 36C80 8 208 54 196 150C184 246 38 250 48 168C58 88 204 118 222 230C240 342 140 420 50 452C8 467 -20 482 -52 500"/></svg>
-        <div class="process__pin">
-          <div class="process__world">
-            <svg class="process__under" aria-hidden="true" focusable="false"></svg>
-            <svg class="process__path" aria-hidden="true" focusable="false"></svg>
-            <div class="process__head">
-              <p class="eyebrow"><span class="chapter-num" aria-hidden="true">04</span>Come iniziare</p>
-              <h2 id="process-title">Quattro passi, <em>e si parte.</em></h2>
-              <p class="lead">Dal primo messaggio al tuo piano: ecco cosa succede, un passo alla volta.</p>
-            </div>
-            <ol class="process__steps">
-              <li class="pstep">
-                <span class="pstep__node" aria-hidden="true"><span class="pstep__num">01</span></span>
-                <div class="pstep__text">
-                  <h3>Compili il questionario</h3>
-                  <p>Poche domande sulla tua situazione, in pochi minuti. Da qui capisco da dove partire.</p>
-                </div>
-              </li>
-              <li class="pstep">
-                <span class="pstep__node" aria-hidden="true"><span class="pstep__num">02</span></span>
-                <div class="pstep__text">
-                  <h3>Ci sentiamo, gratis</h3>
-                  <p>Una call gratuita e senza impegno per conoscerci e capire se posso aiutarti. Poi decidi tu.</p>
-                </div>
-              </li>
-              <li class="pstep">
-                <span class="pstep__node" aria-hidden="true"><span class="pstep__num">03</span></span>
-                <div class="pstep__text">
-                  <h3>La prima visita</h3>
-                  <p>Ricostruiamo insieme sintomi, abitudini e storia, in studio a Siena o online. [DA COMPLETARE: durata della prima visita]</p>
-                </div>
-              </li>
-              <li class="pstep">
-                <span class="pstep__node" aria-hidden="true"><span class="pstep__num">04</span></span>
-                <div class="pstep__text">
-                  <h3>Il tuo piano, in 24–48 ore</h3>
-                  <p>Ricevi il piano su misura con una call per spiegarti tutto. Da lì ti seguo, con almeno un contatto a settimana.</p>
-                </div>
-              </li>
-            </ol>
-            <div class="process__end">
-              <a class="btn btn--talk" href="#questionario" data-open-quiz>Inizia dal primo passo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg><span class="btn__hover" aria-hidden="true">Inizia dal primo passo <svg viewBox="0 0 24 24"><path d="M4 12h15M14 6l6 6-6 6"/></svg></span></a>
-              <p class="process__note">La prima call è gratuita e senza impegno.</p>
-            </div>
-          </div>
+        <svg class="start__path" aria-hidden="true" focusable="false"></svg>
+        <div class="start__head">
+          <p class="eyebrow"><span class="chapter-num" aria-hidden="true">04</span>Come iniziare</p>
+          <h2 id="start-title">Quattro passi, <em>e si parte.</em></h2>
+          <p class="lead">Dal primo messaggio al tuo piano: ecco cosa succede, un passo alla volta.</p>
+        </div>
+        <ol class="start__steps">
+          <li class="start__step">
+            <span class="start__node" aria-hidden="true">01</span>
+            <div class="start__text"><h3>Compili il questionario</h3><p>Poche domande sulla tua situazione, in pochi minuti. Da qui capisco da dove partire.</p></div>
+          </li>
+          <li class="start__step">
+            <span class="start__node" aria-hidden="true">02</span>
+            <div class="start__text"><h3>Ci sentiamo, gratis</h3><p>Una call gratuita e senza impegno per conoscerci e capire se posso aiutarti. Poi decidi tu.</p></div>
+          </li>
+          <li class="start__step">
+            <span class="start__node" aria-hidden="true">03</span>
+            <div class="start__text"><h3>La prima visita</h3><p>Ricostruiamo insieme sintomi, abitudini e storia, in studio a Siena o online. [DA COMPLETARE: durata della prima visita]</p></div>
+          </li>
+          <li class="start__step">
+            <span class="start__node" aria-hidden="true">04</span>
+            <div class="start__text"><h3>Il tuo piano, in 24–48 ore</h3><p>Ricevi il piano su misura con una call per spiegarti tutto. Da lì ti seguo, con almeno un contatto a settimana.</p></div>
+          </li>
+        </ol>
+        <div class="start__end">
+          <a class="btn btn--talk" href="#questionario" data-open-quiz>Inizia dal primo passo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg><span class="btn__hover" aria-hidden="true">Inizia dal primo passo <svg viewBox="0 0 24 24"><path d="M4 12h15M14 6l6 6-6 6"/></svg></span></a>
+          <p class="start__note">La prima call è gratuita e senza impegno.</p>
         </div>
       </section>
 

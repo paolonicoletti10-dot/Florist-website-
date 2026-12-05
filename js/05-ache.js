@@ -87,6 +87,112 @@
     tapeAsk();
   }
 
+  /* ---------- «Come iniziare»: the path through the four steps ---------- */
+  // A ribbon of its own over a pale track, from the left edge into 01, on
+  // to 02, one loop, 03 and 04, then a wide U out through the right edge.
+  // It draws itself to a reading line as the page scrolls; each node turns
+  // dark once the ribbon gets there.
+  (function () {
+    var sec = document.querySelector("#come-iniziare.start");
+    if (!sec) return;
+    var svg = sec.querySelector(".start__path"), NS = "http://www.w3.org/2000/svg";
+    var steps = [].slice.call(sec.querySelectorAll(".start__step"));
+    var nodes = steps.map(function (s) { return s.querySelector(".start__node"); });
+    var endEl = sec.querySelector(".start__end");
+    if (!svg || nodes.length < 4) return;
+    sec.classList.add("is-live");
+    function el(name, attrs, parent) {
+      var n = document.createElementNS(NS, name);
+      for (var k in attrs) n.setAttribute(k, attrs[k]);
+      (parent || svg).appendChild(n); return n;
+    }
+    var defs = el("defs", {});
+    var grad = el("linearGradient", { id: "start-grad", gradientUnits: "userSpaceOnUse", x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+    el("stop", { offset: "0", "stop-color": "#51394f" }, grad);
+    el("stop", { offset: ".6", "stop-color": "#8d5a68" }, grad);
+    el("stop", { offset: "1", "stop-color": "#e87c61" }, grad);
+    var track = el("path", { "class": "start__track" }), rib = el("path", { "class": "start__ribbon" });
+    var L = 0, samp = [], marks = [], raf = 0;
+
+    function curve(pts) {
+      var all = [pts[0]].concat(pts, [pts[pts.length - 1]]), d = "M" + pts[0][0].toFixed(1) + " " + pts[0][1].toFixed(1);
+      for (var i = 1; i < all.length - 2; i++) {
+        var p0 = all[i - 1], p1 = all[i], p2 = all[i + 1], p3 = all[i + 2];
+        d += "C" + [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6, p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6, p2[0], p2[1]].map(function (v) { return v.toFixed(1); }).join(" ");
+      }
+      return d;
+    }
+    function layout() {
+      var sr = sec.getBoundingClientRect(), W = sr.width, H = sr.height;
+      if (!W) return;
+      var wide = W >= 760;
+      var c = nodes.map(function (n) { var r = n.getBoundingClientRect(); return [r.left + r.width / 2 - sr.left, r.top + r.height / 2 - sr.top]; });
+      var er = endEl ? endEl.getBoundingClientRect() : null;
+      var pts = [], r = wide ? 70 : 15;
+      // The loop, between 02 and 03: round a circle and cross its own way in.
+      function loop(a, b, k) {
+        // Under 02, left of its words: in down its right side, round
+        // clockwise, and out across its own way towards 03.
+        var cy = a[1] + (b[1] - a[1]) * k, cx = a[0] - r * (wide ? 1.15 : .9);
+        [0, 45, 90, 135, 180, 225, 270, 315].forEach(function (deg) { var t = deg * Math.PI / 180; pts.push([cx + r * Math.cos(t), cy + r * Math.sin(t)]); });
+      }
+      if (wide) {
+        var n1 = c[0], n4 = c[3];
+        pts.push([-80, n1[1] + 90], [W * .1, n1[1] - 34], [n1[0] - W * .08, n1[1] - 58], n1);
+        // Steeply down from 01, clear of its words, then on to 02.
+        pts.push([n1[0] + 18, n1[1] + 130], c[1]);
+        loop(c[1], c[2], .5);
+        pts.push(c[2], n4);
+        pts.push([n4[0] - 6, n4[1] + 110], [n4[0] + W * .09, n4[1] + 220], [W * .84, n4[1] + 190], [W + 80, n4[1] + 70]);
+      } else {
+        var x = c[0][0], eb = er ? er.bottom - sr.top : c[3][1] + 160;
+        pts.push([x, c[0][1] - 54], c[0], c[1]);
+        loop(c[1], c[2], .5);
+        pts.push(c[2], c[3], [x, eb - 30], [x + 34, eb + 34], [W * .62, eb + 46], [W + 40, eb + 24]);
+      }
+      svg.setAttribute("width", W); svg.setAttribute("height", H);
+      svg.setAttribute("viewBox", "0 0 " + W.toFixed(0) + " " + H.toFixed(0));
+      grad.setAttribute("y1", c[0][1]); grad.setAttribute("y2", c[3][1] + 200);
+      var d = curve(pts), sw = wide ? 18 : 10;
+      track.setAttribute("d", d); rib.setAttribute("d", d);
+      track.setAttribute("stroke-width", sw); rib.setAttribute("stroke-width", sw);
+      L = rib.getTotalLength();
+      // Samples along the length, each holding the lowest point so far, so
+      // the drawn length for a reading line is one search away.
+      samp = []; var lo = -1e9, n = Math.max(40, Math.ceil(L / 8));
+      for (var i = 0; i <= n; i++) { var s = L * i / n, p = rib.getPointAtLength(s); lo = Math.max(lo, p.y); samp.push([s, lo]); }
+      // Where along the path each node sits.
+      marks = c.map(function (q) {
+        var best = 0, bd = 1e9;
+        for (var j = 0; j <= n; j++) { var s = L * j / n, p = rib.getPointAtLength(s), dd = Math.hypot(p.x - q[0], p.y - q[1]); if (dd < bd) { bd = dd; best = s; } }
+        return best;
+      });
+      rib.style.strokeDasharray = L.toFixed(1) + " " + (L + 10).toFixed(1);
+      ask();
+    }
+    function frame() {
+      raf = 0;
+      if (!L) return;
+      var drawn = L;
+      if (!reduce) {
+        var line = window.innerHeight * .62 - sec.getBoundingClientRect().top;
+        var a = 0, b = samp.length - 1;
+        if (samp[0][1] > line) drawn = 0;
+        else if (samp[b][1] <= line) drawn = L;
+        else { while (b - a > 1) { var m = (a + b) >> 1; if (samp[m][1] <= line) a = m; else b = m; } drawn = samp[a][0]; }
+      }
+      rib.style.strokeDashoffset = (L - drawn).toFixed(1);
+      steps.forEach(function (s, i) { s.classList.toggle("is-reached", drawn >= marks[i] - 2); });
+    }
+    function ask() { if (!raf) raf = requestAnimationFrame(frame); }
+    var lw = window.innerWidth;
+    window.addEventListener("scroll", ask, { passive: true });
+    window.addEventListener("resize", function () { if (window.innerWidth !== lw) { lw = window.innerWidth; layout(); } else ask(); });
+    window.addEventListener("load", layout);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+    layout();
+  })();
+
   /* ---------- The story ---------- */
   var sec = document.querySelector(".ache");
   if (!sec || reduce) return;
