@@ -93,8 +93,8 @@
 
   /* ---------- The opening ---------- */
   // <html>.is-opening is set in the <head> (once per visit, not with reduced
-  // motion). Four bands sweep up, the ribbon writes the R and the name rises
-  // (2.5s); then the bands leave upwards in reverse order and
+  // motion). Four bands sweep up, the ribbon writes the R as the page loads
+  // (a counter keeps the number) and the name rises; then the bands leave upwards in reverse order and
   // the hero's ribbon starts (window.rlOpening, which js/04-ribbon.js waits for).
   var opening = document.querySelector(".opening"), root = document.documentElement;
   if (opening && root.classList.contains("is-opening")) {
@@ -115,7 +115,34 @@
       setTimeout(function () { if (window.rlOpened) window.rlOpened(); }, 420);
       setTimeout(function () { root.classList.remove("is-opening"); }, 1000);
     };
-    setTimeout(finish, 2500);
+    // The preloader: what the first screen needs (the three fonts, the hero
+    // portrait, the page itself) counts towards 100. The number shown eases
+    // after the real one, never faster than a calm ~1.6s from 0 to 100, and
+    // gives up waiting at 6s so a slow line never keeps anyone out.
+    var got = 0, want = 0;
+    var track = function (pr) { want++; pr.then(function () { got++; }, function () { got++; }); };
+    if (document.fonts && document.fonts.load) ["400 1em 'Instrument Serif'", "italic 400 1em 'Instrument Serif'", "400 1em Inter"].forEach(function (f) { track(document.fonts.load(f)); });
+    var heroSrc = "assets/img/hero-portrait-01.webp", im = new Image();
+    track(new Promise(function (r) { im.onload = im.onerror = r; im.src = heroSrc; if (im.complete) r(); }));
+    track(new Promise(function (r) { if (document.readyState === "complete") r(); else window.addEventListener("load", r); }));
+    var countEl = opening.querySelector(".opening__count b"), pathEl = opening.querySelector(".opening__mark path");
+    var t0 = performance.now(), shown = 0, MIN = 1600, CAP = 6000, START = 450;
+    var tick = function (now) {
+      var el = now - t0, real = want ? got / want : 1;
+      if (el > CAP) real = 1;
+      // Never ahead of the clock (calm), never ahead of the real load.
+      var clock = Math.max(0, Math.min(1, (el - START) / MIN));
+      var target = Math.min(real, clock);
+      shown += (target - shown) * .12;
+      if (target === 1 && 1 - shown < .004) shown = 1;
+      var e = 1 - Math.pow(1 - shown, 2);
+      opening.style.setProperty("--p", e.toFixed(4));
+      if (pathEl) pathEl.style.strokeDashoffset = (1 - e).toFixed(4);
+      if (countEl) countEl.textContent = Math.round(shown * 100);
+      if (shown < 1) requestAnimationFrame(tick);
+      else setTimeout(finish, 380);
+    };
+    requestAnimationFrame(tick);
     opening.addEventListener("click", finish);
   }
 

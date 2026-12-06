@@ -964,6 +964,7 @@ html.is-locked, html.is-locked body { overflow: hidden; }
 .is-opening .opening { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; overflow: hidden; background: var(--page-cream); }
 .opening.is-leaving { background: transparent; }
 .is-opening body { overflow: hidden; }
+.opening__bands { position: absolute; inset: 0; }
 .opening__bands i { position: absolute; inset: 0; transform: translateY(101%); animation: opening-band .72s cubic-bezier(.72, 0, .18, 1) calc(var(--i) * .1s) forwards; }
 .opening__bands i:nth-child(1) { background: var(--plum-deep); }
 .opening__bands i:nth-child(2) { background: var(--coral); }
@@ -971,10 +972,22 @@ html.is-locked, html.is-locked body { overflow: hidden; }
 .opening__bands i:nth-child(4) { background: var(--grain), var(--page-cream); }
 .opening__card { position: relative; display: grid; justify-items: center; gap: 22px; }
 .opening__mark { width: clamp(104px, 12vw, 150px); height: auto; overflow: visible; }
-.opening__mark path { fill: none; stroke: url(#brand-ribbon); stroke-width: 8.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: opening-draw .95s cubic-bezier(.5, 0, .2, 1) .78s forwards; }
+/* The preloader (2026-12-06): the R is written as the page loads (--p, 0-1,
+   set by js/06-motion.js from the real fonts and hero image), a counter and
+   a hairline below follow the same number. */
+.opening { --p: 0; }
+.opening__mark path { fill: none; stroke: url(#brand-ribbon); stroke-width: 8.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--p)); }
+.opening__foot { position: absolute; left: clamp(20px, 4vw, 56px); right: clamp(20px, 4vw, 56px); bottom: clamp(26px, 5vh, 52px); display: flex; justify-content: space-between; align-items: flex-end; opacity: 0; animation: opening-name .6s ease .7s forwards; }
+.opening__cue { font: 600 var(--fs-label)/1 var(--sans); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--plum); }
+.opening__count { font: 400 clamp(56px, 8vw, 112px)/.8 var(--serif); color: var(--plum-deep); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.opening__count small { font: italic 400 .36em/1 var(--serif); color: var(--coral-text); margin-left: .08em; vertical-align: top; }
+.opening__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--line); opacity: 0; animation: opening-name .6s ease .7s forwards; }
+.opening__bar i { position: absolute; inset: 0; transform-origin: 0 50%; transform: scaleX(var(--p)); background: linear-gradient(90deg, var(--plum), var(--coral)); }
+.opening.is-leaving .opening__foot, .opening.is-leaving .opening__bar { animation: none; opacity: 0; transition: opacity .3s ease; }
+@media (max-width: 600px) { .opening__cue { font-size: 11px; } }
 .opening__name { font: 400 clamp(26px, 2.4vw, 34px)/1 var(--serif); color: var(--plum-deep); text-align: center; }
-.opening__name .opening__ch { display: inline-block; opacity: 0; transform: translateY(.55em); animation: opening-name .5s cubic-bezier(.2, .7, .2, 1) calc(1.25s + var(--c) * 28ms) forwards; }
-.opening__name span:not(.opening__ch) { display: block; margin-top: 10px; font: 600 var(--fs-label)/1 var(--sans); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--coral-text); opacity: 0; animation: opening-name .5s ease 1.75s forwards; }
+.opening__name .opening__ch { display: inline-block; opacity: 0; transform: translateY(.55em); animation: opening-name .5s cubic-bezier(.2, .7, .2, 1) calc(.9s + var(--c) * 28ms) forwards; }
+.opening__name span:not(.opening__ch) { display: block; margin-top: 10px; font: 600 var(--fs-label)/1 var(--sans); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--coral-text); opacity: 0; animation: opening-name .5s ease 1.4s forwards; }
 .opening.is-leaving .opening__bands i { animation: opening-band-out .7s cubic-bezier(.72, 0, .18, 1) calc((3 - var(--i)) * .09s) both; transform: none; }
 .opening.is-leaving .opening__card { transition: transform .62s cubic-bezier(.72, 0, .18, 1), opacity .4s ease; transform: translateY(-36vh); opacity: 0; }
 @keyframes opening-band { to { transform: none; } }

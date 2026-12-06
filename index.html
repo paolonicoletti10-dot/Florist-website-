@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- The opening (site plan, step 3): once per visit, not with reduced
        motion. Decided before the first paint so the hero never flashes. -->
-  <script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!sessionStorage.getItem("rl-opened")){document.documentElement.classList.add("is-opening");sessionStorage.setItem("rl-opened","1");window.rlOpening=new Promise(function(r){window.rlOpened=r;});setTimeout(function(){document.documentElement.classList.remove("is-opening");window.rlOpened();},5200);}}catch(e){}</script>
+  <script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&(!sessionStorage.getItem("rl-opened")||/[?&]intro\b/.test(location.search))){document.documentElement.classList.add("is-opening");sessionStorage.setItem("rl-opened","1");window.rlOpening=new Promise(function(r){window.rlOpened=r;});setTimeout(function(){document.documentElement.classList.remove("is-opening");window.rlOpened();},9000);}}catch(e){}</script>
   <title>Riccardo Lucioli · Nutrizionista a Siena e online</title>
   <meta name="description" content="Riccardo Lucioli, nutrizionista a Siena e online in tutta Italia. Percorsi su misura per IBS, SIBO, gonfiore e disturbi digestivi, con supporto continuo.">
   <meta name="robots" content="index,follow,max-image-preview:large">
@@ -63,6 +63,11 @@
       <svg class="opening__mark" viewBox="9 5 54 56" focusable="false"><path d="M15 55C13 34 21 11 35 11C49 11 50 32 33 33C27 33 26 37 30 41C36 47 46 51 56 51" pathLength="1"/></svg>
       <p class="opening__name">Riccardo Lucioli <span>Nutrizionista</span></p>
     </div>
+    <div class="opening__foot">
+      <span class="opening__cue">Siena e online</span>
+      <span class="opening__count"><b>0</b><small>%</small></span>
+    </div>
+    <span class="opening__bar"><i></i></span>
   </div>
 <!-- header:start (written by tools/build-pages.mjs) -->
   <header class="site-header">
