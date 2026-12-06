@@ -816,24 +816,47 @@ html.is-locked, html.is-locked body { overflow: hidden; }
 .final .btn { margin-top: 30px; position: relative; z-index: 2; }
 .final__small { line-height: var(--lh-small); margin-top: 16px; font-size: var(--fs-small); color: var(--muted); }
 .final__small a { display: inline-block; padding: 12px 6px; margin: -12px -6px; color: var(--plum); font-weight: 600; }
-.final__photo { display: block; height: auto; }
 
 /* The footer is the brand's signature, the same on every page: the lockup on
    plum with its line, then the ways to reach Riccardo. */
-.site-footer { position: relative; z-index: 1; background: var(--plum-deep); color: rgba(255, 248, 243, .78); font-size: var(--fs-small); line-height: 1.6; }
-.site-footer__inner { max-width: 1240px; margin: 0 auto; padding: clamp(48px, 6vw, 72px) clamp(20px, 4vw, 48px) 28px; display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: 32px 48px; align-items: start; }
-.site-footer__sign { display: grid; gap: 22px; justify-items: start; }
-.site-footer .brand__name { color: var(--cream); }
-.site-footer .brand__role { color: var(--coral-on-dark); }
-.site-footer__line { font: 400 var(--fs-h3)/1.05 var(--serif); color: var(--cream); letter-spacing: -.01em; text-wrap: balance; }
+/* The footer (Paolo, 2026-12-06): the plum rises in one gentle curve; the
+   line and a last «Parliamone», four short columns, then the name as wide
+   as the page, its letters rising in (js/06-motion.js), and the small print. */
+.site-footer { position: relative; z-index: 1; background: var(--plum-deep); color: rgba(255, 248, 243, .74); font-size: var(--fs-small); line-height: 1.6; }
+.site-footer__wave { position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%; height: clamp(36px, 6vw, 90px); fill: var(--plum-deep); }
+.site-footer__inner { max-width: 1320px; margin: 0 auto; padding: clamp(36px, 5vw, 64px) clamp(20px, 4vw, 56px) 22px; }
+.site-footer__top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px 48px; padding-bottom: clamp(36px, 5vw, 60px); border-bottom: 1px solid rgba(255, 248, 243, .12); }
+.site-footer__line { font: 400 clamp(40px, 5.2vw, 76px)/.98 var(--serif); color: var(--cream); letter-spacing: -.015em; max-width: 15ch; }
 .site-footer__line em { color: var(--coral); }
-.site-footer__label { font-size: var(--fs-label); font-weight: 600; letter-spacing: var(--track-label); text-transform: uppercase; color: var(--coral-on-dark); margin-bottom: 10px; }
-.site-footer__col a { color: inherit; text-decoration: none; display: inline-block; padding: 6px 0; }
-.site-footer__col a:hover { color: var(--cream); text-decoration: underline; text-underline-offset: 3px; }
+.site-footer .site-footer__cta { background: var(--coral); color: var(--plum-deep); box-shadow: none; }
+.site-footer .site-footer__cta:hover { background: var(--cream); }
+.site-footer__cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 40px; padding: clamp(36px, 5vw, 56px) 0 clamp(28px, 4vw, 48px); }
+.site-footer__label { font-size: var(--fs-label); font-weight: 600; letter-spacing: var(--track-label); text-transform: uppercase; color: var(--coral-on-dark); margin-bottom: 12px; }
+.site-footer__col ul { list-style: none; margin: 0; padding: 0; }
+.site-footer__col a { position: relative; color: inherit; text-decoration: none; display: inline-block; padding: 5px 0; transition: color .25s ease; }
+.site-footer__col a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 3px; height: 1px; background: var(--coral); transform: scaleX(0); transform-origin: right; transition: transform .35s cubic-bezier(.6, 0, .2, 1); }
+.site-footer__col a:hover { color: var(--cream); }
+.site-footer__col a:hover::after { transform: scaleX(1); transform-origin: left; }
+.site-footer__where p:not(.site-footer__label) { color: rgba(255, 248, 243, .74); padding-top: 5px; }
 .site-footer strong { color: var(--cream); }
-.site-footer__legal { grid-column: 1 / -1; font-size: var(--fs-caption); opacity: .8; border-top: 1px solid rgba(255, 248, 243, .12); padding-top: 8px; }
-@media (max-width: 759.98px) { .site-footer__inner { grid-template-columns: 1fr 1fr; } .site-footer__sign { grid-column: 1 / -1; } }
-@media (max-width: 380px) { .site-footer__inner { grid-template-columns: 1fr; } }
+/* The name, as wide as the page. */
+.site-footer__word { display: flex; align-items: center; gap: .1em; margin: 0 -.02em; font: 400 clamp(54px, 13.6vw, 196px)/.9 var(--serif); letter-spacing: -.025em; color: var(--cream); white-space: nowrap; }
+.site-footer__mark { flex: none; width: .62em; height: .66em; margin-right: .06em; --mark-paint: url(#brand-ribbon-dark); }
+.site-footer__name em { color: var(--coral); }
+.site-footer__name { display: inline-block; padding-bottom: .08em; }
+.site-footer__ch { display: inline-block; }
+.has-word .site-footer__name { overflow: hidden; }
+.has-word .site-footer__ch { transform: translateY(105%); transition: transform .9s cubic-bezier(.2, .7, .1, 1) calc(var(--c) * 34ms); }
+.has-word .site-footer__mark { opacity: 0; transform: scale(.6) rotate(-14deg); transition: opacity .6s ease, transform .9s cubic-bezier(.2, .7, .1, 1); }
+.has-word.is-in .site-footer__ch, .has-word.is-in .site-footer__mark { transform: none; opacity: 1; }
+.site-footer__legal { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; margin-top: clamp(18px, 2.4vw, 30px); padding-top: 10px; border-top: 1px solid rgba(255, 248, 243, .12); font-size: var(--fs-caption); }
+.site-footer__legal p { opacity: .8; }
+.site-footer__up { display: inline-flex; align-items: center; gap: 10px; padding: 12px 0; color: var(--cream); text-decoration: none; font-weight: 600; font-size: var(--fs-label); letter-spacing: var(--track-label); text-transform: uppercase; }
+.site-footer__up svg { width: 30px; height: 30px; padding: 7px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(255, 248, 243, .3); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .35s cubic-bezier(.2, .7, .1, 1), background .25s ease; }
+.site-footer__up:hover svg { transform: translateY(-3px); background: var(--coral); box-shadow: none; color: var(--plum-deep); }
+@media (max-width: 899.98px) { .site-footer__cols { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 380px) { .site-footer__cols { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .has-word .site-footer__ch, .has-word .site-footer__mark { transition: none; transform: none; opacity: 1; } }
 
 /* Desktop journey: the ribbon sweeps across the page between sections */
 @media (min-width: 1180px) {
@@ -855,11 +878,13 @@ html.is-locked, html.is-locked body { overflow: hidden; }
   .stories { padding: 0 16% 200px 8%; }
   .stories__head { max-width: 640px; }
 
-  .final { display: grid; grid-template-columns: minmax(0, 1fr) 24%; gap: 6%; align-items: end; padding: 0 12% 0 8%; min-height: 560px; }
-  .final__text { padding-bottom: 90px; }
+  /* Without the portrait the last step stands alone, in the middle. */
+  .final { position: relative; padding: 0 8%; text-align: center; }
+  .final__text { max-width: 760px; margin: 0 auto; padding-bottom: clamp(120px, 12vw, 170px); }
+  .final .eyebrow { justify-content: center; }
+  .final .lead { margin-left: auto; margin-right: auto; }
   .final .btn { margin-top: 52px; }
   .final__small { margin-top: 34px; }
-  .final__photo { position: relative; z-index: 2; width: 100%; }
 }
 
 /* Phone and tablet: reserve a quiet side lane for the continuous ribbon. */
@@ -895,7 +920,6 @@ html.is-locked, html.is-locked body { overflow: hidden; }
   .stories { padding-bottom: 88px; }
   .vid { width: 160px; }
   .final { padding-bottom: 64px; }
-  .final__photo { display: none; }
 }
 @media (max-width: 560px) {
   .brand__name { font-size: 23px; }
@@ -1502,7 +1526,7 @@ html.lenis, html.lenis body { height: auto; }
 .tales:not(.is-pinned) .sprig--card { display: none; }
 .sprig--final { display: none; }
 @media (min-width: 1180px) {
-  .sprig--final { display: block; position: absolute; top: 56px; right: calc(37% + 20px); width: 104px; transform: rotate(10deg); }
+  .sprig--final { display: block; position: absolute; top: 40px; right: 12%; width: 104px; transform: rotate(10deg); }
 }
 @media (max-width: 1179.98px) { .tales__marks .note--gap, .tales__marks .sprig--gap { display: none; } }
 @media (max-width: 759.98px) {
@@ -1574,7 +1598,7 @@ html.lenis, html.lenis body { height: auto; }
 
 .quiz__nav [hidden] { display: none !important; }
 
-.site-footer__legal a { color: inherit; text-decoration: underline; text-underline-offset: 3px; display: inline-block; padding: 12px 0; }
+.site-footer__legal p a { color: inherit; text-decoration: underline; text-underline-offset: 3px; display: inline-block; padding: 12px 0; }
 
 /* The compact method (Paolo, 2026-12-05: the four steps took too much room;
    after two26's services list). No held stage: the steps stand in a short

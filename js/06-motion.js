@@ -158,6 +158,33 @@
     opening.addEventListener("click", finish);
   }
 
+  /* ---------- The footer: the name rises letter by letter; «Torna su» ---------- */
+  var fname = document.querySelector(".site-footer__name"), fword = fname && fname.parentNode;
+  if (fname && !reduce && io) {
+    var k = 0;
+    (function split(node) {
+      [].slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 1) { split(n); return; }
+        if (n.nodeType !== 3) return;
+        var f = document.createDocumentFragment();
+        n.nodeValue.split("").forEach(function (ch) {
+          if (ch === " ") { f.appendChild(document.createTextNode(" ")); return; }
+          var s = document.createElement("span"); s.className = "site-footer__ch"; s.textContent = ch;
+          s.style.setProperty("--c", k++); f.appendChild(s);
+        });
+        node.replaceChild(f, n);
+      });
+    })(fname);
+    fword.classList.add("has-word");
+    onceIn([fword], .4, function (n) { n.classList.add("is-in"); });
+  }
+  [].forEach.call(document.querySelectorAll("[data-to-top]"), function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault(); e.stopPropagation();
+      if (lenis) lenis.scrollTo(0, { duration: 1.6 }); else window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    });
+  });
+
   /* ---------- Domande: the chat comes in message by message ---------- */
   [].forEach.call(document.querySelectorAll(".chat"), function (chat) {
     if (reduce || !io) return;

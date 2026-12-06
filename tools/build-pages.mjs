@@ -64,29 +64,41 @@ ${MENU.map(([h, l], i) => `        <li><a href="${root}${h}"><span class="site-m
 }
 
 export function footer(root, home = false) {
+  // The close (Paolo, 2026-12-06): the plum rises in a gentle curve, the
+  // line and a last «Parliamone», the links, then the name set as large as
+  // the page is wide, its letters rising in as it arrives.
+  const UP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M6 11l6-6 6 6"/></svg>';
   return `<!-- footer:start (written by tools/build-pages.mjs) -->
   <footer class="site-footer">
+    <svg class="site-footer__wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 90V58C260 8 560 -6 820 26C1060 56 1260 60 1440 22V90Z"/></svg>
     <div class="site-footer__inner">
-      <div class="site-footer__sign">
-        <a class="brand" href="${home ? "#top" : root}" aria-label="Riccardo Lucioli, Nutrizionista: ${home ? "torna su" : "home"}">
-          <svg class="brand__mark" aria-hidden="true" focusable="false"><use href="#mark"/></svg>
-          <span class="brand__text"><span class="brand__name">Riccardo Lucioli</span><span class="brand__role">Nutrizionista</span></span>
-        </a>
+      <div class="site-footer__top">
         <p class="site-footer__line">Il tuo percorso <em>verso l’equilibrio.</em></p>
+        <a class="btn btn--large site-footer__cta" href="${home ? "#questionario" : root + "#questionario"}"${home ? " data-open-quiz" : ""}>Parliamone ${ARROW}</a>
       </div>
-      <div class="site-footer__col">
-        <p class="site-footer__label">Percorsi</p>
-        <p><a href="${root}intestino/">Intestino e digestione</a><br><a href="${root}ormoni-dimagrimento/">Ormoni e dimagrimento</a><br><a href="${root}online/">Online in tutta Italia</a></p>
+      <div class="site-footer__cols">
+        <div class="site-footer__col">
+          <p class="site-footer__label">Percorsi</p>
+          <ul><li><a href="${root}intestino/">Intestino e digestione</a></li><li><a href="${root}ormoni-dimagrimento/">Ormoni e dimagrimento</a></li><li><a href="${root}online/">Online in tutta Italia</a></li></ul>
+        </div>
+        <div class="site-footer__col">
+          <p class="site-footer__label">Il sito</p>
+          <ul><li><a href="${root}come-funziona/">Come funziona</a></li><li><a href="${root}chi-sono/">Chi sono</a></li><li><a href="${root}storie/">Storie reali</a></li><li><a href="${root}domande-frequenti/">Domande frequenti</a></li><li><a href="${root}guide/">Guide</a></li></ul>
+        </div>
+        <div class="site-footer__col">
+          <p class="site-footer__label">Scrivimi</p>
+          <ul><li><a href="https://wa.me/393513123512" target="_blank" rel="noopener">WhatsApp <span class="nowrap">+39 351 312 3512</span></a></li><li><a href="https://www.instagram.com/dottor_glutine/" target="_blank" rel="noopener">Instagram @dottor_glutine</a></li><li><a href="${root}contatti/">Contatti</a></li></ul>
+        </div>
+        <div class="site-footer__col site-footer__where">
+          <p class="site-footer__label">Dove</p>
+          <p>Siena<br>e online in tutta Italia</p>
+        </div>
       </div>
-      <div class="site-footer__col">
-        <p class="site-footer__label">Il sito</p>
-        <p><a href="${root}come-funziona/">Come funziona</a><br><a href="${root}chi-sono/">Chi sono</a><br><a href="${root}storie/">Storie reali</a><br><a href="${root}domande-frequenti/">Domande frequenti</a><br><a href="${root}guide/">Guide</a></p>
+      <p class="site-footer__word" aria-hidden="true"><svg class="site-footer__mark" focusable="false"><use href="#mark"/></svg><span class="site-footer__name">Riccardo <em>Lucioli</em></span></p>
+      <div class="site-footer__legal">
+        <p>© 2026 Riccardo Lucioli · Nutrizionista · P.IVA 01534840523 · <a href="${root}privacy.html">Privacy e cookie</a></p>
+        <a class="site-footer__up" href="#top" data-to-top>Torna su ${UP}</a>
       </div>
-      <div class="site-footer__col">
-        <p class="site-footer__label">Scrivimi</p>
-        <p><a href="https://wa.me/393513123512" target="_blank" rel="noopener">WhatsApp <span class="nowrap">+39 351 312 3512</span></a><br><a href="https://www.instagram.com/dottor_glutine/" target="_blank" rel="noopener">Instagram @dottor_glutine</a><br><a href="${root}contatti/">Contatti</a></p>
-      </div>
-      <p class="site-footer__legal">© 2026 Riccardo Lucioli · P.IVA 01534840523 · Siena e online in tutta Italia · <a href="${root}privacy.html">Privacy e cookie</a></p>
     </div>
   </footer>
   <!-- footer:end -->`;
