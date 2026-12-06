@@ -94,8 +94,8 @@
   /* ---------- The opening ---------- */
   // <html>.is-opening is set in the <head> (once per visit, not with reduced
   // motion). Four bands sweep up, the ribbon writes the R as the page loads
-  // (a counter keeps the number) and the name rises; then the bands leave upwards in reverse order and
-  // the hero's ribbon starts (window.rlOpening, which js/04-ribbon.js waits for).
+  // (a counter keeps the number) and the name rises; then one huge ribbon
+  // sweeps across, the page is left in its wake and the hero's ribbon starts (window.rlOpening, which js/04-ribbon.js waits for).
   var opening = document.querySelector(".opening"), root = document.documentElement;
   if (opening && root.classList.contains("is-opening")) {
     // The name rises letter by letter (its label stays one piece).
@@ -109,11 +109,23 @@
       });
       nameEl.replaceChild(frag, nameEl.firstChild);
     }
+    // The way out: the two ribbons travel the length of one S-curve as dashes
+    // as long as the curve, coral first and plum 140ms behind (on top), so
+    // the plum is the last edge to pass and the page shows in its wake.
     var done = false, finish = function () {
       if (done) return; done = true;
       opening.classList.add("is-leaving");
-      setTimeout(function () { if (window.rlOpened) window.rlOpened(); }, 420);
-      setTimeout(function () { root.classList.remove("is-opening"); }, 1000);
+      var wipe = [].slice.call(opening.querySelectorAll(".opening__wipe path")), DUR = 1400, LAG = 160;
+      var out = function () { root.classList.remove("is-opening"); };
+      if (!wipe.length || !wipe[0].animate) { if (window.rlOpened) window.rlOpened(); out(); return; }
+      wipe.forEach(function (path, k) {
+        var L = path.getTotalLength();
+        path.style.strokeDasharray = L + " " + (L * 3);
+        path.animate([{ strokeDashoffset: L }, { strokeDashoffset: -L }], { duration: DUR, delay: k * LAG, easing: "cubic-bezier(.45, 0, .3, 1)", fill: "both" });
+      });
+      setTimeout(function () { opening.classList.add("is-covered"); }, DUR * .5 + LAG);
+      setTimeout(function () { if (window.rlOpened) window.rlOpened(); }, DUR * .62 + LAG);
+      setTimeout(out, DUR + LAG + 30);
     };
     // The preloader: what the first screen needs (the three fonts, the hero
     // portrait, the page itself) counts towards 100. The number shown eases

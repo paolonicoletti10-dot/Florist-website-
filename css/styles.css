@@ -988,10 +988,16 @@ html.is-locked, html.is-locked body { overflow: hidden; }
 .opening__name { font: 400 clamp(26px, 2.4vw, 34px)/1 var(--serif); color: var(--plum-deep); text-align: center; }
 .opening__name .opening__ch { display: inline-block; opacity: 0; transform: translateY(.55em); animation: opening-name .5s cubic-bezier(.2, .7, .2, 1) calc(.9s + var(--c) * 28ms) forwards; }
 .opening__name span:not(.opening__ch) { display: block; margin-top: 10px; font: 600 var(--fs-label)/1 var(--sans); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--coral-text); opacity: 0; animation: opening-name .5s ease 1.4s forwards; }
-.opening.is-leaving .opening__bands i { animation: opening-band-out .7s cubic-bezier(.72, 0, .18, 1) calc((3 - var(--i)) * .09s) both; transform: none; }
-.opening.is-leaving .opening__card { transition: transform .62s cubic-bezier(.72, 0, .18, 1), opacity .4s ease; transform: translateY(-36vh); opacity: 0; }
+.opening__wipe { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 3; visibility: hidden; }
+.opening.is-leaving .opening__wipe { visibility: visible; }
+.opening__wipe path { fill: none; stroke-width: 2300; stroke-linecap: round; }
+.opening__wipe-a { stroke: var(--coral); }
+.opening__wipe-b { stroke: var(--plum-deep); }
+/* While the ribbon sweeps in, the name lifts away under it; once the screen
+   is covered the cream behind goes and the page is there in its wake. */
+.opening.is-leaving .opening__card { transition: transform .9s cubic-bezier(.7, 0, .3, 1), opacity .5s ease .15s; transform: translateY(-10vh); opacity: 0; }
+.opening.is-covered .opening__bands, .opening.is-covered .opening__card { visibility: hidden; }
 @keyframes opening-band { to { transform: none; } }
-@keyframes opening-band-out { from { transform: none; } to { transform: translateY(-101%); } }
 @keyframes opening-draw { to { stroke-dashoffset: 0; } }
 @keyframes opening-name { to { opacity: 1; transform: none; } }
 
