@@ -374,7 +374,9 @@ h2 em, .hero__title em, .approach__title em{ font-style: italic; color: var(--co
 /* overflow-y: clip, not hidden, so sticky stages still work: the
    slow stretch shifts the ribbon layer down, and without the clip its bottom
    would add empty space under the footer. */
-.journey { position: relative; overflow-y: clip; isolation: isolate;
+/* Clipped both ways: the hero ribbon swings past the right edge on phones
+   and must not widen the page (clip, not hidden, so the stages still pin). */
+.journey { position: relative; overflow: clip; isolation: isolate;
   /* Fine paper grain over cream. */
   background-image: var(--grain), var(--story, linear-gradient(var(--page-cream), var(--page-cream)));
   background-repeat: repeat, no-repeat;
