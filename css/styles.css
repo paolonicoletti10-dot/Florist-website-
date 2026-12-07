@@ -807,6 +807,11 @@ html.is-locked, html.is-locked body { overflow: hidden; }
    line and a last «Parliamone», four short columns, then the name as wide
    as the page, its letters rising in (js/06-motion.js), and the small print. */
 .site-footer { position: relative; z-index: 1; background: var(--plum-deep); color: rgba(255, 248, 243, .74); font-size: var(--fs-small); line-height: 1.6; }
+/* The footer lifts up over the page (js/06-motion.js): a sheet with round
+   top corners and a soft shadow over the page settling back under it. */
+.has-lift .site-footer { z-index: 6; border-radius: clamp(28px, 3.4vw, 48px) clamp(28px, 3.4vw, 48px) 0 0; box-shadow: 0 -30px 70px -30px rgba(57, 34, 54, .55); }
+.has-lift .site-footer__wave { display: none; }
+.lift-shade { position: fixed; inset: 0; z-index: 5; background: var(--plum-deep); opacity: 0; pointer-events: none; }
 .site-footer__wave { position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%; height: clamp(36px, 6vw, 90px); fill: var(--plum-deep); }
 .site-footer__inner { max-width: 1320px; margin: 0 auto; padding: clamp(36px, 5vw, 64px) clamp(20px, 4vw, 56px) 22px; }
 .site-footer__top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px 48px; padding-bottom: clamp(36px, 5vw, 60px); border-bottom: 1px solid rgba(255, 248, 243, .12); }

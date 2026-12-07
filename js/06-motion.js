@@ -18,6 +18,44 @@
     nodes.forEach(function (n) { obs.observe(n); });
   }
 
+  /* ---------- The footer lifts up over the page (Paolo, 2026-12-07) ---------- */
+  // As the footer comes in, the page stops where it is (main moves down as
+  // far as the footer has risen, so it seems to stay put) and settles back
+  // a little and dims under it; the footer rises over it like a sheet.
+  (function () {
+    var main = document.querySelector("main"), foot = document.querySelector(".site-footer");
+    if (reduce || !main || !foot) return;
+    document.documentElement.classList.add("has-lift");
+    var shade = document.createElement("div");
+    shade.className = "lift-shade"; shade.setAttribute("aria-hidden", "true");
+    foot.parentNode.insertBefore(shade, foot);
+    var raf = 0, on = false;
+    function frame() {
+      raf = 0;
+      var vh = window.innerHeight, ft = foot.getBoundingClientRect().top;
+      var o = Math.max(0, Math.min(vh, vh - ft));
+      if (o <= 0) {
+        if (on) { on = false; main.style.transform = ""; main.style.transformOrigin = ""; main.style.willChange = ""; shade.style.opacity = "0"; }
+        return;
+      }
+      on = true;
+      var k = Math.min(1, o / Math.min(vh, foot.offsetHeight));
+      // (Origin at the middle of what is on screen of it, so it settles back
+      // towards the eye, not towards its far-off top.)
+      var mr = main.getBoundingClientRect(), cur = parseFloat(main.dataset.lift || "0");
+      var oy = vh / 2 - (mr.top - cur);
+      main.dataset.lift = o.toFixed(1);
+      main.style.willChange = "transform";
+      main.style.transformOrigin = "50% " + oy.toFixed(0) + "px";
+      main.style.transform = "translate3d(0," + o.toFixed(1) + "px,0) scale(" + (1 - k * .05).toFixed(4) + ")";
+      shade.style.opacity = (k * .5).toFixed(3);
+    }
+    function ask() { if (!raf) raf = requestAnimationFrame(frame); }
+    window.addEventListener("scroll", ask, { passive: true });
+    window.addEventListener("resize", ask);
+    ask();
+  })();
+
   /* ---------- Buttons: the coral spreads from where the pointer comes in ---------- */
   // (css/styles.css, «Buttons»; leaving, it shrinks back to where it left.)
   var spot = function (e) {
