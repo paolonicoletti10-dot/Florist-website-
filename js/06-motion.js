@@ -30,8 +30,16 @@
     function fit() { root.classList.toggle("has-reveal", foot.offsetHeight <= window.innerHeight - 40); }
     function frame() {
       raf = 0;
+      var vh = window.innerHeight, mb = main.getBoundingClientRect().bottom;
+      // The name in the footer rises letter by letter once it is in sight:
+      // most of it uncovered by the page, or (footer in the flow) on screen.
+      var word = foot.querySelector(".has-word:not(.is-in)");
+      if (word) {
+        var wr = word.getBoundingClientRect();
+        if (wr.top + wr.height * .55 < vh && (!root.classList.contains("has-reveal") || mb < wr.top + wr.height * .45)) word.classList.add("is-in");
+      }
       if (!root.classList.contains("has-reveal")) return;
-      var vh = window.innerHeight, fh = foot.offsetHeight, shown = Math.max(0, Math.min(fh, vh - main.getBoundingClientRect().bottom));
+      var fh = foot.offsetHeight, shown = Math.max(0, Math.min(fh, vh - mb));
       var left = 1 - shown / fh;
       if (inner) inner.style.transform = left > 0 ? "translate3d(0," + (-left * fh * .25).toFixed(1) + "px,0)" : "";
       foot.style.setProperty("--veil", (left * .55).toFixed(3));
@@ -407,7 +415,8 @@
       });
     })(fname);
     fword.classList.add("has-word");
-    onceIn([fword], .4, function (n) { n.classList.add("is-in"); });
+    // (Started from the scroll, in «The page lifts off the footer», where it
+    // waits under the page: it rises once the page has uncovered it.)
   }
   [].forEach.call(document.querySelectorAll("[data-to-top]"), function (a) {
     a.addEventListener("click", function (e) {
