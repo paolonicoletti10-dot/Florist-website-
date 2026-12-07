@@ -66,24 +66,44 @@
     document.body.appendChild(svg);
     var L = paths[0].getTotalLength();
     paths.forEach(function (p) { p.style.strokeDasharray = L + " " + (L * 3); });
-    var run = function (from, to, dur, ease) {
+    // Exactly the loader's way out (see the opening below): one sweep along
+    // the curve, 900ms, plum 90ms behind the coral, the same easing. Between
+    // pages it is cut in two at the instant the plum covers the screen (its
+    // eased progress at one half): this page plays it up to there, the next
+    // page plays it on from there.
+    var DUR = 900, LAG = 90, BZ = [.45, 0, .3, 1];
+    var bz = function (a, b, s) { return 3 * a * s * (1 - s) * (1 - s) + 3 * b * s * s * (1 - s) + s * s * s; };
+    var lo = 0, hi = 1;
+    for (var it = 0; it < 40; it++) { var mid = (lo + hi) / 2; if (bz(BZ[1], BZ[3], mid) < .5) lo = mid; else hi = mid; }
+    var CUT = bz(BZ[0], BZ[2], lo) * DUR + LAG; // ms into the sweep when the screen is covered
+    var anims = [];
+    var sweep = function (at) {
       svg.classList.add("is-on");
-      return Promise.all(paths.map(function (p, k) {
-        p.getAnimations().forEach(function (a) { a.cancel(); });
-        return p.animate([{ strokeDashoffset: from }, { strokeDashoffset: to }], { duration: dur, delay: k * 80, easing: ease, fill: "both" }).finished;
-      }));
+      anims.forEach(function (a) { a.cancel(); });
+      anims = paths.map(function (p, k) {
+        var a = p.animate([{ strokeDashoffset: L }, { strokeDashoffset: -L }], { duration: DUR, delay: k * LAG, easing: "cubic-bezier(" + BZ.join(", ") + ")", fill: "both" });
+        a.currentTime = at; return a;
+      });
     };
-    var off = function () { svg.classList.remove("is-on"); paths.forEach(function (p) { p.getAnimations().forEach(function (a) { a.cancel(); }); }); };
-    return { L: L, run: run, off: off };
+    var cover = function () { // up to the cut, then hold
+      sweep(0);
+      return new Promise(function (r) { setTimeout(function () { anims.forEach(function (a) { a.pause(); a.currentTime = CUT; }); r(); }, CUT); });
+    };
+    var reveal = function () { // on from the cut
+      sweep(CUT);
+      return new Promise(function (r) { setTimeout(r, DUR + LAG - CUT + 20); });
+    };
+    var off = function () { svg.classList.remove("is-on"); anims.forEach(function (a) { a.cancel(); }); anims = []; };
+    return { cover: cover, reveal: reveal, off: off, CUT: CUT };
   })();
   if (wipe) {
     // Arriving covered: sweep the cover away.
     var html = document.documentElement;
     if (html.classList.contains("is-covering")) {
-      var reveal = wipe.run(0, -wipe.L, 560, "cubic-bezier(.45, 0, .3, 1)");
+      var revealed = wipe.reveal();
       html.classList.remove("is-covering");
-      setTimeout(function () { if (window.rlOpened) window.rlOpened(); }, 260);
-      reveal.then(wipe.off, wipe.off);
+      setTimeout(function () { if (window.rlOpened) window.rlOpened(); }, 220);
+      revealed.then(wipe.off, wipe.off);
     }
     // Leaving: cover, then go.
     var leaving = false;
@@ -98,8 +118,8 @@
       e.preventDefault(); e.stopPropagation(); leaving = true;
       try { sessionStorage.setItem("rl-cover", "1"); } catch (err) {}
       var go = function () { location.href = u.href; };
-      wipe.run(wipe.L, 0, 460, "cubic-bezier(.55, 0, .35, 1)").then(go, go);
-      setTimeout(go, 1000);
+      wipe.cover().then(go, go);
+      setTimeout(go, 1200);
     }, true);
     // Back to a page kept in memory: no cover left over.
     window.addEventListener("pageshow", function (e) {
