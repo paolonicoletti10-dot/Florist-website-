@@ -181,24 +181,59 @@
     onceIn(risers, .12, function (n) { n.classList.add("is-in"); });
   }
 
-  /* ---------- The menu (every page; the header's links below 1000px) ---------- */
+  /* ---------- The menu (every page, every screen) ---------- */
+  // It spreads from the Menu button as a circle and closes back into it
+  // (css/styles.css, «The menu»). Focus stays inside while it is open;
+  // Escape or the button closes it. A link to another page leaves it open
+  // under the page transition; a link on this page closes it first.
   var menuBtn = document.querySelector(".menu-btn"), menu = document.getElementById("site-menu");
   if (menuBtn && menu) {
     var here = location.pathname.replace(/index\.html$/, "");
-    [].forEach.call(menu.querySelectorAll("a"), function (a, i) {
-      a.parentNode.style.setProperty("--i", i);
-      if (a.pathname.replace(/index\.html$/, "") === here) a.setAttribute("aria-current", "page");
+    var label = menuBtn.querySelector(".menu-btn__label");
+    [].forEach.call(menu.querySelectorAll(".site-menu__main li, .site-menu__side > *"), function (el, i) { el.style.setProperty("--i", i); });
+    [].forEach.call(menu.querySelectorAll("a[href]"), function (a) {
+      if (a.hostname === location.hostname && !a.hash && a.pathname.replace(/index\.html$/, "") === here) a.setAttribute("aria-current", "page");
     });
-    var setMenu = function (open) {
-      menu.hidden = !open;
+    var closing = 0, lit = 0;
+    var setMenu = function (open, quiet) {
+      clearTimeout(closing);
+      var r = menuBtn.getBoundingClientRect();
+      menu.style.setProperty("--mx", (r.left + r.width / 2).toFixed(0) + "px");
+      menu.style.setProperty("--my", (r.top + r.height / 2).toFixed(0) + "px");
       menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
-      document.documentElement.classList.toggle("is-menu-open", open);
-      if (open) { var first = menu.querySelector("a"); if (first) first.focus(); } else menuBtn.focus();
+      if (label) label.textContent = open ? "Chiudi" : "Menu";
+      if (open) {
+        menu.classList.remove("is-closing"); menu.hidden = false;
+        void menu.offsetWidth; menu.classList.add("is-opening");
+        docEl2.classList.add("is-menu-open");
+        lit = setTimeout(function () { docEl2.classList.add("is-menu-lit"); }, reduce ? 0 : 300);
+        var first = menu.querySelector(".site-menu__main a"); if (first) first.focus({ preventScroll: true });
+      } else {
+        menu.classList.remove("is-opening"); clearTimeout(lit); docEl2.classList.remove("is-menu-lit");
+        var done = function () { menu.hidden = true; menu.classList.remove("is-closing"); docEl2.classList.remove("is-menu-open"); };
+        if (quiet || reduce) { done(); } else { menu.classList.add("is-closing"); closing = setTimeout(done, 520); }
+        if (!quiet) menuBtn.focus({ preventScroll: true });
+      }
     };
-    menuBtn.addEventListener("click", function () { setMenu(menu.hidden); });
-    menu.addEventListener("click", function (e) { if (e.target.closest("a")) { menu.hidden = true; menuBtn.setAttribute("aria-expanded", "false"); document.documentElement.classList.remove("is-menu-open"); } });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !menu.hidden) setMenu(false); });
-    window.addEventListener("resize", function () { if (window.innerWidth >= 1000 && !menu.hidden) setMenu(false); });
+    var docEl2 = document.documentElement;
+    menuBtn.addEventListener("click", function () { setMenu(menuBtn.getAttribute("aria-expanded") !== "true"); });
+    menu.addEventListener("click", function (e) {
+      var a = e.target.closest("a[href]"); if (!a) return;
+      var u = a.pathname.replace(/index\.html$/, "");
+      // Another page of the site: the transition covers the open menu.
+      if (a.hostname === location.hostname && u !== here && !a.target) return;
+      setMenu(false, true);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (menuBtn.getAttribute("aria-expanded") !== "true") return;
+      if (e.key === "Escape") { setMenu(false); return; }
+      if (e.key !== "Tab") return;
+      var f = [menuBtn].concat([].slice.call(menu.querySelectorAll("a[href]")));
+      var i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+    });
+    window.addEventListener("pageshow", function (e) { if (e.persisted && !menu.hidden) setMenu(false, true); });
   }
 
   /* ---------- From another page to the questionnaire ---------- */

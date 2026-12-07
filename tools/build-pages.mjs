@@ -17,11 +17,13 @@ const WA = '<a href="https://wa.me/393513123512" target="_blank" rel="noopener" 
 export const NAV = [
   ["intestino/", "Percorsi"], ["come-funziona/", "Come funziona"], ["chi-sono/", "Chi sono"], ["domande-frequenti/", "Domande"],
 ];
-const MENU = [
-  ["", "Home"], ["intestino/", "Percorso Intestino"], ["ormoni-dimagrimento/", "Ormoni e dimagrimento"], ["online/", "Online in tutta Italia"],
-  ["come-funziona/", "Come funziona"], ["chi-sono/", "Chi sono"], ["storie/", "Storie reali"], ["domande-frequenti/", "Domande frequenti"],
-  ["guide/", "Guide"], ["contatti/", "Contatti"],
+// The menu (Paolo, 2026-12-07: a proper one on every screen): the pages in
+// large type, the paths beside them, then how to reach Riccardo.
+const MENU_MAIN = [
+  ["", "Home"], ["chi-sono/", "Chi sono"], ["come-funziona/", "Come funziona"], ["storie/", "Storie reali"],
+  ["domande-frequenti/", "Domande frequenti"], ["contatti/", "Contatti"],
 ];
+const SUB = [["colon-irritabile/", "Colon irritabile"], ["gastrite/", "Gastrite e reflusso"], ["mici/", "MICI"], ["sibo/", "SIBO"]];
 
 export function sprite(full = true) {
   return `  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -53,12 +55,31 @@ ${NAV.map(([h, l]) => `        <a class="site-nav__link" href="${root}${h}">${l}
     </div>
   </header>
   <div class="site-menu" id="site-menu" hidden>
-    <nav aria-label="Tutte le pagine">
-      <ol>
-${MENU.map(([h, l], i) => `        <li><a href="${root}${h}"><span class="site-menu__num">${String(i + 1).padStart(2, "0")}</span>${l}</a></li>`).join("\n")}
-      </ol>
-    </nav>
-    <p class="site-menu__foot">WhatsApp ${WA}</p>
+    <svg class="site-menu__ribbon" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><path pathLength="1" d="M1560 -60C1240 80 1180 330 1290 470C1400 610 1250 760 1030 700C820 640 880 430 1060 470C1250 512 1120 860 760 980"/></svg>
+    <div class="site-menu__inner">
+      <nav class="site-menu__main" aria-label="Tutte le pagine">
+        <ol>
+${MENU_MAIN.map(([h, l], i) => `          <li><a href="${h === "" && home ? "#top" : root + h}"><span class="site-menu__num">${String(i + 1).padStart(2, "0")}</span><span class="site-menu__word">${l}</span></a></li>`).join("\n")}
+        </ol>
+      </nav>
+      <div class="site-menu__side">
+        <div class="site-menu__group">
+          <p class="site-menu__label">Percorsi</p>
+          <ul class="site-menu__paths">
+            <li><a href="${root}intestino/">Intestino e digestione</a>
+              <ul class="site-menu__sub">${SUB.map(([h, l]) => `<li><a href="${root}intestino/${h}">${l}</a></li>`).join("")}</ul></li>
+            <li><a href="${root}ormoni-dimagrimento/">Ormoni e dimagrimento</a></li>
+            <li><a href="${root}online/">Online in tutta Italia</a></li>
+            <li><a href="${root}guide/">Guide</a></li>
+          </ul>
+        </div>
+        <div class="site-menu__group site-menu__reach">
+          <div><p class="site-menu__label">Scrivimi</p><p><a href="https://wa.me/393513123512" target="_blank" rel="noopener">WhatsApp <span class="nowrap">+39 351 312 3512</span></a><br><a href="https://www.instagram.com/dottor_glutine/" target="_blank" rel="noopener">Instagram @dottor_glutine</a></p></div>
+          <div><p class="site-menu__label">Dove</p><p>Siena<br>e online in tutta Italia</p></div>
+        </div>
+        <a class="btn site-menu__cta" ${talk}>Parliamone ${ARROW}</a>
+      </div>
+    </div>
   </div>
   <!-- header:end -->`;
 }
