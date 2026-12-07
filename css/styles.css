@@ -1965,3 +1965,13 @@ html.lenis, html.lenis body { height: auto; }
 .pg-ribbon__edge--far { stroke-opacity: .11; }
 .pg-ribbon .ribbon__route { stroke-opacity: .2; stroke-width: 3; }
 @media (max-width: 999.98px) { .pg-ribbon__edge--far { display: none; } }
+/* The page transition on phones (2026-12-07): two rounded bands moved with
+   transforms (js/06-motion.js, liteWipe). */
+.page-wipe--lite { overflow: hidden; }
+.page-wipe--lite i { position: absolute; left: 50%; top: 50%; transform-origin: 0 50%; will-change: transform; }
+.page-wipe--lite .page-wipe__a { background: var(--coral); }
+.page-wipe--lite .page-wipe__b { background: var(--plum-deep); }
+.page-wipe--lite:not(.is-on) i { display: none; }
+/* While the loader covers it, the page is laid out (the ribbons measure it)
+   but not painted: on phones that painting made the loader stutter. */
+.is-opening main, .is-opening .site-header, .is-opening .site-footer { visibility: hidden; }

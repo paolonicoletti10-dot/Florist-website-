@@ -70,6 +70,11 @@
   // same way (below).
   var wipe = (function () {
     if (reduce || !document.body.animate) return null;
+    // (Paolo, 2026-12-07: heavy and laggy on phones.) On touch screens and
+    // narrow windows the two ribbons are plain rounded bands moved with
+    // transforms, which the graphics chip does by itself: the same colours,
+    // direction and timing, without repainting a huge stroke every frame.
+    if (window.matchMedia && window.matchMedia("(pointer: coarse), (max-width: 760px)").matches) return liteWipe();
     var NS = "http://www.w3.org/2000/svg", D = "M2700 -900C1900 -500 1250 120 820 480C420 820 -200 1380 -1100 1900";
     var svg = document.createElementNS(NS, "svg");
     svg.setAttribute("class", "page-wipe"); svg.setAttribute("viewBox", "0 0 1500 1100");
@@ -131,6 +136,47 @@
     var hold = function () { svg.classList.add("is-on"); stop(); paths.forEach(function (p, k) { p.style.strokeDashoffset = HELD[k]; }); };
     return { cover: cover, reveal: reveal, off: off, hold: hold, settled: settled };
   })();
+  function liteWipe() {
+    var box = document.createElement("div");
+    box.className = "page-wipe page-wipe--lite"; box.setAttribute("aria-hidden", "true");
+    var bands = ["page-wipe__a", "page-wipe__b"].map(function (c) { var b = document.createElement("i"); b.className = c; box.appendChild(b); return b; });
+    document.body.appendChild(box);
+    // Along the curve's direction (from the top right to the bottom left).
+    var ANG = 143.6, R = 1, Lb = 1, x0 = 0, xc = 0;
+    var size = function () {
+      var w = window.innerWidth, h = window.innerHeight;
+      R = Math.sqrt(w * w + h * h) / 2; Lb = 4 * R;
+      x0 = -R - Lb - 40; xc = -2 * R;
+      bands.forEach(function (b) { b.style.width = Lb + "px"; b.style.height = (2.3 * R) + "px"; b.style.borderRadius = (1.15 * R) + "px"; b.style.marginTop = (-1.15 * R) + "px"; });
+    };
+    var tf = function (x) { return "rotate(" + ANG + "deg) translate3d(" + x.toFixed(1) + "px,0,0)"; };
+    size();
+    window.addEventListener("resize", size);
+    var DUR = 760, LAG = 90, OUT = 820, OUT_LAG = 150, anims = [];
+    var stop = function () { anims.forEach(function (a) { a.cancel(); }); anims = []; };
+    var place = function (x) { bands.forEach(function (b) { b.style.transform = tf(x); }); };
+    place(x0);
+    var cover = function () {
+      box.classList.add("is-on"); stop(); size();
+      anims = bands.map(function (b, k) { return b.animate([{ transform: tf(x0) }, { transform: tf(xc) }], { duration: DUR, delay: k * LAG, easing: "cubic-bezier(.45, 0, .25, 1)", fill: "both" }); });
+      return new Promise(function (r) { setTimeout(r, DUR + LAG); });
+    };
+    var reveal = function () {
+      box.classList.add("is-on"); stop(); size();
+      anims = bands.map(function (b, k) { return b.animate([{ transform: tf(xc) }, { transform: tf(x0) }], { duration: OUT, delay: (1 - k) * OUT_LAG, easing: "cubic-bezier(.5, 0, .2, 1)", fill: "both" }); });
+      return new Promise(function (r) { setTimeout(r, OUT + OUT_LAG + 20); });
+    };
+    var settled = function () {
+      return new Promise(function (r) {
+        var go = function () { requestAnimationFrame(function () { requestAnimationFrame(function () { setTimeout(r, 60); }); }); };
+        if (document.readyState === "complete") go(); else window.addEventListener("load", go, { once: true });
+        setTimeout(r, 2500);
+      });
+    };
+    var off = function () { box.classList.remove("is-on"); stop(); place(x0); };
+    var hold = function () { box.classList.add("is-on"); stop(); size(); place(xc); };
+    return { cover: cover, reveal: reveal, off: off, hold: hold, settled: settled };
+  }
   if (wipe) {
     // Arriving covered: sweep the cover away.
     var docEl = document.documentElement;
