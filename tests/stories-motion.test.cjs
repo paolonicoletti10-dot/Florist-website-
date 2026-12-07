@@ -121,13 +121,13 @@ function verifyIndependentTravel(f,W,H,voices=false) {
   function speed(p,e=.0002){const a=pose(f,p-e),b=pose(f,p+e);return {camera:(a.cam[0]-b.cam[0])/(2*e),ribbon:(b.tip-a.tip)/(2*e)};}
   const slow=visits.map(v=>speed(v.p));
   const fast=visits.slice(1).map((v,i)=>speed((v.p+visits[i].p)/2));
+  // (2026-12-07) No lock at the photographs: the ribbon glides past each
+  // one at close to its speed between them, never stopping.
   slow.forEach((v,i)=>{
-    assert.ok(v.ribbon>0,'ribbon creeps through each photo rather than freezing');
-    // Fallback intentionally finishes the final edge after its camera exit.
-    if(visits[i].p<end-.01)assert.ok(v.camera>Math.abs(f.plan.camEnd[0])*.2,'camera keeps moving while ribbon slows');
+    assert.ok(v.ribbon>0,'ribbon keeps moving through each photo');
+    if(visits[i].p<end-.01)assert.ok(v.camera>Math.abs(f.plan.camEnd[0])*.2,'camera keeps moving at each photo');
   });
-  fast.forEach((v,i)=>assert.ok(v.ribbon>Math.max(slow[i].ribbon,slow[i+1].ribbon)*3,'ribbon accelerates clearly between neighbouring slow passages'));
-  assert.ok(Math.max(...slow.map(x=>x.ribbon))/Math.min(...slow.map(x=>x.ribbon))>1.25,'slow passages have varied pacing');
+  fast.forEach((v,i)=>assert.ok(Math.min(slow[i].ribbon,slow[i+1].ribbon)>v.ribbon*.25,'ribbon does not lock at a photograph'));
 
   // Every production timing join has continuous position and velocity.
   // Observing the generated timeline adds no alternative motion model.

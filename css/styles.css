@@ -936,7 +936,13 @@ html.is-locked, html.is-locked body { overflow: hidden; }
 .has-pics .pic--up { clip-path: none; opacity: 0; transform: translateY(14px) scale(1.02); transition: opacity .9s ease, transform 1.2s cubic-bezier(.2, .7, .2, 1); }
 .has-pics .pic--up.is-in { opacity: 1; }
 .has-pics .pic.is-in { clip-path: inset(0 0 0 0); transform: none; }
-.has-pics .tale__shot--lead .pic { transition-delay: .18s; }
+/* The gallery's photographs (Paolo, 2026-12-07: smoother and simpler):
+   a plain fade with a short rise, no wipe or zoom, and no veil on the
+   photographs that are not in the centre. */
+.has-pics .tale__shot .pic { clip-path: none; opacity: 0; transform: translateY(18px); transition: opacity .9s ease, transform 1.1s cubic-bezier(.2, .7, .2, 1); }
+.has-pics .tale__shot .pic.is-in { opacity: 1; transform: none; }
+.has-pics .tale__shot--lead .pic { transition-delay: .15s; }
+.is-pinned .tale__shot::after { display: none; }
 
 /* The route map: the five chapters as checkpoints. Desktops: a small
    vertical route at the left edge (the ribbon keeps the right); the label shows on hover or focus.

@@ -1486,7 +1486,7 @@
       var dt = lastTick !== null ? Math.max(0, Math.min(64, now - lastTick)) : 16.7;
       var offscreen = ticker.y > at.top + at.run + st.V || ticker.y + st.V < at.top;
       if (current === null || offscreen) current = target;
-      else current += (target - current) * (1 - Math.exp(-dt / 85));
+      else current += (target - current) * (1 - Math.exp(-dt / 60));
       if (Math.abs(target - current) < .000015) current = target;
       lastTick = current === target ? null : now;
       var p = current;
@@ -1850,7 +1850,6 @@
     levels: [[.13,.62],[.81,.38],[.43,.86],[.63,.12]],
     pairGap: [.82,1.12,.94,.76],
     between: [.25,.18,.29,.21],
-    linger: [.20,.34,.25,.16,.32,.22,.18,.30],
     slope: .075,
     camera: { start: .018, end: .91 }
   };
@@ -2068,13 +2067,30 @@
           // (From the left the way to the first photograph is long: it is
           // drawn over the hold's first stretch, not all at once.)
           if(startPt&&visits.length>1)visits[0].p=Math.max(visits[0].p,Math.min(startAt+.06,(startAt+visits[1].p)/2));
-          visits.forEach(function(v,j) {
-            var prev=j?visits[j-1]:{p:startAt,k:kStart};
-            var next=j<visits.length-1?visits[j+1]:{p:voices?cameraEnd:endAt,k:voices?K[K.length-1]:kEnd};
-            var span=Math.min(v.p-prev.p,next.p-v.p)*TALES.linger[j%8];
-            var creep=Math.min(v.k-prev.k,next.k-v.k)*.025;
-            tip.push([v.p-span,v.k-creep],[v.p+span,v.k+creep]);
+          // (Paolo, 2026-12-07: the ribbon stopping at each photograph felt
+          // like a lock.) It now passes every photograph without waiting:
+          // one key per visit, eased by talesPace into a continuous glide.
+          // The visits make a polyline; averaging it over a wide window
+          // irons out the uneven spacing of the photographs, so the tip
+          // travels at a nearly even speed (a monotone line stays monotone).
+          var line=[[startAt,kStart]];
+          visits.forEach(function(v) {
+            var l=line[line.length-1];
+            if (v.p > l[0] + .004 && v.k > l[1]) line.push([v.p,v.k]);
           });
+          var lineEnd=voices?[cameraEnd,K[K.length-1]]:[endAt,kEnd];
+          if (lineEnd[0] > line[line.length-1][0]) line.push(lineEnd);
+          var lineAt=function(q){
+            if(q<=line[0][0])return line[0][1];
+            for(var i=1;i<line.length;i++)if(q<=line[i][0])return line[i-1][1]+(line[i][1]-line[i-1][1])*(q-line[i-1][0])/(line[i][0]-line[i-1][0]);
+            return line[line.length-1][1];
+          };
+          var span=lineEnd[0]-startAt,hw=span*.09,N=40;
+          for(var si=1;si<N;si++){
+            var q=startAt+span*si/N,acc=0;
+            for(var sj=-8;sj<=8;sj++)acc+=lineAt(q+hw*sj/8);
+            tip.push([q,acc/17]);
+          }
           // Finish the bend before native sticky release. Camera movement
           // has already settled, so the handover never forces a snap.
           if (voices) {
