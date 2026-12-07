@@ -272,18 +272,21 @@
     var end = [bq.x - fs * .62, bq.y - ty + fs * .42];
     var r = wide ? 44 : 20, pts = [];
     if (wide) {
-      // In from the edge like the reference: a long curl down into the first node.
-      var n0 = nodes[0];
-      // (Below the heading, never across it.)
-      var hb = head.y + head.h;
-      pts.push([-40, hb + 10], [W * .07, hb + 30], [n0[0] + 70, n0[1] - 120], [n0[0] + 36, n0[1] - 46], n0);
-      // Every loop on the upper side of the way, clear of the words.
-      for (var i = 1; i < nodes.length; i++) hop(pts, nodes[i - 1], nodes[i], r, -1);
-      // Out of the last node, round under it and back across to the line.
-      var l = nodes[nodes.length - 1];
-      pts.push([l[0] + 40, l[1] + 120], [l[0] - 60, l[1] + 210]);
-      hop(pts, [l[0] - 60, l[1] + 210], [end[0] + 40, end[1] - 120], r * 1.1, 1);
-      pts.push([end[0] - 10, end[1] - 40], end);
+      // (Paolo's second reference, 2026-12-07.) One meandering track:
+      // in from the left edge in a long arc to the first node, a gentle
+      // drift to the second, one big loop, across to the third, an S to the
+      // fourth, then down and back across to Riccardo's line.
+      var n1 = nodes[0], n2 = nodes[1], n3 = nodes[2], n4 = nodes[3];
+      pts.push([-40, n1[1] - 30], [n1[0] * .45, n1[1] - 110], [n1[0] - 70, n1[1] - 60], n1);
+      pts.push([n1[0] + 40, (n1[1] + n2[1]) / 2], n2);
+      var lr = Math.min(110, (n3[1] - n2[1]) * .3), lc = [n2[0] - lr * 1.15, n2[1] + (n3[1] - n2[1]) * .5];
+      pts.push([n2[0] - 6, n2[1] + (lc[1] - n2[1]) * .45]);
+      for (var th = 0; th <= 300; th += 30) { var t = th * Math.PI / 180; pts.push([lc[0] + lr * Math.cos(t), lc[1] + lr * Math.sin(t)]); }
+      pts.push([n3[0] - 90, n3[1] - 80], n3);
+      pts.push([n3[0] + 50, (n3[1] + n4[1]) / 2], n4);
+      // (It comes down to the line from above its opening mark, clear of the words.)
+      var dy = end[1] - n4[1];
+      pts.push([n4[0] - 10, n4[1] + dy * .32], [(n4[0] + end[0]) / 2, n4[1] + dy * .52], [end[0] + 50, n4[1] + dy * .56], [end[0] + 4, end[1] - dy * .2], end);
     } else {
       var f = nodes[0];
       pts.push([-30, head.y + head.h + 10], [f[0], f[1] - 70], f);
@@ -295,7 +298,7 @@
     var d = smooth(pts);
     jr.svg.setAttribute("viewBox", "0 0 " + W.toFixed(0) + " " + H.toFixed(0));
     jr.line.setAttribute("d", d); jr.route.setAttribute("d", d);
-    jr.line.setAttribute("stroke-width", wide ? 26 : 16);
+    jr.line.setAttribute("stroke-width", wide ? 26 : 16); jr.route.setAttribute("stroke-width", wide ? 26 : 16);
     jr.total = jr.line.getTotalLength();
     jr.table = []; var best = -1e9;
     for (var q = 0; q <= 400; q++) { var len = jr.total * q / 400, pt = jr.line.getPointAtLength(len); best = Math.max(best, pt.y); jr.table.push([best, len, pt.x, pt.y]); }
