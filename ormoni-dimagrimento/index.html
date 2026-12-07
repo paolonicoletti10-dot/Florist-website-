@@ -35,6 +35,7 @@
       <linearGradient id="brand-ribbon-dark" gradientUnits="userSpaceOnUse" x1="14" y1="54" x2="56" y2="50"><stop offset="0" stop-color="#fff8ee"/><stop offset=".55" stop-color="#f2d8ce"/><stop offset="1" stop-color="#e87c61"/></linearGradient>
     </defs>
     <symbol id="mark" viewBox="9 5 54 56"><path d="M15 55C13 34 21 11 35 11C49 11 50 32 33 33C27 33 26 37 30 41C36 47 46 51 56 51" fill="none" style="stroke:var(--mark-paint)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="sprig" viewBox="-10 -14 140 260"><path vector-effect="non-scaling-stroke" d="M58 236C50 196 26 168 34 128C40 96 84 88 92 116C100 146 54 156 46 124C38 92 66 58 82 30C88 18 90 6 88 -4"/><path vector-effect="non-scaling-stroke" d="M66 236C58 198 36 170 42 130"/><circle cx="88" cy="-4" r="4" fill="#e87c61" stroke="none"/></symbol>
   </svg>
   <!-- header:start (written by tools/build-pages.mjs) -->
   <header class="site-header">
@@ -98,11 +99,24 @@
         <a class="btn pg-hero__cta" href="../#questionario">Parliamone <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></a>
       </div>
     </header>
+    <ul class="sol__bar pg-bar">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1.2-3.8A8 8 0 1 1 8.6 18.6z"/><path d="M9.2 8.8c.3 2.6 2.4 4.9 5.6 5.8l1.2-1.4-2-1-1 .9c-1-.5-2-1.5-2.4-2.5l.9-1-1-2z"/></svg><span>WhatsApp<a href="https://wa.me/393513123512" target="_blank" rel="noopener" class="nowrap">+39 351 312 3512</a></span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span>Dove<b>Siena e online</b></span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Per iniziare<b>Prima chiamata gratuita</b></span></li>
+    </ul>
 
       <section class="pg-sec pg-sec--text" aria-labelledby="s1">
-        <p class="eyebrow">Per chi è</p>
-        <h2 id="s1" data-lines>Quando il peso <em>non cambia.</em></h2>
-        <p class="pg__p"><mark class="ph">[DA COMPLETARE: per chi è questo percorso: quali situazioni ormonali segui e quando serve il medico]</mark></p>
+        <div class="pg-split">
+          <div class="pg-head">
+          <div class="pg-head__main">
+            <p class="eyebrow"><span class="chapter-num" aria-hidden="true">01</span>Per chi è</p>
+            <h2 id="s1" data-lines>Quando il peso <em>non cambia.</em></h2>
+          </div>
+        </div>
+          <div class="pg-split__body">
+            <p class="pg__p"><mark class="ph">[DA COMPLETARE: per chi è questo percorso: quali situazioni ormonali segui e quando serve il medico]</mark></p>
+          </div>
+        </div>
       </section>
 
       <section class="j-sec process process--page" id="percorso" data-programme-fixed="ormoni" aria-labelledby="s2">
@@ -112,7 +126,7 @@
             <svg class="process__under" aria-hidden="true" focusable="false"></svg>
             <svg class="process__path" aria-hidden="true" focusable="false"></svg>
             <div class="process__head">
-              <p class="eyebrow">Il percorso</p>
+              <p class="eyebrow"><span class="chapter-num" aria-hidden="true">02</span>Il percorso</p>
               <h2 id="s2">Quattro fasi, <em>un ritmo sostenibile.</em></h2>
               <p class="lead">Un percorso guidato, costruito sulla tua situazione e adattato nel tempo.</p>
             </div>
@@ -156,16 +170,21 @@
       </section>
 
       <section class="pg-sec pg-sec--list" aria-labelledby="s3">
-        <p class="eyebrow">In pratica</p>
-        <h2 id="s3" data-lines>Cosa ricevi, <em>in pratica.</em></h2>
+        <div class="pg-head">
+          <div class="pg-head__main">
+            <p class="eyebrow"><span class="chapter-num" aria-hidden="true">03</span>In pratica</p>
+            <h2 id="s3" data-lines>Cosa ricevi, <em>in pratica.</em></h2>
+          </div>
+        </div>
         <div class="pg-cols">
-          <div class="pg-cols__col"><h3>All’inizio</h3><ul><li>La prima dieta entro 24–48 ore</li><li>Note e protocollo di integrazione</li><li>Una call per spiegarti tutto, dopo la consegna</li><li>Assistenza continua</li><li>In studio a Siena o online: lo stesso percorso</li></ul></div>
-          <div class="pg-cols__col"><h3>Durante il percorso</h3><ul><li>Almeno un contatto a settimana con Riccardo</li><li>Una visita o call al mese</li><li>WhatsApp 24/6, con risposta entro 24 ore</li><li>Un’app dedicata al monitoraggio</li><li>Call e revisioni quando servono</li><li>Il supporto del team: Lisa, con 2 messaggi e 1 call a settimana</li></ul></div>
+          <div class="pg-cols__col"><p class="pg-cols__tag">01</p><h3>All’inizio</h3><ul><li><svg class="pg-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12.5l3.6 3.6 7.4-8"/></svg><span>La prima dieta entro 24–48 ore</span></li><li><svg class="pg-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12.5l3.6 3.6 7.4-8"/></svg><span>Note e protocollo di integrazione</span></li><li><svg class="pg-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12.5l3.6 3.6 7.4-8"/></svg><span>Una call per spiegarti tutto, dopo la consegna</span></li><li><svg class="pg-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12.5l3.6 3.6 7.4-8"/></svg><span>Assistenza continua</span></li><li><svg class="pg-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12.5l3.6 3.6 7.4-8"/></svg><span>In studio a Siena o online: lo stesso percorso</span></li></ul></div>
+          <div class="pg-cols__col pg-cols__col--dark"><p class="pg-cols__tag">02</p><h3>Durante il percorso</h3><ul><li><svg class="pg-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12.5l3.6 3.6 7.4-8"/></svg><span>Almeno un contatto a settimana con Riccardo</span></li><li><svg class="pg-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12.5l3.6 3.6 7.4-8"/></svg><span>Una visita o call al mese</span></li><li><svg class="pg-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12.5l3.6 3.6 7.4-8"/></svg><span>WhatsApp 24/6, con risposta entro 24 ore</span></li><li><svg class="pg-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12.5l3.6 3.6 7.4-8"/></svg><span>Un’app dedicata al monitoraggio</span></li><li><svg class="pg-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12.5l3.6 3.6 7.4-8"/></svg><span>Call e revisioni quando servono</span></li><li><svg class="pg-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12.5l3.6 3.6 7.4-8"/></svg><span>Il supporto del team: Lisa, con 2 messaggi e 1 call a settimana</span></li></ul></div>
         </div>
       </section>
 
       <section class="pg-cta" aria-labelledby="pg-cta-title">
-        <p class="eyebrow">Il primo passo</p>
+        <svg class="pg-cta__sprig sprig" aria-hidden="true" focusable="false"><use href="#sprig"/></svg>
+        <p class="eyebrow"><span class="chapter-num" aria-hidden="true">04</span>Il primo passo</p>
         <h2 id="pg-cta-title" data-lines>Capiamo insieme <em>da dove partire.</em></h2>
         <p class="lead">Compila il questionario, bastano pochi minuti. Poi ci sentiamo in una prima call gratuita e senza impegno, per capire la tua situazione e decidere insieme come procedere.</p>
         <a class="btn btn--large pg-cta__btn" href="../#questionario">Compila il questionario <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></a>

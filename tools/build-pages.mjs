@@ -149,7 +149,7 @@ function processSection(s, i) {
             <svg class="process__under" aria-hidden="true" focusable="false"></svg>
             <svg class="process__path" aria-hidden="true" focusable="false"></svg>
             <div class="process__head">
-              <p class="eyebrow">${s.eyebrow}</p>
+              <p class="eyebrow"><span class="chapter-num" aria-hidden="true">${String(i).padStart(2, "0")}</span>${s.eyebrow}</p>
               <h2 id="s${i}">${s.title}</h2>${s.lead ? `\n              <p class="lead">${s.lead}</p>` : ""}
             </div>
             <ol class="process__steps">
@@ -165,31 +165,69 @@ ${steps}
       </section>`;
 }
 
+// (Paolo, 2026-12-07: the inner pages felt rough beside the home.) Each
+// section now follows the home's editorial language: a numbered chapter
+// mark, the headline with its note set beside it, and a composition that
+// uses the whole width (split text, a stepped route, a plum panel, an index
+// of large rows), not one narrow column between hairlines.
+const CHECK = '<svg class="pg-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12.5l3.6 3.6 7.4-8"/></svg>';
+const num = (i) => String(i).padStart(2, "0");
+function head(s, i, side = true) {
+  return `<div class="pg-head${s.lead && side ? " pg-head--note" : ""}">
+          <div class="pg-head__main">
+            <p class="eyebrow"><span class="chapter-num" aria-hidden="true">${num(i)}</span>${s.eyebrow}</p>
+            <h2 id="s${i}" data-lines>${s.title}</h2>
+          </div>${s.lead ? `\n          <p class="lead pg-head__lead">${s.lead}</p>` : ""}
+        </div>`;
+}
+
 function section(s, root, i) {
   if (s.programme) return processSection(s, i);
-  const head = `<p class="eyebrow">${s.eyebrow}</p>\n        <h2 data-lines>${s.title}</h2>${s.lead ? `\n        <p class="lead">${s.lead}</p>` : ""}`;
   const fix = (html) => html.replace(/href="(?!https?:|#|mailto:|tel:)([^"]*)"/g, (m, h) => `href="${root}${h}"`);
-  let body = "";
+  let inner = "";
   if (s.type === "text") {
-    body = s.body.map((p) => `<p class="pg__p">${p}</p>`).join("\n        ");
-    if (s.quote) body += `\n        <figure class="pg__quote"><blockquote>“${s.quote.text}”</blockquote><figcaption>${s.quote.by}</figcaption></figure>`;
-    if (s.link) body += `\n        <a class="pg__more" href="${s.link.href}">${s.link.label} ${ARROW}</a>`;
+    let body = s.body.map((p) => `<p class="pg__p">${p}</p>`).join("\n            ");
+    if (s.link) body += `\n            <a class="pg__more" href="${s.link.href}">${s.link.label} ${ARROW}</a>`;
+    inner = `<div class="pg-split">
+          ${head(s, i, false)}
+          <div class="pg-split__body">
+            ${body}
+          </div>
+        </div>`;
+    if (s.quote) inner += `\n        <figure class="pg-pull"><span class="pg-pull__mark" aria-hidden="true">“</span><blockquote>${s.quote.text}</blockquote><figcaption><svg class="pg-pull__sig" aria-hidden="true" focusable="false"><use href="#mark"/></svg>${s.quote.by}</figcaption></figure>`;
   } else if (s.type === "steps") {
-    body = `<ol class="pg-steps">\n${s.steps.map((st, j) => `          <li class="pg-steps__item"><span class="pg-steps__num" aria-hidden="true">${String(j + 1).padStart(2, "0")}</span><h3>${st.title}</h3><p>${st.body}</p></li>`).join("\n")}\n        </ol>`;
+    inner = `${head(s, i)}
+        <ol class="pg-steps" style="--n:${s.steps.length}">
+${s.steps.map((st, j) => `          <li class="pg-steps__item"><span class="pg-steps__node" aria-hidden="true">${num(j + 1)}</span><h3>${st.title}</h3><p>${st.body}</p></li>`).join("\n")}
+        </ol>`;
   } else if (s.type === "list") {
-    body = `<div class="pg-cols">\n${s.columns.map((c) => `          <div class="pg-cols__col"><h3>${c.h}</h3><ul>${c.items.map((it) => `<li>${it}</li>`).join("")}</ul></div>`).join("\n")}\n        </div>`;
+    inner = `${head(s, i)}
+        <div class="pg-cols">
+${s.columns.map((c, j) => `          <div class="pg-cols__col${j % 2 ? " pg-cols__col--dark" : ""}"><p class="pg-cols__tag">${num(j + 1)}</p><h3>${c.h}</h3><ul>${c.items.map((it) => `<li>${CHECK}<span>${it}</span></li>`).join("")}</ul></div>`).join("\n")}
+        </div>`;
   } else if (s.type === "cards") {
-    body = `<ul class="pg-cards">\n${s.cards.map((c) => c.href
-      ? `          <li><a class="pg-card" href="${c.href}"><h3>${c.title}</h3><p>${c.body}</p><span class="pg-card__go" aria-hidden="true">${ARROW}</span></a></li>`
-      : `          <li><div class="pg-card pg-card--soon"><h3>${c.title}</h3><p>${c.body}</p></div></li>`).join("\n")}\n        </ul>`;
+    inner = `${head(s, i)}
+        <ul class="pg-index">
+${s.cards.map((c, j) => c.href
+      ? `          <li><a class="pg-index__row" href="${c.href}"><span class="pg-index__num">${num(j + 1)}</span><span class="pg-index__title">${c.title}</span><span class="pg-index__body">${c.body}</span><span class="pg-index__go" aria-hidden="true">${ARROW}</span></a></li>`
+      : `          <li><div class="pg-index__row pg-index__row--soon"><span class="pg-index__num">${num(j + 1)}</span><span class="pg-index__title">${c.title}</span><span class="pg-index__tag">${c.body}</span></div></li>`).join("\n")}
+        </ul>`;
   } else if (s.type === "chat") {
-    body = `<ol class="chat">\n${s.items.map(([q, a]) => `          <li class="chat__q"><p>${q}</p></li>\n          <li class="chat__a"><p>${a}</p></li>`).join("\n")}\n        </ol>`;
+    inner = `<div class="pg-split pg-split--chat">
+          ${head(s, i, false)}
+          <ol class="chat">
+${s.items.map(([q, a]) => `            <li class="chat__q"><p>${q}</p></li>\n            <li class="chat__a"><p>${a}</p></li>`).join("\n")}
+          </ol>
+        </div>`;
   } else if (s.type === "stories") {
-    body = `<p class="pg__p">${s.note}</p>\n        <ul class="pg-stories">\n${s.stories.map((n) => `          <li class="pg-story"><figure class="pg-story__pair"><span class="pg-story__shot"><img src="assets/img/story-${n}-before.webp" alt="Prima, fotografia fornita della sequenza ${n}" loading="lazy" decoding="async" data-pic><small>Prima</small></span><span class="pg-story__shot"><img src="assets/img/story-${n}-after.webp" alt="Dopo, fotografia fornita della sequenza ${n}" loading="lazy" decoding="async" data-pic><small>Dopo</small></span></figure><p>${"<mark class=\"ph\">[DA COMPLETARE: la storia in breve, con il consenso scritto]</mark>"}</p></li>`).join("\n")}\n        </ul>`;
+    inner = `${head(s, i)}
+        <p class="pg__p pg__note">${s.note}</p>
+        <ul class="pg-stories">
+${s.stories.map((n) => `          <li class="pg-story"><figure class="pg-story__pair"><span class="pg-story__shot"><img src="assets/img/story-${n}-before.webp" alt="Prima, fotografia fornita della sequenza ${n}" loading="lazy" decoding="async" data-pic><small>Prima</small></span><span class="pg-story__shot"><img src="assets/img/story-${n}-after.webp" alt="Dopo, fotografia fornita della sequenza ${n}" loading="lazy" decoding="async" data-pic><small>Dopo</small></span></figure><p class="pg-story__num">${num(n)}</p><p>${"<mark class=\"ph\">[DA COMPLETARE: la storia in breve, con il consenso scritto]</mark>"}</p></li>`).join("\n")}
+        </ul>`;
   }
   return fix(`      <section class="pg-sec pg-sec--${s.type}" aria-labelledby="s${i}">
-        ${head.replace("<h2 data-lines>", `<h2 id="s${i}" data-lines>`)}
-        ${body}
+        ${inner}
       </section>`).replace(/src="assets\//g, `src="${root}assets/`);
 }
 
@@ -230,7 +268,7 @@ function page(p) {
 </head>
 <body id="top" class="pg-body">
 <!-- Generated by tools/build-pages.mjs from content/pages.mjs: edit those, not this file. -->
-${sprite(false)}
+${sprite(true)}
   ${header(root)}
 
   <main class="pg" id="main">
@@ -242,13 +280,19 @@ ${sprite(false)}
         <h1 data-lines>${p.h1}</h1>
         <p class="lead">${p.lead}</p>
         <a class="btn pg-hero__cta" href="${root}#questionario">Parliamone ${ARROW}</a>${p.sticker ? `\n        <span class="sticker sticker--coral pg-hero__sticker">${p.sticker}</span>` : ""}
-      </div>${p.photo ? `\n      <img class="pg-hero__photo" src="${root}${p.photo.src}" alt="${p.photo.alt}" width="${p.photo.w}" height="${p.photo.h}" data-pic="up">` : ""}
+      </div>${p.photo ? `\n      <figure class="pg-hero__arch"><span class="pg-hero__disc" aria-hidden="true"></span><img class="pg-hero__photo" src="${root}${p.photo.src}" alt="${p.photo.alt}" width="${p.photo.w}" height="${p.photo.h}" data-pic="up"></figure>` : ""}
     </header>
+    <ul class="sol__bar pg-bar">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1.2-3.8A8 8 0 1 1 8.6 18.6z"/><path d="M9.2 8.8c.3 2.6 2.4 4.9 5.6 5.8l1.2-1.4-2-1-1 .9c-1-.5-2-1.5-2.4-2.5l.9-1-1-2z"/></svg><span>WhatsApp<a href="https://wa.me/393513123512" target="_blank" rel="noopener" class="nowrap">+39 351 312 3512</a></span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span>Dove<b>Siena e online</b></span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Per iniziare<b>Prima chiamata gratuita</b></span></li>
+    </ul>
 
 ${p.sections.map((s, i) => section(s, root, i + 1)).join("\n\n")}
 
       <section class="pg-cta" aria-labelledby="pg-cta-title">
-        <p class="eyebrow">Il primo passo</p>
+        <svg class="pg-cta__sprig sprig" aria-hidden="true" focusable="false"><use href="#sprig"/></svg>
+        <p class="eyebrow"><span class="chapter-num" aria-hidden="true">${String(p.sections.length + 1).padStart(2, "0")}</span>Il primo passo</p>
         <h2 id="pg-cta-title" data-lines>Capiamo insieme <em>da dove partire.</em></h2>
         <p class="lead">Compila il questionario, bastano pochi minuti. Poi ci sentiamo in una prima call gratuita e senza impegno, per capire la tua situazione e decidere insieme come procedere.</p>
         <a class="btn btn--large pg-cta__btn" href="${root}#questionario">Compila il questionario ${ARROW}</a>
