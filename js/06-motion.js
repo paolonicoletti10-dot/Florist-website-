@@ -70,7 +70,7 @@
       svg.classList.add("is-on");
       return Promise.all(paths.map(function (p, k) {
         p.getAnimations().forEach(function (a) { a.cancel(); });
-        return p.animate([{ strokeDashoffset: from }, { strokeDashoffset: to }], { duration: dur, delay: k * 120, easing: ease, fill: "both" }).finished;
+        return p.animate([{ strokeDashoffset: from }, { strokeDashoffset: to }], { duration: dur, delay: k * 80, easing: ease, fill: "both" }).finished;
       }));
     };
     var off = function () { svg.classList.remove("is-on"); paths.forEach(function (p) { p.getAnimations().forEach(function (a) { a.cancel(); }); }); };
@@ -80,9 +80,9 @@
     // Arriving covered: sweep the cover away.
     var html = document.documentElement;
     if (html.classList.contains("is-covering")) {
-      var reveal = wipe.run(0, -wipe.L, 820, "cubic-bezier(.45, 0, .3, 1)");
+      var reveal = wipe.run(0, -wipe.L, 560, "cubic-bezier(.45, 0, .3, 1)");
       html.classList.remove("is-covering");
-      setTimeout(function () { if (window.rlOpened) window.rlOpened(); }, 380);
+      setTimeout(function () { if (window.rlOpened) window.rlOpened(); }, 260);
       reveal.then(wipe.off, wipe.off);
     }
     // Leaving: cover, then go.
@@ -98,8 +98,8 @@
       e.preventDefault(); e.stopPropagation(); leaving = true;
       try { sessionStorage.setItem("rl-cover", "1"); } catch (err) {}
       var go = function () { location.href = u.href; };
-      wipe.run(wipe.L, 0, 700, "cubic-bezier(.55, 0, .35, 1)").then(go, go);
-      setTimeout(go, 1400);
+      wipe.run(wipe.L, 0, 460, "cubic-bezier(.55, 0, .35, 1)").then(go, go);
+      setTimeout(go, 1000);
     }, true);
     // Back to a page kept in memory: no cover left over.
     window.addEventListener("pageshow", function (e) {
@@ -177,7 +177,7 @@
     var done = false, finish = function () {
       if (done) return; done = true;
       opening.classList.add("is-leaving");
-      var wipe = [].slice.call(opening.querySelectorAll(".opening__wipe path")), DUR = 1400, LAG = 160;
+      var wipe = [].slice.call(opening.querySelectorAll(".opening__wipe path")), DUR = 900, LAG = 90;
       var out = function () { root.classList.remove("is-opening"); };
       if (!wipe.length || !wipe[0].animate) { if (window.rlOpened) window.rlOpened(); out(); return; }
       wipe.forEach(function (path, k) {
@@ -214,7 +214,7 @@
       if (pathEl) { pathEl.style.strokeDashoffset = (1 - e).toFixed(4); pathEl.style.opacity = e > .003 ? 1 : 0; }
       if (countEl) countEl.textContent = Math.round(shown * 100);
       if (shown < 1) requestAnimationFrame(tick);
-      else setTimeout(finish, 380);
+      else setTimeout(finish, 200);
     };
     requestAnimationFrame(tick);
     opening.addEventListener("click", finish);

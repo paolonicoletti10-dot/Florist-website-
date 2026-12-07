@@ -1018,7 +1018,7 @@ html.is-locked, html.is-locked body { overflow: hidden; }
 .opening__wipe-b { stroke: var(--plum-deep); }
 /* While the ribbon sweeps in, the name lifts away under it; once the screen
    is covered the cream behind goes and the page is there in its wake. */
-.opening.is-leaving .opening__card { transition: transform .9s cubic-bezier(.7, 0, .3, 1), opacity .5s ease .15s; transform: translateY(-10vh); opacity: 0; }
+.opening.is-leaving .opening__card { transition: transform .6s cubic-bezier(.7, 0, .3, 1), opacity .35s ease .08s; transform: translateY(-10vh); opacity: 0; }
 .opening.is-covered { background: transparent; }
 .opening.is-covered .opening__card { visibility: hidden; }
 @keyframes opening-draw { to { stroke-dashoffset: 0; } }
