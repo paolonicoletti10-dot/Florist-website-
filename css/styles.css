@@ -1027,6 +1027,17 @@ html.is-locked, html.is-locked body { overflow: hidden; }
 @keyframes opening-draw { to { stroke-dashoffset: 0; } }
 @keyframes opening-name { to { opacity: 1; transform: none; } }
 
+/* Page transitions (Paolo, 2026-12-07): the loader's way out, between
+   pages. Leaving, the ribbon sweeps in, coral then plum, until the screen is
+   covered; the next page opens covered (html.is-covering, set in its <head>)
+   and the plum sweeps on, leaving it in its wake. js/06-motion.js. */
+.page-wipe { position: fixed; inset: 0; z-index: 200; width: 100%; height: 100%; overflow: visible; pointer-events: none; visibility: hidden; }
+.page-wipe.is-on { visibility: visible; pointer-events: auto; }
+.page-wipe path { fill: none; stroke-width: 2300; stroke-linecap: round; }
+.page-wipe__a { stroke: var(--coral); }
+.page-wipe__b { stroke: var(--plum-deep); }
+html.is-covering::after { content: ""; position: fixed; inset: 0; z-index: 199; background: #3f243b; }
+
 /* Domande: the questions people search before booking, as a chat with
    Riccardo. The visitor's messages on the right, his answers on the left
    under his mark; each one comes in as it is reached (js/06-motion.js). */

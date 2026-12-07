@@ -3,9 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Page transitions: a page reached through the ribbon starts covered
+       (decided before the first paint); js/06-motion.js sweeps it away. -->
+  <script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&sessionStorage.getItem("rl-cover")){sessionStorage.removeItem("rl-cover");sessionStorage.setItem("rl-opened","1");document.documentElement.classList.add("is-covering");window.rlOpening=new Promise(function(r){window.rlOpened=r;});setTimeout(function(){document.documentElement.classList.remove("is-covering");window.rlOpened();},4000);}}catch(e){}</script>
   <!-- The opening (site plan, step 3): once per visit, not with reduced
        motion. Decided before the first paint so the hero never flashes. -->
-  <script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&(!sessionStorage.getItem("rl-opened")||/[?&]intro\b/.test(location.search))){document.documentElement.classList.add("is-opening");sessionStorage.setItem("rl-opened","1");window.rlOpening=new Promise(function(r){window.rlOpened=r;});setTimeout(function(){document.documentElement.classList.remove("is-opening");window.rlOpened();},9000);}}catch(e){}</script>
+  <script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!document.documentElement.classList.contains("is-covering")&&(!sessionStorage.getItem("rl-opened")||/[?&]intro\b/.test(location.search))){document.documentElement.classList.add("is-opening");sessionStorage.setItem("rl-opened","1");window.rlOpening=new Promise(function(r){window.rlOpened=r;});setTimeout(function(){document.documentElement.classList.remove("is-opening");window.rlOpened();},9000);}}catch(e){}</script>
   <title>Riccardo Lucioli · Nutrizionista a Siena e online</title>
   <meta name="description" content="Riccardo Lucioli, nutrizionista a Siena e online in tutta Italia. Percorsi su misura per IBS, SIBO, gonfiore e disturbi digestivi, con supporto continuo.">
   <meta name="robots" content="index,follow,max-image-preview:large">

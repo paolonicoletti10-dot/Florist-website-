@@ -48,6 +48,67 @@
     new MutationObserver(hold).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["open"] });
   }
 
+  /* ---------- Page transitions (the loader's way out, between pages) ---------- */
+  // Leaving for another page of the site, the same huge ribbon sweeps in
+  // (coral, then plum on top) until the screen is covered, then the next
+  // page loads. That page starts covered (html.is-covering, set in its
+  // <head>) and the plum sweeps on along the same curve, leaving it in its
+  // wake; window.rlOpening holds the hero's ribbon until then.
+  var wipe = (function () {
+    if (reduce || !document.body.animate) return null;
+    var NS = "http://www.w3.org/2000/svg", D = "M2700 -900C1900 -500 1250 120 820 480C420 820 -200 1380 -1100 1900";
+    var svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("class", "page-wipe"); svg.setAttribute("viewBox", "0 0 1500 1100");
+    svg.setAttribute("preserveAspectRatio", "none"); svg.setAttribute("aria-hidden", "true"); svg.setAttribute("focusable", "false");
+    var paths = ["page-wipe__a", "page-wipe__b"].map(function (c) {
+      var p = document.createElementNS(NS, "path"); p.setAttribute("d", D); p.setAttribute("class", c); svg.appendChild(p); return p;
+    });
+    document.body.appendChild(svg);
+    var L = paths[0].getTotalLength();
+    paths.forEach(function (p) { p.style.strokeDasharray = L + " " + (L * 3); });
+    var run = function (from, to, dur, ease) {
+      svg.classList.add("is-on");
+      return Promise.all(paths.map(function (p, k) {
+        p.getAnimations().forEach(function (a) { a.cancel(); });
+        return p.animate([{ strokeDashoffset: from }, { strokeDashoffset: to }], { duration: dur, delay: k * 120, easing: ease, fill: "both" }).finished;
+      }));
+    };
+    var off = function () { svg.classList.remove("is-on"); paths.forEach(function (p) { p.getAnimations().forEach(function (a) { a.cancel(); }); }); };
+    return { L: L, run: run, off: off };
+  })();
+  if (wipe) {
+    // Arriving covered: sweep the cover away.
+    var html = document.documentElement;
+    if (html.classList.contains("is-covering")) {
+      var reveal = wipe.run(0, -wipe.L, 820, "cubic-bezier(.45, 0, .3, 1)");
+      html.classList.remove("is-covering");
+      setTimeout(function () { if (window.rlOpened) window.rlOpened(); }, 380);
+      reveal.then(wipe.off, wipe.off);
+    }
+    // Leaving: cover, then go.
+    var leaving = false;
+    document.addEventListener("click", function (e) {
+      if (leaving || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target.closest && e.target.closest("a[href]");
+      if (!a || a.target || a.hasAttribute("download") || a.hasAttribute("data-open-quiz") || a.hasAttribute("data-to-top")) return;
+      var u; try { u = new URL(a.href, location.href); } catch (err) { return; }
+      if (!/^(https?|file):$/.test(u.protocol) || u.origin !== location.origin) return;
+      var norm = function (s) { return s.replace(/index\.html$/, ""); };
+      if (norm(u.pathname) === norm(location.pathname) && u.search === location.search) return; // the same page: its own anchors
+      e.preventDefault(); e.stopPropagation(); leaving = true;
+      try { sessionStorage.setItem("rl-cover", "1"); } catch (err) {}
+      var go = function () { location.href = u.href; };
+      wipe.run(wipe.L, 0, 700, "cubic-bezier(.55, 0, .35, 1)").then(go, go);
+      setTimeout(go, 1400);
+    }, true);
+    // Back to a page kept in memory: no cover left over.
+    window.addEventListener("pageshow", function (e) {
+      if (!e.persisted) return;
+      leaving = false; wipe.off(); html.classList.remove("is-covering");
+      try { sessionStorage.removeItem("rl-cover"); } catch (err) {}
+    });
+  }
+
   /* ---------- Sections settle in as they arrive ---------- */
   // Body copy, lists and cards rise a little, staggered within their
   // section. Never the buttons the ribbons land on (they are measured).

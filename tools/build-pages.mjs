@@ -183,6 +183,9 @@ function page(p) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Page transitions: a page reached through the ribbon starts covered
+       (decided before the first paint); js/06-motion.js sweeps it away. -->
+  <script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&sessionStorage.getItem("rl-cover")){sessionStorage.removeItem("rl-cover");sessionStorage.setItem("rl-opened","1");document.documentElement.classList.add("is-covering");window.rlOpening=new Promise(function(r){window.rlOpened=r;});setTimeout(function(){document.documentElement.classList.remove("is-covering");window.rlOpened();},4000);}}catch(e){}</script>
   <title>${p.title}</title>
   <meta name="description" content="${esc(p.description)}">
   <meta name="robots" content="index,follow,max-image-preview:large">
