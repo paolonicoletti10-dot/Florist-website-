@@ -244,19 +244,17 @@
     }
     return d;
   }
-  // From a to b with a loop tangent to the way (the home's compact method).
-  function hop(pts, a, b, r, side, back) {
+  // From a to b with a loop on the way, drawn the way a hand would (Paolo's
+  // reference, 2026-12-07): the line runs on past where it will cross,
+  // swings round in a leaning teardrop and comes back across itself at an
+  // angle, not round a circle. `s` is its size, `side` which way it leans,
+  // `back` places it that far before b instead of halfway.
+  var LOOP = [[-.7, -.1], [0, 0], [.55, .48], [.62, 1.12], [.2, 1.55], [-.36, 1.48], [-.62, .92], [-.38, .3], [.1, -.12], [.78, -.24]];
+  function hop(pts, a, b, s, side, back) {
     var dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy) || 1;
     var d = [dx / len, dy / len], n = [-d[1] * side, d[0] * side];
-    var m = back ? [b[0] - d[0] * back, b[1] - d[1] * back] : [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
-    if (len > 4.6 * r) {
-      pts.push([m[0] - d[0] * 2.2 * r, m[1] - d[1] * 2.2 * r]);
-      for (var k = 1; k < 14; k++) {
-        var th = k / 14 * Math.PI * 2;
-        pts.push([m[0] + d[0] * r * Math.sin(th) + n[0] * r * (1 - Math.cos(th)), m[1] + d[1] * r * Math.sin(th) + n[1] * r * (1 - Math.cos(th))]);
-      }
-      pts.push([m[0] + d[0] * 2.2 * r, m[1] + d[1] * 2.2 * r]);
-    }
+    var x = back ? [b[0] - d[0] * back, b[1] - d[1] * back] : [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    if (len > 2.6 * s) LOOP.forEach(function (q) { pts.push([x[0] + d[0] * q[0] * s + n[0] * q[1] * s, x[1] + d[1] * q[0] * s + n[1] * q[1] * s]); });
     pts.push(b);
   }
   function layout() {
@@ -270,7 +268,7 @@
     // (Measured without the line's rise-in offset, where it will rest.)
     var mt = getComputedStyle(jr.quote).transform, ty = mt && mt !== "none" ? parseFloat(mt.split(",")[5]) || 0 : 0;
     var end = [bq.x - fs * .62, bq.y - ty + fs * .42];
-    var r = wide ? 44 : 34, pts = [];
+    var r = wide ? 44 : 44, pts = [];
     if (wide) {
       // (Paolo's second reference, 2026-12-07.) One meandering track:
       // in from the left edge in a long arc to the first node, a gentle
@@ -281,11 +279,10 @@
       // a bigger loop, a wider S.)
       pts.push([-60, n1[1] + 40], [n1[0] * .22, n1[1] - 120], [n1[0] * .62, n1[1] - 190], [n1[0] - 40, n1[1] - 110], n1);
       pts.push([n1[0] + 70, (n1[1] + n2[1]) / 2], n2);
-      var lr = Math.min(150, (n3[1] - n2[1]) * .33), lc = [n2[0] - lr * 1.1, n2[1] + (n3[1] - n2[1]) * .5];
-      pts.push([n2[0] - 6, n2[1] + (lc[1] - n2[1]) * .45]);
-      for (var th = 0; th <= 300; th += 30) { var t = th * Math.PI / 180; pts.push([lc[0] + lr * Math.cos(t), lc[1] + lr * Math.sin(t)]); }
-      pts.push([n3[0] - 110, n3[1] - 90], n3);
-      pts.push([n3[0] + 110, (n3[1] + n4[1]) / 2], n4);
+      // The big loop, a leaning teardrop to the left of the way down.
+      hop(pts, n2, n3, Math.min(150, (n3[1] - n2[1]) * .3), 1);
+      var d34 = n4[1] - n3[1];
+      pts.push([n3[0] + 50, n3[1] + d34 * .28], [n3[0] + 62, n3[1] + d34 * .58], [n4[0] + 52, n4[1] - d34 * .1], n4);
       // (It comes down to the line from above its opening mark, clear of the words.)
       var dy = end[1] - n4[1];
       pts.push([n4[0] - 10, n4[1] + dy * .32], [(n4[0] + end[0]) / 2, n4[1] + dy * .52], [end[0] + 50, n4[1] + dy * .56], [end[0] + 4, end[1] - dy * .2], end);
@@ -300,7 +297,7 @@
     var d = smooth(pts);
     jr.svg.setAttribute("viewBox", "0 0 " + W.toFixed(0) + " " + H.toFixed(0));
     jr.line.setAttribute("d", d); jr.route.setAttribute("d", d);
-    jr.line.setAttribute("stroke-width", wide ? 46 : 22); jr.route.setAttribute("stroke-width", wide ? 46 : 22);
+    jr.line.setAttribute("stroke-width", wide ? 46 : 18); jr.route.setAttribute("stroke-width", wide ? 46 : 18);
     jr.total = jr.line.getTotalLength();
     jr.table = []; var best = -1e9;
     for (var q = 0; q <= 400; q++) { var len = jr.total * q / 400, pt = jr.line.getPointAtLength(len); best = Math.max(best, pt.y); jr.table.push([best, len, pt.x, pt.y]); }
