@@ -807,11 +807,14 @@ html.is-locked, html.is-locked body { overflow: hidden; }
    line and a last «Parliamone», four short columns, then the name as wide
    as the page, its letters rising in (js/06-motion.js), and the small print. */
 .site-footer { position: relative; z-index: 1; background: var(--plum-deep); color: rgba(255, 248, 243, .74); font-size: var(--fs-small); line-height: 1.6; }
-/* The footer lifts up over the page (js/06-motion.js), its wave and all,
-   with a soft shadow; the page drifts back a little under it. */
-.has-lift .site-footer { z-index: 6; }
-.has-lift .site-footer__wave { filter: drop-shadow(0 -12px 22px rgba(57, 34, 54, .16)); }
-.lift-shade { position: fixed; inset: 0; z-index: 5; background: var(--plum-deep); opacity: 0; pointer-events: none; }
+/* The page lifts off the footer (js/06-motion.js, Paolo 2026-12-07): the
+   footer waits underneath, stuck to the bottom, and the end of the page,
+   with round corners and a soft shadow, lifts up off it. */
+.has-reveal main { position: relative; z-index: 2; overflow: clip; background: var(--page-cream); border-radius: 0 0 clamp(32px, 4vw, 64px) clamp(32px, 4vw, 64px); box-shadow: 0 34px 60px -26px rgba(57, 34, 54, .5); }
+.has-reveal .pg-body main { background: var(--grain), var(--page-cream); }
+.has-reveal .site-footer { position: sticky; bottom: 0; z-index: 0; }
+.has-reveal .site-footer__wave { display: none; }
+.has-reveal .site-footer::after { content: ""; position: absolute; inset: 0; background: #1c0f19; opacity: var(--veil, 0); pointer-events: none; }
 .site-footer__wave { position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%; height: clamp(36px, 6vw, 90px); fill: var(--plum-deep); }
 .site-footer__inner { max-width: 1320px; margin: 0 auto; padding: clamp(36px, 5vw, 64px) clamp(20px, 4vw, 56px) 22px; }
 .site-footer__top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px 48px; padding-bottom: clamp(36px, 5vw, 60px); border-bottom: 1px solid rgba(255, 248, 243, .12); }

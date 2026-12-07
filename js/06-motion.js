@@ -18,41 +18,29 @@
     nodes.forEach(function (n) { obs.observe(n); });
   }
 
-  /* ---------- The footer lifts up over the page (Paolo, 2026-12-07) ---------- */
-  // As the footer comes in, the page slows to half speed (main moves down
-  // half as far as the footer has risen) and dims a touch, so the footer,
-  // wave and all, rises over it (Paolo: "less drastic", 2026-12-07).
+  /* ---------- The page lifts off the footer (Paolo, 2026-12-07) ---------- */
+  // The footer waits underneath (sticky at the bottom, css/styles.css) and
+  // the end of the page, with round corners, lifts up off it; the footer's
+  // contents rise into place a little slower and come out of a soft shade.
+  // Only where the footer fits on the screen; otherwise it scrolls as usual.
   (function () {
     var main = document.querySelector("main"), foot = document.querySelector(".site-footer");
     if (reduce || !main || !foot) return;
-    document.documentElement.classList.add("has-lift");
-    var shade = document.createElement("div");
-    shade.className = "lift-shade"; shade.setAttribute("aria-hidden", "true");
-    foot.parentNode.insertBefore(shade, foot);
-    var raf = 0, on = false;
+    var root = document.documentElement, inner = foot.querySelector(".site-footer__inner"), raf = 0;
+    function fit() { root.classList.toggle("has-reveal", foot.offsetHeight <= window.innerHeight - 40); }
     function frame() {
       raf = 0;
-      var vh = window.innerHeight, ft = foot.getBoundingClientRect().top;
-      var o = Math.max(0, Math.min(vh, vh - ft));
-      if (o <= 0) {
-        if (on) { on = false; main.style.transform = ""; main.style.transformOrigin = ""; main.style.willChange = ""; shade.style.opacity = "0"; }
-        return;
-      }
-      on = true;
-      var k = Math.min(1, o / Math.min(vh, foot.offsetHeight));
-      // (Origin at the middle of what is on screen of it, so it settles back
-      // towards the eye, not towards its far-off top.)
-      var mr = main.getBoundingClientRect(), cur = parseFloat(main.dataset.lift || "0");
-      var oy = vh / 2 - (mr.top - cur);
-      main.dataset.lift = (o * .5).toFixed(1);
-      main.style.willChange = "transform";
-      main.style.transformOrigin = "50% " + oy.toFixed(0) + "px";
-      main.style.transform = "translate3d(0," + (o * .5).toFixed(1) + "px,0) scale(" + (1 - k * .015).toFixed(4) + ")";
-      shade.style.opacity = (k * .14).toFixed(3);
+      if (!root.classList.contains("has-reveal")) return;
+      var vh = window.innerHeight, fh = foot.offsetHeight, shown = Math.max(0, Math.min(fh, vh - main.getBoundingClientRect().bottom));
+      var left = 1 - shown / fh;
+      if (inner) inner.style.transform = left > 0 ? "translate3d(0," + (-left * fh * .25).toFixed(1) + "px,0)" : "";
+      foot.style.setProperty("--veil", (left * .55).toFixed(3));
     }
     function ask() { if (!raf) raf = requestAnimationFrame(frame); }
+    fit();
     window.addEventListener("scroll", ask, { passive: true });
-    window.addEventListener("resize", ask);
+    window.addEventListener("resize", function () { fit(); ask(); });
+    window.addEventListener("load", function () { fit(); ask(); });
     ask();
   })();
 
