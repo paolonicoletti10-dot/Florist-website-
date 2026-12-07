@@ -220,8 +220,8 @@
  * A twirl (.twirl, not the hero's, which draws on load) draws with the
  * scroll as it passes. The method's ribbon is laid from the page: in from
  * the left edge, through each step's node with a small loop between them,
- * then down to Riccardo's line; it follows the reading line, each step
- * lights as the ribbon reaches it, and the line rises in when it lands.
+ * then away off the page's edge; it follows the reading line and each step
+ * lights as the ribbon reaches it.
  */
 (function () {
   "use strict";
@@ -234,7 +234,7 @@
   if (J) {
     J.classList.add("has-journey");
     jr.svg = J.querySelector(".journey__ribbon"); jr.line = J.querySelector(".journey__line"); jr.route = J.querySelector(".journey__route");
-    jr.steps = [].slice.call(J.querySelectorAll(".journey__step")); jr.quote = J.querySelector(".journey__quote");
+    jr.steps = [].slice.call(J.querySelectorAll(".journey__step"));
   }
   function smooth(pts) {
     var d = "M" + pts[0][0].toFixed(1) + " " + pts[0][1].toFixed(1);
@@ -264,16 +264,15 @@
     var at = function (el) { var r = el.getBoundingClientRect(); return { x: r.left - o.left, y: r.top - o.top, w: r.width, h: r.height }; };
     var head = at(J.querySelector(".pg-head--center"));
     var nodes = jr.steps.map(function (st) { var b = at(st.querySelector(".journey__node")); return [b.x + b.w / 2, b.y + b.h / 2]; });
-    var bq = at(jr.quote.querySelector("blockquote")), fs = parseFloat(getComputedStyle(jr.quote.querySelector("blockquote")).fontSize) || 40;
-    // (Measured without the line's rise-in offset, where it will rest.)
-    var mt = getComputedStyle(jr.quote).transform, ty = mt && mt !== "none" ? parseFloat(mt.split(",")[5]) || 0 : 0;
-    var end = [bq.x - fs * .62, bq.y - ty + fs * .42];
+    // The page's own edges, in the ribbon's coordinates.
+    var L = -o.left, R = document.documentElement.clientWidth - o.left;
     var r = wide ? 44 : 44, pts = [];
     if (wide) {
       // (Paolo's second reference, 2026-12-07.) One meandering track:
       // in from the left edge in a long arc to the first node, a gentle
       // drift to the second, one big loop, across to the third, an S to the
-      // fourth, then down and back across to Riccardo's line.
+      // fourth, then down and away off the right edge of the page
+      // (Paolo, 2026-12-07: no line to land on).
       var n1 = nodes[0], n2 = nodes[1], n3 = nodes[2], n4 = nodes[3];
       // (Thicker and longer, like the home's hero ribbon: a wider arc in,
       // a bigger loop, a wider S.)
@@ -283,16 +282,14 @@
       hop(pts, n2, n3, Math.min(150, (n3[1] - n2[1]) * .3), 1);
       var d34 = n4[1] - n3[1];
       pts.push([n3[0] + 50, n3[1] + d34 * .28], [n3[0] + 62, n3[1] + d34 * .58], [n4[0] + 52, n4[1] - d34 * .1], n4);
-      // (It comes down to the line from above its opening mark, clear of the words.)
-      var dy = end[1] - n4[1];
-      pts.push([n4[0] - 10, n4[1] + dy * .32], [(n4[0] + end[0]) / 2, n4[1] + dy * .52], [end[0] + 50, n4[1] + dy * .56], [end[0] + 4, end[1] - dy * .2], end);
+      pts.push([n4[0] - 20, n4[1] + 130], [n4[0] + 80, n4[1] + 250], [(n4[0] + R) / 2 + 60, n4[1] + 285], [R + 140, n4[1] + 200]);
     } else {
       var f = nodes[0];
       pts.push([-30, head.y + head.h + 10], [f[0], f[1] - 70], f);
       for (var j = 1; j < nodes.length; j++) hop(pts, nodes[j - 1], nodes[j], r, -1, 78);
       var z = nodes[nodes.length - 1];
-      hop(pts, z, [end[0] + 12, end[1] - 60], r, -1, 78);
-      pts.push(end);
+      // (Down out of the last step and away off the left edge.)
+      pts.push([z[0] + 40, z[1] + 110], [(z[0] + L) / 2, z[1] + 175], [L - 90, z[1] + 150]);
     }
     var d = smooth(pts);
     jr.svg.setAttribute("viewBox", "0 0 " + W.toFixed(0) + " " + H.toFixed(0));
@@ -337,7 +334,6 @@
         jr.shown = len;
         jr.line.setAttribute("stroke-dasharray", len.toFixed(1) + " " + (jr.total + 40).toFixed(1));
         jr.steps.forEach(function (st, i) { st.classList.toggle("is-on", len >= jr.marks[i] - 4); });
-        jr.quote.classList.toggle("is-on", len >= jr.total - 30);
       }
     }
   }

@@ -113,9 +113,7 @@ export const pages = [
           { title: "Individuare i trigger", body: "Capiamo quali alimenti scatenano i sintomi." },
           { title: "Reintrodurre e osservare", body: "Reintroduzioni guidate, una alla volta." },
           { title: "Ampliare e consolidare", body: "Più varietà e più fibre, al tuo ritmo." },
-          { title: "Stabilizzare e gestire", body: "La quotidianità, con più autonomia." } ],
-        quote: { photo: "desk-riccardo-01.webp", text: "So cosa significa non sentirsi ascoltati: per anni ho avuto anch’io problemi gastrointestinali.", by: "Riccardo Lucioli", role: "Nutrizionista",
-          chips: ["Laurea in Dietistica, Università di Siena", "Certificato Monash per l’IBS"], link: { href: "chi-sono/", label: "Chi sono" } } },
+          { title: "Stabilizzare e gestire", body: "La quotidianità, con più autonomia." } ] },
       { type: "tiles", twirl: ["r", "plum"], eyebrow: "Per chi è", title: "Il tuo disturbo, <em>la tua pagina.</em>", lead: "Quattro disturbi, quattro pagine: cosa sapere e come lavoriamo, per ognuno.", cards: [
         { href: "intestino/colon-irritabile/", short: "IBS", title: "Colon irritabile", body: "Sindrome dell’intestino irritabile" },
         { href: "intestino/sibo/", short: "SIBO", title: "SIBO", body: "Sovracrescita batterica dell’intestino tenue" },

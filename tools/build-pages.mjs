@@ -235,9 +235,8 @@ ${s.cards.map((c, j) => `          <li><a class="ib-tile" href="${c.href}"><span
         </ul>`;
   } else if (s.type === "journey") {
     // «Il mio metodo» (Intestino, 2026-12-07): four short steps down a
-    // diagonal; one ribbon curls in from the edge, twirls between them as
-    // the page scrolls and lands on Riccardo's line (js/07-page.js).
-    const q = s.quote;
+    // meandering track; one ribbon curls in from the edge, loops on the
+    // way as the page scrolls and leaves off the other edge (js/07-page.js).
     inner = `<div class="journey" data-journey>
           <svg class="journey__ribbon" aria-hidden="true" focusable="false"><path class="journey__route"/><path class="journey__line"/></svg>
           <div class="pg-head pg-head--center">
@@ -247,13 +246,6 @@ ${s.cards.map((c, j) => `          <li><a class="ib-tile" href="${c.href}"><span
           <ol class="journey__steps">
 ${s.steps.map((st, j) => `            <li class="journey__step"><span class="journey__node" aria-hidden="true">${num(j + 1)}</span><h3>${st.title}</h3><p>${st.body}</p></li>`).join("\n")}
           </ol>
-          <figure class="journey__quote">
-            <span class="journey__face"><img src="assets/img/${q.photo}" alt="" loading="lazy" decoding="async"></span>
-            <blockquote><span class="journey__mark" aria-hidden="true">“</span>${q.text}</blockquote>
-            <figcaption><b>${q.by}</b>${q.role ? ` · ${q.role}` : ""}</figcaption>
-            <ul class="journey__chips">${q.chips.map((c) => `<li>${CHECK}<span>${c}</span></li>`).join("")}</ul>
-            <a class="pg__more" href="${q.link.href}">${q.link.label} ${ARROW}</a>
-          </figure>
         </div>`;
   } else if (s.type === "stories") {
     inner = `${head(s, i)}
