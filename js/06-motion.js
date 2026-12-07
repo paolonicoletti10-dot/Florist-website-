@@ -236,7 +236,8 @@
   if (menuBtn && menu) {
     var here = location.pathname.replace(/index\.html$/, "");
     var label = menuBtn.querySelector(".menu-btn__label");
-    [].forEach.call(menu.querySelectorAll(".site-menu__main li, .site-menu__side > *"), function (el, i) { el.style.setProperty("--i", i); });
+    var menuItems = menu.querySelectorAll(".site-menu__main li, .site-menu__side > *");
+    [].forEach.call(menuItems, function (el, i) { el.style.setProperty("--i", i); el.style.setProperty("--r", menuItems.length - 1 - i); });
     [].forEach.call(menu.querySelectorAll("a[href]"), function (a) {
       if (a.hostname === location.hostname && !a.hash && a.pathname.replace(/index\.html$/, "") === here) a.setAttribute("aria-current", "page");
     });
@@ -255,9 +256,16 @@
         lit = setTimeout(function () { docEl2.classList.add("is-menu-lit"); }, reduce ? 0 : 300);
         var first = menu.querySelector(".site-menu__main a"); if (first) first.focus({ preventScroll: true });
       } else {
-        menu.classList.remove("is-opening"); clearTimeout(lit); docEl2.classList.remove("is-menu-lit");
-        var done = function () { menu.hidden = true; menu.classList.remove("is-closing"); docEl2.classList.remove("is-menu-open"); };
-        if (quiet || reduce) { done(); } else { menu.classList.add("is-closing"); closing = setTimeout(done, 520); }
+        // The opening played backwards: the same circle and curve, shrinking
+        // from the bottom left back into the button, and the header turns
+        // dark at the mirrored moment (300ms before the end).
+        menu.classList.remove("is-opening"); clearTimeout(lit);
+        var done = function () { clearTimeout(lit); docEl2.classList.remove("is-menu-lit"); menu.hidden = true; menu.classList.remove("is-closing"); docEl2.classList.remove("is-menu-open"); };
+        if (quiet || reduce) { done(); } else {
+          menu.classList.add("is-closing");
+          lit = setTimeout(function () { docEl2.classList.remove("is-menu-lit"); }, 400);
+          closing = setTimeout(done, 720);
+        }
         if (!quiet) menuBtn.focus({ preventScroll: true });
       }
     };

@@ -1111,14 +1111,18 @@ html.is-covering::after { content: ""; position: fixed; inset: 0; z-index: 199; 
 
 @media (prefers-reduced-motion: no-preference) {
   .site-menu.is-opening { animation: menu-spread .7s cubic-bezier(.65, 0, .25, 1) both; }
-  .site-menu.is-closing { animation: menu-spread .5s cubic-bezier(.65, 0, .35, 1) reverse both; }
+  /* The close is the opening played backwards: own keyframes (the same
+     name would not restart) and the opening's curve mirrored in time. */
+  .site-menu.is-closing { animation: menu-shrink .7s cubic-bezier(.75, 0, .35, 1) both; }
   .site-menu.is-opening .site-menu__ribbon path { animation: menu-ribbon 1.6s .15s cubic-bezier(.45, 0, .2, 1) both; }
   .site-menu.is-opening .site-menu__main li, .site-menu.is-opening .site-menu__side > * { animation: menu-in .8s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(.22s + var(--i, 0) * 55ms); }
-  .site-menu.is-closing .site-menu__inner { opacity: 0; transition: opacity .2s; }
+  .site-menu.is-closing .site-menu__main li, .site-menu.is-closing .site-menu__side > * { animation: menu-out .45s cubic-bezier(.8, 0, .8, .2) both; animation-delay: calc(var(--r, 0) * 25ms); }
 }
 @keyframes menu-spread { from { clip-path: circle(0 at var(--mx) var(--my)); } to { clip-path: circle(150% at var(--mx) var(--my)); } }
 @keyframes menu-ribbon { from { stroke-dashoffset: 1; } }
 @keyframes menu-in { from { opacity: 0; transform: translateY(28px); } }
+@keyframes menu-shrink { from { clip-path: circle(150% at var(--mx) var(--my)); } to { clip-path: circle(0 at var(--mx) var(--my)); } }
+@keyframes menu-out { to { opacity: 0; transform: translateY(28px); } }
 .is-menu-open { overflow: hidden; }
 
 /* Placeholders for what only Riccardo can write: visible, and caught by
