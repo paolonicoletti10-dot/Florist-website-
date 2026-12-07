@@ -15,13 +15,13 @@ const ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 
 const WA = '<a href="https://wa.me/393513123512" target="_blank" rel="noopener" class="nowrap">+39 351 312 3512</a>';
 
 export const NAV = [
-  ["intestino/", "Percorsi"], ["come-funziona/", "Come funziona"], ["chi-sono/", "Chi sono"], ["domande-frequenti/", "Domande"],
+  ["intestino/", "Percorsi"], ["come-funziona/", "Come funziona"], ["chi-sono/", "Chi sono"], ["#domande", "Domande"],
 ];
 // The menu (Paolo, 2026-12-07: a proper one on every screen): the pages in
 // large type, the paths beside them, then how to reach Riccardo.
 const MENU_MAIN = [
-  ["", "Home"], ["chi-sono/", "Chi sono"], ["come-funziona/", "Come funziona"], ["storie/", "Storie reali"],
-  ["domande-frequenti/", "Domande frequenti"], ["contatti/", "Contatti"],
+  ["", "Home"], ["chi-sono/", "Chi sono"], ["come-funziona/", "Come funziona"], ["#casi", "Storie reali"],
+  ["#domande", "Domande frequenti"], ["#parliamone", "Contatti"],
 ];
 const SUB = [["colon-irritabile/", "Colon irritabile"], ["gastrite/", "Gastrite e reflusso"], ["mici/", "MICI"], ["sibo/", "SIBO"]];
 
@@ -70,11 +70,10 @@ ${MENU_MAIN.map(([h, l], i) => `          <li><a href="${h === "" && home ? "#to
               <ul class="site-menu__sub">${SUB.map(([h, l]) => `<li><a href="${root}intestino/${h}">${l}</a></li>`).join("")}</ul></li>
             <li><a href="${root}ormoni-dimagrimento/">Ormoni e dimagrimento</a></li>
             <li><a href="${root}online/">Online in tutta Italia</a></li>
-            <li><a href="${root}guide/">Guide</a></li>
           </ul>
         </div>
         <div class="site-menu__group site-menu__reach">
-          <div><p class="site-menu__label">Scrivimi</p><p><a href="https://wa.me/393513123512" target="_blank" rel="noopener">WhatsApp <span class="nowrap">+39 351 312 3512</span></a><br><a href="https://www.instagram.com/dottor_glutine/" target="_blank" rel="noopener">Instagram @dottor_glutine</a></p></div>
+          <div><p class="site-menu__label">Scrivimi</p><p><a href="https://wa.me/393513123512" target="_blank" rel="noopener">WhatsApp <span class="nowrap">+39 351 312 3512</span></a><br><a href="https://www.instagram.com/riccardo_lucioli_nutrizionista/" target="_blank" rel="noopener">Instagram @riccardo_lucioli_nutrizionista</a></p></div>
           <div><p class="site-menu__label">Dove</p><p>Siena<br>e online in tutta Italia</p></div>
         </div>
         <a class="btn site-menu__cta" ${talk}>Parliamone ${ARROW}</a>
@@ -104,11 +103,11 @@ export function footer(root, home = false) {
         </div>
         <div class="site-footer__col">
           <p class="site-footer__label">Il sito</p>
-          <ul><li><a href="${root}come-funziona/">Come funziona</a></li><li><a href="${root}chi-sono/">Chi sono</a></li><li><a href="${root}storie/">Storie reali</a></li><li><a href="${root}domande-frequenti/">Domande frequenti</a></li><li><a href="${root}guide/">Guide</a></li></ul>
+          <ul><li><a href="${root}come-funziona/">Come funziona</a></li><li><a href="${root}chi-sono/">Chi sono</a></li><li><a href="${root}#casi">Storie reali</a></li><li><a href="${root}#domande">Domande frequenti</a></li></ul>
         </div>
         <div class="site-footer__col">
           <p class="site-footer__label">Scrivimi</p>
-          <ul><li><a href="https://wa.me/393513123512" target="_blank" rel="noopener">WhatsApp <span class="nowrap">+39 351 312 3512</span></a></li><li><a href="https://www.instagram.com/dottor_glutine/" target="_blank" rel="noopener">Instagram @dottor_glutine</a></li><li><a href="${root}contatti/">Contatti</a></li></ul>
+          <ul><li><a href="https://wa.me/393513123512" target="_blank" rel="noopener">WhatsApp <span class="nowrap">+39 351 312 3512</span></a></li><li><a href="https://www.instagram.com/riccardo_lucioli_nutrizionista/" target="_blank" rel="noopener">Instagram @riccardo_lucioli_nutrizionista</a></li></ul>
         </div>
         <div class="site-footer__col site-footer__where">
           <p class="site-footer__label">Dove</p>

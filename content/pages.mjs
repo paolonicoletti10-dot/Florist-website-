@@ -94,20 +94,6 @@ export const pages = [
     ],
   },
   {
-    slug: "contatti",
-    title: "Contatti · Riccardo Lucioli, nutrizionista a Siena e online",
-    description: "Scrivi a Riccardo Lucioli, nutrizionista a Siena e online: il questionario, WhatsApp e Instagram.",
-    crumbs: [{ label: "Contatti" }],
-    eyebrow: "Contatti",
-    h1: "Scrivimi, <em>ti rispondo io.</em>",
-    lead: "Il modo più semplice è il questionario: bastano pochi minuti e mi arriva su WhatsApp. Se preferisci, scrivimi direttamente.",
-    sections: [
-      { type: "list", eyebrow: "Dove trovarmi", title: "Tre modi <em>per scrivermi.</em>", columns: [
-        { h: "Scrivimi", items: ['<a href="https://wa.me/393513123512" target="_blank" rel="noopener">WhatsApp +39 351 312 3512</a>', '<a href="https://www.instagram.com/dottor_glutine/" target="_blank" rel="noopener">Instagram @dottor_glutine</a>', ph("indirizzo email")] },
-        { h: "Dove ricevo", items: ["In studio a Siena: l’indirizzo te lo do quando fissiamo l’appuntamento.", "Online in tutta Italia", ph("conferma la frase sull’indirizzo; giorni e orari, se vuoi indicarli")] } ] },
-    ],
-  },
-  {
     slug: "intestino",
     title: "Nutrizionista per intestino e digestione a Siena e online · Riccardo Lucioli",
     description: "Gonfiore, colon irritabile, SIBO, gastrite, MICI: Riccardo Lucioli, nutrizionista a Siena e online, costruisce con te un percorso alimentare su misura per intestino e digestione.",
@@ -161,49 +147,6 @@ export const pages = [
         { title: "Il tuo piano", body: "La prima dieta entro 24–48 ore, poi una call per spiegarti tutto." },
         { title: "Il contatto nel tempo", body: "Almeno un contatto a settimana, WhatsApp e un’app dedicata al monitoraggio." } ] },
       { type: "text", eyebrow: "Gli strumenti", title: "Cosa ti serve: <em>poco.</em>", body: [ph("con quale app fai le videochiamate e cosa serve al paziente")] },
-    ],
-  },
-  {
-    slug: "storie",
-    title: "Storie reali · Riccardo Lucioli, nutrizionista a Siena e online",
-    description: "Persone reali, percorsi diversi: le storie dei pazienti di Riccardo Lucioli, nutrizionista a Siena e online.",
-    crumbs: [{ label: "Storie reali" }],
-    eyebrow: "Storie reali",
-    h1: "Persone reali. <em>Percorsi diversi.</em>",
-    lead: "Una cosa in comune: trovare ciò che funziona davvero per sé.",
-    sections: [
-      { type: "stories", eyebrow: "Prima e dopo", title: "Ogni cambiamento <em>ha il suo ritmo.</em>", note: ph("conferma il consenso scritto di ogni paziente e la verifica con il tuo ordine professionale sulle immagini prima/dopo"), stories: [1, 2, 3, 4] },
-    ],
-  },
-  {
-    slug: "domande-frequenti",
-    title: "Domande frequenti · Riccardo Lucioli, nutrizionista a Siena e online",
-    description: "Online o in studio, cosa succede dopo il questionario, quanto dura un percorso: le domande frequenti a Riccardo Lucioli, nutrizionista a Siena e online.",
-    crumbs: [{ label: "Domande frequenti" }],
-    eyebrow: "Domande frequenti",
-    h1: "Domande frequenti, <em>risposte chiare.</em>",
-    lead: "Se la tua non c’è, scrivimela nel questionario: rispondo a tutte.",
-    sections: [
-      { type: "chat", eyebrow: "Prima di iniziare", title: "Le domande <em>di tutti.</em>", items: FAQ_BASE.concat([
-        ["Nutrizionista o dietista: che differenza c’è?", ph("la tua risposta")],
-        ["Devo portare esami alla prima visita?", ph("la tua risposta")],
-        ["Lavori insieme al mio medico?", ph("la tua risposta")] ]) },
-    ],
-  },
-  {
-    slug: "guide",
-    title: "Guide per intestino e digestione · Riccardo Lucioli, nutrizionista",
-    description: "Guide chiare su intestino irritabile, dieta low FODMAP e gonfiore, scritte da Riccardo Lucioli, nutrizionista a Siena e online.",
-    crumbs: [{ label: "Guide" }],
-    eyebrow: "Guide",
-    h1: "Guide chiare, <em>scritte da me.</em>",
-    lead: "Risposte alle domande che mi fate più spesso. Ogni caso è diverso: una guida aiuta a capire, il percorso a cambiare.",
-    sections: [
-      { type: "cards", eyebrow: "In arrivo", title: "Le prime <em>tre guide.</em>", cards: [
-        { title: "Intestino irritabile: cosa mangiare", body: "In arrivo" },
-        { title: "Dieta low FODMAP: cos’è e quando serve", body: "In arrivo" },
-        { title: "Gonfiore dopo i pasti: da dove partire", body: "In arrivo" } ] },
-      { type: "text", eyebrow: "Le tue domande", title: "Cosa vuoi sapere?", body: [ph("le tre domande che ti fanno più spesso: diventano le prime guide")] },
     ],
   },
 ];

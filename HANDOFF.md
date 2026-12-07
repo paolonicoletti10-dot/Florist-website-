@@ -22,7 +22,7 @@ How we work (Paolo's rule): for each step **plan → fix → check only what was
 Extra: `seo-query-miner` (Search Console regex query filter + report) and a saved skill `search-console-query-mining`.
 
 ## 3. Not done / waiting on Riccardo
-- **Step 4, LocalBusiness JSON-LD**: needs studio address, opening hours, email, Google Business Profile link. Known: phone/WhatsApp +39 351 312 3512, Instagram @dottor_glutine, P.IVA 01534840523. Do not invent address or hours. Do not mark up self-serving review stars.
+- **Step 4, LocalBusiness JSON-LD**: needs studio address, opening hours, email, Google Business Profile link. Known: phone/WhatsApp +39 351 312 3512, Instagram @riccardo_lucioli_nutrizionista, P.IVA 01534840523. Do not invent address or hours. Do not mark up self-serving review stars.
 - **Privacy placeholders** (yellow `<mark>` in `privacy.html`): address, email, retention period, who else reads the data, hosting provider. Then set robots to `index,follow` and add the page to `sitemap.xml`.
 - **Captions/transcripts**: run `tools/make-captions.py`, have a person correct every line, add `data-captions="assets/captions/video-N.it.vtt"`, put transcripts on the page.
 - **Reviews**: six cards all signed "Maria V." are one person's review split up; need the real Google reviews. Confirm "+100 Recensioni" and "+300 Pazienti" (code comment says his current site shows 7 reviews). The "5 stelle" is hardcoded.
