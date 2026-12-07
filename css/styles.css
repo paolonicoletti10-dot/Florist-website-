@@ -809,8 +809,13 @@ html.is-locked, html.is-locked body { overflow: hidden; }
 .site-footer { position: relative; z-index: 1; background: var(--plum-deep); color: rgba(255, 248, 243, .74); font-size: var(--fs-small); line-height: 1.6; }
 /* The page lifts off the footer (js/06-motion.js, Paolo 2026-12-07): the
    footer waits underneath, stuck to the bottom, and the end of the page,
-   with round corners and a soft shadow, lifts up off it. */
-.has-reveal main { position: relative; z-index: 2; overflow: clip; background: var(--page-cream); border-radius: 0 0 clamp(32px, 4vw, 64px) clamp(32px, 4vw, 64px); box-shadow: 0 34px 60px -26px rgba(57, 34, 54, .5); }
+   its foot cut in the wave, lifts up off it. */
+/* (Paolo: "use the wave shape") The page's bottom edge is the footer's
+   old wave, cut out of the page with a mask: the plain page above, the
+   wave's upper side at the foot. */
+.has-reveal main { --wave-h: clamp(36px, 6vw, 90px); position: relative; z-index: 2; overflow: clip; background: var(--page-cream);
+  -webkit-mask: linear-gradient(#000, #000) top / 100% calc(100% - var(--wave-h) + 1px) no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 90' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V22C1260 60 1060 56 820 26C560 -6 260 8 0 58Z'/%3E%3C/svg%3E") bottom / 100% var(--wave-h) no-repeat;
+  mask: linear-gradient(#000, #000) top / 100% calc(100% - var(--wave-h) + 1px) no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 90' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V22C1260 60 1060 56 820 26C560 -6 260 8 0 58Z'/%3E%3C/svg%3E") bottom / 100% var(--wave-h) no-repeat; }
 .has-reveal .pg-body main { background: var(--grain), var(--page-cream); }
 .has-reveal .site-footer { position: sticky; bottom: 0; z-index: 0; }
 .has-reveal .site-footer__wave { display: none; }
