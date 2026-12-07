@@ -1983,59 +1983,8 @@ html.lenis, html.lenis body { height: auto; }
 /* ===== Intestino, a page of its own (Paolo, 2026-12-07) =====
    Hero: Riccardo pointing up on a blush disc, the symptoms floating round
    him, a coral loop drawing itself behind. Then «Ti riconosci?» as lines to
-   tap, the four disorders as tall tiles, the programme, Riccardo himself. */
-.pg-hero--art { grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); }
-.pg-hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 34px; }
-.pg-hero__actions .pg-hero__cta { margin: 0; }
-.pg-hero__actions .pg__more { margin: 0; }
-.hero-art { position: relative; justify-self: center; width: min(100%, 460px); aspect-ratio: 460 / 560; margin: 0; container-type: inline-size; }
-/* The photo ends where the disc ends: everything above the disc's centre
-   shows, below it only what lies inside the circle. */
-.disc-cut { position: absolute; left: 6%; right: 6%; top: -20%; bottom: 0; -webkit-mask: linear-gradient(#000, #000) top / 100% calc(100% - 44cqw) no-repeat, radial-gradient(closest-side, #000 calc(100% - 1px), transparent 100%) bottom / 88cqw 88cqw no-repeat; mask: linear-gradient(#000, #000) top / 100% calc(100% - 44cqw) no-repeat, radial-gradient(closest-side, #000 calc(100% - 1px), transparent 100%) bottom / 88cqw 88cqw no-repeat; }
-.hero-art__disc { position: absolute; left: 6%; right: 6%; bottom: 0; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 34% 28%, var(--blush-pale), var(--blush) 78%); }
-.hero-art__loop { position: absolute; inset: 4% -6% 10% -8%; width: 112%; height: 86%; overflow: visible; }
-.hero-art__loop path { fill: none; stroke: var(--coral); stroke-width: 3; stroke-linecap: round; opacity: .55; stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: art-loop 2.4s .5s cubic-bezier(.45, 0, .2, 1) forwards; }
-.hero-art .hero-art__photo { position: absolute; left: 50%; bottom: 0; width: 72.7%; max-width: none; height: auto; translate: -50% 0; -webkit-mask-image: none; mask-image: none; filter: drop-shadow(0 26px 30px rgba(57, 34, 54, .22)); }
-.hero-art__tags { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
-.hero-art__tag { position: absolute; left: var(--x); top: var(--y); opacity: 0; animation: art-tag .8s calc(.9s + var(--d) * .35) cubic-bezier(.2, .8, .2, 1) forwards, art-bob 6s calc(1.8s + var(--d)) ease-in-out infinite; }
-.hero-art__tag:nth-child(odd) { rotate: 4deg; } .hero-art__tag:nth-child(3n) { rotate: -5deg; }
-.sticker.hero-art__tag:not(.sticker--coral):not(.sticker--blush) { background: var(--plum-deep); }
-@keyframes art-loop { to { stroke-dashoffset: 0; } }
-@keyframes art-tag { from { opacity: 0; transform: translateY(14px) scale(.8); } to { opacity: 1; transform: none; } }
-@keyframes art-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
-@media (max-width: 999px) {
-  .pg-hero--art { grid-template-columns: minmax(0, 1fr); }
-  .hero-art { justify-self: start; width: min(92%, 380px); margin-top: 18px; }
-}
-@media (prefers-reduced-motion: reduce) { .hero-art__loop path { animation: none; stroke-dashoffset: 0; } .hero-art__tag { animation: none; opacity: 1; } }
-
-/* «Ti riconosci?»: lines to tap, the note beside them keeps count. */
-.ib-check { display: grid; gap: 40px; }
-@media (min-width: 1000px) { .ib-check { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 6%; align-items: start; } .ib-check__side { position: sticky; top: calc(var(--header-h) + 40px); } }
-.ib-check__note { margin-top: 34px; padding: 26px 28px 24px; border-radius: 28px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); transition: background .5s ease, box-shadow .5s ease; }
-.ib-check__count { margin: 0; font: italic 400 18px/1 var(--serif); color: var(--coral-ink); }
-.ib-check__count b { display: inline-block; min-width: .6em; font: 400 64px/1 var(--serif); font-style: normal; color: var(--plum-deep); vertical-align: -6px; transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
-.ib-check__count b.is-bump { transform: scale(1.18); }
-.ib-check__msg { margin: 14px 0 0; font: 400 clamp(22px, 2.1vw, 28px)/1.22 var(--serif); color: var(--plum-deep); text-wrap: pretty; }
-.ib-check__cta { margin-top: 20px; }
-.ib-check__small { margin: 14px 0 0; font-size: var(--fs-small); color: var(--muted); }
-.ib-check__note:not(.is-some) .ib-check__cta { opacity: .45; }
-.ib-check__note.is-some { background: var(--blush-pale); box-shadow: none; }
-.ib-check__list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
-.ib-check__list li { border-bottom: 1px solid var(--line); }
-.ib-check__row { position: relative; display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: 18px; width: 100%; padding: clamp(18px, 2.2vw, 28px) 12px; border: 0; background: none; color: var(--plum); text-align: left; cursor: pointer; isolation: isolate; font: inherit; }
-.ib-check__row::before { content: ""; position: absolute; inset: 4px 0; z-index: -1; border-radius: 18px; background: var(--blush-pale); transform: scaleX(0); transform-origin: 0 50%; transition: transform .55s cubic-bezier(.65, 0, .25, 1); }
-.ib-check__row[aria-pressed="true"]::before { transform: none; }
-.ib-check__box { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgba(81, 57, 79, .35); transition: background .3s, box-shadow .3s; }
-.ib-check__box svg { width: 20px; height: 20px; fill: none; stroke: var(--cream); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 20; stroke-dashoffset: 20; transition: stroke-dashoffset .4s .1s ease; }
-.ib-check__row[aria-pressed="true"] .ib-check__box { background: var(--coral); box-shadow: none; }
-.ib-check__row[aria-pressed="true"] .ib-check__box svg { stroke-dashoffset: 0; }
-.ib-check__num { font: italic 400 15px/1 var(--serif); color: var(--coral-ink); }
-.ib-check__text { font: 400 clamp(22px, 2.4vw, 34px)/1.15 var(--serif); letter-spacing: -.01em; color: var(--plum-deep); transition: transform .45s cubic-bezier(.22, .65, .3, 1); }
-@media (hover: hover) { .ib-check__row:hover .ib-check__text { transform: translateX(8px); } .ib-check__row:hover .ib-check__box { box-shadow: inset 0 0 0 1.5px var(--coral); } }
-.ib-check__row:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; border-radius: 18px; }
-@media (max-width: 520px) { .ib-check__row { gap: 12px; padding-inline: 6px; } .ib-check__num { display: none; } .ib-check__row { grid-template-columns: auto minmax(0, 1fr); } }
-
+   tap, the four disorders as tall tiles, the programme, Riccardo himself.
+   (Second pass, same day: the method replaces the checklist, see below.) */
 /* The four disorders as tall tiles; the plum rises on hover. */
 .ib-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 48px 0 0; padding: 0; list-style: none; }
 @media (max-width: 1099px) { .ib-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -2060,23 +2009,117 @@ html.lenis, html.lenis body { height: auto; }
 .ib-tile:focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; }
 .pg-sec--tiles { padding-bottom: clamp(96px, 11vw, 160px); }
 
-/* Riccardo himself: the desk portrait on a disc, his line, two facts. */
-.ib-person { display: grid; gap: 40px; align-items: center; }
-@media (min-width: 1000px) { .ib-person { grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); gap: 7%; } }
-.ib-person__art { position: relative; width: min(100%, 520px); margin: 0; aspect-ratio: 1 / 1.08; container-type: inline-size; }
-.ib-person__disc { position: absolute; left: 6%; right: 6%; bottom: 0; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 34% 28%, var(--blush-pale), var(--blush) 80%); }
-.ib-person__photo { position: absolute; left: 50%; bottom: 0; width: 96%; max-width: none; height: auto; translate: -50% 0; }
-.ib-person__copy .pg__p { margin-top: 22px; max-width: 30em; }
-.ib-person__quote { margin: 30px 0 0; padding-left: 22px; border-left: 2px solid var(--coral); }
-.ib-person__quote blockquote { margin: 0; font: italic 400 clamp(26px, 2.6vw, 38px)/1.15 var(--serif); color: var(--plum-deep); }
-.ib-person__chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 30px 0 0; padding: 0; list-style: none; }
-.ib-person__chips li { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px 9px 12px; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font-size: var(--fs-small); font-weight: 600; color: var(--plum-deep); }
-.ib-person__chips .pg-tick { width: 18px; height: 18px; }
-.ib-person__copy .pg__more { margin-top: 26px; }
-@media (max-width: 999px) {
-  .ib-check__side { display: contents; }
-  .ib-check__list { order: 1; }
-  .ib-check__note { order: 2; margin-top: 0; }
-  .ib-check { gap: 28px; }
-}
 @media (max-width: 560px) { .ib-tile { min-height: 220px; } }
+
+/* ----- Intestino, second pass (Paolo, 2026-12-07): no lane ribbon; the
+   edge twirl of his reference instead, wherever it fits; the method as a
+   twirling diagonal that lands on Riccardo's line. Centred and off-axis
+   compositions, no half-and-half splits. ----- */
+
+/* The edge twirl: curls in from the page's edge and leaves again, drawn
+   by the scroll (--p from js/07-page.js), or once on load in the hero. */
+.twirl { position: absolute; z-index: 0; width: clamp(150px, 15vw, 250px); height: auto; overflow: visible; pointer-events: none; }
+.twirl path { fill: none; stroke-width: 26; stroke-linecap: butt; stroke-dasharray: 1 1; stroke-dashoffset: calc(1 - var(--p, 0)); }
+.twirl--l { left: -10.5263%; }
+.twirl--r { right: -21.0526%; transform: scaleX(-1); }
+.twirl--coral path { stroke: var(--coral); }
+.twirl--plum path { stroke: var(--plum); }
+.twirl--blush path { stroke: var(--blush); }
+.twirl--load path { stroke-dashoffset: 1; animation: twirl-in 2.2s .35s cubic-bezier(.45, 0, .2, 1) forwards; }
+@keyframes twirl-in { to { stroke-dashoffset: 0; } }
+@media (max-width: 999px) { .twirl--l { left: -24px; } .twirl--r { right: -64px; } .twirl { width: 120px; } }
+@media (prefers-reduced-motion: reduce) { .twirl path, .twirl--load path { animation: none; stroke-dashoffset: 0; } }
+.pg-sec--tiles .twirl { top: -40px; }
+.pg-sec--chat .twirl { top: 18%; }
+.pg-cta .twirl { top: 10%; }
+
+/* The hero: centred headline, Riccardo between the lead and the buttons. */
+.pg-hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 34px; }
+.pg-hero__actions .pg-hero__cta { margin: 0; }
+.pg-hero__actions .pg__more { margin: 0; }
+.hero-art { position: relative; justify-self: center; width: min(100%, 460px); aspect-ratio: 460 / 560; margin: 0; container-type: inline-size; }
+/* The photo ends where the disc ends: everything above the disc's centre
+   shows, below it only what lies inside the circle. */
+.disc-cut { position: absolute; left: 6%; right: 6%; top: -20%; bottom: 0; -webkit-mask: linear-gradient(#000, #000) top / 100% calc(100% - 44cqw) no-repeat, radial-gradient(closest-side, #000 calc(100% - 1px), transparent 100%) bottom / 88cqw 88cqw no-repeat; mask: linear-gradient(#000, #000) top / 100% calc(100% - 44cqw) no-repeat, radial-gradient(closest-side, #000 calc(100% - 1px), transparent 100%) bottom / 88cqw 88cqw no-repeat; }
+.hero-art__disc { position: absolute; left: 6%; right: 6%; bottom: 0; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 34% 28%, var(--blush-pale), var(--blush) 78%); }
+.hero-art .hero-art__photo { position: absolute; left: 50%; bottom: 0; width: 72.7%; max-width: none; height: auto; translate: -50% 0; -webkit-mask-image: none; mask-image: none; filter: drop-shadow(0 26px 30px rgba(57, 34, 54, .22)); }
+.hero-art__tags { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
+.hero-art__tag { position: absolute; left: var(--x); top: var(--y); opacity: 0; animation: art-tag .8s calc(.9s + var(--d) * .35) cubic-bezier(.2, .8, .2, 1) forwards, art-bob 6s calc(1.8s + var(--d)) ease-in-out infinite; }
+.hero-art__tag:nth-child(odd) { rotate: 4deg; } .hero-art__tag:nth-child(3n) { rotate: -5deg; }
+.sticker.hero-art__tag:not(.sticker--coral):not(.sticker--blush) { background: var(--plum-deep); }
+@keyframes art-tag { from { opacity: 0; transform: translateY(14px) scale(.8); } to { opacity: 1; transform: none; } }
+@keyframes art-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+@media (prefers-reduced-motion: reduce) { .hero-art__tag { animation: none; opacity: 1; } }
+.pg-hero--art { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr); grid-template-areas: "crumbs crumbs crumbs" "title title title" "lead art actions"; align-items: end; gap: 0 3%; min-height: 0; padding-bottom: clamp(40px, 5vw, 72px); }
+.pg-hero--art > .twirl { top: -2%; }
+.pg-hero--art .crumbs { grid-area: crumbs; }
+.hero-art__title { grid-area: title; position: relative; z-index: 1; text-align: center; margin-top: clamp(10px, 2vw, 30px); }
+.hero-art__title .eyebrow { justify-content: center; }
+.pg-hero--art h1 { max-width: 13em; margin-left: auto; margin-right: auto; font-size: clamp(48px, 6.6vw, 104px); }
+.hero-art__lead { grid-area: lead; position: relative; z-index: 1; margin: 0 0 6% !important; max-width: 20em; }
+.pg-hero--art .pg-hero__actions { grid-area: actions; position: relative; z-index: 1; flex-direction: column; align-items: flex-start; justify-self: end; margin: 0 0 6%; }
+.pg-hero--art .hero-art { grid-area: art; justify-self: center; width: min(100%, 440px); margin-top: clamp(16px, 3vw, 40px); }
+@media (max-width: 999px) {
+  .pg-hero--art { grid-template-columns: minmax(0, 1fr); grid-template-areas: "crumbs" "title" "lead" "actions" "art"; }
+  .hero-art__title, .hero-art__title .eyebrow { text-align: left; justify-content: flex-start; }
+  .pg-hero--art h1 { margin-left: 0; }
+  .hero-art__lead { margin: 20px 0 0 !important; }
+  .pg-hero--art .pg-hero__actions { flex-direction: row; align-items: center; justify-self: start; margin: 26px 0 0; }
+  .pg-hero--art .hero-art { justify-self: center; width: min(88%, 360px); }
+}
+
+/* «Il mio metodo»: a centred head, four short steps down a diagonal, the
+   ribbon twirling between them and landing on Riccardo's line. */
+.pg-sec--journey { padding-bottom: clamp(48px, 6vw, 80px); }
+.journey { position: relative; }
+.journey__ribbon { position: absolute; left: -10.5263%; top: 0; width: 131.5789%; height: 100%; overflow: visible; pointer-events: none; z-index: 0; }
+.journey__route { fill: none; stroke: rgba(81, 57, 79, .16); stroke-width: 2; stroke-dasharray: 2 9; stroke-linecap: round; }
+.journey__line { fill: none; stroke: var(--coral); stroke-linecap: round; stroke-linejoin: round; }
+.pg-head--center { position: relative; z-index: 1; display: grid; justify-items: center; text-align: center; }
+.pg-head--center .eyebrow { justify-content: center; }
+.pg-head--center h2 { max-width: 12em; }
+.pg-head--center .lead { margin-top: var(--gap-head-lead, 18px); max-width: 30em; color: var(--ink-soft); }
+.journey__steps { position: relative; z-index: 1; margin: clamp(60px, 7vw, 110px) 0 0; padding: 0; list-style: none; }
+.journey__step { position: relative; width: min(30%, 340px); margin-left: calc(4% + var(--k) * 22%); padding-right: 86px; text-align: right; }
+@media (min-width: 1000px) { .journey__node { position: absolute; right: 0; top: 50%; translate: 0 -50%; } .journey__step h3 { margin-top: 0 !important; } }
+.journey__step + .journey__step { margin-top: clamp(40px, 4vw, 64px); }
+.journey__step:nth-child(1) { --k: 0; } .journey__step:nth-child(2) { --k: 1; } .journey__step:nth-child(3) { --k: 2; } .journey__step:nth-child(4) { --k: 3; }
+.journey__node { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--cream); box-shadow: inset 0 0 0 1.5px rgba(81, 57, 79, .22); font: italic 400 22px/1 var(--serif); color: var(--plum-deep); transition: background .5s ease, color .5s ease, box-shadow .5s ease; }
+.journey__step h3 { margin-top: 18px; font-size: clamp(24px, 2.1vw, 32px); }
+.journey__step p { margin: 8px 0 0; color: var(--ink-soft); font-size: var(--fs-body); line-height: 1.45; }
+.has-journey .journey__step h3, .has-journey .journey__step p { opacity: .28; transform: translateY(10px); transition: opacity .7s ease, transform .9s cubic-bezier(.2, .7, .2, 1); }
+.has-journey .journey__step.is-on h3, .has-journey .journey__step.is-on p { opacity: 1; transform: none; }
+.has-journey .journey__step.is-on .journey__node { background: var(--coral); color: var(--plum-deep); box-shadow: 0 0 0 8px rgba(232, 124, 97, .16); }
+/* Riccardo's line, where the ribbon lands: off-centre, his face beside it. */
+.journey__quote { position: relative; z-index: 1; display: grid; justify-items: start; width: min(64%, 760px); margin: clamp(90px, 10vw, 150px) 0 0 18%; }
+.journey__face { position: absolute; right: -16%; top: -54px; width: clamp(110px, 11vw, 160px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: radial-gradient(circle at 34% 28%, var(--blush-pale), var(--blush) 80%); box-shadow: 0 0 0 10px var(--page-cream, #fbf3ea); }
+.journey__face img { position: absolute; left: 50%; bottom: -4%; width: 118%; max-width: none; height: auto; translate: -50% 0; }
+.journey__quote blockquote { position: relative; margin: 0; font: 400 clamp(32px, 3.6vw, 56px)/1.08 var(--serif); letter-spacing: -.015em; color: var(--plum-deep); text-wrap: balance; }
+.journey__mark { position: absolute; left: -.55em; top: -.08em; font-style: italic; color: var(--coral); }
+.journey__quote figcaption { margin-top: 22px; font-size: var(--fs-small); color: var(--muted); }
+.journey__quote figcaption b { color: var(--plum-deep); }
+.journey__chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 0; padding: 0; list-style: none; }
+.journey__chips li { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px 9px 12px; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font-size: var(--fs-small); font-weight: 600; color: var(--plum-deep); }
+.journey__chips .pg-tick { width: 18px; height: 18px; }
+.journey__quote .pg__more { margin-top: 22px; }
+.has-journey .journey__quote { opacity: 0; transform: translateY(24px); transition: opacity .9s ease, transform 1.1s cubic-bezier(.2, .7, .2, 1); }
+.has-journey .journey__quote.is-on { opacity: 1; transform: none; }
+@media (max-width: 999px) {
+  .journey__ribbon { left: -24px; width: calc(100% + 88px); }
+  .journey__step { width: auto; margin-left: 0; padding-left: 84px; }
+  .journey__step + .journey__step { margin-top: 96px; }
+  .journey__node { position: absolute; left: 0; top: -6px; width: 54px; height: 54px; font-size: 19px; }
+  .journey__step h3 { margin-top: 0; }
+  .journey__quote { width: auto; margin: 110px 0 0; padding-left: 26px; }
+  .journey__face { position: relative; right: auto; top: auto; margin-bottom: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .has-journey .journey__step h3, .has-journey .journey__step p, .has-journey .journey__quote { opacity: 1; transform: none; } }
+
+/* The questions, stacked: the head centred, the chat set off to the right. */
+.pg-split--stack { display: block; }
+.pg-split--stack > .pg-head { text-align: center; } .pg-split--stack > .pg-head .eyebrow { justify-content: center; }
+.pg-split--stack > .pg-head h2 { margin-left: auto; margin-right: auto; max-width: 12em; }
+.pg-split--stack .chat { position: relative; z-index: 1; width: min(100%, 680px); margin: 48px 0 0 auto; padding-top: 0 !important; }
+@media (min-width: 1000px) { .pg-split--stack .chat { margin-right: 6%; } }
+@media (max-width: 999px) { .journey__step { text-align: left; padding-right: 0; width: auto; } }
+@media (max-width: 759px) { .twirl { width: 92px; } .twirl--r { right: -44px; } .pg-hero--art > .twirl, .pg-cta .twirl { display: none; } }

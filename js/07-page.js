@@ -14,22 +14,6 @@
     var scrolled = function () { header.classList.toggle("is-scrolled", window.scrollY > 8); };
     window.addEventListener("scroll", scrolled, { passive: true }); scrolled();
   }
-  // «Ti riconosci?» (Intestino): each line toggles; the note keeps count
-  // and answers once one is ticked. Nothing is stored or sent.
-  [].forEach.call(document.querySelectorAll(".ib-check"), function (box) {
-    var rows = box.querySelectorAll(".ib-check__row"), n = box.querySelector("[data-check-n]");
-    var msg = box.querySelector("[data-check-msg]"), note = box.querySelector(".ib-check__note");
-    [].forEach.call(rows, function (row) {
-      row.addEventListener("click", function () {
-        row.setAttribute("aria-pressed", row.getAttribute("aria-pressed") === "true" ? "false" : "true");
-        var c = box.querySelectorAll('.ib-check__row[aria-pressed="true"]').length;
-        n.textContent = c; n.classList.remove("is-bump"); void n.offsetWidth; n.classList.add("is-bump");
-        setTimeout(function () { n.classList.remove("is-bump"); }, 260);
-        note.classList.toggle("is-some", c > 0);
-        msg.textContent = c ? msg.getAttribute("data-some") : msg.getAttribute("data-empty");
-      });
-    });
-  });
   var main = document.querySelector(".pg"), svg = main && main.querySelector(".pg-ribbon");
   var hero = main && main.querySelector(".pg-hero"), btn = main && main.querySelector(".pg-cta__btn");
   if (!svg || !hero || !btn) return;
@@ -230,4 +214,132 @@
   window.addEventListener("resize", function () { if (window.innerWidth !== lw0) { lw0 = window.innerWidth; relayout(); } });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
   if ("ResizeObserver" in window) new ResizeObserver(function () { relayout(); }).observe(main);
+})();
+
+/* The edge twirls and «Il mio metodo» (Intestino, Paolo, 2026-12-07).
+ * A twirl (.twirl, not the hero's, which draws on load) draws with the
+ * scroll as it passes. The method's ribbon is laid from the page: in from
+ * the left edge, through each step's node with a small loop between them,
+ * then down to Riccardo's line; it follows the reading line, each step
+ * lights as the ribbon reaches it, and the line rises in when it lands.
+ */
+(function () {
+  "use strict";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var twirls = [].slice.call(document.querySelectorAll(".twirl:not(.twirl--load)"));
+  var J = document.querySelector("[data-journey]");
+  if (!twirls.length && !J) return;
+  var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
+  var jr = {};
+  if (J) {
+    J.classList.add("has-journey");
+    jr.svg = J.querySelector(".journey__ribbon"); jr.line = J.querySelector(".journey__line"); jr.route = J.querySelector(".journey__route");
+    jr.steps = [].slice.call(J.querySelectorAll(".journey__step")); jr.quote = J.querySelector(".journey__quote");
+  }
+  function smooth(pts) {
+    var d = "M" + pts[0][0].toFixed(1) + " " + pts[0][1].toFixed(1);
+    for (var i = 0; i < pts.length - 1; i++) {
+      var p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+      d += "C" + (p1[0] + (p2[0] - p0[0]) / 6).toFixed(1) + " " + (p1[1] + (p2[1] - p0[1]) / 6).toFixed(1) + " " + (p2[0] - (p3[0] - p1[0]) / 6).toFixed(1) + " " + (p2[1] - (p3[1] - p1[1]) / 6).toFixed(1) + " " + p2[0].toFixed(1) + " " + p2[1].toFixed(1);
+    }
+    return d;
+  }
+  // From a to b with a loop tangent to the way (the home's compact method).
+  function hop(pts, a, b, r, side, back) {
+    var dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy) || 1;
+    var d = [dx / len, dy / len], n = [-d[1] * side, d[0] * side];
+    var m = back ? [b[0] - d[0] * back, b[1] - d[1] * back] : [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    if (len > 4.6 * r) {
+      pts.push([m[0] - d[0] * 2.2 * r, m[1] - d[1] * 2.2 * r]);
+      for (var k = 1; k < 14; k++) {
+        var th = k / 14 * Math.PI * 2;
+        pts.push([m[0] + d[0] * r * Math.sin(th) + n[0] * r * (1 - Math.cos(th)), m[1] + d[1] * r * Math.sin(th) + n[1] * r * (1 - Math.cos(th))]);
+      }
+      pts.push([m[0] + d[0] * 2.2 * r, m[1] + d[1] * 2.2 * r]);
+    }
+    pts.push(b);
+  }
+  function layout() {
+    if (!J) return;
+    var o = jr.svg.getBoundingClientRect(), W = o.width, H = o.height, wide = window.innerWidth >= 1000;
+    if (!W) return;
+    var at = function (el) { var r = el.getBoundingClientRect(); return { x: r.left - o.left, y: r.top - o.top, w: r.width, h: r.height }; };
+    var head = at(J.querySelector(".pg-head--center"));
+    var nodes = jr.steps.map(function (st) { var b = at(st.querySelector(".journey__node")); return [b.x + b.w / 2, b.y + b.h / 2]; });
+    var bq = at(jr.quote.querySelector("blockquote")), fs = parseFloat(getComputedStyle(jr.quote.querySelector("blockquote")).fontSize) || 40;
+    // (Measured without the line's rise-in offset, where it will rest.)
+    var mt = getComputedStyle(jr.quote).transform, ty = mt && mt !== "none" ? parseFloat(mt.split(",")[5]) || 0 : 0;
+    var end = [bq.x - fs * .62, bq.y - ty + fs * .42];
+    var r = wide ? 44 : 20, pts = [];
+    if (wide) {
+      // In from the edge like the reference: a long curl down into the first node.
+      var n0 = nodes[0];
+      // (Below the heading, never across it.)
+      var hb = head.y + head.h;
+      pts.push([-40, hb + 10], [W * .07, hb + 30], [n0[0] + 70, n0[1] - 120], [n0[0] + 36, n0[1] - 46], n0);
+      // Every loop on the upper side of the way, clear of the words.
+      for (var i = 1; i < nodes.length; i++) hop(pts, nodes[i - 1], nodes[i], r, -1);
+      // Out of the last node, round under it and back across to the line.
+      var l = nodes[nodes.length - 1];
+      pts.push([l[0] + 40, l[1] + 120], [l[0] - 60, l[1] + 210]);
+      hop(pts, [l[0] - 60, l[1] + 210], [end[0] + 40, end[1] - 120], r * 1.1, 1);
+      pts.push([end[0] - 10, end[1] - 40], end);
+    } else {
+      var f = nodes[0];
+      pts.push([-30, head.y + head.h + 10], [f[0], f[1] - 70], f);
+      for (var j = 1; j < nodes.length; j++) hop(pts, nodes[j - 1], nodes[j], r, -1, 62);
+      var z = nodes[nodes.length - 1];
+      hop(pts, z, [end[0] + 12, end[1] - 60], r, -1, 62);
+      pts.push(end);
+    }
+    var d = smooth(pts);
+    jr.svg.setAttribute("viewBox", "0 0 " + W.toFixed(0) + " " + H.toFixed(0));
+    jr.line.setAttribute("d", d); jr.route.setAttribute("d", d);
+    jr.line.setAttribute("stroke-width", wide ? 26 : 16);
+    jr.total = jr.line.getTotalLength();
+    jr.table = []; var best = -1e9;
+    for (var q = 0; q <= 400; q++) { var len = jr.total * q / 400, pt = jr.line.getPointAtLength(len); best = Math.max(best, pt.y); jr.table.push([best, len, pt.x, pt.y]); }
+    jr.marks = nodes.map(function (nd) {
+      var bestD = 1e9, bl = 0;
+      jr.table.forEach(function (t) { var dd = Math.hypot(t[2] - nd[0], t[3] - nd[1]); if (dd < bestD) { bestD = dd; bl = t[1]; } });
+      return bl;
+    });
+    jr.shown = -1;
+  }
+  function lengthFor(y) {
+    var t = jr.table, lo = 0, hi = t.length - 1;
+    if (y >= t[hi][0]) return jr.total;
+    while (lo < hi) { var m = (lo + hi) >> 1; if (t[m][0] < y) lo = m + 1; else hi = m; }
+    return t[lo][1];
+  }
+  var raf = 0;
+  function frame() {
+    raf = 0;
+    var vh = window.innerHeight;
+    twirls.forEach(function (tw) {
+      var r = tw.getBoundingClientRect();
+      var p = reduce ? 1 : clamp((vh * .95 - r.top) / (vh * .5 + r.height * .7));
+      tw.style.setProperty("--p", p.toFixed(3));
+    });
+    if (J && jr.table) {
+      var o = jr.svg.getBoundingClientRect();
+      var len = reduce ? jr.total : lengthFor(vh * .66 - o.top);
+      if (Math.abs(len - jr.shown) >= 1) {
+        jr.shown = len;
+        jr.line.setAttribute("stroke-dasharray", len.toFixed(1) + " " + (jr.total + 40).toFixed(1));
+        jr.steps.forEach(function (st, i) { st.classList.toggle("is-on", len >= jr.marks[i] - 4); });
+        jr.quote.classList.toggle("is-on", len >= jr.total - 30);
+      }
+    }
+  }
+  function ask() { if (!raf) raf = requestAnimationFrame(frame); }
+  var lay = 0;
+  function relayout() { if (!lay) lay = requestAnimationFrame(function () { lay = 0; layout(); ask(); }); }
+  layout(); frame();
+  window.addEventListener("scroll", ask, { passive: true });
+  window.addEventListener("load", relayout);
+  var w0 = window.innerWidth;
+  window.addEventListener("resize", function () { if (window.innerWidth !== w0) { w0 = window.innerWidth; relayout(); } });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
+  if (J && "ResizeObserver" in window) new ResizeObserver(relayout).observe(J);
 })();

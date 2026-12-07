@@ -180,6 +180,13 @@ function head(s, i, side = true) {
         </div>`;
 }
 
+// The edge twirl (Paolo's reference, 2026-12-07): the band curls in from
+// the page's edge, loops over itself and leaves again, drawn by the scroll.
+const TWIRL = "M-20 6C70 70 150 140 178 238C204 330 176 430 104 452C40 472 -6 440 -60 470C-140 512 -150 300 -12 300C70 300 104 384 96 470C88 556 54 610 6 660";
+export function twirl(side, colour, cls = "") {
+  return `<svg class="twirl twirl--${side} twirl--${colour}${cls ? " " + cls : ""}" viewBox="0 0 240 640" aria-hidden="true" focusable="false"><path pathLength="1" d="${TWIRL}"/></svg>`;
+}
+
 function section(s, root, i) {
   if (s.programme) return processSection(s, i);
   const fix = (html) => html.replace(/href="(?!https?:|#|mailto:|tel:)([^"]*)"/g, (m, h) => `href="${root}${h}"`);
@@ -212,44 +219,41 @@ ${s.cards.map((c, j) => c.href
       : `          <li><div class="pg-index__row pg-index__row--soon"><span class="pg-index__num">${num(j + 1)}</span><span class="pg-index__title">${c.title}</span><span class="pg-index__tag">${c.body}</span></div></li>`).join("\n")}
         </ul>`;
   } else if (s.type === "chat") {
-    inner = `<div class="pg-split pg-split--chat">
+    inner = `<div class="pg-split pg-split--chat${s.layout === "stack" ? " pg-split--stack" : ""}">
           ${head(s, i, false)}
           <ol class="chat">
 ${s.items.map(([q, a]) => `            <li class="chat__q"><p>${q}</p></li>\n            <li class="chat__a"><p>${a}</p></li>`).join("\n")}
           </ol>
         </div>`;
-  } else if (s.type === "checklist") {
-    // «Ti riconosci?» (Intestino, 2026-12-07): the visitor taps the lines
-    // they recognise; the note beside them answers (js/07-page.js).
-    inner = `<div class="ib-check">
-          <div class="ib-check__side">
-            ${head(s, i, false)}
-            <div class="ib-check__note" aria-live="polite">
-              <p class="ib-check__count"><b data-check-n>0</b> su ${s.items.length}</p>
-              <p class="ib-check__msg" data-check-msg data-empty="${esc(s.empty)}" data-some="${esc(s.some)}">${s.empty}</p>
-              <a class="btn btn--small ib-check__cta" href="#questionario">Parliamone ${ARROW}</a>
-              <p class="ib-check__small">${s.small}</p>
-            </div>
-          </div>
-          <ul class="ib-check__list">
-${s.items.map((t, j) => `            <li><button class="ib-check__row" type="button" aria-pressed="false"><span class="ib-check__box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 12.5l3.6 3.6 7.4-8"/></svg></span><span class="ib-check__num" aria-hidden="true">${num(j + 1)}</span><span class="ib-check__text">${t}</span></button></li>`).join("\n")}
-          </ul>
-        </div>`;
   } else if (s.type === "tiles") {
-    inner = `${head(s, i)}
+    inner = `<div class="pg-head pg-head--center">
+          <p class="eyebrow"><span class="chapter-num" aria-hidden="true">${num(i)}</span>${s.eyebrow}</p>
+          <h2 id="s${i}" data-lines>${s.title}</h2>${s.lead ? `\n          <p class="lead">${s.lead}</p>` : ""}
+        </div>
         <ul class="ib-tiles">
 ${s.cards.map((c, j) => `          <li><a class="ib-tile" href="${c.href}"><span class="ib-tile__num">${num(j + 1)}</span><span class="ib-tile__short">${c.short}</span><span class="ib-tile__foot">${c.title !== c.short ? `<span class="ib-tile__title">${c.title}</span>` : ""}<span class="ib-tile__body">${c.body}</span></span><span class="ib-tile__go" aria-hidden="true">${ARROW}</span></a></li>`).join("\n")}
         </ul>`;
-  } else if (s.type === "person") {
-    inner = `<div class="ib-person">
-          <figure class="ib-person__art"><span class="ib-person__disc" aria-hidden="true"></span><span class="disc-cut"><img class="ib-person__photo" src="assets/img/${s.photo}" alt="Riccardo Lucioli" loading="lazy" decoding="async" data-pic="up"></span></figure>
-          <div class="ib-person__copy">
-            ${head(s, i, false)}
-            <p class="pg__p">${s.body}</p>
-            <figure class="ib-person__quote"><blockquote>${s.quote}</blockquote></figure>
-            <ul class="ib-person__chips">${s.chips.map((c) => `<li>${CHECK}<span>${c}</span></li>`).join("")}</ul>
-            <a class="pg__more" href="${s.link.href}">${s.link.label} ${ARROW}</a>
+  } else if (s.type === "journey") {
+    // «Il mio metodo» (Intestino, 2026-12-07): four short steps down a
+    // diagonal; one ribbon curls in from the edge, twirls between them as
+    // the page scrolls and lands on Riccardo's line (js/07-page.js).
+    const q = s.quote;
+    inner = `<div class="journey" data-journey>
+          <svg class="journey__ribbon" aria-hidden="true" focusable="false"><path class="journey__route"/><path class="journey__line"/></svg>
+          <div class="pg-head pg-head--center">
+            <p class="eyebrow"><span class="chapter-num" aria-hidden="true">${num(i)}</span>${s.eyebrow}</p>
+            <h2 id="s${i}" data-lines>${s.title}</h2>${s.lead ? `\n            <p class="lead">${s.lead}</p>` : ""}
           </div>
+          <ol class="journey__steps">
+${s.steps.map((st, j) => `            <li class="journey__step"><span class="journey__node" aria-hidden="true">${num(j + 1)}</span><h3>${st.title}</h3><p>${st.body}</p></li>`).join("\n")}
+          </ol>
+          <figure class="journey__quote">
+            <span class="journey__face"><img src="assets/img/${q.photo}" alt="" loading="lazy" decoding="async"></span>
+            <blockquote><span class="journey__mark" aria-hidden="true">“</span>${q.text}</blockquote>
+            <figcaption><b>${q.by}</b>${q.role ? ` · ${q.role}` : ""}</figcaption>
+            <ul class="journey__chips">${q.chips.map((c) => `<li>${CHECK}<span>${c}</span></li>`).join("")}</ul>
+            <a class="pg__more" href="${q.link.href}">${q.link.label} ${ARROW}</a>
+          </figure>
         </div>`;
   } else if (s.type === "stories") {
     inner = `${head(s, i)}
@@ -258,7 +262,7 @@ ${s.cards.map((c, j) => `          <li><a class="ib-tile" href="${c.href}"><span
 ${s.stories.map((n) => `          <li class="pg-story"><figure class="pg-story__pair"><span class="pg-story__shot"><img src="assets/img/story-${n}-before.webp" alt="Prima, fotografia fornita della sequenza ${n}" loading="lazy" decoding="async" data-pic><small>Prima</small></span><span class="pg-story__shot"><img src="assets/img/story-${n}-after.webp" alt="Dopo, fotografia fornita della sequenza ${n}" loading="lazy" decoding="async" data-pic><small>Dopo</small></span></figure><p class="pg-story__num">${num(n)}</p><p>${"<mark class=\"ph\">[DA COMPLETARE: la storia in breve, con il consenso scritto]</mark>"}</p></li>`).join("\n")}
         </ul>`;
   }
-  return fix(`      <section class="pg-sec pg-sec--${s.type}" aria-labelledby="s${i}">
+  return fix(`      <section class="pg-sec pg-sec--${s.type}" aria-labelledby="s${i}">${s.twirl ? "\n        " + twirl(...s.twirl) : ""}
         ${inner}
       </section>`).replace(/src="assets\//g, `src="${root}assets/`).replace(/href="#questionario"/g, `href="${root}#questionario"`);
 }
@@ -266,23 +270,26 @@ ${s.stories.map((n) => `          <li class="pg-story"><figure class="pg-story__
 // A hero of its own (Intestino, 2026-12-07): Riccardo pointing up, the
 // symptoms floating around him on a blush disc.
 function artHero(p, root, crumbHtml) {
+  // Centred, not split: the headline across the top, Riccardo in the
+  // middle on his disc with the symptoms round him, the lead on one side
+  // of him and the buttons on the other; a twirl curls in from the edge.
   const a = p.art;
   return `    <header class="pg-hero pg-hero--art">
+      ${twirl("r", "coral", "twirl--load")}
       <nav class="crumbs" aria-label="Sei qui">${crumbHtml}</nav>
-      <div class="pg-hero__copy">
+      <div class="hero-art__title">
         <p class="eyebrow">${p.eyebrow}</p>
         <h1 data-lines>${p.h1}</h1>
-        <p class="lead">${p.lead}</p>
-        <div class="pg-hero__actions"><a class="btn pg-hero__cta" href="${root}#questionario">Parliamone ${ARROW}</a><a class="pg__more" href="#${a.next}">${a.nextLabel} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a></div>
       </div>
+      <p class="lead hero-art__lead">${p.lead}</p>
       <figure class="hero-art">
         <span class="hero-art__disc" aria-hidden="true"></span>
-        <svg class="hero-art__loop" viewBox="0 0 400 400" aria-hidden="true" focusable="false"><path pathLength="1" d="M40 300C20 180 120 70 230 80C340 90 380 210 300 270C230 320 150 260 190 200C230 140 330 160 360 60"/></svg>
         <span class="disc-cut"><img class="pg-hero__photo hero-art__photo" src="${root}assets/img/${a.photo}" alt="${a.alt}" width="${a.w}" height="${a.h}" data-pic="up"></span>
         <ul class="hero-art__tags" aria-label="${a.tagsLabel}">
 ${a.tags.map(([t, x, y, c], j) => `          <li class="sticker${c ? " sticker--" + c : ""} hero-art__tag" style="--x:${x}%;--y:${y}%;--d:${(j * .9).toFixed(1)}s">${t}</li>`).join("\n")}
         </ul>
       </figure>
+      <div class="pg-hero__actions"><a class="btn pg-hero__cta" href="${root}#questionario">Parliamone ${ARROW}</a><a class="pg__more" href="#${a.next}">${a.nextLabel} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a></div>
     </header>`;
 }
 
@@ -327,7 +334,7 @@ ${sprite(true)}
   ${header(root)}
 
   <main class="pg" id="main">
-    <svg class="pg-ribbon" aria-hidden="true" focusable="false"></svg>
+${p.ribbon === false ? "" : '    <svg class="pg-ribbon" aria-hidden="true" focusable="false"></svg>'}
 ${p.art ? artHero(p, root, crumbHtml) : `    <header class="pg-hero">
       <nav class="crumbs" aria-label="Sei qui">${crumbHtml}</nav>
       <div class="pg-hero__copy">
@@ -346,7 +353,7 @@ ${p.art ? artHero(p, root, crumbHtml) : `    <header class="pg-hero">
 ${p.sections.map((s, i) => section(s, root, i + 1)).join("\n\n")}
 
       <section class="pg-cta" aria-labelledby="pg-cta-title">
-        <svg class="pg-cta__sprig sprig" aria-hidden="true" focusable="false"><use href="#sprig"/></svg>
+${p.ctaTwirl ? "        " + twirl(...p.ctaTwirl) + "\n" : ""}        <svg class="pg-cta__sprig sprig" aria-hidden="true" focusable="false"><use href="#sprig"/></svg>
         <p class="eyebrow"><span class="chapter-num" aria-hidden="true">${String(p.sections.length + 1).padStart(2, "0")}</span>Il primo passo</p>
         <h2 id="pg-cta-title" data-lines>Capiamo insieme <em>da dove partire.</em></h2>
         <p class="lead">Compila il questionario, bastano pochi minuti. Poi ci sentiamo in una prima call gratuita e senza impegno, per capire la tua situazione e decidere insieme come procedere.</p>
