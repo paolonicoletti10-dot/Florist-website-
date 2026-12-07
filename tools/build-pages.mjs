@@ -171,6 +171,17 @@ ${steps}
 // of large rows), not one narrow column between hairlines.
 const CHECK = '<svg class="pg-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12.5l3.6 3.6 7.4-8"/></svg>';
 const num = (i) => String(i).padStart(2, "0");
+// A printed tape (as in the home's «Come iniziare»): a band along a curl,
+// its words running along it, drawn in by a mask as it comes into view
+// (js/07-page.js). The gradient lives in the first one and serves both.
+const TAPE_A = "M340 36C220 8 92 54 104 150C116 246 262 250 252 168C242 88 96 118 78 230C60 342 160 420 250 452C292 467 320 482 352 500";
+const TAPE_B = "M-40 36C80 8 208 54 196 150C184 246 38 250 48 168C58 88 204 118 222 230C240 342 140 420 50 452C8 467 -20 482 -52 500";
+function jtape(k, d, text) {
+  const words = Array(5).fill(text.toUpperCase() + " • ").join("");
+  const grad = k === "a" ? `<linearGradient id="jtape-grad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="300" y2="520"><stop offset="0" stop-color="#51394f"/><stop offset=".55" stop-color="#8d5a68"/><stop offset="1" stop-color="#e87c61"/></linearGradient>` : "";
+  return `          <svg class="tape jtape jtape--${k}" viewBox="0 0 300 520" aria-hidden="true" focusable="false"><defs>${grad}<mask id="jtape-${k}-m" maskUnits="userSpaceOnUse" x="-60" y="-60" width="420" height="640"><path class="tape__reveal" pathLength="1" d="${d}"/></mask></defs><g mask="url(#jtape-${k}-m)"><path class="tape__band" d="${d}"/><text class="tape__text"><textPath href="#jtape-${k}-p" startOffset="0">${words}</textPath></text></g><path id="jtape-${k}-p" class="tape__guide" d="${d}"/></svg>`;
+}
+
 function head(s, i, side = true) {
   return `<div class="pg-head${s.lead && side ? " pg-head--note" : ""}">
           <div class="pg-head__main">
@@ -237,9 +248,13 @@ ${s.cards.map((c, j) => `          <li><a class="ib-tile" href="${c.href}"><span
     // «Il mio metodo» (Intestino, 2026-12-07): four short steps down a
     // meandering track; one ribbon curls in from the edge, loops on the
     // way as the page scrolls and leaves off the other edge (js/07-page.js).
+    // (Paolo, 2026-12-07, after the "Four steps" reference: a step to a
+    // screen, arcs only, big nodes, a visible track, the head set off to
+    // the left and two printed tapes curling in from the page's edges.)
+    const tapes = (s.tapes || []).map((t, k) => jtape(k ? "b" : "a", k ? TAPE_B : TAPE_A, t)).join("\n");
     inner = `<div class="journey" data-journey>
-          <svg class="journey__ribbon" aria-hidden="true" focusable="false"><path class="journey__route"/><path class="journey__line"/></svg>
-          <div class="pg-head pg-head--center">
+          <svg class="journey__ribbon" aria-hidden="true" focusable="false"><path class="journey__route"/><path class="journey__line"/></svg>${tapes ? "\n" + tapes : ""}
+          <div class="pg-head pg-head--split">
             <p class="eyebrow"><span class="chapter-num" aria-hidden="true">${num(i)}</span>${s.eyebrow}</p>
             <h2 id="s${i}" data-lines>${s.title}</h2>${s.lead ? `\n            <p class="lead">${s.lead}</p>` : ""}
           </div>

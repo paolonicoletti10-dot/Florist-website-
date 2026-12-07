@@ -235,6 +235,9 @@
     J.classList.add("has-journey");
     jr.svg = J.querySelector(".journey__ribbon"); jr.line = J.querySelector(".journey__line"); jr.route = J.querySelector(".journey__route");
     jr.steps = [].slice.call(J.querySelectorAll(".journey__step"));
+    jr.tapes = [].slice.call(J.querySelectorAll(".jtape")).map(function (t) {
+      return { el: t, tp: t.querySelector("textPath"), text: t.querySelector(".tape__text"), period: 0, par: 0 };
+    });
   }
   function smooth(pts) {
     var d = "M" + pts[0][0].toFixed(1) + " " + pts[0][1].toFixed(1);
@@ -262,39 +265,56 @@
     var o = jr.svg.getBoundingClientRect(), W = o.width, H = o.height, wide = window.innerWidth >= 1000;
     if (!W) return;
     var at = function (el) { var r = el.getBoundingClientRect(); return { x: r.left - o.left, y: r.top - o.top, w: r.width, h: r.height }; };
-    var head = at(J.querySelector(".pg-head--center"));
+    var head = at(J.querySelector(".pg-head"));
     var nodes = jr.steps.map(function (st) { var b = at(st.querySelector(".journey__node")); return [b.x + b.w / 2, b.y + b.h / 2]; });
     // The page's own edges, in the ribbon's coordinates.
     var L = -o.left, R = document.documentElement.clientWidth - o.left;
-    var r = wide ? 44 : 44, pts = [];
+    var pts = [];
     if (wide) {
-      // (Paolo's second reference, 2026-12-07.) One meandering track:
-      // in from the left edge in a long arc to the first node, a gentle
-      // drift to the second, one big loop, across to the third, an S to the
-      // fourth, then down and away off the right edge of the page
-      // (Paolo, 2026-12-07: no line to land on).
+      // (Paolo, 2026-12-07, after the "Four steps" reference.) Arcs only,
+      // never a straight run, and always round the outside of the words:
+      // a dome in from the left edge over 01, a bow out to the right down
+      // to 02, a big leaning loop below it, a long sweep across to 03, an
+      // S to 04, then a wide U away off the right edge of the page.
       var n1 = nodes[0], n2 = nodes[1], n3 = nodes[2], n4 = nodes[3];
-      // (Thicker and longer, like the home's hero ribbon: a wider arc in,
-      // a bigger loop, a wider S.)
-      pts.push([-60, n1[1] + 40], [n1[0] * .22, n1[1] - 120], [n1[0] * .62, n1[1] - 190], [n1[0] - 40, n1[1] - 110], n1);
-      pts.push([n1[0] + 70, (n1[1] + n2[1]) / 2], n2);
-      // The big loop, a leaning teardrop to the left of the way down.
-      hop(pts, n2, n3, Math.min(150, (n3[1] - n2[1]) * .3), 1);
-      var d34 = n4[1] - n3[1];
-      pts.push([n3[0] + 50, n3[1] + d34 * .28], [n3[0] + 62, n3[1] + d34 * .58], [n4[0] + 52, n4[1] - d34 * .1], n4);
-      pts.push([n4[0] - 20, n4[1] + 130], [n4[0] + 80, n4[1] + 250], [(n4[0] + R) / 2 + 60, n4[1] + 285], [R + 140, n4[1] + 200]);
+      var g1 = n2[1] - n1[1], g2 = n3[1] - n2[1], g3 = n4[1] - n3[1];
+      pts.push([L - 80, n1[1] + 170], [L + (n1[0] - L) * .3, n1[1] - 150], [n1[0] - 150, n1[1] - 175], [n1[0] - 45, n1[1] - 85], n1);
+      pts.push([n1[0] + 55, n1[1] + g1 * .3], [n2[0] + 120, n2[1] - g1 * .42], [n2[0] + 40, n2[1] - 95], n2);
+      // The loop, a leaning teardrop down to the left of 02, crossing its
+      // own way, then out on a long curve to 03.
+      var s2 = Math.min(190, g2 * .24);
+      var lc = [n2[0] - s2 * .35, n2[1] + g2 * .34];
+      pts.push([n2[0] - 8, n2[1] + g2 * .16], [lc[0] + s2 * .15, lc[1]], [lc[0] - s2 * .25, lc[1] + s2 * .55],
+        [lc[0] - s2 * .95, lc[1] + s2 * .45], [lc[0] - s2 * 1.1, lc[1] - s2 * .2], [lc[0] - s2 * .55, lc[1] - s2 * .6],
+        [lc[0] + s2 * .2, lc[1] - s2 * .25], [lc[0] + s2 * .75, lc[1] + s2 * .5]);
+      // (Over the top into 03, clear of its words on the left.)
+      pts.push([(lc[0] + n3[0]) / 2, lc[1] + (n3[1] - lc[1]) * .3], [n3[0] - 70, n3[1] - 210], [n3[0] - 8, n3[1] - 80], n3);
+      pts.push([n3[0] + 70, n3[1] + g3 * .36], [n4[0] + 95, n4[1] - g3 * .28], [n4[0] + 22, n4[1] - 70], n4);
+      pts.push([n4[0] - 18, n4[1] + 150], [n4[0] + 70, n4[1] + 290], [(n4[0] + R) / 2 + 40, n4[1] + 330], [R - 60, n4[1] + 250], [R + 170, n4[1] + 150]);
     } else {
-      var f = nodes[0];
-      pts.push([-30, head.y + head.h + 10], [f[0], f[1] - 70], f);
-      for (var j = 1; j < nodes.length; j++) hop(pts, nodes[j - 1], nodes[j], r, -1, 78);
-      var z = nodes[nodes.length - 1];
-      // (Down out of the last step and away off the left edge.)
-      pts.push([z[0] + 40, z[1] + 110], [(z[0] + L) / 2, z[1] + 175], [L - 90, z[1] + 150]);
+      // Phones: in from the left edge to 01, then between steps a wide
+      // swing out under the words, a loop in the open space and back in to
+      // the next node; out off the right edge after 04.
+      var f = nodes[0], hb = head.y + head.h;
+      // (A small dome in from the left edge, over 01's node, below the lead.)
+      var top1 = Math.max(hb + 24, f[1] - 120);
+      pts.push([L - 40, f[1] + 10], [L + (f[0] - L) * .45, top1 + 18], [f[0] + 34, top1 + 20], [f[0] + 10, f[1] - 42], f);
+      for (var j = 1; j < nodes.length; j++) {
+        var a = nodes[j - 1], b = nodes[j], g = b[1] - a[1], tb = at(jr.steps[j - 1]), below = tb.y + tb.h;
+        var sz = Math.min(92, W * .22), ly = below + (b[1] - below) * .38, lx = W * .5;
+        pts.push([a[0] - 4, below + 40], [lx - sz * 1.1, ly - sz * 1.3]);
+        // The same leaning teardrop as the wide loop, in the open space.
+        var dd = [.42, .91], nn = [.91, -.42];
+        LOOP.forEach(function (q) { pts.push([lx + dd[0] * q[0] * sz + nn[0] * q[1] * sz, ly + dd[1] * q[0] * sz + nn[1] * q[1] * sz]); });
+        pts.push([lx + sz * .1, ly + sz * 1.5], [a[0] + 60, b[1] - g * .16], [b[0] + 6, b[1] - 55], b);
+      }
+      var z = nodes[nodes.length - 1], zb = at(jr.steps[jr.steps.length - 1]);
+      pts.push([z[0] - 4, zb.y + zb.h + 60], [W * .3, zb.y + zb.h + 170], [W * .75, zb.y + zb.h + 175], [R + 90, zb.y + zb.h + 90]);
     }
     var d = smooth(pts);
     jr.svg.setAttribute("viewBox", "0 0 " + W.toFixed(0) + " " + H.toFixed(0));
     jr.line.setAttribute("d", d); jr.route.setAttribute("d", d);
-    jr.line.setAttribute("stroke-width", wide ? 46 : 18); jr.route.setAttribute("stroke-width", wide ? 46 : 18);
+    jr.line.setAttribute("stroke-width", wide ? 44 : 24); jr.route.setAttribute("stroke-width", wide ? 44 : 24);
     jr.total = jr.line.getTotalLength();
     jr.table = []; var best = -1e9;
     for (var q = 0; q <= 400; q++) { var len = jr.total * q / 400, pt = jr.line.getPointAtLength(len); best = Math.max(best, pt.y); jr.table.push([best, len, pt.x, pt.y]); }
@@ -320,6 +340,25 @@
       var p = reduce ? 1 : clamp((vh * .95 - r.top) / (vh * .5 + r.height * .7));
       tw.style.setProperty("--p", p.toFixed(3));
     });
+    // The printed tapes: each curls in from its edge as it comes into view,
+    // its words run along it with the scroll, and it drifts a little slower
+    // than the page (measured without its own drift).
+    if (J && jr.tapes.length) {
+      var rs = jr.tapes.map(function (t) { return t.el.getBoundingClientRect(); });
+      jr.tapes.forEach(function (t, i) {
+        var r = rs[i], top = r.top - t.par;
+        if (!r.height || r.bottom < -200 || r.top > vh + 200) return;
+        if (!t.period) t.period = t.text.getComputedTextLength() / 5;
+        var k = reduce ? 1 : clamp((vh * .92 - top) / (vh * .55));
+        k = 1 - Math.pow(1 - k, 3);
+        t.el.style.setProperty("--tape", k.toFixed(3));
+        if (!reduce) {
+          t.par = (top + r.height / 2 - vh / 2) * (window.innerWidth >= 1000 ? -.14 : -.05);
+          t.el.style.setProperty("--par", t.par.toFixed(1) + "px");
+          if (t.period) t.tp.setAttribute("startOffset", (-((window.scrollY * .3 + i * 90) % t.period)).toFixed(1));
+        }
+      });
+    }
     if (J && jr.table) {
       var o = jr.svg.getBoundingClientRect();
       // The fill eases towards where the scroll says it should be (about

@@ -109,6 +109,8 @@ export const pages = [
     },
     sections: [
       { type: "journey", eyebrow: "Il mio metodo", title: "Quattro passi, <em>al tuo ritmo.</em>",
+        lead: "Non una lista di cibi vietati: un percorso in quattro fasi, costruito sui tuoi sintomi e sui tuoi tempi.",
+        tapes: ["Un passo alla volta • Intestino e digestione • Al tuo ritmo", "Il mio metodo • Siena e online • Quattro passi"],
         steps: [
           { title: "Individuare i trigger", body: "Capiamo quali alimenti scatenano i sintomi." },
           { title: "Reintrodurre e osservare", body: "Reintroduzioni guidate, una alla volta." },

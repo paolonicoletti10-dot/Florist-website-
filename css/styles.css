@@ -2068,47 +2068,66 @@ html.lenis, html.lenis body { height: auto; }
   .pg-hero--art .hero-art { justify-self: center; width: min(88%, 360px); }
 }
 
-/* «Il mio metodo»: a centred head, four short steps down a diagonal, the
-   ribbon twirling between them and landing on Riccardo's line. */
+/* «Il mio metodo» (Paolo, 2026-12-07, after the "Four steps" reference):
+   the head set off to the left, then a step to a screen, big nodes on a
+   track you can see ahead, one ribbon filling it with the scroll, and two
+   printed tapes curling in from the page's edges. */
 .pg-sec--journey { padding-bottom: clamp(48px, 6vw, 80px); }
-.journey { position: relative; }
+.journey { position: relative; padding-bottom: clamp(260px, 26vw, 380px); }
+/* (Lets the ribbon and tapes leave by the page's edge; .pg clips sideways.) */
+.pg-sec--journey .journey { overflow: visible; }
 .journey__ribbon { position: absolute; left: -10.5263%; top: 0; width: 131.5789%; height: 100%; overflow: visible; pointer-events: none; z-index: 0; }
-.journey__route { fill: none; stroke: rgba(81, 57, 79, .07); stroke-linecap: round; stroke-linejoin: round; }
+.journey__route { fill: none; stroke: #ecdccd; stroke-linecap: round; stroke-linejoin: round; }
 .journey__line { fill: none; stroke: var(--coral); stroke-linecap: round; stroke-linejoin: round; }
 .pg-head--center { position: relative; z-index: 1; display: grid; justify-items: center; text-align: center; }
 .pg-head--center .eyebrow { justify-content: center; }
 .pg-head--center h2 { max-width: 12em; }
 .pg-head--center .lead { margin-top: var(--gap-head-lead, 18px); max-width: 30em; color: var(--ink-soft); }
-.journey__steps { position: relative; z-index: 1; margin: clamp(60px, 7vw, 110px) 0 0; padding: 0; list-style: none; }
+/* The head: big words to the left, a short lead far off to the right. */
+.pg-head--split { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); column-gap: clamp(32px, 6vw, 120px); align-items: end; }
+.pg-head--split .eyebrow { grid-column: 1 / -1; }
+.pg-head--split h2 { max-width: 9em; font-size: clamp(44px, 5.6vw, 88px); line-height: 1; }
+.pg-head--split .lead { justify-self: end; max-width: 22em; margin: 0 0 .5em; font-size: var(--fs-body); line-height: 1.5; color: var(--ink-soft); }
+.journey__steps { position: relative; z-index: 1; margin: clamp(90px, 10vw, 150px) 0 0; padding: 0; list-style: none; }
 .journey__step { position: relative; }
-/* Wide screens: the nodes sit on the track (--x, a share of the width);
-   the first two read to the right of theirs, the last two to the left. */
+.journey__node { display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; background: #c4b5bf; font: italic 400 27px/1 var(--serif); color: var(--cream); transition: background .5s ease, color .5s ease, box-shadow .5s ease; }
+.journey__step h3 { font-size: clamp(30px, 2.9vw, 46px); line-height: 1.05; }
+.journey__step p { margin: 12px 0 0; max-width: 21em; color: var(--ink-soft); font-size: clamp(17px, 1.25vw, 19px); line-height: 1.45; }
+/* Wide screens: the nodes sit on the track (--x, a share of the width), a
+   screen apart; the first two read to the right of theirs, the last two to
+   the left, always on the outside of the ribbon's curve. */
 @media (min-width: 1000px) {
-  .journey__step { --w: 360px; width: var(--w); padding-left: 92px; margin-left: calc(var(--x) - 32px); }
-  .journey__step:nth-child(1) { --x: 30%; } .journey__steps .journey__step:nth-child(2) { --x: 42%; margin-top: 150px; }
-  .journey__steps .journey__step:nth-child(3) { --x: 66%; margin-top: 400px; } .journey__steps .journey__step:nth-child(4) { --x: 56%; margin-top: 170px; }
-  .journey__step:nth-child(n+3) { padding: 0 92px 0 0; text-align: right; margin-left: calc(var(--x) + 32px - var(--w)); }
-  .journey__node { position: absolute; left: 0; top: -2px; }
+  .journey__step { --w: 470px; width: var(--w); padding-left: 104px; margin-left: calc(var(--x) - 38px); }
+  .journey__step:nth-child(1) { --x: 27%; }
+  .journey__steps .journey__step:nth-child(2) { --x: 39%; margin-top: clamp(380px, 60vh, 620px); }
+  .journey__steps .journey__step:nth-child(3) { --x: 70%; margin-top: clamp(520px, 86vh, 880px); }
+  .journey__steps .journey__step:nth-child(4) { --x: 59%; margin-top: clamp(380px, 60vh, 620px); }
+  .journey__step:nth-child(n+3) { padding: 0 104px 0 0; text-align: right; margin-left: calc(var(--x) + 38px - var(--w)); }
+  .journey__step:nth-child(n+3) p { margin-left: auto; }
+  .journey__node { position: absolute; left: 0; top: -12px; }
   .journey__step:nth-child(n+3) .journey__node { left: auto; right: 0; }
-  .journey__step h3 { margin-top: 10px !important; }
 }
-.journey__step + .journey__step { margin-top: clamp(40px, 4vw, 64px); }
-.journey__step:nth-child(1) { --k: 0; } .journey__step:nth-child(2) { --k: 1; } .journey__step:nth-child(3) { --k: 2; } .journey__step:nth-child(4) { --k: 3; }
-.journey__node { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: #b9aab4; font: italic 400 22px/1 var(--serif); color: var(--cream); transition: background .5s ease, color .5s ease, box-shadow .5s ease; }
-.journey__step h3 { margin-top: 18px; font-size: clamp(24px, 2.1vw, 32px); }
-.journey__step p { margin: 8px 0 0; color: var(--ink-soft); font-size: var(--fs-body); line-height: 1.45; }
-.has-journey .journey__step h3, .has-journey .journey__step p { opacity: .28; transform: translateY(10px); transition: opacity .7s ease, transform .9s cubic-bezier(.2, .7, .2, 1); }
+.has-journey .journey__step h3, .has-journey .journey__step p { opacity: .3; transform: translateY(12px); transition: opacity .7s ease, transform .9s cubic-bezier(.2, .7, .2, 1); }
 .has-journey .journey__step.is-on h3, .has-journey .journey__step.is-on p { opacity: 1; transform: none; }
-.has-journey .journey__step.is-on .journey__node { background: var(--plum-deep); color: var(--coral-on-dark); box-shadow: 0 0 0 7px rgba(232, 124, 97, .22); }
-.journey { padding-bottom: clamp(230px, 22vw, 320px); }
-/* (Lets the ribbon leave by the page's edge; .pg already clips sideways.) */
-.pg-sec--journey .journey { overflow: visible; }
+.has-journey .journey__step.is-on .journey__node { background: var(--plum-deep); color: var(--coral-on-dark); box-shadow: 0 0 0 8px rgba(232, 124, 97, .22); }
+/* The printed tapes, at the page's edges, drifting a little slower than
+   the page (js/07-page.js sets --tape and --par). */
+.journey .jtape { display: block; position: absolute; z-index: 2; width: clamp(180px, 19vw, 290px); height: auto; overflow: visible; pointer-events: none; transform: translate3d(0, var(--par, 0px), 0); }
+.journey .jtape .tape__band { stroke: url(#jtape-grad); }
+.jtape--a { right: calc(50% - 50vw); top: 17%; }
+.jtape--b { left: calc(50% - 50vw); top: 60%; }
 @media (max-width: 999px) {
+  .pg-head--split { grid-template-columns: 1fr; }
+  .pg-head--split h2 { font-size: clamp(40px, 11vw, 60px); }
+  .pg-head--split .lead { justify-self: start; margin: 20px 0 0; }
   .journey__ribbon { left: -24px; width: calc(100% + 88px); }
-  .journey__step { width: auto; margin-left: 0; padding-left: 84px; }
-  .journey__step + .journey__step { margin-top: 130px; }
-  .journey__node { position: absolute; left: 0; top: -6px; width: 54px; height: 54px; font-size: 19px; }
-  .journey__step h3 { margin-top: 0; }
+  .journey__step { width: auto; margin-left: 0; padding-left: 82px; }
+  .journey__steps { margin-top: 150px; }
+  .journey__steps .journey__step + .journey__step { margin-top: clamp(380px, 64vh, 560px); }
+  .journey__node { position: absolute; left: 0; top: -8px; width: 60px; height: 60px; font-size: 21px; }
+  .journey .jtape { width: 110px; }
+  .jtape--a { top: -30px; }
+  .jtape--b { display: none !important; }
 }
 @media (prefers-reduced-motion: reduce) { .has-journey .journey__step h3, .has-journey .journey__step p { opacity: 1; transform: none; } }
 
