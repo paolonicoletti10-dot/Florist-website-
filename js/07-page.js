@@ -270,35 +270,37 @@
     // (Measured without the line's rise-in offset, where it will rest.)
     var mt = getComputedStyle(jr.quote).transform, ty = mt && mt !== "none" ? parseFloat(mt.split(",")[5]) || 0 : 0;
     var end = [bq.x - fs * .62, bq.y - ty + fs * .42];
-    var r = wide ? 44 : 20, pts = [];
+    var r = wide ? 44 : 34, pts = [];
     if (wide) {
       // (Paolo's second reference, 2026-12-07.) One meandering track:
       // in from the left edge in a long arc to the first node, a gentle
       // drift to the second, one big loop, across to the third, an S to the
       // fourth, then down and back across to Riccardo's line.
       var n1 = nodes[0], n2 = nodes[1], n3 = nodes[2], n4 = nodes[3];
-      pts.push([-40, n1[1] - 30], [n1[0] * .45, n1[1] - 110], [n1[0] - 70, n1[1] - 60], n1);
-      pts.push([n1[0] + 40, (n1[1] + n2[1]) / 2], n2);
-      var lr = Math.min(110, (n3[1] - n2[1]) * .3), lc = [n2[0] - lr * 1.15, n2[1] + (n3[1] - n2[1]) * .5];
+      // (Thicker and longer, like the home's hero ribbon: a wider arc in,
+      // a bigger loop, a wider S.)
+      pts.push([-60, n1[1] + 40], [n1[0] * .22, n1[1] - 120], [n1[0] * .62, n1[1] - 190], [n1[0] - 40, n1[1] - 110], n1);
+      pts.push([n1[0] + 70, (n1[1] + n2[1]) / 2], n2);
+      var lr = Math.min(150, (n3[1] - n2[1]) * .33), lc = [n2[0] - lr * 1.1, n2[1] + (n3[1] - n2[1]) * .5];
       pts.push([n2[0] - 6, n2[1] + (lc[1] - n2[1]) * .45]);
       for (var th = 0; th <= 300; th += 30) { var t = th * Math.PI / 180; pts.push([lc[0] + lr * Math.cos(t), lc[1] + lr * Math.sin(t)]); }
-      pts.push([n3[0] - 90, n3[1] - 80], n3);
-      pts.push([n3[0] + 50, (n3[1] + n4[1]) / 2], n4);
+      pts.push([n3[0] - 110, n3[1] - 90], n3);
+      pts.push([n3[0] + 110, (n3[1] + n4[1]) / 2], n4);
       // (It comes down to the line from above its opening mark, clear of the words.)
       var dy = end[1] - n4[1];
       pts.push([n4[0] - 10, n4[1] + dy * .32], [(n4[0] + end[0]) / 2, n4[1] + dy * .52], [end[0] + 50, n4[1] + dy * .56], [end[0] + 4, end[1] - dy * .2], end);
     } else {
       var f = nodes[0];
       pts.push([-30, head.y + head.h + 10], [f[0], f[1] - 70], f);
-      for (var j = 1; j < nodes.length; j++) hop(pts, nodes[j - 1], nodes[j], r, -1, 62);
+      for (var j = 1; j < nodes.length; j++) hop(pts, nodes[j - 1], nodes[j], r, -1, 78);
       var z = nodes[nodes.length - 1];
-      hop(pts, z, [end[0] + 12, end[1] - 60], r, -1, 62);
+      hop(pts, z, [end[0] + 12, end[1] - 60], r, -1, 78);
       pts.push(end);
     }
     var d = smooth(pts);
     jr.svg.setAttribute("viewBox", "0 0 " + W.toFixed(0) + " " + H.toFixed(0));
     jr.line.setAttribute("d", d); jr.route.setAttribute("d", d);
-    jr.line.setAttribute("stroke-width", wide ? 26 : 16); jr.route.setAttribute("stroke-width", wide ? 26 : 16);
+    jr.line.setAttribute("stroke-width", wide ? 46 : 22); jr.route.setAttribute("stroke-width", wide ? 46 : 22);
     jr.total = jr.line.getTotalLength();
     jr.table = []; var best = -1e9;
     for (var q = 0; q <= 400; q++) { var len = jr.total * q / 400, pt = jr.line.getPointAtLength(len); best = Math.max(best, pt.y); jr.table.push([best, len, pt.x, pt.y]); }
@@ -307,7 +309,7 @@
       jr.table.forEach(function (t) { var dd = Math.hypot(t[2] - nd[0], t[3] - nd[1]); if (dd < bestD) { bestD = dd; bl = t[1]; } });
       return bl;
     });
-    jr.shown = -1;
+    jr.shown = -1; jr.cur = null;
   }
   function lengthFor(y) {
     var t = jr.table, lo = 0, hi = t.length - 1;
@@ -326,8 +328,15 @@
     });
     if (J && jr.table) {
       var o = jr.svg.getBoundingClientRect();
-      var len = reduce ? jr.total : lengthFor(vh * .66 - o.top);
-      if (Math.abs(len - jr.shown) >= 1) {
+      // The fill eases towards where the scroll says it should be (about
+      // 0.15 s behind), so it glides round the loop instead of jumping.
+      var target = reduce ? jr.total : lengthFor(vh * .72 - o.top), now = performance.now();
+      if (jr.cur === null || reduce) jr.cur = target;
+      else jr.cur += (target - jr.cur) * (1 - Math.exp(-(now - (jr.t || now)) / 150));
+      jr.t = now;
+      var len = jr.cur;
+      if (Math.abs(target - jr.cur) > .5) ask(); else jr.t = 0;
+      if (Math.abs(len - jr.shown) >= .5) {
         jr.shown = len;
         jr.line.setAttribute("stroke-dasharray", len.toFixed(1) + " " + (jr.total + 40).toFixed(1));
         jr.steps.forEach(function (st, i) { st.classList.toggle("is-on", len >= jr.marks[i] - 4); });

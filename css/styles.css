@@ -2086,7 +2086,7 @@ html.lenis, html.lenis body { height: auto; }
 @media (min-width: 1000px) {
   .journey__step { --w: 360px; width: var(--w); padding-left: 92px; margin-left: calc(var(--x) - 32px); }
   .journey__step:nth-child(1) { --x: 30%; } .journey__steps .journey__step:nth-child(2) { --x: 42%; margin-top: 150px; }
-  .journey__steps .journey__step:nth-child(3) { --x: 66%; margin-top: 320px; } .journey__steps .journey__step:nth-child(4) { --x: 56%; margin-top: 170px; }
+  .journey__steps .journey__step:nth-child(3) { --x: 66%; margin-top: 400px; } .journey__steps .journey__step:nth-child(4) { --x: 56%; margin-top: 170px; }
   .journey__step:nth-child(n+3) { padding: 0 92px 0 0; text-align: right; margin-left: calc(var(--x) + 32px - var(--w)); }
   .journey__node { position: absolute; left: 0; top: -2px; }
   .journey__step:nth-child(n+3) .journey__node { left: auto; right: 0; }
@@ -2117,7 +2117,7 @@ html.lenis, html.lenis body { height: auto; }
 @media (max-width: 999px) {
   .journey__ribbon { left: -24px; width: calc(100% + 88px); }
   .journey__step { width: auto; margin-left: 0; padding-left: 84px; }
-  .journey__step + .journey__step { margin-top: 96px; }
+  .journey__step + .journey__step { margin-top: 130px; }
   .journey__node { position: absolute; left: 0; top: -6px; width: 54px; height: 54px; font-size: 19px; }
   .journey__step h3 { margin-top: 0; }
   .journey__quote { width: auto; margin: 110px 0 0; padding-left: 26px; }
