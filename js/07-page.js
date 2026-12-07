@@ -14,6 +14,22 @@
     var scrolled = function () { header.classList.toggle("is-scrolled", window.scrollY > 8); };
     window.addEventListener("scroll", scrolled, { passive: true }); scrolled();
   }
+  // «Ti riconosci?» (Intestino): each line toggles; the note keeps count
+  // and answers once one is ticked. Nothing is stored or sent.
+  [].forEach.call(document.querySelectorAll(".ib-check"), function (box) {
+    var rows = box.querySelectorAll(".ib-check__row"), n = box.querySelector("[data-check-n]");
+    var msg = box.querySelector("[data-check-msg]"), note = box.querySelector(".ib-check__note");
+    [].forEach.call(rows, function (row) {
+      row.addEventListener("click", function () {
+        row.setAttribute("aria-pressed", row.getAttribute("aria-pressed") === "true" ? "false" : "true");
+        var c = box.querySelectorAll('.ib-check__row[aria-pressed="true"]').length;
+        n.textContent = c; n.classList.remove("is-bump"); void n.offsetWidth; n.classList.add("is-bump");
+        setTimeout(function () { n.classList.remove("is-bump"); }, 260);
+        note.classList.toggle("is-some", c > 0);
+        msg.textContent = c ? msg.getAttribute("data-some") : msg.getAttribute("data-empty");
+      });
+    });
+  });
   var main = document.querySelector(".pg"), svg = main && main.querySelector(".pg-ribbon");
   var hero = main && main.querySelector(".pg-hero"), btn = main && main.querySelector(".pg-cta__btn");
   if (!svg || !hero || !btn) return;

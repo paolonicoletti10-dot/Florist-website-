@@ -218,6 +218,39 @@ ${s.cards.map((c, j) => c.href
 ${s.items.map(([q, a]) => `            <li class="chat__q"><p>${q}</p></li>\n            <li class="chat__a"><p>${a}</p></li>`).join("\n")}
           </ol>
         </div>`;
+  } else if (s.type === "checklist") {
+    // «Ti riconosci?» (Intestino, 2026-12-07): the visitor taps the lines
+    // they recognise; the note beside them answers (js/07-page.js).
+    inner = `<div class="ib-check">
+          <div class="ib-check__side">
+            ${head(s, i, false)}
+            <div class="ib-check__note" aria-live="polite">
+              <p class="ib-check__count"><b data-check-n>0</b> su ${s.items.length}</p>
+              <p class="ib-check__msg" data-check-msg data-empty="${esc(s.empty)}" data-some="${esc(s.some)}">${s.empty}</p>
+              <a class="btn btn--small ib-check__cta" href="#questionario">Parliamone ${ARROW}</a>
+              <p class="ib-check__small">${s.small}</p>
+            </div>
+          </div>
+          <ul class="ib-check__list">
+${s.items.map((t, j) => `            <li><button class="ib-check__row" type="button" aria-pressed="false"><span class="ib-check__box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 12.5l3.6 3.6 7.4-8"/></svg></span><span class="ib-check__num" aria-hidden="true">${num(j + 1)}</span><span class="ib-check__text">${t}</span></button></li>`).join("\n")}
+          </ul>
+        </div>`;
+  } else if (s.type === "tiles") {
+    inner = `${head(s, i)}
+        <ul class="ib-tiles">
+${s.cards.map((c, j) => `          <li><a class="ib-tile" href="${c.href}"><span class="ib-tile__num">${num(j + 1)}</span><span class="ib-tile__short">${c.short}</span><span class="ib-tile__foot">${c.title !== c.short ? `<span class="ib-tile__title">${c.title}</span>` : ""}<span class="ib-tile__body">${c.body}</span></span><span class="ib-tile__go" aria-hidden="true">${ARROW}</span></a></li>`).join("\n")}
+        </ul>`;
+  } else if (s.type === "person") {
+    inner = `<div class="ib-person">
+          <figure class="ib-person__art"><span class="ib-person__disc" aria-hidden="true"></span><span class="disc-cut"><img class="ib-person__photo" src="assets/img/${s.photo}" alt="Riccardo Lucioli" loading="lazy" decoding="async" data-pic="up"></span></figure>
+          <div class="ib-person__copy">
+            ${head(s, i, false)}
+            <p class="pg__p">${s.body}</p>
+            <figure class="ib-person__quote"><blockquote>${s.quote}</blockquote></figure>
+            <ul class="ib-person__chips">${s.chips.map((c) => `<li>${CHECK}<span>${c}</span></li>`).join("")}</ul>
+            <a class="pg__more" href="${s.link.href}">${s.link.label} ${ARROW}</a>
+          </div>
+        </div>`;
   } else if (s.type === "stories") {
     inner = `${head(s, i)}
         <p class="pg__p pg__note">${s.note}</p>
@@ -227,7 +260,30 @@ ${s.stories.map((n) => `          <li class="pg-story"><figure class="pg-story__
   }
   return fix(`      <section class="pg-sec pg-sec--${s.type}" aria-labelledby="s${i}">
         ${inner}
-      </section>`).replace(/src="assets\//g, `src="${root}assets/`);
+      </section>`).replace(/src="assets\//g, `src="${root}assets/`).replace(/href="#questionario"/g, `href="${root}#questionario"`);
+}
+
+// A hero of its own (Intestino, 2026-12-07): Riccardo pointing up, the
+// symptoms floating around him on a blush disc.
+function artHero(p, root, crumbHtml) {
+  const a = p.art;
+  return `    <header class="pg-hero pg-hero--art">
+      <nav class="crumbs" aria-label="Sei qui">${crumbHtml}</nav>
+      <div class="pg-hero__copy">
+        <p class="eyebrow">${p.eyebrow}</p>
+        <h1 data-lines>${p.h1}</h1>
+        <p class="lead">${p.lead}</p>
+        <div class="pg-hero__actions"><a class="btn pg-hero__cta" href="${root}#questionario">Parliamone ${ARROW}</a><a class="pg__more" href="#${a.next}">${a.nextLabel} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a></div>
+      </div>
+      <figure class="hero-art">
+        <span class="hero-art__disc" aria-hidden="true"></span>
+        <svg class="hero-art__loop" viewBox="0 0 400 400" aria-hidden="true" focusable="false"><path pathLength="1" d="M40 300C20 180 120 70 230 80C340 90 380 210 300 270C230 320 150 260 190 200C230 140 330 160 360 60"/></svg>
+        <span class="disc-cut"><img class="pg-hero__photo hero-art__photo" src="${root}assets/img/${a.photo}" alt="${a.alt}" width="${a.w}" height="${a.h}" data-pic="up"></span>
+        <ul class="hero-art__tags" aria-label="${a.tagsLabel}">
+${a.tags.map(([t, x, y, c], j) => `          <li class="sticker${c ? " sticker--" + c : ""} hero-art__tag" style="--x:${x}%;--y:${y}%;--d:${(j * .9).toFixed(1)}s">${t}</li>`).join("\n")}
+        </ul>
+      </figure>
+    </header>`;
 }
 
 function page(p) {
@@ -272,7 +328,7 @@ ${sprite(true)}
 
   <main class="pg" id="main">
     <svg class="pg-ribbon" aria-hidden="true" focusable="false"></svg>
-    <header class="pg-hero">
+${p.art ? artHero(p, root, crumbHtml) : `    <header class="pg-hero">
       <nav class="crumbs" aria-label="Sei qui">${crumbHtml}</nav>
       <div class="pg-hero__copy">
         <p class="eyebrow">${p.eyebrow}</p>
@@ -280,7 +336,7 @@ ${sprite(true)}
         <p class="lead">${p.lead}</p>
         <a class="btn pg-hero__cta" href="${root}#questionario">Parliamone ${ARROW}</a>${p.sticker ? `\n        <span class="sticker sticker--coral pg-hero__sticker">${p.sticker}</span>` : ""}
       </div>${p.photo ? `\n      <figure class="pg-hero__arch"><span class="pg-hero__disc" aria-hidden="true"></span><img class="pg-hero__photo" src="${root}${p.photo.src}" alt="${p.photo.alt}" width="${p.photo.w}" height="${p.photo.h}" data-pic="up"></figure>` : ""}
-    </header>
+    </header>`}
     <ul class="sol__bar pg-bar">
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1.2-3.8A8 8 0 1 1 8.6 18.6z"/><path d="M9.2 8.8c.3 2.6 2.4 4.9 5.6 5.8l1.2-1.4-2-1-1 .9c-1-.5-2-1.5-2.4-2.5l.9-1-1-2z"/></svg><span>WhatsApp<a href="https://wa.me/393513123512" target="_blank" rel="noopener" class="nowrap">+39 351 312 3512</a></span></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span>Dove<b>Siena e online</b></span></li>
