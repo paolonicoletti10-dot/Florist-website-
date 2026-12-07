@@ -52,8 +52,8 @@
   // Leaving for another page of the site, the loader's huge ribbon sweeps in
   // (coral, then plum on top) until the screen is covered, then the next
   // page loads. That page starts covered (html.is-covering, set in its
-  // <head>) and opens the way in mirrored: a round head runs the same curve
-  // through the plum, then another through the coral, and the page is there.
+  // <head>) and the way in plays back: the plum draws back up the curve,
+  // then the coral, and the page is there.
   // window.rlOpening holds the hero's ribbon until then. The loader ends the
   // same way (below).
   var wipe = (function () {
@@ -69,22 +69,9 @@
     };
     // The way in: two ribbons, coral then plum on top, travel the curve.
     var paths = ["page-wipe__a", "page-wipe__b"].map(function (c) { return mk("path", { d: D, "class": c }); });
-    // The way out, the way in mirrored: the screen is plum over coral, and a
-    // round head opens each along the same curve, first through the plum
-    // (the coral shows), then through the coral (the page shows).
-    var defs = mk("defs", {}), BIG = { x: -3000, y: -3000, width: 7500, height: 7100 };
-    var holes = [], layers = [];
-    ["page-wipe__b", "page-wipe__a"].forEach(function (c, k) {
-      var m = mk("mask", { id: "page-wipe-m" + k, maskUnits: "userSpaceOnUse", x: BIG.x, y: BIG.y, width: BIG.width, height: BIG.height }, defs);
-      mk("rect", { x: BIG.x, y: BIG.y, width: BIG.width, height: BIG.height, fill: "#fff" }, m);
-      holes.push(mk("path", { d: D, "class": "page-wipe__hole" }, m));
-      layers.push({ c: c, m: "url(#page-wipe-m" + k + ")" });
-    });
-    // (coral underneath, plum on top)
-    layers.reverse().forEach(function (l) { l.el = mk("rect", { x: BIG.x, y: BIG.y, width: BIG.width, height: BIG.height, "class": "page-wipe__layer " + l.c, mask: l.m }); });
     document.body.appendChild(svg);
     var L = paths[0].getTotalLength();
-    paths.concat(holes).forEach(function (p) { p.style.strokeDasharray = L + " " + (L * 3); p.style.strokeDashoffset = L; });
+    paths.forEach(function (p) { p.style.strokeDasharray = L + " " + (L * 3); p.style.strokeDashoffset = L; });
     // In: the loader's sweep up to the instant the plum covers the screen
     // (900ms curve, plum 90ms behind, cut at its eased half), then hold.
     var DUR = 900, LAG = 90, BZ = [.45, 0, .3, 1], EASE = "cubic-bezier(" + BZ.join(", ") + ")";
@@ -92,31 +79,57 @@
     var lo = 0, hi = 1;
     for (var it = 0; it < 40; it++) { var mid = (lo + hi) / 2; if (bz(BZ[1], BZ[3], mid) < .5) lo = mid; else hi = mid; }
     var CUT = bz(BZ[0], BZ[2], lo) * DUR + LAG;
-    // Out: the heads take a calm second, the coral's 180ms after the plum's.
-    var OUT = 1050, OUT_LAG = 180, OUT_EASE = "cubic-bezier(.55, 0, .25, 1)";
+    // Where each ribbon stands at the cut (coral ahead, plum on top).
+    var at = function (t) {
+      var x = Math.min(1, Math.max(0, t / DUR)), l = 0, h = 1;
+      for (var i = 0; i < 40; i++) { var m = (l + h) / 2; if (bz(BZ[0], BZ[2], m) < x) l = m; else h = m; }
+      return L - 2 * L * bz(BZ[1], BZ[3], l);
+    };
+    var HELD = paths.map(function (p, k) { return at(CUT - k * LAG); });
+    // Out, the way in played back: the plum draws back up the curve the way
+    // it came, its round head first, and the coral shows; then the coral
+    // follows it and the page is there. No masks: two strokes, as cheap as
+    // the way in.
+    var OUT = 1000, OUT_LAG = 170, OUT_EASE = "cubic-bezier(.5, 0, .2, 1)";
     var anims = [];
     var stop = function () { anims.forEach(function (a) { a.cancel(); }); anims = []; };
     var cover = function () {
-      svg.classList.add("is-on"); svg.classList.remove("is-out"); stop();
+      svg.classList.add("is-on"); stop();
       anims = paths.map(function (p, k) { return p.animate([{ strokeDashoffset: L }, { strokeDashoffset: -L }], { duration: DUR, delay: k * LAG, easing: EASE, fill: "both" }); });
       return new Promise(function (r) { setTimeout(function () { anims.forEach(function (a) { a.pause(); a.currentTime = CUT; }); r(); }, CUT); });
     };
     var reveal = function () {
-      svg.classList.add("is-on", "is-out"); stop();
-      anims = holes.map(function (h, k) { return h.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: OUT, delay: k * OUT_LAG, easing: OUT_EASE, fill: "both" }); });
+      svg.classList.add("is-on"); stop();
+      anims = paths.map(function (p, k) {
+        return p.animate([{ strokeDashoffset: HELD[k] }, { strokeDashoffset: L }], { duration: OUT, delay: (1 - k) * OUT_LAG, easing: OUT_EASE, fill: "both" });
+      });
       return new Promise(function (r) { setTimeout(r, OUT + OUT_LAG + 20); });
     };
-    var off = function () { svg.classList.remove("is-on", "is-out"); stop(); };
-    return { cover: cover, reveal: reveal, off: off };
+    // Hold the cover until the new page has done its first heavy work, so
+    // the way out is never played while the screen cannot draw it.
+    var settled = function () {
+      return new Promise(function (r) {
+        var go = function () { requestAnimationFrame(function () { requestAnimationFrame(function () { setTimeout(r, 60); }); }); };
+        if (document.readyState === "complete") go(); else window.addEventListener("load", go, { once: true });
+        setTimeout(r, 2500);
+      });
+    };
+    var off = function () { svg.classList.remove("is-on"); stop(); };
+    // Show the held cover at once (a page that arrives covered).
+    var hold = function () { svg.classList.add("is-on"); stop(); paths.forEach(function (p, k) { p.style.strokeDashoffset = HELD[k]; }); };
+    return { cover: cover, reveal: reveal, off: off, hold: hold, settled: settled };
   })();
   if (wipe) {
     // Arriving covered: sweep the cover away.
-    var html = document.documentElement;
-    if (html.classList.contains("is-covering")) {
-      var revealed = wipe.reveal();
-      html.classList.remove("is-covering");
-      setTimeout(function () { if (window.rlOpened) window.rlOpened(); }, 260);
-      revealed.then(wipe.off, wipe.off);
+    var docEl = document.documentElement;
+    if (docEl.classList.contains("is-covering")) {
+      wipe.hold();
+      wipe.settled().then(function () {
+        var revealed = wipe.reveal();
+        docEl.classList.remove("is-covering");
+        setTimeout(function () { if (window.rlOpened) window.rlOpened(); }, 260);
+        revealed.then(wipe.off, wipe.off);
+      });
     }
     // Leaving: cover, then go.
     var leaving = false;
@@ -137,7 +150,7 @@
     // Back to a page kept in memory: no cover left over.
     window.addEventListener("pageshow", function (e) {
       if (!e.persisted) return;
-      leaving = false; wipe.off(); html.classList.remove("is-covering");
+      leaving = false; wipe.off(); docEl.classList.remove("is-covering");
       try { sessionStorage.removeItem("rl-cover"); } catch (err) {}
     });
   }
@@ -204,9 +217,7 @@
       nameEl.replaceChild(frag, nameEl.firstChild);
     }
     if (nameEl) nameEl.classList.add("is-split");
-    // The way out: the two ribbons travel the length of one S-curve as dashes
-    // as long as the curve, coral first and plum 140ms behind (on top), so
-    // the plum is the last edge to pass and the page shows in its wake.
+    // The way out: the ribbon sweeps in, coral then plum, then draws back.
     var done = false, finish = function () {
       if (done) return; done = true;
       opening.classList.add("is-leaving");

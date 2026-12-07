@@ -156,13 +156,16 @@
         }
         return out;
       }
+      var segs = [];
       function trace(way) {
         var d = "M" + way[0][0].toFixed(1) + " " + way[0][1].toFixed(1);
         for (var i = 1; i < way.length; i++) {
           var p = way[i - 1], q = way[i], g = Math.hypot(q[0] - p[0], q[1] - p[1]) * .38;
           var ho = p[4] != null ? p[4] : g, hi = q[3] != null ? q[3] : g;
           var ap = p[2] * Math.PI / 180, aq = q[2] * Math.PI / 180;
-          d += "C" + [p[0] + Math.cos(ap) * ho, p[1] + Math.sin(ap) * ho, q[0] - Math.cos(aq) * hi, q[1] - Math.sin(aq) * hi, q[0], q[1]].map(function (v) { return v.toFixed(1); }).join(" ");
+          var cc = [p[0] + Math.cos(ap) * ho, p[1] + Math.sin(ap) * ho, q[0] - Math.cos(aq) * hi, q[1] - Math.sin(aq) * hi, q[0], q[1]];
+          segs.push([p[0], p[1]].concat(cc));
+          d += "C" + cc.map(function (v) { return v.toFixed(1); }).join(" ");
         }
         return d;
       }
@@ -213,13 +216,24 @@
       track.setAttribute("stroke-width", sw); rib.setAttribute("stroke-width", sw);
       L = rib.getTotalLength();
       // Samples along the length, each holding the lowest point so far, so
-      // the drawn length for a reading line is one search away.
-      samp = []; var lo = -1e9, n = Math.max(40, Math.ceil(L / 8));
-      for (var i = 0; i <= n; i++) { var s = L * i / n, p = rib.getPointAtLength(s); lo = Math.max(lo, p.y); samp.push([s, lo]); }
+      // the drawn length for a reading line is one search away. Measured
+      // here from the curve's own numbers (asking the browser for points
+      // along the path is slow).
+      var pp = [], acc = 0, px = segs[0][0], py = segs[0][1];
+      pp.push([0, px, py]);
+      segs.forEach(function (g) {
+        for (var j = 1; j <= 24; j++) {
+          var t = j / 24, u = 1 - t, a0 = u * u * u, a1 = 3 * u * u * t, a2 = 3 * u * t * t, a3 = t * t * t;
+          var x = a0 * g[0] + a1 * g[2] + a2 * g[4] + a3 * g[6], y = a0 * g[1] + a1 * g[3] + a2 * g[5] + a3 * g[7];
+          acc += Math.hypot(x - px, y - py); px = x; py = y; pp.push([acc, x, y]);
+        }
+      });
+      var sc = acc ? L / acc : 1, lo = -1e9;
+      samp = pp.map(function (q) { lo = Math.max(lo, q[2]); return [q[0] * sc, lo]; });
       // Where along the path each node sits.
       marks = c.map(function (q) {
         var best = 0, bd = 1e9;
-        for (var j = 0; j <= n; j++) { var s = L * j / n, p = rib.getPointAtLength(s), dd = Math.hypot(p.x - q[0], p.y - q[1]); if (dd < bd) { bd = dd; best = s; } }
+        pp.forEach(function (p) { var dd = Math.hypot(p[1] - q[0], p[2] - q[1]); if (dd < bd) { bd = dd; best = p[0] * sc; } });
         return best;
       });
       rib.style.strokeDasharray = L.toFixed(1) + " " + (L + 10).toFixed(1);

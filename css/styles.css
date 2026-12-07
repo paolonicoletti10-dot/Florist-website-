@@ -1020,19 +1020,13 @@ html.is-locked, html.is-locked body { overflow: hidden; }
 /* Page transitions (Paolo, 2026-12-07): the loader's way out, between
    pages. Leaving, the ribbon sweeps in, coral then plum, until the screen is
    covered; the next page opens covered (html.is-covering, set in its <head>)
-   and the plum sweeps on, leaving it in its wake. js/06-motion.js. */
+   and the way in plays back: the plum draws back up the curve, then the
+   coral. js/06-motion.js. */
 .page-wipe { position: fixed; inset: 0; z-index: 200; width: 100%; height: 100%; overflow: visible; pointer-events: none; visibility: hidden; }
 .page-wipe.is-on { visibility: visible; pointer-events: auto; }
 .page-wipe path { fill: none; stroke-width: 2300; stroke-linecap: round; }
 .page-wipe path.page-wipe__a { stroke: var(--coral); }
 .page-wipe path.page-wipe__b { stroke: var(--plum-deep); }
-.page-wipe__hole { stroke: #000; }
-/* Out: the layers (plum over coral) show instead of the ribbons. */
-.page-wipe__layer { display: none; }
-.page-wipe.is-out .page-wipe__layer { display: inline; }
-.page-wipe.is-out path.page-wipe__a, .page-wipe.is-out path.page-wipe__b { display: none; }
-rect.page-wipe__a { fill: var(--coral); }
-rect.page-wipe__b { fill: var(--plum-deep); }
 html.is-covering::after { content: ""; position: fixed; inset: 0; z-index: 199; background: #3f243b; }
 
 /* Domande: the questions people search before booking, as a chat with

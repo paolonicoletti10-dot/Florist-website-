@@ -50,16 +50,21 @@
     var r = wide ? (photo ? 58 : Math.min(W * .075, 110)) : 40;
     var cx = wide ? (photo ? lx - r * .3 : Math.min(lx - r * 1.6, W * .8)) : lx - r * .75;
     var cy = wide ? h.top + h.height * .45 : h.bottom - 60;
-    var k = .5523 * r, d = [];
-    d.push("M" + (W + 60) + " " + (h.top + (wide ? 30 : 10)));
-    d.push("C" + (W - 40) + " " + (h.top + 40) + " " + cx + " " + (cy - 3.2 * r) + " " + cx + " " + (cy - 2.2 * r));
-    d.push("C" + cx + " " + (cy - 1.3 * r) + " " + (cx - r) + " " + (cy - k) + " " + (cx - r) + " " + cy);
-    d.push("C" + (cx - r) + " " + (cy + k) + " " + (cx - k) + " " + (cy + r) + " " + cx + " " + (cy + r));
-    d.push("C" + (cx + k) + " " + (cy + r) + " " + (cx + r) + " " + (cy + k) + " " + (cx + r) + " " + cy);
-    d.push("C" + (cx + r) + " " + (cy - k) + " " + (cx + k) + " " + (cy - r) + " " + cx + " " + (cy - r));
-    d.push("C" + (cx - .8 * r) + " " + (cy - r) + " " + (cx - .5 * r) + " " + (cy + 1.4 * r) + " " + (cx + .2 * r) + " " + (cy + 2.6 * r));
+    var k = .5523 * r, d = [], segs = [], cur = [0, 0];
+    // Each piece is kept as numbers too, so the path can be measured here
+    // (asking the browser for points along a long path is slow).
+    var M = function (x, y) { cur = [x, y]; d.push("M" + x + " " + y); };
+    var C = function (x1, y1, x2, y2, x, y) { segs.push([cur[0], cur[1], x1, y1, x2, y2, x, y]); cur = [x, y]; d.push("C" + x1 + " " + y1 + " " + x2 + " " + y2 + " " + x + " " + y); };
+    var Ln = function (x, y) { segs.push([cur[0], cur[1], cur[0], cur[1], x, y, x, y]); cur = [x, y]; d.push("L" + x + " " + y); };
+    M((W + 60), (h.top + (wide ? 30 : 10)));
+    C((W - 40), (h.top + 40), cx, (cy - 3.2 * r), cx, (cy - 2.2 * r));
+    C(cx, (cy - 1.3 * r), (cx - r), (cy - k), (cx - r), cy);
+    C((cx - r), (cy + k), (cx - k), (cy + r), cx, (cy + r));
+    C((cx + k), (cy + r), (cx + r), (cy + k), (cx + r), cy);
+    C((cx + r), (cy - k), (cx + k), (cy - r), cx, (cy - r));
+    C((cx - .8 * r), (cy - r), (cx - .5 * r), (cy + 1.4 * r), (cx + .2 * r), (cy + 2.6 * r));
     var y0 = cy + 2.6 * r;
-    d.push("C" + (cx + .5 * r) + " " + (y0 + 60) + " " + lx + " " + (y0 + 60) + " " + lx + " " + (y0 + 180));
+    C((cx + .5 * r), (y0 + 60), lx, (y0 + 60), lx, (y0 + 180));
     // Down the lane to the questionnaire's section, then one turn into the
     // button's row, ending behind the button.
     var turn = Math.max(y0 + 240, b.top + b.height / 2 - 160), row = b.top + b.height / 2, end = b.left + b.width * .35;
@@ -86,11 +91,10 @@
     // A smooth curve through the points (Catmull-Rom as Béziers).
     for (var i = 0; i < pts.length - 1; i++) {
       var p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
-      d.push("C" + (p1[0] + (p2[0] - p0[0]) / 6).toFixed(1) + " " + (p1[1] + (p2[1] - p0[1]) / 6).toFixed(1) + " " +
-        (p2[0] - (p3[0] - p1[0]) / 6).toFixed(1) + " " + (p2[1] - (p3[1] - p1[1]) / 6).toFixed(1) + " " + p2[0].toFixed(1) + " " + p2[1].toFixed(1));
+      C((p1[0] + (p2[0] - p0[0]) / 6).toFixed(1), (p1[1] + (p2[1] - p0[1]) / 6).toFixed(1), (p2[0] - (p3[0] - p1[0]) / 6).toFixed(1), (p2[1] - (p3[1] - p1[1]) / 6).toFixed(1), p2[0].toFixed(1), p2[1].toFixed(1));
     }
-    d.push("C" + lx + " " + (row - 30) + " " + (lx - 60) + " " + row + " " + (lx - 160) + " " + row);
-    d.push("L" + end + " " + row);
+    C(lx, (row - 30), (lx - 60), row, (lx - 160), row);
+    Ln(end, row);
     var path = d.join("");
     svg.setAttribute("viewBox", "0 0 " + W + " " + H);
     route.setAttribute("d", path); line.setAttribute("d", path);
@@ -100,13 +104,22 @@
     // Length along the path for each reading-line height (the path goes
     // down, so the furthest point above a height decides how far it draws).
     table = []; heroLen = 0;
-    var heroEnd = h.bottom - 20, best = 0;
-    for (var s = 0; s <= total; s += 6) {
-      var p = line.getPointAtLength(s);
-      best = Math.max(best, p.y);
-      table.push([best, s]);
-      if (p.y <= heroEnd && s > heroLen && s < total * .5) heroLen = s;
-    }
+    var heroEnd = h.bottom - 20, best = 0, acc = 0, px = segs.length ? segs[0][0] : 0, py = segs.length ? segs[0][1] : 0, pts2 = [];
+    segs.forEach(function (g) {
+      for (var j = 1; j <= 24; j++) {
+        var t = j / 24, u = 1 - t, a0 = u * u * u, a1 = 3 * u * u * t, a2 = 3 * u * t * t, a3 = t * t * t;
+        var x = a0 * g[0] + a1 * g[2] + a2 * g[4] + a3 * g[6], y = a0 * g[1] + a1 * g[3] + a2 * g[5] + a3 * g[7];
+        acc += Math.sqrt((x - px) * (x - px) + (y - py) * (y - py)); px = x; py = y;
+        pts2.push([acc, y]);
+      }
+    });
+    var sc = acc ? total / acc : 1;
+    pts2.forEach(function (q) {
+      var len = q[0] * sc;
+      best = Math.max(best, q[1]);
+      table.push([best, len]);
+      if (q[1] <= heroEnd && len > heroLen && len < total * .5) heroLen = len;
+    });
     shown = -1;
   }
   function lengthFor(y) {
@@ -132,7 +145,8 @@
     here.setAttribute("visibility", len > 30 ? "visible" : "hidden");
   }
   function ask() { if (!raf) raf = requestAnimationFrame(frame); }
-  function relayout() { layout(); ask(); }
+  var lay = 0;
+  function relayout() { if (!lay) lay = requestAnimationFrame(function () { lay = 0; layout(); ask(); }); }
   layout(); frame();
   // The hero's stretch draws itself once (about 1.4 s).
   if (!reduce) {
