@@ -12,12 +12,6 @@ const INTESTINO_STEPS = [
   { title: "Ampliare e consolidare", body: "Combinazioni alimentari e aumento graduale delle fibre, adattati alla risposta individuale." },
   { title: "Stabilizzare e gestire", body: "Consolidamento del percorso e indicazioni per gestire l’alimentazione nella quotidianità con maggiore autonomia." },
 ];
-const ORMONI_STEPS = [
-  { title: "Avviare il percorso", body: "Una prima fase alimentare mirata al dimagrimento, definita sulla situazione individuale." },
-  { title: "Stabilizzare e adattare", body: "Una fase di stabilizzazione, con adattamenti del piano in base alla risposta individuale." },
-  { title: "Proseguire con gradualità", body: "Il percorso di dimagrimento prosegue con un ritmo più sostenibile e indicazioni aggiornate." },
-  { title: "Consolidare nel tempo", body: "Una fase dedicata alla stabilizzazione e alla gestione dell’alimentazione nel tempo." },
-];
 const RICEVI = [
   { h: "All’inizio", items: ["La prima dieta entro 24–48 ore", "Note e protocollo di integrazione", "Una call per spiegarti tutto, dopo la consegna", "Assistenza continua", "In studio a Siena o online: lo stesso percorso"] },
   { h: "Durante il percorso", items: ["Almeno un contatto a settimana con Riccardo", "Una visita o call al mese", "WhatsApp 24/6, con risposta entro 24 ore", "Un’app dedicata al monitoraggio", "Call e revisioni quando servono", "Il supporto del team: Lisa, con 2 messaggi e 1 call a settimana"] },
@@ -136,10 +130,30 @@ export const pages = [
     eyebrow: "Ormoni e dimagrimento",
     h1: "Ormoni e dimagrimento, <em>con gradualità.</em>",
     lead: "Un percorso di dimagrimento costruito sulla tua situazione individuale, con un ritmo sostenibile e indicazioni aggiornate.",
+    // (Paolo, 2026-12-07: built like Intestino, same world, own story;
+    // «Cosa ricevi» as cards stacking one over the other on scroll.)
+    ribbon: false, ctaTwirl: ["r", "coral"],
+    art: {
+      photo: "hero-portrait-01.webp", w: 456, h: 640, photoW: 86, alt: "Riccardo Lucioli, nutrizionista",
+      next: "s1", nextLabel: "Il mio metodo", tagsLabel: "Come funziona il percorso",
+      tags: [["Ritmo sostenibile", -6, 14, "coral"], ["Su misura", 74, 6, ""], ["Gradualità", 80, 42, "blush"], ["WhatsApp 24/6", -8, 52, "blush"], ["Siena e online", 60, 78, ""], ["Un’app dedicata", 0, 84, "coral"]],
+    },
     sections: [
-      { type: "text", eyebrow: "Per chi è", title: "Quando il peso <em>non cambia.</em>", body: [ph("per chi è questo percorso: quali situazioni ormonali segui e quando serve il medico")] },
-      { type: "steps", eyebrow: "Il percorso", title: "Quattro fasi, <em>un ritmo sostenibile.</em>", lead: "Un percorso guidato, costruito sulla tua situazione e adattato nel tempo.", steps: ORMONI_STEPS, programme: "ormoni" },
-      { type: "list", eyebrow: "In pratica", title: "Cosa ricevi, <em>in pratica.</em>", columns: RICEVI },
+      { type: "journey", eyebrow: "Il mio metodo", title: "Quattro fasi, <em>un ritmo sostenibile.</em>",
+        lead: "Non una dieta lampo: un percorso in quattro fasi, costruito sulla tua situazione e adattato nel tempo.",
+        tapes: ["Con gradualità • Ormoni e dimagrimento • Un ritmo sostenibile", "Il mio metodo • Siena e online • Quattro fasi"],
+        steps: [
+          { title: "Avviare il percorso", body: "Una prima fase mirata, sulla tua situazione." },
+          { title: "Stabilizzare e adattare", body: "Il piano si adatta a come rispondi." },
+          { title: "Proseguire con gradualità", body: "Un ritmo più sostenibile, indicazioni aggiornate." },
+          { title: "Consolidare nel tempo", body: "L’alimentazione, gestita nel tempo." } ] },
+      { type: "stack", eyebrow: "In pratica", title: "Cosa ricevi, <em>in pratica.</em>", lead: "Cosa succede, concretamente, quando inizi: dalla prima dieta al supporto di ogni settimana.", cards: [
+        { tone: "cream", when: "All’inizio", title: "Il tuo piano, <em>in 24–⁠48 ore.</em>", items: ["La prima dieta entro 24–⁠48 ore", "Note e protocollo di integrazione", "Una call per spiegarti tutto, dopo la consegna"] },
+        { tone: "plum", when: "Durante il percorso", title: "Riccardo, <em>ogni settimana.</em>", items: ["Almeno un contatto a settimana con Riccardo", "Una visita o call al mese", "Call e revisioni quando servono"] },
+        { tone: "coral", when: "Durante il percorso", title: "Sempre <em>raggiungibile.</em>", items: ["WhatsApp 24/6, con risposta entro 24 ore", "Un’app dedicata al monitoraggio", "Assistenza continua"] },
+        { tone: "blush", when: "Durante il percorso", title: "Non sei <em>da solo.</em>", items: ["Il supporto del team: Lisa, con 2 messaggi e 1 call a settimana", "In studio a Siena o online: lo stesso percorso"] } ] },
+      { type: "text", twirl: ["l", "blush"], eyebrow: "Per chi è", title: "Quando il peso <em>non cambia.</em>", body: [ph("per chi è questo percorso: quali situazioni ormonali segui e quando serve il medico")] },
+      { type: "chat", layout: "stack", twirl: ["r", "plum"], eyebrow: "Domande", title: "Prima di scrivermi, <em>le domande di tutti.</em>", items: FAQ_BASE.slice(0, 3) },
     ],
   },
   {

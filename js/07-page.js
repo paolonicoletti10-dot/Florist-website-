@@ -228,7 +228,10 @@
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var twirls = [].slice.call(document.querySelectorAll(".twirl:not(.twirl--load)"));
   var J = document.querySelector("[data-journey]");
-  if (!twirls.length && !J) return;
+  // «Cosa ricevi»: the stacked cards (each sticks; the one above it sinks
+  // back as the next slides over it).
+  var stack = [].slice.call(document.querySelectorAll("[data-stack] .stack__card"));
+  if (!twirls.length && !J && !stack.length) return;
   var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
   var jr = {};
   if (J) {
@@ -389,6 +392,15 @@
           t.el.style.setProperty("--par", t.par.toFixed(1) + "px");
           if (t.period) t.tp.setAttribute("startOffset", (-((window.scrollY * .3 + i * 90) % t.period)).toFixed(1));
         }
+      });
+    }
+    if (stack.length && !reduce) {
+      var sr = stack.map(function (c) { return c.getBoundingClientRect(); });
+      stack.forEach(function (c, i) {
+        var nx = sr[i + 1], k = 0;
+        if (nx) k = clamp((sr[i].top + sr[i].height - nx.top) / Math.max(1, sr[i].height - 16));
+        var v = k.toFixed(3);
+        if (c._sink !== v) { c._sink = v; c.style.setProperty("--sink", v); }
       });
     }
     if (J && jr.table) {

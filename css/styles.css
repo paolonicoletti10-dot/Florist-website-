@@ -2131,6 +2131,43 @@ html.lenis, html.lenis body { height: auto; }
 }
 @media (prefers-reduced-motion: reduce) { .has-journey .journey__step h3, .has-journey .journey__step p { opacity: 1; transform: none; } }
 
+/* «Cosa ricevi, in pratica» (Ormoni, Paolo, 2026-12-07): one card at a
+   time. Each card sticks a little lower than the last, so the next one
+   slides up over it as the page scrolls; js/07-page.js settles the ones
+   underneath back (--sink, 0 → 1, as the card above covers them). */
+.stack { position: relative; margin: clamp(60px, 7vw, 110px) 0 0; padding: 0 0 clamp(40px, 6vh, 80px); list-style: none; }
+.stack__card { position: sticky; top: calc(var(--header-h) + clamp(28px, 6vh, 64px) + var(--i) * 16px); margin: 0 auto; max-width: 1120px; transform-origin: 50% 0; }
+.stack__card + .stack__card { margin-top: clamp(220px, 38vh, 380px); }
+.stack__inner { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 90px); align-items: end; min-height: clamp(340px, 52vh, 460px); padding: clamp(32px, 4.4vw, 64px); border-radius: clamp(26px, 3vw, 40px); overflow: hidden; box-shadow: 0 -1px 0 rgba(255, 255, 255, .5) inset, 0 40px 80px -50px rgba(57, 34, 54, .7); transform: scale(calc(1 - var(--sink, 0) * .06)) translateY(calc(var(--sink, 0) * -14px)); filter: brightness(calc(1 - var(--sink, 0) * .14)); transform-origin: 50% 0; will-change: transform; }
+.stack__side { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; }
+.stack__num { margin: 0; font: 600 var(--fs-label)/1 var(--sans); letter-spacing: var(--track-label); text-transform: uppercase; }
+.stack__num span { margin-right: 10px; font: italic 400 22px/1 var(--serif); letter-spacing: 0; text-transform: none; }
+.stack__card h3 { margin: 0; font: 400 clamp(40px, 4.8vw, 76px)/.98 var(--serif); letter-spacing: -.015em; }
+.stack__list { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.stack__list li { display: flex; gap: 14px; align-items: flex-start; padding-top: 14px; border-top: 1px solid currentColor; border-top-color: color-mix(in srgb, currentColor 22%, transparent); font-size: clamp(16px, 1.2vw, 18px); line-height: 1.45; }
+.stack__list li:first-child { border-top: 0; padding-top: 0; }
+.stack__list .pg-tick { flex: none; width: 22px; height: 22px; margin-top: 1px; }
+.stack__card--cream .stack__inner { background: var(--surface); color: var(--plum-deep); box-shadow: inset 0 0 0 1px var(--line), 0 40px 80px -50px rgba(57, 34, 54, .55); }
+.stack__card--cream .stack__num { color: var(--coral-text); }
+.stack__card--plum .stack__inner { background: linear-gradient(150deg, var(--plum-deep), #5d3a56 70%, #7a4b62); color: var(--cream); }
+.stack__card--plum .stack__num { color: var(--coral-on-dark); }
+.stack__card--coral .stack__inner { background: linear-gradient(150deg, #ee8a6f, var(--coral) 60%, #d96b52); color: var(--plum-deep); }
+.stack__card--blush .stack__inner { background: radial-gradient(circle at 20% 10%, var(--blush-pale), var(--blush) 85%); color: var(--plum-deep); }
+.stack__card h3 { color: inherit; }
+.stack__card--plum .pg-tick { background: rgba(255, 248, 238, .12); stroke: var(--coral-on-dark); }
+.stack__card--coral .pg-tick { background: rgba(63, 36, 59, .12); stroke: var(--plum-deep); }
+.stack__card--blush .pg-tick { background: rgba(255, 248, 238, .55); stroke: var(--coral-ink); }
+.stack__card--cream h3 em { color: var(--coral-text); } .stack__card--plum h3 em { color: var(--coral-on-dark); } .stack__card--coral h3 em { color: var(--cream); } .stack__card--blush h3 em { color: var(--coral-ink); }
+/* A ribbon twirl inside each card, in its corner, in the card's own tone. */
+.stack__inner::after { content: ""; position: absolute; right: -60px; top: -70px; width: 260px; height: 260px; border-radius: 50%; border: 26px solid currentColor; opacity: .07; pointer-events: none; }
+@media (max-width: 759px) {
+  .stack__card { top: calc(var(--header-h) + 16px + var(--i) * 12px); }
+  .stack__inner { grid-template-columns: 1fr; min-height: 0; padding: 30px 24px 32px; gap: 30px; }
+  .stack__side { gap: 26px; }
+  .stack__card + .stack__card { margin-top: 46vh; }
+}
+@media (prefers-reduced-motion: reduce) { .stack__inner { transform: none; filter: none; } }
+
 /* The questions, stacked: the head centred, the chat set off to the right. */
 .pg-split--stack { display: block; }
 .pg-split--stack > .pg-head { text-align: center; } .pg-split--stack > .pg-head .eyebrow { justify-content: center; }

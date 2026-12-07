@@ -217,6 +217,17 @@ function section(s, root, i) {
         <ol class="pg-steps" style="--n:${s.steps.length}">
 ${s.steps.map((st, j) => `          <li class="pg-steps__item"><span class="pg-steps__node" aria-hidden="true">${num(j + 1)}</span><h3>${st.title}</h3><p>${st.body}</p></li>`).join("\n")}
         </ol>`;
+  } else if (s.type === "stack") {
+    // «Cosa ricevi, in pratica» (Ormoni, Paolo, 2026-12-07): one card at a
+    // time, each sliding up over the last as the page scrolls; the ones
+    // underneath settle back a little (js/07-page.js).
+    inner = `<div class="pg-head pg-head--split">
+            <p class="eyebrow"><span class="chapter-num" aria-hidden="true">${num(i)}</span>${s.eyebrow}</p>
+            <h2 id="s${i}" data-lines>${s.title}</h2>${s.lead ? `\n            <p class="lead">${s.lead}</p>` : ""}
+          </div>
+        <ol class="stack" data-stack>
+${s.cards.map((c, j) => `          <li class="stack__card stack__card--${c.tone}" style="--i:${j}"><div class="stack__inner"><div class="stack__side"><p class="stack__num"><span aria-hidden="true">${num(j + 1)}</span> ${c.when}</p><h3>${c.title}</h3></div><ul class="stack__list">${c.items.map((it) => `<li>${CHECK}<span>${it}</span></li>`).join("")}</ul></div></li>`).join("\n")}
+        </ol>`;
   } else if (s.type === "list") {
     inner = `${head(s, i)}
         <div class="pg-cols">
@@ -291,7 +302,7 @@ function artHero(p, root, crumbHtml) {
       <p class="lead hero-art__lead">${p.lead}</p>
       <figure class="hero-art">
         <span class="hero-art__disc" aria-hidden="true"></span>
-        <span class="disc-cut"><img class="pg-hero__photo hero-art__photo" src="${root}assets/img/${a.photo}" alt="${a.alt}" width="${a.w}" height="${a.h}" data-pic="up"></span>
+        <span class="disc-cut"><img class="pg-hero__photo hero-art__photo" src="${root}assets/img/${a.photo}"${a.photoW ? ` style="width:${a.photoW}%"` : ""} alt="${a.alt}" width="${a.w}" height="${a.h}" data-pic="up"></span>
         <ul class="hero-art__tags" aria-label="${a.tagsLabel}">
 ${a.tags.map(([t, x, y, c], j) => `          <li class="sticker${c ? " sticker--" + c : ""} hero-art__tag" style="--x:${x}%;--y:${y}%;--d:${(j * .9).toFixed(1)}s">${t}</li>`).join("\n")}
         </ul>
