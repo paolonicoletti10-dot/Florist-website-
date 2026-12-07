@@ -952,7 +952,8 @@ html.is-locked, html.is-locked body { overflow: hidden; }
 .has-lines .ln__in { display: inline-block; transform: translateY(112%); transition: transform 1s cubic-bezier(.2, .8, .2, 1); transition-delay: calc(var(--i, 0) * 90ms + 60ms); }
 .has-lines.is-in .ln__in { transform: none; }
 .has-pics .pic { clip-path: inset(0 100% 0 0); transform: scale(1.08); transition: clip-path 1.15s cubic-bezier(.65, 0, .25, 1), transform 1.6s cubic-bezier(.2, .7, .2, 1); }
-.has-pics .pic--up { clip-path: inset(100% 0 0 0); transform-origin: 50% 100%; }
+.has-pics .pic--up { clip-path: none; opacity: 0; transform: translateY(14px) scale(1.02); transition: opacity .9s ease, transform 1.2s cubic-bezier(.2, .7, .2, 1); }
+.has-pics .pic--up.is-in { opacity: 1; }
 .has-pics .pic.is-in { clip-path: inset(0 0 0 0); transform: none; }
 .has-pics .tale__shot--lead .pic { transition-delay: .18s; }
 
@@ -983,19 +984,11 @@ html.is-locked, html.is-locked body { overflow: hidden; }
    then. <html>.is-opening is set in the <head>; js/06-motion.js times the
    rest. Not shown with reduced motion or on a second page view. */
 .opening { display: none; }
-/* Two26's way in (Paolo, 2026-12-05), in Riccardo's colours: four bands
-   sweep up one after another (plum, coral, blush, cream), the ribbon writes
-   the R on the cream and the name rises letter by letter; then the bands
-   leave upwards in the opposite order and the page is there. */
-.is-opening .opening { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; overflow: hidden; background: var(--page-cream); }
-.opening.is-leaving { background: transparent; }
+/* On the cream from the first paint (no rising panels, Paolo 2026-12-07):
+   the ribbon writes the R as the page loads, the name rises letter by letter,
+   then one huge ribbon sweeps across and the page is there in its wake. */
+.is-opening .opening { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; overflow: hidden; background: var(--grain), var(--page-cream); }
 .is-opening body { overflow: hidden; }
-.opening__bands { position: absolute; inset: 0; }
-.opening__bands i { position: absolute; inset: 0; transform: translateY(101%); animation: opening-band .72s cubic-bezier(.72, 0, .18, 1) calc(var(--i) * .1s) forwards; }
-.opening__bands i:nth-child(1) { background: var(--plum-deep); }
-.opening__bands i:nth-child(2) { background: var(--coral); }
-.opening__bands i:nth-child(3) { background: var(--blush-pale); }
-.opening__bands i:nth-child(4) { background: var(--grain), var(--page-cream); }
 .opening__card { position: relative; display: grid; justify-items: center; gap: 22px; }
 .opening__mark { width: clamp(104px, 12vw, 150px); height: auto; overflow: visible; }
 /* The preloader (2026-12-06): the R is written as the page loads (--p, 0-1,
@@ -1003,17 +996,21 @@ html.is-locked, html.is-locked body { overflow: hidden; }
    a hairline below follow the same number. */
 .opening { --p: 0; }
 .opening__mark path { fill: none; stroke: url(#brand-ribbon); stroke-width: 8.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--p)); }
-.opening__foot { position: absolute; left: clamp(20px, 4vw, 56px); right: clamp(20px, 4vw, 56px); bottom: clamp(26px, 5vh, 52px); display: flex; justify-content: space-between; align-items: flex-end; opacity: 0; animation: opening-name .6s ease .7s forwards; }
+.opening__foot { position: absolute; left: clamp(20px, 4vw, 56px); right: clamp(20px, 4vw, 56px); bottom: clamp(26px, 5vh, 52px); display: flex; justify-content: space-between; align-items: flex-end; opacity: 0; animation: opening-name .6s ease .15s forwards; }
 .opening__cue { font: 600 var(--fs-label)/1 var(--sans); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--plum); }
 .opening__count { font: 400 clamp(56px, 8vw, 112px)/.8 var(--serif); color: var(--plum-deep); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
 .opening__count small { font: italic 400 .36em/1 var(--serif); color: var(--coral-text); margin-left: .08em; vertical-align: top; }
-.opening__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--line); opacity: 0; animation: opening-name .6s ease .7s forwards; }
+.opening__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--line); opacity: 0; animation: opening-name .6s ease .15s forwards; }
 .opening__bar i { position: absolute; inset: 0; transform-origin: 0 50%; transform: scaleX(var(--p)); background: linear-gradient(90deg, var(--plum), var(--coral)); }
 .opening.is-leaving .opening__foot, .opening.is-leaving .opening__bar { animation: none; opacity: 0; transition: opacity .3s ease; }
 @media (max-width: 600px) { .opening__cue { font-size: 11px; } }
 .opening__name { font: 400 clamp(26px, 2.4vw, 34px)/1 var(--serif); color: var(--plum-deep); text-align: center; }
-.opening__name .opening__ch { display: inline-block; opacity: 0; transform: translateY(.55em); animation: opening-name .5s cubic-bezier(.2, .7, .2, 1) calc(.9s + var(--c) * 28ms) forwards; }
-.opening__name span:not(.opening__ch) { display: block; margin-top: 10px; font: 600 var(--fs-label)/1 var(--sans); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--coral-text); opacity: 0; animation: opening-name .5s ease 1.4s forwards; }
+/* (Hidden until it is split into letters, and the R until it starts:
+   nothing flashes on the first paint.) */
+.opening__name:not(.is-split) { visibility: hidden; }
+.opening__mark path { opacity: 0; }
+.opening__name .opening__ch { display: inline-block; opacity: 0; transform: translateY(.55em); animation: opening-name .5s cubic-bezier(.2, .7, .2, 1) calc(.3s + var(--c) * 28ms) forwards; }
+.opening__name span:not(.opening__ch) { display: block; margin-top: 10px; font: 600 var(--fs-label)/1 var(--sans); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--coral-text); opacity: 0; animation: opening-name .5s ease .8s forwards; }
 .opening__wipe { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 3; visibility: hidden; }
 .opening.is-leaving .opening__wipe { visibility: visible; }
 .opening__wipe path { fill: none; stroke-width: 2300; stroke-linecap: round; }
@@ -1022,8 +1019,8 @@ html.is-locked, html.is-locked body { overflow: hidden; }
 /* While the ribbon sweeps in, the name lifts away under it; once the screen
    is covered the cream behind goes and the page is there in its wake. */
 .opening.is-leaving .opening__card { transition: transform .9s cubic-bezier(.7, 0, .3, 1), opacity .5s ease .15s; transform: translateY(-10vh); opacity: 0; }
-.opening.is-covered .opening__bands, .opening.is-covered .opening__card { visibility: hidden; }
-@keyframes opening-band { to { transform: none; } }
+.opening.is-covered { background: transparent; }
+.opening.is-covered .opening__card { visibility: hidden; }
 @keyframes opening-draw { to { stroke-dashoffset: 0; } }
 @keyframes opening-name { to { opacity: 1; transform: none; } }
 
@@ -1100,15 +1097,6 @@ html.is-covering::after { content: ""; position: fixed; inset: 0; z-index: 199; 
    tools/check-placeholders.sh before launch. */
 mark.ph { background: var(--flag); color: var(--plum-deep); padding: 2px 6px; border-radius: 4px; font-size: .92em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 
-/* Between pages the new page wipes in from the bottom, like the ribbon
-   sweeping across (browsers that support cross-page view transitions). */
-@view-transition { navigation: auto; }
-@media (prefers-reduced-motion: no-preference) {
-  ::view-transition-old(root) { animation: .45s cubic-bezier(.7, 0, .2, 1) both vt-out; }
-  ::view-transition-new(root) { animation: .6s cubic-bezier(.7, 0, .2, 1) both vt-in; }
-}
-@keyframes vt-out { to { opacity: .4; transform: translateY(-3%); } }
-@keyframes vt-in { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
 
 /* The inner pages (tools/build-pages.mjs). One column of reading on the
    left; the ribbon keeps a lane on the right (js/07-page.js): it loops once

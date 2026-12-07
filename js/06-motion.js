@@ -154,7 +154,7 @@
 
   /* ---------- The opening ---------- */
   // <html>.is-opening is set in the <head> (once per visit, not with reduced
-  // motion). Four bands sweep up, the ribbon writes the R as the page loads
+  // motion). On the cream, the ribbon writes the R as the page loads
   // (a counter keeps the number) and the name rises; then one huge ribbon
   // sweeps across, the page is left in its wake and the hero's ribbon starts (window.rlOpening, which js/04-ribbon.js waits for).
   var opening = document.querySelector(".opening"), root = document.documentElement;
@@ -170,6 +170,7 @@
       });
       nameEl.replaceChild(frag, nameEl.firstChild);
     }
+    if (nameEl) nameEl.classList.add("is-split");
     // The way out: the two ribbons travel the length of one S-curve as dashes
     // as long as the curve, coral first and plum 140ms behind (on top), so
     // the plum is the last edge to pass and the page shows in its wake.
@@ -199,7 +200,7 @@
     track(new Promise(function (r) { im.onload = im.onerror = r; im.src = heroSrc; if (im.complete) r(); }));
     track(new Promise(function (r) { if (document.readyState === "complete") r(); else window.addEventListener("load", r); }));
     var countEl = opening.querySelector(".opening__count b"), pathEl = opening.querySelector(".opening__mark path");
-    var t0 = performance.now(), shown = 0, MIN = 1600, CAP = 6000, START = 450;
+    var t0 = performance.now(), shown = 0, MIN = 1600, CAP = 6000, START = 150;
     var tick = function (now) {
       var el = now - t0, real = want ? got / want : 1;
       if (el > CAP) real = 1;
@@ -210,7 +211,7 @@
       if (target === 1 && 1 - shown < .004) shown = 1;
       var e = 1 - Math.pow(1 - shown, 2);
       opening.style.setProperty("--p", e.toFixed(4));
-      if (pathEl) pathEl.style.strokeDashoffset = (1 - e).toFixed(4);
+      if (pathEl) { pathEl.style.strokeDashoffset = (1 - e).toFixed(4); pathEl.style.opacity = e > .003 ? 1 : 0; }
       if (countEl) countEl.textContent = Math.round(shown * 100);
       if (shown < 1) requestAnimationFrame(tick);
       else setTimeout(finish, 380);
