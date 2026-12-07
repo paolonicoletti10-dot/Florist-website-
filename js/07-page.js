@@ -260,6 +260,35 @@
     if (len > 2.6 * s) LOOP.forEach(function (q) { pts.push([x[0] + d[0] * q[0] * s + n[0] * q[1] * s, x[1] + d[1] * q[0] * s + n[1] * q[1] * s]); });
     pts.push(b);
   }
+  // Evens the line out the way a hand would draw it (Paolo, 2026-12-07,
+  // "smooth out the path like in the reference"): sample it every few
+  // pixels, let each point settle towards its neighbours' middle a few
+  // dozen times, so kinks and crowded bends spread into long even curves,
+  // while the ends and a short stretch through each node hold still (the
+  // line still runs through the nodes, at the angle it had); then draw it
+  // again through every few samples.
+  function relax(d, nodes, n) {
+    jr.line.setAttribute("d", d);
+    var T = jr.line.getTotalLength(), step = 6, N = Math.max(2, Math.round(T / step)), P = [], fix = [];
+    for (var i = 0; i <= N; i++) { var q = jr.line.getPointAtLength(T * i / N); P.push([q.x, q.y]); fix.push(i < 3 || i > N - 3); }
+    nodes.forEach(function (nd) {
+      var bi = 0, bd = 1e9;
+      P.forEach(function (p, i) { var dd = Math.hypot(p[0] - nd[0], p[1] - nd[1]); if (dd < bd) { bd = dd; bi = i; } });
+      for (var k = -3; k <= 3; k++) if (P[bi + k]) fix[bi + k] = true;
+    });
+    for (var it = 0; it < n; it++) {
+      var Q = P.map(function (p) { return p.slice(); });
+      for (var j = 1; j < N; j++) if (!fix[j]) {
+        Q[j][0] = P[j][0] + .5 * ((P[j - 1][0] + P[j + 1][0]) / 2 - P[j][0]);
+        Q[j][1] = P[j][1] + .5 * ((P[j - 1][1] + P[j + 1][1]) / 2 - P[j][1]);
+      }
+      P = Q;
+    }
+    var out = [];
+    for (var m = 0; m < N; m += 4) out.push(P[m]);
+    out.push(P[N]);
+    return smooth(out);
+  }
   function layout() {
     if (!J) return;
     var o = jr.svg.getBoundingClientRect(), W = o.width, H = o.height, wide = window.innerWidth >= 1000;
@@ -278,19 +307,22 @@
       // S to 04, then a wide U away off the right edge of the page.
       var n1 = nodes[0], n2 = nodes[1], n3 = nodes[2], n4 = nodes[3];
       var g1 = n2[1] - n1[1], g2 = n3[1] - n2[1], g3 = n4[1] - n3[1];
-      pts.push([L - 80, n1[1] + 170], [L + (n1[0] - L) * .3, n1[1] - 150], [n1[0] - 150, n1[1] - 175], [n1[0] - 45, n1[1] - 85], n1);
-      pts.push([n1[0] + 55, n1[1] + g1 * .3], [n2[0] + 120, n2[1] - g1 * .42], [n2[0] + 40, n2[1] - 95], n2);
-      // The loop, a leaning teardrop down to the left of 02, crossing its
-      // own way, then out on a long curve to 03.
+      // One move per stretch, as in the reference: a dome in, one arc
+      // out to the right down to 02, the loop, one long curve to 03, one
+      // arc to 04, one wide U out.
+      // (Over the top of 01 and straight down out of it, clear of its
+      // words, before the arc swings out.)
+      var crest = Math.max(n1[1] - 190, head.y + head.h + 45);
+      pts.push([L - 80, n1[1] + 230], [(L + n1[0]) / 2 - 60, crest], [n1[0] - 50, Math.max(n1[1] - 120, crest + 30)], n1);
+      pts.push([n1[0] + 25, n1[1] + 170], [(n1[0] + n2[0]) / 2 + 125, n1[1] + g1 * .6], n2);
       var s2 = Math.min(190, g2 * .24);
       var lc = [n2[0] - s2 * .35, n2[1] + g2 * .34];
       pts.push([n2[0] - 8, n2[1] + g2 * .16], [lc[0] + s2 * .15, lc[1]], [lc[0] - s2 * .25, lc[1] + s2 * .55],
         [lc[0] - s2 * .95, lc[1] + s2 * .45], [lc[0] - s2 * 1.1, lc[1] - s2 * .2], [lc[0] - s2 * .55, lc[1] - s2 * .6],
         [lc[0] + s2 * .2, lc[1] - s2 * .25], [lc[0] + s2 * .75, lc[1] + s2 * .5]);
-      // (Over the top into 03, clear of its words on the left.)
-      pts.push([(lc[0] + n3[0]) / 2, lc[1] + (n3[1] - lc[1]) * .3], [n3[0] - 70, n3[1] - 210], [n3[0] - 8, n3[1] - 80], n3);
-      pts.push([n3[0] + 70, n3[1] + g3 * .36], [n4[0] + 95, n4[1] - g3 * .28], [n4[0] + 22, n4[1] - 70], n4);
-      pts.push([n4[0] - 18, n4[1] + 150], [n4[0] + 70, n4[1] + 290], [(n4[0] + R) / 2 + 40, n4[1] + 330], [R - 60, n4[1] + 250], [R + 170, n4[1] + 150]);
+      pts.push([(lc[0] + n3[0]) / 2 + 40, (lc[1] + s2 * .5 + n3[1]) / 2 - 30], n3);
+      pts.push([Math.max(n3[0], n4[0]) + 100, n3[1] + g3 * .5], n4);
+      pts.push([n4[0] + 10, n4[1] + 230], [(n4[0] + R) / 2 + 40, n4[1] + 320], [R + 170, n4[1] + 160]);
     } else {
       // Phones: in from the left edge to 01, then between steps a wide
       // swing out under the words, a loop in the open space and back in to
@@ -306,12 +338,12 @@
         // The same leaning teardrop as the wide loop, in the open space.
         var dd = [.42, .91], nn = [.91, -.42];
         LOOP.forEach(function (q) { pts.push([lx + dd[0] * q[0] * sz + nn[0] * q[1] * sz, ly + dd[1] * q[0] * sz + nn[1] * q[1] * sz]); });
-        pts.push([lx + sz * .1, ly + sz * 1.5], [a[0] + 60, b[1] - g * .16], [b[0] + 6, b[1] - 55], b);
+        pts.push([(lx + b[0]) / 2 + 10, (ly + sz * .6 + b[1]) / 2 - 10], b);
       }
       var z = nodes[nodes.length - 1], zb = at(jr.steps[jr.steps.length - 1]);
       pts.push([z[0] - 4, zb.y + zb.h + 60], [W * .3, zb.y + zb.h + 170], [W * .75, zb.y + zb.h + 175], [R + 90, zb.y + zb.h + 90]);
     }
-    var d = smooth(pts);
+    var d = relax(smooth(pts), nodes, wide ? 70 : 45);
     jr.svg.setAttribute("viewBox", "0 0 " + W.toFixed(0) + " " + H.toFixed(0));
     jr.line.setAttribute("d", d); jr.route.setAttribute("d", d);
     jr.line.setAttribute("stroke-width", wide ? 44 : 24); jr.route.setAttribute("stroke-width", wide ? 44 : 24);

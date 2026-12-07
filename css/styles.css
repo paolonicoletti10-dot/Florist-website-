@@ -2088,7 +2088,7 @@ html.lenis, html.lenis body { height: auto; }
 .pg-head--split .eyebrow { grid-column: 1 / -1; }
 .pg-head--split h2 { max-width: 9em; font-size: clamp(44px, 5.6vw, 88px); line-height: 1; }
 .pg-head--split .lead { justify-self: end; max-width: 22em; margin: 0 0 .5em; font-size: var(--fs-body); line-height: 1.5; color: var(--ink-soft); }
-.journey__steps { position: relative; z-index: 1; margin: clamp(90px, 10vw, 150px) 0 0; padding: 0; list-style: none; }
+.journey__steps { position: relative; z-index: 1; margin: clamp(120px, 15vw, 230px) 0 0; padding: 0; list-style: none; }
 .journey__step { position: relative; }
 .journey__node { display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; background: #c4b5bf; font: italic 400 27px/1 var(--serif); color: var(--cream); transition: background .5s ease, color .5s ease, box-shadow .5s ease; }
 .journey__step h3 { font-size: clamp(30px, 2.9vw, 46px); line-height: 1.05; }
