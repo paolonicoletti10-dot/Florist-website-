@@ -19,9 +19,9 @@
   }
 
   /* ---------- The footer lifts up over the page (Paolo, 2026-12-07) ---------- */
-  // As the footer comes in, the page stops where it is (main moves down as
-  // far as the footer has risen, so it seems to stay put) and settles back
-  // a little and dims under it; the footer rises over it like a sheet.
+  // As the footer comes in, the page slows to half speed (main moves down
+  // half as far as the footer has risen) and dims a touch, so the footer,
+  // wave and all, rises over it (Paolo: "less drastic", 2026-12-07).
   (function () {
     var main = document.querySelector("main"), foot = document.querySelector(".site-footer");
     if (reduce || !main || !foot) return;
@@ -44,11 +44,11 @@
       // towards the eye, not towards its far-off top.)
       var mr = main.getBoundingClientRect(), cur = parseFloat(main.dataset.lift || "0");
       var oy = vh / 2 - (mr.top - cur);
-      main.dataset.lift = o.toFixed(1);
+      main.dataset.lift = (o * .5).toFixed(1);
       main.style.willChange = "transform";
       main.style.transformOrigin = "50% " + oy.toFixed(0) + "px";
-      main.style.transform = "translate3d(0," + o.toFixed(1) + "px,0) scale(" + (1 - k * .05).toFixed(4) + ")";
-      shade.style.opacity = (k * .5).toFixed(3);
+      main.style.transform = "translate3d(0," + (o * .5).toFixed(1) + "px,0) scale(" + (1 - k * .015).toFixed(4) + ")";
+      shade.style.opacity = (k * .14).toFixed(3);
     }
     function ask() { if (!raf) raf = requestAnimationFrame(frame); }
     window.addEventListener("scroll", ask, { passive: true });
