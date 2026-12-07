@@ -1486,15 +1486,18 @@
       var dt = lastTick !== null ? Math.max(0, Math.min(64, now - lastTick)) : 16.7;
       var offscreen = ticker.y > at.top + at.run + st.V || ticker.y + st.V < at.top;
       if (current === null || offscreen) current = target;
-      else current += (target - current) * (1 - Math.exp(-dt / 60));
+      else current += (target - current) * (1 - Math.exp(-dt / 85));
       if (Math.abs(target - current) < .000015) current = target;
       lastTick = current === target ? null : now;
       var p = current;
       // (A stage whose ribbon comes in from the left edge, kEdge, draws it
       // in from that edge as the stage arrives, not by height.)
       var come = Math.max(0, Math.min(1, 1 - (at.top - ticker.y) / (st.V * .62)));
+      // (Paolo, 2026-12-07: the ribbon stopped dead under the opening note
+      // as the gallery took hold.) Its entry from the edge now ends at the
+      // speed the gallery picks it up with (st.v0), so it never pauses.
       var tip = raw <= 0 && p === 0
-        ? (st.kEdge != null ? st.kEdge + (st.kStart - st.kEdge) * come * come * (3 - 2 * come)
+        ? (st.kEdge != null ? st.kEdge + (st.kStart - st.kEdge) * (come * come * (3 - 2 * come) + (come * come * come - come * come) * Math.max(0, Math.min(3, st.v0 * st.V * .62 / at.run / Math.max(1, st.kStart - st.kEdge))))
           : Math.min(st.kStart, tipForY(st.prefix, READ * st.V - (at.top - ticker.y))))
         : keyed(st.tip, p);
       var camAt = st.cameraProgress ? p : tip;
@@ -1562,7 +1565,7 @@
         var side = o.lines ? sideLines(el("g", { "class": "lines lines--stage" }, svg), function (k) { return g.frames[k]; }, kIn, kEnd, o.lines) : null;
         var band = paint(svg, g, { tone: function (k) { return o.tone(k, K, kIn); }, flat: true });
         var t = o.timeline(K, kEnd, g);
-        st = { prefix: prefix, band: band, side: side, K: K, tip: t.tip, cam: t.cam, leave: t.leave, kStart: t.kStart, kEdge: t.kEdge, V: V, after: o.after, cameraProgress: !!t.cameraProgress };
+        st = { prefix: prefix, band: band, side: side, K: K, tip: t.tip, cam: t.cam, leave: t.leave, kStart: t.kStart, kEdge: t.kEdge, v0: (keyed(t.tip, .001) - keyed(t.tip, 0)) / .001, V: V, after: o.after, cameraProgress: !!t.cameraProgress };
         current = null; shownCam = ""; shown = [];
         measure();
         kick();
@@ -1850,6 +1853,7 @@
     levels: [[.13,.62],[.81,.38],[.43,.86],[.63,.12]],
     pairGap: [.82,1.12,.94,.76],
     between: [.25,.18,.29,.21],
+    linger: [.20,.34,.25,.16,.32,.22,.18,.30],
     slope: .075,
     camera: { start: .018, end: .91 }
   };
@@ -1866,7 +1870,7 @@
 
   // Monotone cubic timing keeps the independent ribbon's speed continuous
   // through its irregular slow passages. No overshoot, jumps or looping.
-  function talesPace(keys) {
+  function talesPace(keys, moving) {
     var d = [], h = [], m = [0], n = keys.length;
     for (var i = 0; i < n - 1; i++) { h[i] = keys[i+1][0] - keys[i][0]; d[i] = (keys[i+1][1] - keys[i][1]) / h[i]; }
     for (i = 1; i < n - 1; i++) {
@@ -1874,6 +1878,8 @@
       m[i] = d[i-1] > 0 && d[i] > 0 ? (w1+w2)/(w1/d[i-1]+w2/d[i]) : 0;
     }
     m[n-1] = 0;
+    // (moving: the first key is passed at speed, not started from rest.)
+    if (moving && d[0] > 0) m[0] = d[0];
     for (i = 1; i < n; i++) (function(j) {
       var a = d[j-1] ? m[j-1]/d[j-1] : 0, b = d[j-1] ? m[j]/d[j-1] : 0;
       keys[j][2] = function(t) { return (-2*t*t*t+3*t*t)+(t*t*t-2*t*t+t)*a+(t*t*t-t*t)*b; };
@@ -2050,7 +2056,8 @@
         lines: { n: plan.wide ? 2 : 1, first: plan.wide ? 18 : 12, gap: 16, opacity: [.2, .12], chunk: 45 },
         timeline: function (K, kEnd, g) {
           var kStart = startPt ? g.nearest(startPt[0], startPt[1]) : g.nearest(pts[0][0], pts[0][1]);
-          var tip = [[0,kStart],[startAt,kStart]], kEdge = null;
+          // (From the left the tip keeps moving as the gallery takes hold.)
+          var tip = startPt ? [[0,kStart]] : [[0,kStart],[startAt,kStart]], kEdge = null;
           // From the left: the first frame on screen, where the drawing starts.
           if (startPt) for (var e = 0; e < kStart; e++) if (g.frames[e].x >= 0 && g.frames[e].y > 0) { kEdge = Math.max(0, e - 2); break; }
           var cx = [[0,0],[startAt,0],[cameraEnd,plan.camEnd[0],talesCruise],[1,plan.camEnd[0]]];
@@ -2067,40 +2074,26 @@
           // (From the left the way to the first photograph is long: it is
           // drawn over the hold's first stretch, not all at once.)
           if(startPt&&visits.length>1)visits[0].p=Math.max(visits[0].p,Math.min(startAt+.06,(startAt+visits[1].p)/2));
-          // (Paolo, 2026-12-07: the ribbon stopping at each photograph felt
-          // like a lock.) It now passes every photograph without waiting:
-          // one key per visit, eased by talesPace into a continuous glide.
-          // The visits make a polyline; averaging it over a wide window
-          // irons out the uneven spacing of the photographs, so the tip
-          // travels at a nearly even speed (a monotone line stays monotone).
-          var line=[[startAt,kStart]];
-          visits.forEach(function(v) {
-            var l=line[line.length-1];
-            if (v.p > l[0] + .004 && v.k > l[1]) line.push([v.p,v.k]);
+          visits.forEach(function(v,j) {
+            // (From the left it runs on through the first photograph in
+            // one even stretch: a pause there followed a burst.)
+            if (startPt && !j && visits.length > 1) return;
+            var prev=j?visits[j-1]:{p:startAt,k:kStart};
+            var next=j<visits.length-1?visits[j+1]:{p:voices?cameraEnd:endAt,k:voices?K[K.length-1]:kEnd};
+            var span=Math.min(v.p-prev.p,next.p-v.p)*TALES.linger[j%8];
+            var creep=Math.min(v.k-prev.k,next.k-v.k)*.025;
+            tip.push([v.p-span,v.k-creep],[v.p+span,v.k+creep]);
           });
-          var lineEnd=voices?[cameraEnd,K[K.length-1]]:[endAt,kEnd];
-          if (lineEnd[0] > line[line.length-1][0]) line.push(lineEnd);
-          var lineAt=function(q){
-            if(q<=line[0][0])return line[0][1];
-            for(var i=1;i<line.length;i++)if(q<=line[i][0])return line[i-1][1]+(line[i][1]-line[i-1][1])*(q-line[i-1][0])/(line[i][0]-line[i-1][0]);
-            return line[line.length-1][1];
-          };
-          var span=lineEnd[0]-startAt,hw=span*.09,N=40;
-          for(var si=1;si<N;si++){
-            var q=startAt+span*si/N,acc=0;
-            for(var sj=-8;sj<=8;sj++)acc+=lineAt(q+hw*sj/8);
-            tip.push([q,acc/17]);
-          }
           // Finish the bend before native sticky release. Camera movement
           // has already settled, so the handover never forces a snap.
           if (voices) {
             var kv = K[K.length - 1];
-            tip.push([voiceTiming.arrive,kv]); talesPace(tip); tip.push([.67,kv]);
+            tip.push([voiceTiming.arrive,kv]); talesPace(tip, !!startPt); tip.push([.67,kv]);
             tip.push([.72, kv + (kEnd - kv) * .2, true], [.78, kv + (kEnd - kv) * .2]);
             tip.push([.83, kv + (kEnd - kv) * .4, true], [.88, kv + (kEnd - kv) * .4]);
             tip.push([.93, kv + (kEnd - kv) * .6, true], [.97, kv + (kEnd - kv) * .6]);
             tip.push([endAt,kEnd,true]);
-          } else { tip.push([endAt,kEnd]); talesPace(tip); }
+          } else { tip.push([endAt,kEnd]); talesPace(tip, !!startPt); }
           tip.push([1,kEnd]);
           plan.ribbonVisits=visits;
           return { tip: tip, cam: [cx, cy], cameraProgress: true, leave: [], kStart: kStart, kEdge: kEdge };
