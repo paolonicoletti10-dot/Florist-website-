@@ -1011,16 +1011,9 @@ html.is-locked, html.is-locked body { overflow: hidden; }
 .opening__mark path { opacity: 0; }
 .opening__name .opening__ch { display: inline-block; opacity: 0; transform: translateY(.55em); animation: opening-name .5s cubic-bezier(.2, .7, .2, 1) calc(.3s + var(--c) * 28ms) forwards; }
 .opening__name span:not(.opening__ch) { display: block; margin-top: 10px; font: 600 var(--fs-label)/1 var(--sans); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--coral-text); opacity: 0; animation: opening-name .5s ease .8s forwards; }
-.opening__wipe { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 3; visibility: hidden; }
-.opening.is-leaving .opening__wipe { visibility: visible; }
-.opening__wipe path { fill: none; stroke-width: 2300; stroke-linecap: round; }
-.opening__wipe-a { stroke: var(--coral); }
-.opening__wipe-b { stroke: var(--plum-deep); }
 /* While the ribbon sweeps in, the name lifts away under it; once the screen
    is covered the cream behind goes and the page is there in its wake. */
 .opening.is-leaving .opening__card { transition: transform .6s cubic-bezier(.7, 0, .3, 1), opacity .35s ease .08s; transform: translateY(-10vh); opacity: 0; }
-.opening.is-covered { background: transparent; }
-.opening.is-covered .opening__card { visibility: hidden; }
 @keyframes opening-draw { to { stroke-dashoffset: 0; } }
 @keyframes opening-name { to { opacity: 1; transform: none; } }
 
@@ -1031,8 +1024,15 @@ html.is-locked, html.is-locked body { overflow: hidden; }
 .page-wipe { position: fixed; inset: 0; z-index: 200; width: 100%; height: 100%; overflow: visible; pointer-events: none; visibility: hidden; }
 .page-wipe.is-on { visibility: visible; pointer-events: auto; }
 .page-wipe path { fill: none; stroke-width: 2300; stroke-linecap: round; }
-.page-wipe__a { stroke: var(--coral); }
-.page-wipe__b { stroke: var(--plum-deep); }
+.page-wipe path.page-wipe__a { stroke: var(--coral); }
+.page-wipe path.page-wipe__b { stroke: var(--plum-deep); }
+.page-wipe__hole { stroke: #000; }
+/* Out: the layers (plum over coral) show instead of the ribbons. */
+.page-wipe__layer { display: none; }
+.page-wipe.is-out .page-wipe__layer { display: inline; }
+.page-wipe.is-out path.page-wipe__a, .page-wipe.is-out path.page-wipe__b { display: none; }
+rect.page-wipe__a { fill: var(--coral); }
+rect.page-wipe__b { fill: var(--plum-deep); }
 html.is-covering::after { content: ""; position: fixed; inset: 0; z-index: 199; background: #3f243b; }
 
 /* Domande: the questions people search before booking, as a chat with

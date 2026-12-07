@@ -49,52 +49,65 @@
   }
 
   /* ---------- Page transitions (the loader's way out, between pages) ---------- */
-  // Leaving for another page of the site, the same huge ribbon sweeps in
+  // Leaving for another page of the site, the loader's huge ribbon sweeps in
   // (coral, then plum on top) until the screen is covered, then the next
   // page loads. That page starts covered (html.is-covering, set in its
-  // <head>) and the plum sweeps on along the same curve, leaving it in its
-  // wake; window.rlOpening holds the hero's ribbon until then.
+  // <head>) and opens the way in mirrored: a round head runs the same curve
+  // through the plum, then another through the coral, and the page is there.
+  // window.rlOpening holds the hero's ribbon until then. The loader ends the
+  // same way (below).
   var wipe = (function () {
     if (reduce || !document.body.animate) return null;
     var NS = "http://www.w3.org/2000/svg", D = "M2700 -900C1900 -500 1250 120 820 480C420 820 -200 1380 -1100 1900";
     var svg = document.createElementNS(NS, "svg");
     svg.setAttribute("class", "page-wipe"); svg.setAttribute("viewBox", "0 0 1500 1100");
     svg.setAttribute("preserveAspectRatio", "none"); svg.setAttribute("aria-hidden", "true"); svg.setAttribute("focusable", "false");
-    var paths = ["page-wipe__a", "page-wipe__b"].map(function (c) {
-      var p = document.createElementNS(NS, "path"); p.setAttribute("d", D); p.setAttribute("class", c); svg.appendChild(p); return p;
+    var mk = function (tag, attrs, parent) {
+      var n = document.createElementNS(NS, tag);
+      for (var k in attrs) n.setAttribute(k, attrs[k]);
+      (parent || svg).appendChild(n); return n;
+    };
+    // The way in: two ribbons, coral then plum on top, travel the curve.
+    var paths = ["page-wipe__a", "page-wipe__b"].map(function (c) { return mk("path", { d: D, "class": c }); });
+    // The way out, the way in mirrored: the screen is plum over coral, and a
+    // round head opens each along the same curve, first through the plum
+    // (the coral shows), then through the coral (the page shows).
+    var defs = mk("defs", {}), BIG = { x: -3000, y: -3000, width: 7500, height: 7100 };
+    var holes = [], layers = [];
+    ["page-wipe__b", "page-wipe__a"].forEach(function (c, k) {
+      var m = mk("mask", { id: "page-wipe-m" + k, maskUnits: "userSpaceOnUse", x: BIG.x, y: BIG.y, width: BIG.width, height: BIG.height }, defs);
+      mk("rect", { x: BIG.x, y: BIG.y, width: BIG.width, height: BIG.height, fill: "#fff" }, m);
+      holes.push(mk("path", { d: D, "class": "page-wipe__hole" }, m));
+      layers.push({ c: c, m: "url(#page-wipe-m" + k + ")" });
     });
+    // (coral underneath, plum on top)
+    layers.reverse().forEach(function (l) { l.el = mk("rect", { x: BIG.x, y: BIG.y, width: BIG.width, height: BIG.height, "class": "page-wipe__layer " + l.c, mask: l.m }); });
     document.body.appendChild(svg);
     var L = paths[0].getTotalLength();
-    paths.forEach(function (p) { p.style.strokeDasharray = L + " " + (L * 3); });
-    // Exactly the loader's way out (see the opening below): one sweep along
-    // the curve, 900ms, plum 90ms behind the coral, the same easing. Between
-    // pages it is cut in two at the instant the plum covers the screen (its
-    // eased progress at one half): this page plays it up to there, the next
-    // page plays it on from there.
-    var DUR = 900, LAG = 90, BZ = [.45, 0, .3, 1];
+    paths.concat(holes).forEach(function (p) { p.style.strokeDasharray = L + " " + (L * 3); p.style.strokeDashoffset = L; });
+    // In: the loader's sweep up to the instant the plum covers the screen
+    // (900ms curve, plum 90ms behind, cut at its eased half), then hold.
+    var DUR = 900, LAG = 90, BZ = [.45, 0, .3, 1], EASE = "cubic-bezier(" + BZ.join(", ") + ")";
     var bz = function (a, b, s) { return 3 * a * s * (1 - s) * (1 - s) + 3 * b * s * s * (1 - s) + s * s * s; };
     var lo = 0, hi = 1;
     for (var it = 0; it < 40; it++) { var mid = (lo + hi) / 2; if (bz(BZ[1], BZ[3], mid) < .5) lo = mid; else hi = mid; }
-    var CUT = bz(BZ[0], BZ[2], lo) * DUR + LAG; // ms into the sweep when the screen is covered
+    var CUT = bz(BZ[0], BZ[2], lo) * DUR + LAG;
+    // Out: the heads take a calm second, the coral's 180ms after the plum's.
+    var OUT = 1050, OUT_LAG = 180, OUT_EASE = "cubic-bezier(.55, 0, .25, 1)";
     var anims = [];
-    var sweep = function (at) {
-      svg.classList.add("is-on");
-      anims.forEach(function (a) { a.cancel(); });
-      anims = paths.map(function (p, k) {
-        var a = p.animate([{ strokeDashoffset: L }, { strokeDashoffset: -L }], { duration: DUR, delay: k * LAG, easing: "cubic-bezier(" + BZ.join(", ") + ")", fill: "both" });
-        a.currentTime = at; return a;
-      });
-    };
-    var cover = function () { // up to the cut, then hold
-      sweep(0);
+    var stop = function () { anims.forEach(function (a) { a.cancel(); }); anims = []; };
+    var cover = function () {
+      svg.classList.add("is-on"); svg.classList.remove("is-out"); stop();
+      anims = paths.map(function (p, k) { return p.animate([{ strokeDashoffset: L }, { strokeDashoffset: -L }], { duration: DUR, delay: k * LAG, easing: EASE, fill: "both" }); });
       return new Promise(function (r) { setTimeout(function () { anims.forEach(function (a) { a.pause(); a.currentTime = CUT; }); r(); }, CUT); });
     };
-    var reveal = function () { // on from the cut
-      sweep(CUT);
-      return new Promise(function (r) { setTimeout(r, DUR + LAG - CUT + 20); });
+    var reveal = function () {
+      svg.classList.add("is-on", "is-out"); stop();
+      anims = holes.map(function (h, k) { return h.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: OUT, delay: k * OUT_LAG, easing: OUT_EASE, fill: "both" }); });
+      return new Promise(function (r) { setTimeout(r, OUT + OUT_LAG + 20); });
     };
-    var off = function () { svg.classList.remove("is-on"); anims.forEach(function (a) { a.cancel(); }); anims = []; };
-    return { cover: cover, reveal: reveal, off: off, CUT: CUT };
+    var off = function () { svg.classList.remove("is-on", "is-out"); stop(); };
+    return { cover: cover, reveal: reveal, off: off };
   })();
   if (wipe) {
     // Arriving covered: sweep the cover away.
@@ -102,7 +115,7 @@
     if (html.classList.contains("is-covering")) {
       var revealed = wipe.reveal();
       html.classList.remove("is-covering");
-      setTimeout(function () { if (window.rlOpened) window.rlOpened(); }, 220);
+      setTimeout(function () { if (window.rlOpened) window.rlOpened(); }, 260);
       revealed.then(wipe.off, wipe.off);
     }
     // Leaving: cover, then go.
@@ -197,17 +210,15 @@
     var done = false, finish = function () {
       if (done) return; done = true;
       opening.classList.add("is-leaving");
-      var wipe = [].slice.call(opening.querySelectorAll(".opening__wipe path")), DUR = 900, LAG = 90;
       var out = function () { root.classList.remove("is-opening"); };
-      if (!wipe.length || !wipe[0].animate) { if (window.rlOpened) window.rlOpened(); out(); return; }
-      wipe.forEach(function (path, k) {
-        var L = path.getTotalLength();
-        path.style.strokeDasharray = L + " " + (L * 3);
-        path.animate([{ strokeDashoffset: L }, { strokeDashoffset: -L }], { duration: DUR, delay: k * LAG, easing: "cubic-bezier(.45, 0, .3, 1)", fill: "both" });
+      if (!wipe) { if (window.rlOpened) window.rlOpened(); out(); return; }
+      // The same way out as between pages: the ribbon covers, then opens.
+      wipe.cover().then(function () {
+        out();
+        var opened = wipe.reveal();
+        setTimeout(function () { if (window.rlOpened) window.rlOpened(); }, 260);
+        opened.then(wipe.off, wipe.off);
       });
-      setTimeout(function () { opening.classList.add("is-covered"); }, DUR * .5 + LAG);
-      setTimeout(function () { if (window.rlOpened) window.rlOpened(); }, DUR * .62 + LAG);
-      setTimeout(out, DUR + LAG + 30);
     };
     // The preloader: what the first screen needs (the three fonts, the hero
     // portrait, the page itself) counts towards 100. The number shown eases
