@@ -29,6 +29,8 @@
   mk("stop", { offset: .6, "stop-color": "#8d5a68" }, grad);
   mk("stop", { offset: 1, "stop-color": "#e87c61" }, grad);
   var route = mk("path", { "class": "ribbon__route" }, svg);
+  // Thin lines along both edges of the band, as on the home.
+  var edges = [0, 1].map(function (i) { return mk("path", { "class": "pg-ribbon__edge pg-ribbon__edge--" + (i < 2 ? "near" : "far") }, svg); });
   var line = mk("path", { "class": "pg-ribbon__line", stroke: "url(#pg-ribbon-grad)" }, svg);
   var here = mk("g", { "class": "ribbon__here", visibility: "hidden" }, svg);
   mk("circle", { r: 18, "class": "ribbon__here-halo" }, here);
@@ -42,7 +44,7 @@
   function layout() {
     var W = main.clientWidth, H = main.scrollHeight, wide = W >= 1000;
     if (!W) return;
-    var lw = wide ? 44 : 28, lx = wide ? W * .92 : W - 26;
+    var lw = wide ? 32 : 24, lx = wide ? W * .92 : W - 26;
     var h = box(hero), b = box(btn), cta = box(btn.parentNode);
     // The loop beside the hero's copy (on phones, in the lane at its foot).
     // A hero with Riccardo's photo keeps the loop in the lane, beside him.
@@ -65,35 +67,58 @@
     C((cx - .8 * r), (cy - r), (cx - .5 * r), (cy + 1.4 * r), (cx + .2 * r), (cy + 2.6 * r));
     var y0 = cy + 2.6 * r;
     C((cx + .5 * r), (y0 + 60), lx, (y0 + 60), lx, (y0 + 180));
-    // Down the lane to the questionnaire's section, then one turn into the
-    // button's row, ending behind the button.
-    var turn = Math.max(y0 + 240, b.top + b.height / 2 - 160), row = b.top + b.height / 2, end = b.left + b.width * .35;
-    // The lane wanders (two waves of different lengths: gentle curves, an
-    // uneven rhythm) and ties a small loop at some of the hand-overs between
-    // sections, never at all of them. Still at both ends.
-    var y1 = y0 + 180, amp = wide ? W * .028 : 6, lr = wide ? 54 : 0;
-    var loops = [].map.call(main.querySelectorAll(".pg-sec"), function (sec) { return box(sec).top; })
-      .filter(function (y, i) { return lr && i % 2 === 0 && y > y1 + 300 && y < turn - 300; });
-    var env = function (y) { var e = Math.min(1, (y - y1) / 260, (turn - y) / 260); e = Math.max(0, e); return e * e * (3 - 2 * e); };
-    var xAt = function (y) { var t = y - y1; return lx + amp * env(y) * (.68 * Math.sin(t / 300 + 2.1) + .32 * Math.sin(t / 117 + .7)); };
-    var pts = [[lx, y1]];
-    for (var y = y1 + 110; y < turn - 40; y += 110) {
-      if (loops.length && y >= loops[0] - 2 * lr) {
-        var ly = loops.shift(), lxx = xAt(ly);
-        pts.push([lxx, ly - 2 * lr]);
-        for (var a = 1; a <= 12; a++) { var th = a / 12 * Math.PI * 2; pts.push([lxx - lr + lr * Math.cos(th), ly + lr * Math.sin(th)]); }
-        pts.push([lxx, ly + 2 * lr]);
-        y = ly + 2 * lr; continue;
+    // (Paolo, 2026-12-07: the ribbon looked rough, a lane down the right
+    // edge.) It now weaves across the page like the home's: down a lane on
+    // one side, and in the open gap between two sections it sweeps across
+    // to the other side in one long S. The pinned programme keeps it on the
+    // right (it has its own ribbon there). Phones keep the single lane.
+    var row = b.top + b.height / 2, y1 = y0 + 180;
+    var llx = wide ? Math.max(lw, W * .04) : lx;
+    var blocks = [].slice.call(main.querySelectorAll(".pg-sec, .pg-cta")).filter(function (s) { return box(s).top > y1 + 200; });
+    var cross = [], procs = [].map.call(main.querySelectorAll(".process"), function (pr) { var bx = box(pr); return [bx.top, bx.bottom]; });
+    if (wide) blocks.forEach(function (sec, i) {
+      var prev = sec.previousElementSibling;
+      if (!prev || sec.classList.contains("process") || prev.classList.contains("process") || sec.classList.contains("pg-cta")) return;
+      var t = box(sec).top, pad = parseFloat(getComputedStyle(sec).paddingTop) || 100;
+      cross.push([t - pad * .88, t + pad * .82]);
+    });
+    // The CTA's gap: the band arrives on the side it is on and turns into
+    // the button's row from there.
+    var side = 1, xOf = function (sd) { return sd > 0 ? lx : llx; };
+    var amp = wide ? W * .018 : 5;
+    function lane(x, ya, yb) {
+      if (yb - ya < 60) { Ln(x, yb); return; }
+      var pts = [[x, ya]], span = yb - ya;
+      for (var y = ya + 120; y < yb - 60; y += 120) {
+        var e = Math.min(1, (y - ya) / 220, (yb - y) / 220); e = e * e * (3 - 2 * e);
+        pts.push([x + amp * e * (.7 * Math.sin((y - ya) / 260 + 2.1) + .3 * Math.sin((y - ya) / 97 + .7)), y]);
       }
-      pts.push([xAt(y), y]);
+      // A twirl midway along a long stretch (the brand's loop), not every time.
+      pts.push([x, yb]);
+      var inStage = procs.some(function (pr) { return pr[0] < yb && pr[1] > ya; });
+      if (wide && span > 1300 && !inStage) {
+        var ly = ya + span * .5, lr = 46, dir = x > W / 2 ? -1 : 1, keep = [];
+        pts = pts.filter(function (q) { return Math.abs(q[1] - ly) > 2.2 * lr; });
+        for (var a = 1; a <= 12; a++) { var th = a / 12 * Math.PI * 2; keep.push([x + dir * (lr - lr * Math.cos(th)), ly - lr * Math.sin(th) * -1]); }
+        var at = 0; while (at < pts.length && pts[at][1] < ly) at++;
+        pts.splice.apply(pts, [at, 0, [x, ly - 2 * lr]].concat(keep).concat([[x, ly + 2 * lr]]));
+      }
+      for (var i = 0; i < pts.length - 1; i++) {
+        var p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+        C((p1[0] + (p2[0] - p0[0]) / 6).toFixed(1), (p1[1] + (p2[1] - p0[1]) / 6).toFixed(1), (p2[0] - (p3[0] - p1[0]) / 6).toFixed(1), (p2[1] - (p3[1] - p1[1]) / 6).toFixed(1), p2[0].toFixed(1), p2[1].toFixed(1));
+      }
     }
-    pts.push([lx, turn]);
-    // A smooth curve through the points (Catmull-Rom as Béziers).
-    for (var i = 0; i < pts.length - 1; i++) {
-      var p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
-      C((p1[0] + (p2[0] - p0[0]) / 6).toFixed(1), (p1[1] + (p2[1] - p0[1]) / 6).toFixed(1), (p2[0] - (p3[0] - p1[0]) / 6).toFixed(1), (p2[1] - (p3[1] - p1[1]) / 6).toFixed(1), p2[0].toFixed(1), p2[1].toFixed(1));
-    }
-    C(lx, (row - 30), (lx - 60), row, (lx - 160), row);
+    var yAt = y1;
+    cross.forEach(function (c) {
+      if (c[0] < yAt + 80 || c[1] > row - 200) return;
+      lane(xOf(side), yAt, c[0]);
+      var xa = xOf(side), xb = xOf(-side), k = (c[1] - c[0]) * .5;
+      C(xa, (c[0] + k), xb, (c[1] - k), xb, c[1]);
+      side = -side; yAt = c[1];
+    });
+    var turn = Math.max(yAt + 60, row - 170), xs = xOf(side), end = side > 0 ? b.left + b.width * .7 : b.left + b.width * .3;
+    lane(xs, yAt, turn);
+    C(xs, (row - 40), (xs - side * 70), row, (xs - side * 190), row);
     Ln(end, row);
     var path = d.join("");
     svg.setAttribute("viewBox", "0 0 " + W + " " + H);
@@ -101,6 +126,28 @@
     line.setAttribute("stroke-width", lw);
     grad.setAttribute("y2", H);
     total = line.getTotalLength();
+    // The edge lines: the path sampled and offset along its normals.
+    var smp = [];
+    segs.forEach(function (g, gi) {
+      for (var j = gi ? 1 : 0; j <= 16; j++) {
+        var t = j / 16, u = 1 - t;
+        smp.push([u * u * u * g[0] + 3 * u * u * t * g[2] + 3 * u * t * t * g[4] + t * t * t * g[6], u * u * u * g[1] + 3 * u * u * t * g[3] + 3 * u * t * t * g[5] + t * t * t * g[7]]);
+      }
+    });
+    var offs = [lw / 2 + 10, -(lw / 2 + 10)];
+    edges.forEach(function (e, ei) {
+      var o = offs[ei], dd = [], lx0 = null, ly0 = null;
+      for (var q = 0; q < smp.length; q++) {
+        var a0 = smp[Math.max(0, q - 1)], a1 = smp[Math.min(smp.length - 1, q + 1)];
+        var dx = a1[0] - a0[0], dy = a1[1] - a0[1], dl = Math.sqrt(dx * dx + dy * dy);
+        if (!dl) continue;
+        var x = smp[q][0] - dy / dl * o, y = smp[q][1] + dx / dl * o;
+        if (lx0 !== null && (x - lx0) * (x - lx0) + (y - ly0) * (y - ly0) < 4) continue;
+        dd.push((dd.length ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1)); lx0 = x; ly0 = y;
+      }
+      e.setAttribute("d", dd.join(""));
+      e.setAttribute("pathLength", total.toFixed(1));
+    });
     // Length along the path for each reading-line height (the path goes
     // down, so the furthest point above a height decides how far it draws).
     table = []; heroLen = 0;
@@ -138,8 +185,9 @@
     var len = reduce || nearEnd ? total : Math.max(heroLen * intro, lengthFor(read));
     if (Math.abs(len - shown) < 1) return;
     shown = len;
-    if (len >= total - 1) { line.removeAttribute("stroke-dasharray"); here.setAttribute("visibility", "hidden"); return; }
+    if (len >= total - 1) { line.removeAttribute("stroke-dasharray"); edges.forEach(function (e) { e.removeAttribute("stroke-dasharray"); }); here.setAttribute("visibility", "hidden"); return; }
     line.setAttribute("stroke-dasharray", len.toFixed(1) + " " + (total + 60).toFixed(1));
+    edges.forEach(function (e) { e.setAttribute("stroke-dasharray", Math.max(0, len - 40).toFixed(1) + " " + (total + 60).toFixed(1)); });
     var pt = line.getPointAtLength(len);
     here.setAttribute("transform", "translate(" + pt.x.toFixed(1) + " " + pt.y.toFixed(1) + ")");
     here.setAttribute("visibility", len > 30 ? "visible" : "hidden");

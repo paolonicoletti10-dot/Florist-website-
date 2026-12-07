@@ -1851,7 +1851,6 @@ html.lenis, html.lenis body { height: auto; }
    The home's language on every page: numbered chapter marks, the headline
    with its note beside it, compositions across the whole width. */
 .pg-sec { border-top: 0; padding: clamp(72px, 9vw, 136px) 0; }
-.pg-sec + .pg-sec::before { content: ""; position: absolute; left: 0; top: 0; width: 72px; height: 1px; background: var(--coral); opacity: .5; }
 .pg .eyebrow { display: flex; align-items: center; }
 .pg-head { display: grid; gap: 18px 6%; align-items: end; }
 .pg-head .eyebrow { margin-bottom: 16px; }
@@ -1959,3 +1958,10 @@ html.lenis, html.lenis body { height: auto; }
   .pg-hero__arch { justify-self: start; width: min(78%, 300px); margin-top: 12px; }
   .sol__bar.pg-bar { grid-template-columns: minmax(0, 1fr); }
 }
+/* The inner pages' ribbon (2026-12-07): edge lines like the home's, and a
+   lighter way still to go. */
+.pg-ribbon__edge { fill: none; stroke: var(--plum); stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+.pg-ribbon__edge--near { stroke-opacity: .26; }
+.pg-ribbon__edge--far { stroke-opacity: .11; }
+.pg-ribbon .ribbon__route { stroke-opacity: .2; stroke-width: 3; }
+@media (max-width: 999.98px) { .pg-ribbon__edge--far { display: none; } }
