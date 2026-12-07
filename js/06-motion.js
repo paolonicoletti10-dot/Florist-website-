@@ -18,6 +18,18 @@
     nodes.forEach(function (n) { obs.observe(n); });
   }
 
+  /* ---------- Buttons: the coral spreads from where the pointer comes in ---------- */
+  // (css/styles.css, «Buttons»; leaving, it shrinks back to where it left.)
+  var spot = function (e) {
+    var b = e.target.closest && e.target.closest(".btn");
+    if (!b || b.contains(e.relatedTarget)) return;
+    var r = b.getBoundingClientRect();
+    b.style.setProperty("--x", (e.clientX - r.left).toFixed(0) + "px");
+    b.style.setProperty("--y", (e.clientY - r.top).toFixed(0) + "px");
+  };
+  document.addEventListener("pointerover", spot);
+  document.addEventListener("pointerout", spot);
+
   /* ---------- Smooth scroll (after two26.studio; site plan, ribbon pass) ---------- */
   // Lenis (assets/vendor, MIT) eases the wheel and the trackpad so one
   // section glides into the next; touch keeps its own native feel. It steps

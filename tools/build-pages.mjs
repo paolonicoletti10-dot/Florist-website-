@@ -47,7 +47,7 @@ export function header(root, home = false) {
       </a>
       <nav class="site-nav" aria-label="Principale">
 ${NAV.map(([h, l]) => `        <a class="site-nav__link" href="${root}${h}">${l}</a>`).join("\n")}
-        <a class="btn btn--small btn--talk" ${talk}>Parliamone ${ARROW}<span class="btn__hover" aria-hidden="true">Parliamone ${ARROW.replace(' aria-hidden="true"', "")}</span></a>
+        <a class="btn btn--small btn--talk" ${talk}>Parliamone ${ARROW}</a>
         <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu"><span class="menu-btn__label">Menu</span><span class="menu-btn__lines" aria-hidden="true"></span></button>
       </nav>
     </div>

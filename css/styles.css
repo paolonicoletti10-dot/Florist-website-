@@ -134,74 +134,56 @@ img { max-width: 100%; }
 .site-nav a:not(.btn):hover { color: var(--plum-deep); }
 .site-nav a:not(.btn):hover::after { transform: scaleX(1); }
 
-/* Buttons */
+/* Buttons (Paolo, 2026-12-07: study F). Coral spreads out from the point
+   where the pointer comes in (js/06-motion.js sets --x/--y), and the words
+   turn plum on it. Buttons that are coral already fill with plum. Touch
+   gets no latched hover; keyboard focus fills it whole. */
 .btn { min-height: 44px;
+  --fill: var(--coral); --fill-ink: var(--plum-deep); --x: 50%; --y: 50%;
+  position: relative; isolation: isolate; overflow: hidden;
   display: inline-flex; align-items: center; justify-content: center; gap: .7em;
   background: var(--plum); color: var(--cream); text-decoration: none;
   font: inherit; font-size: var(--fs-button); font-weight: 600; border: 0; border-radius: 999px; cursor: pointer;
   padding: .9em 1.7em;
   box-shadow: 0 10px 24px -12px rgba(57, 34, 54, .6);
-  transition: background .25s, transform .25s, box-shadow .25s;
+  transition: color .2s .06s, box-shadow .35s;
 }
-.btn svg { width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s; }
-.btn:hover { background: var(--plum-deep); transform: translateY(-1px); box-shadow: 0 14px 28px -12px rgba(57, 34, 54, .7); }
-.btn:hover svg { transform: translateX(4px); }
+.btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--fill); clip-path: circle(0 at var(--x) var(--y)); transition: clip-path .5s cubic-bezier(.22, .65, .3, 1); }
+.btn svg { width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .35s cubic-bezier(.22, .65, .3, 1); }
+.btn:focus-visible { color: var(--fill-ink); }
+.btn:focus-visible::before { clip-path: circle(150% at var(--x) var(--y)); }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { color: var(--fill-ink); box-shadow: 0 14px 28px -12px rgba(57, 34, 54, .7); }
+  .btn:hover::before { clip-path: circle(150% at var(--x) var(--y)); }
+  .btn:hover svg { transform: translateX(4px); }
+}
 .btn:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; }
 .btn--small { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; padding: .7em 1.3em; }
 .btn--large { padding: 1em 2.1em; }
-.btn--ghost { background: transparent; color: var(--plum); box-shadow: inset 0 0 0 1.5px var(--line); }
-.btn--ghost:hover { background: var(--surface); box-shadow: inset 0 0 0 1.5px rgba(74, 40, 62, .25); }
+@media (prefers-reduced-motion: reduce) { .btn, .btn::before, .btn svg { transition: none; } }
 
-/* Parliamone: one clockwise arrow turn and a paired foreground/background
-   wipe. The clipped layer carries its own matching text colour, avoiding
-   low-contrast text halfway through a colour crossfade. Header theme changes
-   remain atomic; only the hover layer's clipping boundary is animated. */
-.btn--talk {
-  --talk-bg: var(--plum);
-  --talk-fg: var(--cream);
-  --talk-hover: var(--coral);
-  --talk-ink: var(--plum-deep);
-  position: relative; isolation: isolate;
-  background: var(--talk-bg); color: var(--talk-fg);
-  transition: transform .25s, box-shadow .25s;
+/* Secondary links (study H): the serif italic, a faint line under it, and
+   on hover a coral wave drawn along it, left to right. */
+.pg__more, .btn.btn--ghost {
+  position: relative; display: inline-flex; align-items: center; gap: .4em; min-height: 44px;
+  padding: .3em .1em .5em; background: none; box-shadow: none; border: 0; border-radius: 0; overflow: visible;
+  font: italic 400 22px/1.1 var(--serif); color: var(--plum-deep); text-decoration: none; cursor: pointer;
 }
-
-.btn--talk .btn__hover {
-  position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  display: flex; align-items: center; justify-content: center; gap: inherit;
-  padding: inherit; border-radius: inherit;
-  background: var(--talk-hover); color: var(--talk-ink);
-  clip-path: inset(0 100% 0 0 round 999px);
-  transition: clip-path .32s cubic-bezier(.22, .65, .3, 1);
+.pg__more::before, .btn.btn--ghost::before { content: ""; position: absolute; z-index: 0; left: 0; right: 0; bottom: 8px; top: auto; height: 1px; background: currentColor; opacity: .22; clip-path: none; transition: none; }
+.pg__more::after, .btn.btn--ghost::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 3px; height: 11px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 11'%3E%3Cpath d='M0 5.5C10 0 10 11 20 5.5S30 0 40 5.5' fill='none' stroke='%23e87c61' stroke-width='2.2'/%3E%3C/svg%3E") repeat-x left center / 40px 11px;
+  clip-path: inset(0 100% 0 0); transition: clip-path .7s cubic-bezier(.22, .65, .3, 1);
 }
-/* Override the general button's hover on touch: only genuine fine-pointer
-   hover below receives motion, preventing a latched mobile hover state. */
-.btn--talk:hover {
-  background: var(--talk-bg); color: var(--talk-fg); transform: none;
-  box-shadow: 0 10px 24px -12px rgba(57, 34, 54, .6);
-}
-
-.btn--talk svg, .btn--talk:hover svg {
-  transform: none; transform-origin: center; transform-box: fill-box;
-  transition: none;
-}
-.btn--talk:focus-visible .btn__hover { clip-path: inset(0 0 0 0 round 999px); }
+.pg__more svg { width: .85em; height: .85em; }
+.btn.btn--ghost:focus-visible { color: var(--plum-deep); }
+.pg__more:focus-visible::after, .btn.btn--ghost:focus-visible::after { clip-path: inset(0 0 0 0); }
 @media (hover: hover) and (pointer: fine) {
-  .btn--talk:hover .btn__hover { clip-path: inset(0 0 0 0 round 999px); }
+  .pg__more:hover::after, .btn.btn--ghost:hover::after { clip-path: inset(0 0 0 0); }
+  .pg__more:hover svg { transform: translateX(5px); }
+  .btn.btn--ghost:hover { color: var(--plum-deep); box-shadow: none; }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .btn--talk:focus-visible svg { animation: talk-arrow-turn .68s cubic-bezier(.22, .65, .3, 1) both; }
-}
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .btn--talk:hover svg { animation: talk-arrow-turn .68s cubic-bezier(.22, .65, .3, 1) both; }
-}
-@keyframes talk-arrow-turn {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .btn--talk .btn__hover { transition: none; }
-}
+@media (prefers-reduced-motion: reduce) { .pg__more::after, .btn.btn--ghost::after { transition: none; } }
 
 /* One primary "Parliamone" in view (Paolo, 9 Nov): the header's is an
    outline until the hero's own button has left the screen (is-loud, set by
@@ -830,8 +812,7 @@ html.is-locked, html.is-locked body { overflow: hidden; }
 .site-footer__top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px 48px; padding-bottom: clamp(36px, 5vw, 60px); border-bottom: 1px solid rgba(255, 248, 243, .12); }
 .site-footer__line { font: 400 clamp(40px, 5.2vw, 76px)/.98 var(--serif); color: var(--cream); letter-spacing: -.015em; max-width: 15ch; }
 .site-footer__line em { color: var(--coral); }
-.site-footer .site-footer__cta { background: var(--coral); color: var(--plum-deep); box-shadow: none; }
-.site-footer .site-footer__cta:hover { background: var(--cream); }
+.site-footer .site-footer__cta { background: var(--coral); color: var(--plum-deep); box-shadow: none; --fill: var(--cream); --fill-ink: var(--plum-deep); }
 .site-footer__cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 40px; padding: clamp(36px, 5vw, 56px) 0 clamp(28px, 4vw, 48px); }
 .site-footer__label { font-size: var(--fs-label); font-weight: 600; letter-spacing: var(--track-label); text-transform: uppercase; color: var(--coral-on-dark); margin-bottom: 12px; }
 .site-footer__col ul { list-style: none; margin: 0; padding: 0; }
@@ -1119,9 +1100,8 @@ mark.ph { background: var(--flag); color: var(--plum-deep); padding: 2px 6px; bo
 .pg__quote { margin-top: 32px; padding-left: 20px; border-left: 2px solid var(--coral); }
 .pg__quote blockquote { font: italic 400 var(--fs-quote)/1.15 var(--serif); color: var(--plum-deep); }
 .pg__quote figcaption { margin-top: 10px; font-size: var(--fs-label); font-weight: 600; letter-spacing: var(--track-label); text-transform: uppercase; color: var(--coral-text); }
-.pg__more { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 20px; color: var(--plum-deep); font-weight: 600; text-decoration: none; }
-.pg__more svg, .pg-card__go svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s; }
-.pg__more:hover svg { transform: translateX(4px); }
+.pg__more { margin-top: 20px; }
+.pg-card__go svg, .pg__more svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s; }
 .pg h3 { font: 400 var(--fs-h3)/1.1 var(--serif); letter-spacing: -.01em; color: var(--plum-deep); }
 .pg-steps { counter-reset: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 28px 32px; margin-top: 44px; }
 .pg-steps__item { position: relative; padding-top: 22px; border-top: 2px solid var(--plum); }
