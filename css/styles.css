@@ -2356,3 +2356,6 @@ html.lenis, html.lenis body { height: auto; }
   .hero-big__copy { padding-bottom: 0; }
   .hero-big__band.marquee { grid-row: auto; }
 }
+
+/* (Paolo, 2026-12-08: the condition heroes' drawings mirrored.) */
+.hero-art--illus .illus--hero { transform: scaleX(-1); }

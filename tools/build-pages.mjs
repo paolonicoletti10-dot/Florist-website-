@@ -353,9 +353,9 @@ function artHero(p, root, crumbHtml) {
     // (A condition's page: its short name on the disc, sized to fill it.)
     ? `<span class="hero-art__word" aria-hidden="true" style="--k:${Math.min(34, 130 / a.word.length).toFixed(1)}"><span>${a.word}</span></span>`
     : `<span class="disc-cut"><img class="pg-hero__photo hero-art__photo" src="${root}assets/img/${a.photo}"${a.photoW ? ` style="width:${a.photoW}%"` : ""} alt="${a.alt}" width="${a.w}" height="${a.h}" data-pic="up"></span>`}`}
-        <ul class="hero-art__tags" aria-label="${a.tagsLabel}">
+        ${a.illus ? "" /* (Paolo, 2026-12-08: no stickers round the drawings.) */ : `<ul class="hero-art__tags" aria-label="${a.tagsLabel}">
 ${a.tags.map(([t, x, y, c], j) => `          <li class="sticker${c ? " sticker--" + c : ""} hero-art__tag" style="--x:${x}%;--y:${y}%;--d:${(j * .9).toFixed(1)}s">${t}</li>`).join("\n")}
-        </ul>
+        </ul>`}
       </figure>
       <div class="pg-hero__actions"><a class="btn pg-hero__cta" href="${root}#questionario">Parliamone ${ARROW}</a><a class="pg__more" href="#${a.next}">${a.nextLabel} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a></div>
     </header>`;
