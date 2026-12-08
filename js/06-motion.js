@@ -247,20 +247,6 @@
     });
   }
 
-  /* ---------- Sections settle in as they arrive ---------- */
-  // Body copy, lists and cards rise a little, staggered within their
-  // section. Never the buttons the ribbons land on (they are measured).
-  var risers = [].slice.call(document.querySelectorAll(
-    ".solution__intro .lead, .faq__head .lead, .final .lead, .final__small, " +
-    ".pg-sec > .lead, .pg-sec > .pg__p, .pg-sec > .pg__quote, .pg-sec > .pg__more, .pg-cards > li, .pg-cols__col, .pg-story, .pg-cta > .lead, .pg-cta > .final__small"));
-  if (!reduce && io && risers.length) {
-    risers.forEach(function (n) {
-      var sibs = [].slice.call(n.parentNode.children).filter(function (c) { return risers.indexOf(c) >= 0; });
-      n.classList.add("rise"); n.style.setProperty("--d", Math.min(sibs.indexOf(n), 5));
-    });
-    onceIn(risers, .12, function (n) { n.classList.add("is-in"); });
-  }
-
   /* ---------- The menu (every page, every screen) ---------- */
   // It spreads from the Menu button as a circle and closes back into it
   // (css/styles.css, «The menu»). Focus stays inside while it is open;
@@ -438,8 +424,6 @@
     onceIn([].slice.call(chat.children), .6, function (li) { li.classList.add("is-in"); });
   });
 
-  /* ---------- Headlines, line by line ---------- */
-  var heads = [].slice.call(document.querySelectorAll("#proof-title, #solution-title, #service-title, #process-title, #faq-title, #final-title, .voices__heading, [data-lines]"));
   function splitLines(h) {
     if (!h.hasAttribute("data-lines-src")) h.setAttribute("data-lines-src", h.innerHTML);
     else h.innerHTML = h.getAttribute("data-lines-src");
@@ -486,10 +470,55 @@
     h.classList.add("has-lines");
     return true;
   }
-  if (!reduce && heads.length) {
+  /* ---------- Sections reveal as one (Paolo, 2026-12-08) ---------- */
+  // One vocabulary everywhere, the big hero's played on scroll: the label
+  // wipes open, the title rises line by line out of a mask, the copy lifts
+  // out of a soft blur, the button wipes open and its arrow slides in last.
+  // Whatever arrives in the same frame plays as one cascade, in page order.
+  // Never a transform on anything the ribbons measure: titles move only
+  // their inner lines and buttons only clip (css/styles.css, «Sections
+  // reveal as one»). Left to their own choreography: the heroes (played on
+  // load), the drawn stage, «Ti riconosci?», the stories, the four steps,
+  // the sticky rules and cards, the chat and the dialogs.
+  var KEEP = ".pg-hero, .stage, .ache, .tales, .start__steps, .rule, .stack__card, .chat, .cross, dialog, .site-menu";
+  function own(n) { var k = n.closest(KEEP); return !k || (n.closest(".approach") && k.matches(".stage")); }
+  function all(sel) { return [].slice.call(document.querySelectorAll(sel)).filter(own); }
+  // Titles: only text and <em> (a split keeps nothing else: no links).
+  // (Plus the titles that always rose this way, wherever they sit.)
+  var heads = all("main h2:not(.sr-only), [data-lines]").filter(function (h) {
+    return ![].some.call(h.querySelectorAll("*"), function (c) { return !/^(EM|BR)$/.test(c.tagName); });
+  });
+  [].forEach.call(document.querySelectorAll("#proof-title, #solution-title, #service-title, #process-title, #faq-title, #final-title, .voices__heading"), function (h) {
+    if (heads.indexOf(h) < 0) heads.push(h);
+  });
+  var labels = all("main .eyebrow"), buttons = all("main .btn");
+  var copy = all(
+    "main .lead, .approach__lead, main .pg__p, .pg__quote, .pg__more, .final__small, .start__note, " +
+    ".pg-cards > li, .pg-cols__col, .pg-story").concat([].slice.call(document.querySelectorAll(".pg-sec--cross .cross")));
+  if (!reduce && io) {
+    document.documentElement.classList.add("has-rv");
+    labels.forEach(function (n) { n.classList.add("rv-label"); });
+    buttons.forEach(function (n) { n.classList.add("rv-btn"); });
+    copy.forEach(function (n) {
+      n.classList.add("rv-up");
+      n.addEventListener("transitionend", function done(e) {
+        if (e.target !== n || e.propertyName !== "opacity") return;
+        n.classList.add("rv-done"); n.removeEventListener("transitionend", done);
+      });
+    });
+    var arrive = new IntersectionObserver(function (entries) {
+      var now = entries.filter(function (e) { return e.isIntersecting; }).map(function (e) { return e.target; });
+      now.sort(function (x, y) { return x.compareDocumentPosition(y) & 4 ? -1 : 1; });
+      now.forEach(function (n, k) {
+        arrive.unobserve(n);
+        n.style.setProperty("--rv-d", Math.min(k * .11, .66).toFixed(2) + "s");
+        n.classList.add("is-in");
+      });
+    }, { rootMargin: "0px 0px -10% 0px" });
+    labels.concat(buttons, copy).forEach(function (n) { arrive.observe(n); });
     var ready = function () {
       heads.forEach(splitLines);
-      onceIn(heads, .35, function (h) { h.classList.add("is-in"); });
+      heads.forEach(function (h) { arrive.observe(h); });
     };
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(ready); else window.addEventListener("load", ready);
     var lw = window.innerWidth;
@@ -499,7 +528,6 @@
       heads.forEach(function (h) { if (h.classList.contains("has-lines")) splitLines(h); });
     });
   }
-
   /* ---------- Pictures ---------- */
   var pics = [];
   [].forEach.call(document.querySelectorAll(".tale__shot img"), function (im) { im.classList.add("pic", "pic--side"); pics.push(im); });
