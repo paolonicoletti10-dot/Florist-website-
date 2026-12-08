@@ -565,8 +565,12 @@
     var dx = B[0] - A[0], dy = B[1] - A[1], len = Math.hypot(dx, dy), d = [dx / len, dy / len], n = [d[1], -d[0]];
     var X = [A[0] + dx * .4, A[1] + dy * .4];
     var LOOP = [[-.9, -.06], [0, 0], [.6, .45], [.72, 1.1], [.25, 1.5], [-.4, 1.45], [-.72, .92], [-.45, .3], [.15, -.12], [1, -.18]];
-    var pts = [A];
-    LOOP.forEach(function (q) { pts.push([X[0] + d[0] * q[0] * sz * 1.2 + n[0] * q[1] * sz, X[1] + d[1] * q[0] * sz * 1.2 + n[1] * q[1] * sz]); });
+    var pts = [A], lp = LOOP.map(function (q) { return [X[0] + d[0] * q[0] * sz * 1.2 + n[0] * q[1] * sz, X[1] + d[1] * q[0] * sz * 1.2 + n[1] * q[1] * sz]; });
+    // (Room to breathe: the loop kept a stroke clear of the page's right
+    // edge and of the band below it.)
+    var mx = Math.max.apply(null, lp.map(function (q) { return q[0]; })), my = Math.max.apply(null, lp.map(function (q) { return q[1]; }));
+    var sx = Math.min(0, R - sw * 1.1 - mx), sy = Math.min(0, band.t + band.h * .3 - sw - my);
+    lp.forEach(function (q) { pts.push([q[0] + sx, q[1] + sy]); });
     pts.push(B, [fl + f.w * .45, out + 18], [btn.r + 50, out + 6], [-130, out - 24]);
     svg.setAttribute("viewBox", "0 0 " + W.toFixed(0) + " " + o.height.toFixed(0));
     path.setAttribute("d", smooth(pts));

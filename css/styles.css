@@ -2293,19 +2293,23 @@ html.lenis, html.lenis body { height: auto; }
    title's two words either side of Riccardo, the second a little lower;
    the short line, lead and button below on the left; the printed band
    across the whole page over the bottom of his photo. */
-.pg-hero--big { --band-h: clamp(150px, 16vw, 240px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 36%) minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; gap: 0; align-items: start; min-height: 0; padding: clamp(24px, 3vw, 48px) 0 0; }
-.hero-big__eyebrow { grid-column: 1 / -1; grid-row: 1; justify-self: center; position: relative; z-index: 3; margin: 0; letter-spacing: .32em; }
-.pg-hero--big .hero-big__title { grid-column: 1 / -1; grid-row: 2; position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: flex-start; max-width: none; margin: clamp(30px, 4vw, 80px) 0 0; font-size: clamp(48px, calc(var(--fit, 7.6) * 1vw), 150px); line-height: .95; letter-spacing: -.025em; text-wrap: nowrap; }
+/* (Paolo, 2026-12-08, "room to breathe": the photo sized from the screen's
+   height so the band always shows; a gutter either side of it, so the
+   words and the lead never touch him; the label clear of his head; the
+   short line, lead and button centred in the space beside him.) */
+.pg-hero--big { --band-h: clamp(140px, 14vw, 220px); --img-h: clamp(470px, calc(100svh - 300px), 640px); --gap: clamp(28px, 3.4vw, 64px); display: grid; grid-template-columns: minmax(0, 1fr) calc(var(--img-h) * .71) minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; column-gap: var(--gap); row-gap: 0; align-items: start; min-height: 0; padding: clamp(28px, 3.2vw, 52px) 0 0; }
+.hero-big__eyebrow { grid-column: 1 / -1; grid-row: 1; justify-self: center; position: relative; z-index: 3; margin: 0 0 clamp(28px, 3.6vh, 44px); letter-spacing: .32em; }
+.pg-hero--big .hero-big__title { grid-column: 1 / -1; grid-row: 2; position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: flex-start; max-width: none; margin: calc(var(--img-h) * .06) 0 0; font-size: clamp(46px, min(calc(var(--fit, 7.6) * 1vw), calc((100vw - 2 * var(--gap) - var(--img-h) * .71 - 2 * clamp(20px, 5vw, 80px)) / 2 / var(--wem, 3.9))), 150px); line-height: .95; letter-spacing: -.025em; text-wrap: nowrap; }
 .hero-big__w { display: block; }
 .hero-big__w--1 { margin-left: -.04em; }
-.hero-big__w--2 { margin-top: .36em; margin-right: -.02em; }
-.hero-big__fig { grid-column: 2; grid-row: 1 / 4; align-self: end; position: relative; z-index: 2; margin: clamp(16px, 2vw, 30px) 0 0; }
-.hero-big__fig img { display: block; width: 122%; max-width: none; height: auto; margin-left: -11%; }
-.hero-big__copy { grid-column: 1; grid-row: 3; position: relative; z-index: 4; align-self: start; margin-top: clamp(20px, 2.6vw, 50px); padding-bottom: calc(var(--band-h) * .7 + clamp(40px, 4vw, 76px)); }
-.hero-big__sub { margin: 0; font: italic 400 clamp(36px, 3.6vw, 64px)/1 var(--serif); letter-spacing: -.03em; color: var(--coral-ink); }
-.hero-big__copy .lead { margin-top: clamp(18px, 2vw, 30px); max-width: 16.5em; }
-.hero-big__copy .pg-hero__actions { margin-top: clamp(22px, 2.4vw, 36px); }
-.hero-big__band.marquee { grid-column: 1 / -1; grid-row: 4; z-index: 5; height: var(--band-h); width: 100vw; margin: calc(var(--band-h) * -.66) 0 0 calc(50% - 50vw); }
+.hero-big__w--2 { margin-top: .4em; margin-right: -.02em; }
+.hero-big__fig { grid-column: 2; grid-row: 2 / 4; align-self: end; position: relative; z-index: 2; margin: 0; }
+.hero-big__fig img { display: block; width: 100%; height: auto; margin: 0; }
+.hero-big__copy { grid-column: 1; grid-row: 3; position: relative; z-index: 4; align-self: center; margin-top: clamp(20px, 2vw, 32px); padding-bottom: calc(var(--band-h) * .62 + clamp(60px, 5vw, 80px)); }
+.hero-big__sub { margin: 0; font: italic 400 clamp(32px, 2.9vw, 52px)/1 var(--serif); letter-spacing: -.03em; color: var(--coral-ink); }
+.hero-big__copy .lead { margin-top: clamp(16px, 1.6vw, 24px); max-width: min(100%, 22em); font-size: clamp(16px, 1.2vw, 19px); line-height: 1.5; }
+.hero-big__copy .pg-hero__actions { margin-top: clamp(24px, 2.4vw, 36px); }
+.hero-big__band.marquee { grid-column: 1 / -1; grid-row: 4; z-index: 5; height: var(--band-h); width: 100vw; margin: calc(var(--band-h) * -.62) 0 0 calc(50% - 50vw); }
 /* (The page's sections start under the band.) */
 .pg-hero--big + * { margin-top: 0; }
 /* The coral ribbon (js/07-page.js draws its route): behind the words and
@@ -2344,7 +2348,7 @@ html.lenis, html.lenis body { height: auto; }
 @keyframes big-rise { from { opacity: 0; transform: translateY(60px); } }
 @media (max-width: 999px) {
   .pg-hero--big { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
-  .hero-big__eyebrow { grid-row: auto; justify-self: start; letter-spacing: .24em; }
+  .hero-big__eyebrow { grid-row: auto; justify-self: start; letter-spacing: .24em; margin-bottom: 0; }
   .pg-hero--big .hero-big__title { grid-row: auto; display: block; margin-top: 22px; font-size: clamp(40px, calc(var(--fit, 7.6) * 2vw), 96px); text-wrap: wrap; }
   .hero-big__w--2 { margin: 0; padding-left: .6em; }
   .hero-big__copy { grid-column: 1; grid-row: auto; margin-top: 24px; padding-bottom: 0; }
@@ -2359,3 +2363,16 @@ html.lenis, html.lenis body { height: auto; }
 
 /* (Paolo, 2026-12-08: the condition heroes' drawings mirrored.) */
 .hero-art--illus .illus--hero { transform: scaleX(-1); }
+/* (Paolo, 2026-12-08, "room to breathe": the condition heroes. The lead
+   and the buttons centred on the drawing rather than sunk to its foot; a
+   shorter box round the drawing, so no hole under the title.) */
+.pg-hero--art:has(.hero-art--illus) { align-items: center; row-gap: 0; padding-bottom: clamp(56px, 6vw, 96px); }
+.pg-hero--art:has(.hero-art--illus) .hero-art__title { margin-bottom: clamp(8px, 1.4vw, 24px); }
+.pg-hero--art:has(.hero-art--illus) .hero-art__lead, .pg-hero--art:has(.hero-art--illus) .pg-hero__actions { margin: 0 !important; align-self: center; }
+.pg-hero--art .hero-art--illus { aspect-ratio: 5 / 4; width: min(100%, 460px); margin-top: 0; }
+.hero-art--illus .illus--hero { top: -8%; right: 4%; width: 78%; }
+@media (max-width: 999px) {
+  .pg-hero--art:has(.hero-art--illus) .hero-art__lead { margin-top: 20px !important; }
+  .pg-hero--art:has(.hero-art--illus) .pg-hero__actions { margin-top: 28px !important; }
+  .pg-hero--art .hero-art--illus { width: min(84%, 380px); margin-top: 40px; }
+}
