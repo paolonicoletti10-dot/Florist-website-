@@ -972,10 +972,7 @@ html.is-locked, html.is-locked body { overflow: hidden; }
 .route-map a.is-past .route-map__dot { background: var(--plum); box-shadow: none; }
 .route-map a.is-here .route-map__dot { background: var(--coral); box-shadow: 0 0 0 4px rgba(232, 124, 97, .25); transform: scale(1.15); }
 .route-map a.is-here .route-map__num { color: var(--coral-text); }
-.route-bar { position: fixed; left: 0; right: 0; top: var(--header-h); z-index: 29; height: 3px; background: linear-gradient(90deg, var(--plum), var(--coral)); transform-origin: left; transform: scaleX(0); opacity: 0; transition: opacity .4s; pointer-events: none; }
-.route-bar.is-on { opacity: 1; }
 @media (max-width: 1179.98px) { .route-map { display: none; } }
-@media (min-width: 1180px) { .route-bar { display: none; } }
 @media (prefers-reduced-motion: reduce) { .route-map, .route-map__label, .route-map__dot { transition: none; } }
 
 /* The opening (site plan, step 3): once per visit, the ribbon draws the R,

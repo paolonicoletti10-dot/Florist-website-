@@ -525,16 +525,11 @@
     html += '<li><a href="' + s[0] + '"><span class="route-map__dot" aria-hidden="true"></span><span class="route-map__num">' + s[1] + '</span><span class="route-map__label">' + s[2] + "</span></a></li>";
   });
   nav.innerHTML = html + "</ol>";
-  var bar = document.createElement("div");
-  bar.className = "route-bar"; bar.setAttribute("aria-hidden", "true");
-  document.body.appendChild(nav); document.body.appendChild(bar);
+  document.body.appendChild(nav);
   var links = [].slice.call(nav.querySelectorAll("a")), fill = nav.querySelector(".route-map__fill");
-  var tops = [], raf = 0, max = 1;
+  var tops = [], raf = 0;
   function measure() {
     tops = stops.map(function (s) { return document.querySelector(s[0]).getBoundingClientRect().top + window.scrollY; });
-    // (Read here, not in every frame: after the frame's writes it forced a
-    // fresh layout of the whole page on each scroll.)
-    max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
   }
   function frame() {
     raf = 0;
@@ -548,12 +543,11 @@
       a.classList.toggle("is-here", j === at);
       if (j === at) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current");
     });
-    bar.style.transform = "scaleX(" + Math.max(0, Math.min(1, window.scrollY / max)).toFixed(4) + ")";
     // The map shows from the first chapter coming into view until the last
     // one has been reached (the hero and the final step have ribbons of their
-    // own at the left edge); the phones' progress line once the hero is passed.
+    // own at the left edge).
     var vh = window.innerHeight, mapOn = window.scrollY + vh > tops[0] && y < tops[n - 1] + vh * .15;
-    nav.classList.toggle("is-on", mapOn); bar.classList.toggle("is-on", window.scrollY > vh * .6);
+    nav.classList.toggle("is-on", mapOn);
   }
   function ask() { if (!raf) raf = requestAnimationFrame(frame); }
   measure(); frame();
