@@ -303,6 +303,32 @@ ${s.stories.map((n) => `          <li class="pg-story"><figure class="pg-story__
 
 // A hero of its own (Intestino, 2026-12-07): Riccardo pointing up, the
 // symptoms floating around him on a blush disc.
+// The big hero (Intestino, Paolo, 2026-12-08, after his own sketch): the
+// two words of the title either side of Riccardo, the short line, lead and
+// button below on the left, and the printed band across the page covering
+// the bottom of his photo.
+function bigHero(p, root, crumbHtml) {
+  const b = p.big;
+  return `    <header class="pg-hero pg-hero--big">
+      <nav class="crumbs sr-only" aria-label="Sei qui">${crumbHtml}</nav>
+      <p class="eyebrow hero-big__eyebrow">${p.eyebrow}</p>
+      <h1 class="hero-big__title"><span class="hero-big__w hero-big__w--1">${b.words[0]}</span> <span class="hero-big__w hero-big__w--2">${b.words[1]}</span></h1>
+      <figure class="hero-big__fig"><img src="${root}assets/img/${b.photo}" alt="${b.alt}" width="${b.w}" height="${b.h}" fetchpriority="high"></figure>
+      <div class="hero-big__copy">
+        <p class="hero-big__sub">${b.sub}</p>
+        <p class="lead">${p.lead}</p>
+        <div class="pg-hero__actions"><a class="btn pg-hero__cta" href="${root}#questionario">Parliamone ${ARROW}</a></div>
+      </div>
+      <div class="marquee pg-marquee hero-big__band" aria-hidden="true">
+        <svg class="marquee__art" focusable="false">
+          <defs><linearGradient id="marquee-ribbon-hero" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#51394f"/><stop offset=".6" stop-color="#8d5a68"/><stop offset="1" stop-color="#e87c61"/></linearGradient></defs>
+          <path class="marquee__band" id="marquee-path-hero" d="M0 0" style="stroke:url(#marquee-ribbon-hero)"/>
+          <text class="marquee__text"><textPath href="#marquee-path-hero">${b.band.repeat(3)}</textPath></text>
+        </svg>
+      </div>
+    </header>`;
+}
+
 function artHero(p, root, crumbHtml) {
   // Centred, not split: the headline across the top, Riccardo in the
   // middle on his disc with the symptoms round him, the lead on one side
@@ -377,7 +403,7 @@ ${sprite(true)}
 
   <main class="pg" id="main">
 ${p.ribbon === false ? "" : '    <svg class="pg-ribbon" aria-hidden="true" focusable="false"></svg>'}
-${p.art ? artHero(p, root, crumbHtml) : `    <header class="pg-hero">
+${p.big ? bigHero(p, root, crumbHtml) : p.art ? artHero(p, root, crumbHtml) : `    <header class="pg-hero">
       <nav class="crumbs" aria-label="Sei qui">${crumbHtml}</nav>
       <div class="pg-hero__copy">
         <p class="eyebrow">${p.eyebrow}</p>

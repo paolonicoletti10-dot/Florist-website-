@@ -2288,3 +2288,46 @@ html.lenis, html.lenis body { height: auto; }
 .illus--hero :is(.illus__dot, .illus__heat, .illus__ring):nth-of-type(3) { transition-delay: 2.2s; }
 .illus--hero .illus__dot:nth-of-type(n+4) { transition-delay: 2.35s; }
 .illus--hero .illus__dot:nth-of-type(n+7) { transition-delay: 2.5s; }
+
+/* The big hero (Intestino, Paolo, 2026-12-08, after his sketch): the
+   title's two words either side of Riccardo, the second a little lower;
+   the short line, lead and button below on the left; the printed band
+   across the whole page over the bottom of his photo. */
+.pg-hero--big { --band-h: clamp(150px, 16vw, 240px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 36%) minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; gap: 0; align-items: start; min-height: 0; padding: clamp(24px, 3vw, 48px) 0 0; }
+.hero-big__eyebrow { grid-column: 1 / -1; grid-row: 1; justify-self: center; position: relative; z-index: 3; margin: 0; letter-spacing: .32em; }
+.pg-hero--big .hero-big__title { grid-column: 1 / -1; grid-row: 2; position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: flex-start; max-width: none; margin: clamp(56px, 7vw, 120px) 0 0; font-size: clamp(56px, 7.6vw, 150px); line-height: .95; letter-spacing: -.025em; text-wrap: nowrap; }
+.hero-big__w { display: block; }
+.hero-big__w--1 { margin-left: -.04em; }
+.hero-big__w--2 { margin-top: .36em; margin-right: -.02em; }
+.hero-big__fig { grid-column: 2; grid-row: 1 / 4; align-self: end; position: relative; z-index: 2; margin: clamp(16px, 2vw, 30px) 0 0; }
+.hero-big__fig img { display: block; width: 122%; max-width: none; height: auto; margin-left: -11%; }
+.hero-big__copy { grid-column: 1; grid-row: 3; position: relative; z-index: 3; align-self: start; margin-top: clamp(28px, 4vw, 70px); padding-bottom: calc(var(--band-h) * .7); }
+.hero-big__sub { margin: 0; font: italic 400 clamp(36px, 3.6vw, 64px)/1 var(--serif); letter-spacing: -.03em; color: var(--coral-ink); }
+.hero-big__copy .lead { margin-top: clamp(18px, 2vw, 30px); max-width: 16.5em; }
+.hero-big__copy .pg-hero__actions { margin-top: clamp(22px, 2.4vw, 36px); }
+.hero-big__band.marquee { grid-column: 1 / -1; grid-row: 4; z-index: 4; height: var(--band-h); width: 100vw; margin: calc(var(--band-h) * -.66) 0 0 calc(50% - 50vw); }
+/* (The page's sections start under the band.) */
+.pg-hero--big + * { margin-top: 0; }
+/* On load: the words come up, Riccardo rises behind them. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-big__w, .hero-big__eyebrow, .hero-big__copy > * { animation: big-up 1.1s cubic-bezier(.2, .7, .2, 1) both; }
+  .hero-big__w--2 { animation-delay: .12s; }
+  .hero-big__copy > :nth-child(1) { animation-delay: .35s; } .hero-big__copy > :nth-child(2) { animation-delay: .45s; } .hero-big__copy > :nth-child(3) { animation-delay: .55s; }
+  .hero-big__fig img { animation: big-rise 1.4s .1s cubic-bezier(.2, .7, .2, 1) both; }
+}
+@keyframes big-up { from { opacity: 0; transform: translateY(.5em); } }
+@keyframes big-rise { from { opacity: 0; transform: translateY(60px); } }
+@media (max-width: 999px) {
+  .pg-hero--big { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .hero-big__eyebrow { grid-row: auto; justify-self: start; letter-spacing: .24em; }
+  .pg-hero--big .hero-big__title { grid-row: auto; display: block; margin-top: 22px; font-size: clamp(52px, 15vw, 96px); text-wrap: wrap; }
+  .hero-big__w--2 { margin: 0; padding-left: .6em; }
+  .hero-big__copy { grid-column: 1; grid-row: auto; margin-top: 24px; padding-bottom: 0; }
+  .hero-big__sub { font-size: clamp(32px, 9vw, 48px); }
+  .hero-big__fig { grid-column: 1; grid-row: auto; justify-self: center; width: min(86%, 420px); margin-top: 36px; }
+  .hero-big__fig img { width: 100%; margin: 0; }
+  .pg-hero--big { --band-h: 150px; }
+  .hero-big__copy { order: 1; } .hero-big__fig { order: 2; } .hero-big__band.marquee { order: 3; }
+  .hero-big__copy { padding-bottom: 0; }
+  .hero-big__band.marquee { grid-row: auto; }
+}

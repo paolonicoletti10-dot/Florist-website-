@@ -477,7 +477,11 @@
     var lay = function () {
       var W = svg.clientWidth, H = svg.clientHeight;
       if (!W || !H) return;
-      band.setAttribute("d", "M" + (-W * .08) + " " + H * .7 +
+      // (The big hero's band: a gentle smile, nearly level across the
+      // middle, where it covers the bottom of Riccardo's photo.)
+      if (mq.classList.contains("hero-big__band")) band.setAttribute("d", "M" + (-W * .08) + " " + H * .22 +
+        " C" + W * .3 + " " + H * .86 + " " + W * .7 + " " + H * .86 + " " + W * 1.08 + " " + H * .22);
+      else band.setAttribute("d", "M" + (-W * .08) + " " + H * .7 +
         " C" + W * .2 + " " + H * 1.02 + " " + W * .42 + " " + H * .02 + " " + W * .66 + " " + H * .34 +
         " S" + W * .98 + " " + H * .62 + " " + W * 1.1 + " " + H * .28);
       period = text.getComputedTextLength() / 3;

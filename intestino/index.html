@@ -92,27 +92,23 @@
 
   <main class="pg" id="main">
 
-    <header class="pg-hero pg-hero--art">
-      <svg class="twirl twirl--r twirl--coral twirl--load" viewBox="0 0 240 640" aria-hidden="true" focusable="false"><path pathLength="1" d="M-20 6C70 70 150 140 178 238C204 330 176 430 104 452C40 472 -6 440 -60 470C-140 512 -150 300 -12 300C70 300 104 384 96 470C88 556 54 610 6 660"/></svg>
-      <nav class="crumbs" aria-label="Sei qui"><a href="../">Home</a><span aria-hidden="true"> / </span><span aria-current="page">Percorso Intestino</span></nav>
-      <div class="hero-art__title">
-        <p class="eyebrow">Percorso Intestino</p>
-        <h1 data-lines>Intestino e digestione, <em>un passo alla volta.</em></h1>
+    <header class="pg-hero pg-hero--big">
+      <nav class="crumbs sr-only" aria-label="Sei qui"><a href="../">Home</a><span aria-hidden="true"> / </span><span aria-current="page">Percorso Intestino</span></nav>
+      <p class="eyebrow hero-big__eyebrow">Percorso Intestino</p>
+      <h1 class="hero-big__title"><span class="hero-big__w hero-big__w--1">Intestino e</span> <span class="hero-big__w hero-big__w--2">digestione.</span></h1>
+      <figure class="hero-big__fig"><img src="../assets/img/riccardo-intestino.webp" alt="Riccardo Lucioli, nutrizionista, in camice" width="680" height="961" fetchpriority="high"></figure>
+      <div class="hero-big__copy">
+        <p class="hero-big__sub">Un passo alla volta.</p>
+        <p class="lead">Un percorso nutrizionale per chi convive con gonfiore, digestione difficile o irregolarità intestinale.</p>
+        <div class="pg-hero__actions"><a class="btn pg-hero__cta" href="../#questionario">Parliamone <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></a></div>
       </div>
-      <p class="lead hero-art__lead">Gonfiore, digestione difficile, stipsi o diarrea: quando i sintomi si ripetono, i consigli generici spesso non bastano. Capiamo insieme cosa li scatena.</p>
-      <figure class="hero-art">
-        <span class="hero-art__disc" aria-hidden="true"></span>
-        <span class="disc-cut"><img class="pg-hero__photo hero-art__photo" src="../assets/img/final-photo-01.webp" alt="Riccardo Lucioli, nutrizionista, indica in alto" width="417" height="708" data-pic="up"></span>
-        <ul class="hero-art__tags" aria-label="Alcuni dei disturbi che seguo">
-          <li class="sticker sticker--coral hero-art__tag" style="--x:2%;--y:16%;--d:0.0s">Gonfiore</li>
-          <li class="sticker hero-art__tag" style="--x:72%;--y:6%;--d:0.9s">Stipsi</li>
-          <li class="sticker sticker--blush hero-art__tag" style="--x:80%;--y:40%;--d:1.8s">Diarrea</li>
-          <li class="sticker sticker--blush hero-art__tag" style="--x:-4%;--y:50%;--d:2.7s">Acidità</li>
-          <li class="sticker hero-art__tag" style="--x:58%;--y:76%;--d:3.6s">Digestione lenta</li>
-          <li class="sticker sticker--coral hero-art__tag" style="--x:4%;--y:84%;--d:4.5s">Reflusso</li>
-        </ul>
-      </figure>
-      <div class="pg-hero__actions"><a class="btn pg-hero__cta" href="../#questionario">Parliamone <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></a><a class="pg__more" href="#s1">Il mio metodo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a></div>
+      <div class="marquee pg-marquee hero-big__band" aria-hidden="true">
+        <svg class="marquee__art" focusable="false">
+          <defs><linearGradient id="marquee-ribbon-hero" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#51394f"/><stop offset=".6" stop-color="#8d5a68"/><stop offset="1" stop-color="#e87c61"/></linearGradient></defs>
+          <path class="marquee__band" id="marquee-path-hero" d="M0 0" style="stroke:url(#marquee-ribbon-hero)"/>
+          <text class="marquee__text"><textPath href="#marquee-path-hero">Gonfiore • Stipsi • Digestione lenta • Reflusso • Siena e online • Gonfiore • Stipsi • Digestione lenta • Reflusso • Siena e online • Gonfiore • Stipsi • Digestione lenta • Reflusso • Siena e online • </textPath></text>
+        </svg>
+      </div>
     </header>
 
       <section class="pg-sec pg-sec--journey" aria-labelledby="s1">

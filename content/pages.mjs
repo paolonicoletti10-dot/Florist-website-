@@ -130,8 +130,11 @@ export const pages = [
     crumbs: [{ label: "Percorso Intestino" }],
     eyebrow: "Percorso Intestino",
     h1: "Intestino e digestione, <em>un passo alla volta.</em>",
-    lead: "Gonfiore, digestione difficile, stipsi o diarrea: quando i sintomi si ripetono, i consigli generici spesso non bastano. Capiamo insieme cosa li scatena.",
+    lead: "Un percorso nutrizionale per chi convive con gonfiore, digestione difficile o irregolarità intestinale.",
     ribbon: false, ctaMarquee: true,
+    // (Paolo, 2026-12-08: the hero as in his sketch; tools/build-pages.mjs bigHero.)
+    big: { words: ["Intestino e", "digestione."], sub: "Un passo alla volta.", photo: "riccardo-intestino.webp", w: 680, h: 961, alt: "Riccardo Lucioli, nutrizionista, in camice",
+      band: "Gonfiore • Stipsi • Digestione lenta • Reflusso • Siena e online • " },
     art: {
       photo: "final-photo-01.webp", w: 417, h: 708, alt: "Riccardo Lucioli, nutrizionista, indica in alto",
       next: "s1", nextLabel: "Il mio metodo", tagsLabel: "Alcuni dei disturbi che seguo",
