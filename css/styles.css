@@ -56,7 +56,7 @@
   --flag: #fde9a8;                        /* [DA COMPLETARE] highlighter, never shipped */
   /* The mark (the ribbon R): its stroke follows the surface it sits on. */
   --mark-paint: url(#brand-ribbon);
-  --grain: linear-gradient(transparent, transparent); /* flat light cream everywhere (Paolo, 8 Dec); was url("../assets/img/grain.webp") */
+  --grain: url("../assets/img/grain-soft.webp"); /* a slight grain (Paolo, 8 Dec): grain.webp at 40% strength */
   /* The grain is an image tile rendered from SVG noise (tools/textures.html):
      noise filters are recomputed whenever a layer repaints. */
   --lane: 26px; /* phone: x of the ribbon down the left edge */
