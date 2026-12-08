@@ -100,7 +100,10 @@ img { max-width: 100%; }
 }
 /* The header's ground, on its own layer behind the navigation. */
 .site-header::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  /* (Down over the 1px bottom border too: inset 0 stops inside it, and the
+     coral words and buttons scrolling under the header showed through that
+     transparent line as a row of dashes.) */
+  content: ""; position: absolute; inset: 0 0 -1px; z-index: -1; pointer-events: none;
   /* (Paolo, 2026-12-08: solid, so the coral and plum ribbons passing
      under it no longer glow through as an orange tint.) */
   background: var(--grain), var(--page-cream);
@@ -108,7 +111,10 @@ img { max-width: 100%; }
 
 .site-header .btn { transition: transform .25s, box-shadow .25s; }
 
-.site-header.is-scrolled { border-bottom-color: var(--line); box-shadow: 0 6px 24px -18px rgba(57, 34, 54, 0.35); }
+.site-header.is-scrolled { box-shadow: 0 6px 24px -18px rgba(57, 34, 54, 0.35); }
+/* The scrolled hairline, drawn on the ground (which now covers the border). */
+.site-header.is-scrolled::before { box-shadow: inset 0 -1px 0 var(--line); }
+.is-menu-open .site-header.is-scrolled::before { box-shadow: none; }
 .site-header__inner {
   position: relative; z-index: 1;
   height: 100%;
