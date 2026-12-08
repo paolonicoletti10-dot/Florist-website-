@@ -2011,9 +2011,7 @@ html.lenis, html.lenis body { height: auto; }
 .ib-tiles li:nth-child(4n+2) .ib-tile { --tint: #e3d9ea; }
 .ib-tiles li:nth-child(4n+3) .ib-tile { --tint: #f7cdbf; }
 .ib-tiles li:nth-child(4n+4) .ib-tile { --tint: #ecdfcd; }
-.ib-tile::after { content: ""; position: absolute; z-index: -1; right: -70px; top: -70px; width: 210px; height: 210px; border-radius: 50%; border: 24px solid var(--plum-deep); opacity: .06; transition: opacity .45s, border-color .45s; }
 .ib-tile:hover, .ib-tile:focus-visible { translate: 0 -6px; box-shadow: 0 34px 60px -30px rgba(57, 34, 54, .7); }
-.ib-tile:hover::after, .ib-tile:focus-visible::after { border-color: var(--coral); opacity: .22; }
 .pg-sec--tiles { padding-bottom: clamp(96px, 11vw, 160px); }
 
 @media (max-width: 560px) { .ib-tile { min-height: 220px; } }
@@ -2228,3 +2226,37 @@ html.lenis, html.lenis body { height: auto; }
 /* Inner pages: the wave banner runs edge to edge before «Il primo passo». */
 .pg-marquee { width: 100vw; margin: clamp(40px, 6vw, 90px) 0 0 calc(50% - 50vw); }
 .pg-marquee + .pg-cta { padding-top: clamp(8px, 2vw, 32px); }
+
+/* The conditions drawn with one ribbon line (Paolo, 2026-12-08, «Il filo»):
+   tools/illus.mjs. The line draws itself in once in view (js/07-page.js). */
+.illus { display: block; overflow: visible; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.illus__line { stroke: url(#illus-ribbon); stroke-width: 9; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.illus__dot { fill: var(--coral); stroke: none; }
+.illus__heat { stroke: var(--coral); stroke-width: 5; }
+.illus__ring { stroke: var(--coral); stroke-width: 5; }
+.illus__dot, .illus__heat, .illus__ring { transition: opacity .6s .9s, transform .6s .9s cubic-bezier(.2, 1.3, .4, 1); transform-box: fill-box; transform-origin: center; }
+.js-illus .illus:not(.is-drawn) .illus__line { stroke-dashoffset: 1; }
+.js-illus .illus:not(.is-drawn) :is(.illus__dot, .illus__heat, .illus__ring) { opacity: 0; transform: scale(.4); }
+.js-illus .illus .illus__line { transition: stroke-dashoffset 1.6s cubic-bezier(.65, 0, .35, 1); }
+@media (prefers-reduced-motion: reduce) { .js-illus .illus .illus__line, .illus__dot, .illus__heat, .illus__ring { transition: none; } }
+
+/* Cards: the drawing hangs off the top right corner, the name sits low on
+   the left, so the eye goes corner to corner, not down the left edge. */
+.ib-tile { overflow: hidden; isolation: isolate; }
+.ib-tile .illus { position: absolute; z-index: -1; top: -4%; right: -16%; width: 92%; height: auto; rotate: -6deg; transition: rotate .6s cubic-bezier(.2, .8, .2, 1), translate .6s cubic-bezier(.2, .8, .2, 1); }
+.ib-tiles li:nth-child(even) .ib-tile .illus { rotate: 5deg; right: -10%; }
+.ib-tile .illus__line { stroke-width: 8; }
+.ib-tile:hover .illus, .ib-tile:focus-visible .illus { rotate: 0deg; translate: -4% 4%; }
+.ib-tile:hover .illus__line, .ib-tile:focus-visible .illus__line { stroke: url(#illus-ribbon-dark); }
+.ib-tile__short, .ib-tile__foot { position: relative; }
+@media (max-width: 560px) { .ib-tile .illus { width: 58%; top: -8%; right: -6%; } }
+
+/* A condition's hero: the drawing rises to the upper right, the short name
+   sits big and low on the left, overlapping it a little; no disc. */
+.hero-art--illus { aspect-ratio: 460 / 470; }
+.hero-art--illus .illus--hero { position: absolute; top: 2%; right: 0; width: 86%; height: auto; }
+.pg-hero--art .hero-art--illus { width: min(100%, 500px); }
+@media (max-width: 999px) { .pg-hero--art .hero-art--illus { width: min(80%, 380px); } .hero-art--illus .hero-art__tag:nth-child(3) { left: auto; right: -8%; } }
+.hero-art--illus .illus__line { stroke-width: 10; }
+.hero-art--illus .hero-art__word { inset: auto auto 0 -4%; height: auto; display: block; overflow: visible; border-radius: 0; font: italic 400 calc(var(--k) * 1cqw)/.9 var(--serif); letter-spacing: -.03em; color: var(--plum-deep); animation: art-word 1.1s .35s cubic-bezier(.2, .8, .2, 1) both; }
+@media (prefers-reduced-motion: reduce) { .hero-art--illus .hero-art__word { animation: none; } }

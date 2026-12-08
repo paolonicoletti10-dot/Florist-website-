@@ -59,10 +59,13 @@ function condition(slug, name, full, kw, about) {
     h1: `Nutrizionista per ${name}, <em>a Siena e online.</em>`,
     lead: "Ti aiuto a capire cosa scatena i sintomi e a costruire un’alimentazione su misura, passo dopo passo.",
     ribbon: false, ctaMarquee: true, back: PERCORSI,
+    // (Structured data: the page is about this condition; schema.org MedicalCondition.)
+    condition: { name: full.replace(/ \(.*\)$/, ""), ...(full.match(/\((.*)\)$/) ? { alternateName: full.match(/\((.*)\)$/)[1] } : {}) },
     art: {
-      word: me.short, next: "s1", nextLabel: "In breve", tagsLabel: "Come funziona il percorso",
+      word: me.short, illus: slug, next: "s1", nextLabel: "In breve", tagsLabel: "Come funziona il percorso",
       // (Kept off the band where the name sits on the disc.)
-      tags: [["Su misura", 2, 8, "coral"], ["Passo dopo passo", 58, 2, ""], ["Siena e online", 78, 24, "blush"], ["Prima call gratuita", -12, 88, "blush"], ["Al tuo ritmo", 72, 92, "coral"]],
+      // (Placed round the drawing, off the word at the bottom left.)
+      tags: [["Su misura", -14, 6, "coral"], ["Passo dopo passo", 50, -10, ""], ["Siena e online", 90, 36, "blush"], ["Prima call gratuita", -22, 34, "blush"], ["Al tuo ritmo", 78, 96, "coral"]],
     },
     sections: [
       { type: "text", twirl: ["l", "blush"], eyebrow: "In breve", title: `${Name}: <em>cosa sapere.</em>`, body: [ph(`3–5 righe con parole tue su ${full.toLowerCase()}: cos’è, i sintomi più comuni, per chi è questa pagina`)] },

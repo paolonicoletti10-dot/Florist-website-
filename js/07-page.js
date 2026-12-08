@@ -497,3 +497,22 @@
     }).observe(mq);
   });
 })();
+
+/* The condition drawings (tools/illus.mjs): each line draws itself in the
+   first time it comes into view. Without this script they stand drawn. */
+(function () {
+  "use strict";
+  var all = document.querySelectorAll(".illus");
+  if (!all.length || !("IntersectionObserver" in window)) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.documentElement.classList.add("js-illus");
+  var seen = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      seen.unobserve(e.target);
+      var el = e.target;
+      requestAnimationFrame(function () { el.classList.add("is-drawn"); });
+    });
+  }, { threshold: .35 });
+  [].forEach.call(all, function (el) { seen.observe(el); });
+})();

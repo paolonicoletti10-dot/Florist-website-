@@ -7,6 +7,7 @@ import { writeFileSync, readFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { pages } from "../content/pages.mjs";
+import { illus, ILLUS_DEFS } from "./illus.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://YOUR-DOMAIN.it/";
@@ -30,6 +31,7 @@ export function sprite(full = true) {
     <defs>
       <linearGradient id="brand-ribbon" gradientUnits="userSpaceOnUse" x1="14" y1="54" x2="56" y2="50"><stop offset="0" stop-color="#51394f"/><stop offset=".55" stop-color="#8d5a68"/><stop offset="1" stop-color="#e87c61"/></linearGradient>
       <linearGradient id="brand-ribbon-dark" gradientUnits="userSpaceOnUse" x1="14" y1="54" x2="56" y2="50"><stop offset="0" stop-color="#fff8ee"/><stop offset=".55" stop-color="#f2d8ce"/><stop offset="1" stop-color="#e87c61"/></linearGradient>
+      ${ILLUS_DEFS}
     </defs>
     <symbol id="mark" viewBox="9 5 54 56"><path d="${MARK}" fill="none" style="stroke:var(--mark-paint)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>${full ? `
     <symbol id="sprig" viewBox="-10 -14 140 260"><path vector-effect="non-scaling-stroke" d="M58 236C50 196 26 168 34 128C40 96 84 88 92 116C100 146 54 156 46 124C38 92 66 58 82 30C88 18 90 6 88 -4"/><path vector-effect="non-scaling-stroke" d="M66 236C58 198 36 170 42 130"/><circle cx="88" cy="-4" r="4" fill="#e87c61" stroke="none"/></symbol>` : ""}
@@ -265,7 +267,7 @@ ${s.items.map(([q, a]) => `            <li class="chat__q"><p>${q}</p></li>\n   
           <h2 id="s${i}" data-lines>${s.title}</h2>${s.lead ? `\n          <p class="lead">${s.lead}</p>` : ""}
         </div>
         <ul class="ib-tiles">
-${s.cards.map((c, j) => `          <li><a class="ib-tile" href="${c.href}"><span class="ib-tile__num">${num(j + 1)}</span><span class="ib-tile__short">${c.short}</span><span class="ib-tile__foot">${c.title !== c.short ? `<span class="ib-tile__title">${c.title}</span>` : ""}<span class="ib-tile__body">${c.body}</span></span><span class="ib-tile__go" aria-hidden="true">${ARROW}</span></a></li>`).join("\n")}
+${s.cards.map((c, j) => `          <li><a class="ib-tile" href="${c.href}">${illus(c.href.replace(/\/$/, "").split("/").pop())}<span class="ib-tile__num">${num(j + 1)}</span><span class="ib-tile__short">${c.short}</span><span class="ib-tile__foot">${c.title !== c.short ? `<span class="ib-tile__title">${c.title}</span>` : ""}<span class="ib-tile__body">${c.body}</span></span><span class="ib-tile__go" aria-hidden="true">${ARROW}</span></a></li>`).join("\n")}
         </ul>`;
   } else if (s.type === "journey") {
     // «Il mio metodo» (Intestino, 2026-12-07): four short steps down a
@@ -312,12 +314,17 @@ function artHero(p, root, crumbHtml) {
         <h1 data-lines>${p.h1}</h1>
       </div>
       <p class="lead hero-art__lead">${p.lead}</p>
-      <figure class="hero-art${a.word ? " hero-art--word" : ""}">
-        <span class="hero-art__disc" aria-hidden="true"></span>
+      <figure class="hero-art${a.illus ? " hero-art--illus" : a.word ? " hero-art--word" : ""}">
+        ${a.illus
+    // (A condition's page, 2026-12-08: its own drawing, the short name set
+    // large beside it; no disc.)
+    ? `${illus(a.illus, "hero")}
+        <span class="hero-art__word" aria-hidden="true" style="--k:${Math.min(30, 112 / a.word.length).toFixed(1)}">${a.word}</span>`
+    : `<span class="hero-art__disc" aria-hidden="true"></span>
         ${a.word
     // (A condition's page: its short name on the disc, sized to fill it.)
     ? `<span class="hero-art__word" aria-hidden="true" style="--k:${Math.min(34, 130 / a.word.length).toFixed(1)}"><span>${a.word}</span></span>`
-    : `<span class="disc-cut"><img class="pg-hero__photo hero-art__photo" src="${root}assets/img/${a.photo}"${a.photoW ? ` style="width:${a.photoW}%"` : ""} alt="${a.alt}" width="${a.w}" height="${a.h}" data-pic="up"></span>`}
+    : `<span class="disc-cut"><img class="pg-hero__photo hero-art__photo" src="${root}assets/img/${a.photo}"${a.photoW ? ` style="width:${a.photoW}%"` : ""} alt="${a.alt}" width="${a.w}" height="${a.h}" data-pic="up"></span>`}`}
         <ul class="hero-art__tags" aria-label="${a.tagsLabel}">
 ${a.tags.map(([t, x, y, c], j) => `          <li class="sticker${c ? " sticker--" + c : ""} hero-art__tag" style="--x:${x}%;--y:${y}%;--d:${(j * .9).toFixed(1)}s">${t}</li>`).join("\n")}
         </ul>
@@ -359,7 +366,7 @@ function page(p) {
   <link rel="preload" href="${root}assets/fonts/InstrumentSerif-400-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="${root}assets/fonts/Inter-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${root}css/styles.css">
-  <script type="application/ld+json">${JSON.stringify(ld)}</script>
+  <script type="application/ld+json">${JSON.stringify(p.condition ? [ld, { "@context": "https://schema.org", "@type": "MedicalWebPage", name: p.title, description: p.description, url, inLanguage: "it-IT", about: { "@type": "MedicalCondition", ...p.condition }, author: { "@type": "Person", name: "Riccardo Lucioli", jobTitle: "Nutrizionista" } }] : ld)}</script>
 </head>
 <body id="top" class="pg-body">
 <!-- Generated by tools/build-pages.mjs from content/pages.mjs: edit those, not this file. -->
