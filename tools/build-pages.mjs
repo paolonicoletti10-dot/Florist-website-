@@ -21,8 +21,10 @@ export const NAV = [
 // The menu (Paolo, 2026-12-07: a proper one on every screen): the pages in
 // large type, the paths beside them, then how to reach Riccardo.
 const MENU_MAIN = [
-  ["", "Home"], ["chi-sono/", "Chi sono"], ["come-funziona/", "Come funziona"], ["#casi", "Storie reali"],
-  ["#domande", "Domande frequenti"], ["#parliamone", "Contatti"],
+  // (Paolo, 2026-12-08: «Storie reali» and «Domande frequenti» out,
+  // «Online in tutta Italia» in, out of the paths.)
+  ["", "Home"], ["chi-sono/", "Chi sono"], ["come-funziona/", "Come funziona"], ["online/", "Online in tutta Italia"],
+  ["#parliamone", "Contatti"],
 ];
 const SUB = [["colon-irritabile/", "Colon irritabile"], ["gastrite/", "Gastrite e reflusso"], ["mici/", "MICI"], ["sibo/", "SIBO"]];
 
@@ -71,7 +73,6 @@ ${MENU_MAIN.map(([h, l], i) => `          <li><a href="${h === "" && home ? "#to
             <li><a href="${root}intestino/">Intestino e digestione</a>
               <ul class="site-menu__sub">${SUB.map(([h, l]) => `<li><a href="${root}intestino/${h}">${l}</a></li>`).join("")}</ul></li>
             <li><a href="${root}ormoni-dimagrimento/">Ormoni e dimagrimento</a></li>
-            <li><a href="${root}online/">Online in tutta Italia</a></li>
           </ul>
         </div>
         <div class="site-menu__group site-menu__reach">
