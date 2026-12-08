@@ -89,30 +89,37 @@
   <!-- header:end -->
 
   <main class="pg" id="main">
-    <svg class="pg-ribbon" aria-hidden="true" focusable="false"></svg>
-    <header class="pg-hero">
-      <nav class="crumbs" aria-label="Sei qui"><a href="../">Home</a><span aria-hidden="true"> / </span><span aria-current="page">Come funziona</span></nav>
-      <div class="pg-hero__copy">
-        <p class="eyebrow">Come funziona</p>
-        <h1 data-lines>Come funziona, <em>dal primo messaggio in poi.</em></h1>
+
+    <header class="pg-hero pg-hero--big pg-hero--big-flip">
+      <nav class="crumbs sr-only" aria-label="Sei qui"><a href="../">Home</a><span aria-hidden="true"> / </span><span aria-current="page">Come funziona</span></nav>
+      <svg class="hero-big__ribbon" aria-hidden="true" focusable="false"><path pathLength="1"/></svg>
+      <p class="eyebrow hero-big__eyebrow">Il percorso, passo dopo passo</p>
+      <h1 class="hero-big__title" style="--fit:7.60;--wem:3.24"><span class="hero-big__w hero-big__w--1"><span>Come</span></span> <span class="hero-big__w hero-big__w--2"><span>funziona.</span></span></h1>
+      <figure class="hero-big__fig"><img src="../assets/img/final-photo-01.webp" alt="Riccardo Lucioli, nutrizionista, indica in alto" width="417" height="708" fetchpriority="high"></figure>
+      <div class="hero-big__copy">
+        <p class="hero-big__sub"><span class="hero-big__m"><span style="--j:0">Dal</span></span> <span class="hero-big__m"><span style="--j:1">primo</span></span> <span class="hero-big__m"><span style="--j:2">messaggio</span></span> <span class="hero-big__m"><span style="--j:3">in poi.</span></span></p>
         <p class="lead">Un percorso guidato, costruito sulla tua situazione e adattato nel tempo. Ecco cosa succede, un passo alla volta.</p>
-        <a class="btn pg-hero__cta" href="../#questionario">Parliamone <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></a>
-        <span class="sticker sticker--coral pg-hero__sticker">Bastano pochi minuti</span>
+        <div class="pg-hero__actions"><a class="btn pg-hero__cta" href="../#questionario">Parliamone <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></a></div>
+      </div>
+      <div class="marquee pg-marquee hero-big__band" aria-hidden="true">
+        <svg class="marquee__art" focusable="false">
+          <defs><linearGradient id="marquee-ribbon-hero" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#51394f"/><stop offset=".6" stop-color="#8d5a68"/><stop offset="1" stop-color="#e87c61"/></linearGradient></defs>
+          <path class="marquee__band" id="marquee-path-hero" d="M0 0" style="stroke:url(#marquee-ribbon-hero)"/>
+          <text class="marquee__text"><textPath href="#marquee-path-hero">Bastano pochi minuti • Il questionario • La prima call gratuita • Il tuo piano in 24–48 ore • Siena e online • Bastano pochi minuti • Il questionario • La prima call gratuita • Il tuo piano in 24–48 ore • Siena e online • Bastano pochi minuti • Il questionario • La prima call gratuita • Il tuo piano in 24–48 ore • Siena e online • </textPath></text>
+        </svg>
       </div>
     </header>
 
-      <section class="pg-sec pg-sec--steps" aria-labelledby="s1">
-        <div class="pg-head">
-          <div class="pg-head__main">
+      <section class="pg-sec pg-sec--rules" aria-labelledby="s1">
+        <div class="pg-head pg-head--split">
             <p class="eyebrow"><span class="chapter-num" aria-hidden="true">01</span>Il primo passo</p>
             <h2 id="s1" data-lines>Dal questionario <em>alla prima call.</em></h2>
           </div>
-        </div>
-        <ol class="pg-steps" style="--n:4">
-          <li class="pg-steps__item"><span class="pg-steps__node" aria-hidden="true">01</span><h3>Compili il questionario</h3><p>Bastano pochi minuti: il disturbo principale, da quanto tempo, quanto incide sulla tua giornata.</p></li>
-          <li class="pg-steps__item"><span class="pg-steps__node" aria-hidden="true">02</span><h3>Me lo mandi su WhatsApp</h3><p>Le risposte partono solo quando premi invia su WhatsApp. Le leggo di persona.</p></li>
-          <li class="pg-steps__item"><span class="pg-steps__node" aria-hidden="true">03</span><h3>Una call gratuita</h3><p>Senza impegno: capiamo la tua situazione e poi decidi tu se iniziare.</p></li>
-          <li class="pg-steps__item"><span class="pg-steps__node" aria-hidden="true">04</span><h3>Inizia il percorso</h3><p>La prima dieta entro 24–48 ore, poi una call per spiegarti tutto.</p></li>
+        <ol class="rules" style="--n:4">
+          <li class="rule" style="--i:0"><p class="rule__label">Il primo passo <span>01</span></p><h3>Compili il questionario</h3><p class="rule__body">Bastano pochi minuti: il disturbo principale, da quanto tempo, quanto incide sulla tua giornata.</p></li>
+          <li class="rule" style="--i:1"><p class="rule__label">Il primo passo <span>02</span></p><h3>Me lo mandi su WhatsApp</h3><p class="rule__body">Le risposte partono solo quando premi invia su WhatsApp. Le leggo di persona.</p></li>
+          <li class="rule" style="--i:2"><p class="rule__label">Il primo passo <span>03</span></p><h3>Una call gratuita</h3><p class="rule__body">Senza impegno: capiamo la tua situazione e poi decidi tu se iniziare.</p></li>
+          <li class="rule" style="--i:3"><p class="rule__label">Il primo passo <span>04</span></p><h3>Inizia il percorso</h3><p class="rule__body">La prima dieta entro 24–48 ore, poi una call per spiegarti tutto.</p></li>
         </ol>
       </section>
 
@@ -157,6 +164,14 @@
           </div>
         </div>
       </section>
+
+      <div class="marquee marquee--end pg-marquee" aria-hidden="true">
+        <svg class="marquee__art" focusable="false">
+          <defs><linearGradient id="marquee-ribbon" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#51394f"/><stop offset=".6" stop-color="#8d5a68"/><stop offset="1" stop-color="#e87c61"/></linearGradient></defs>
+          <path class="marquee__band" id="marquee-path-end" d="M0 0"/>
+          <text class="marquee__text"><textPath href="#marquee-path-end">Il primo passo • Bastano pochi minuti • Poi ne parliamo insieme • Il primo passo • Bastano pochi minuti • Poi ne parliamo insieme • Il primo passo • Bastano pochi minuti • Poi ne parliamo insieme • </textPath></text>
+        </svg>
+      </div>
 
       <section class="pg-cta" aria-labelledby="pg-cta-title">
         <svg class="pg-cta__sprig sprig" aria-hidden="true" focusable="false"><use href="#sprig"/></svg>

@@ -310,7 +310,7 @@ ${s.stories.map((n) => `          <li class="pg-story"><figure class="pg-story__
 // the bottom of his photo.
 function bigHero(p, root, crumbHtml) {
   const b = p.big;
-  return `    <header class="pg-hero pg-hero--big${b.wide ? " pg-hero--big-wide" : ""}">
+  return `    <header class="pg-hero pg-hero--big${b.wide ? " pg-hero--big-wide" : ""}${b.flip ? " pg-hero--big-flip" : ""}">
       <nav class="crumbs sr-only" aria-label="Sei qui">${crumbHtml}</nav>
       <svg class="hero-big__ribbon" aria-hidden="true" focusable="false"><path pathLength="1"/></svg>
       <p class="eyebrow hero-big__eyebrow">${p.eyebrow}</p>

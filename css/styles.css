@@ -2308,6 +2308,9 @@ html.lenis, html.lenis body { height: auto; }
 /* (A landscape picture, Riccardo at his desk on the Online page: wider
    than the column, centred on it, the same height as the others.) */
 .pg-hero--big-wide .hero-big__fig { justify-self: center; width: 172%; }
+/* (A picture used on another page too: mirrored; `scale`, so the rise
+   animation's transform is left alone.) */
+.pg-hero--big-flip .hero-big__fig { scale: -1 1; }
 .hero-big__copy { grid-column: 1; grid-row: 3; position: relative; z-index: 4; align-self: center; margin-top: clamp(20px, 2vw, 32px); padding-bottom: calc(var(--band-h) * .62 + clamp(60px, 5vw, 80px)); }
 .hero-big__sub { margin: 0; font: italic 400 clamp(32px, 2.9vw, 52px)/1 var(--serif); letter-spacing: -.03em; color: var(--coral-ink); }
 .hero-big__copy .lead { margin-top: clamp(16px, 1.6vw, 24px); max-width: min(100%, 22em); font-size: clamp(16px, 1.2vw, 19px); line-height: 1.5; }

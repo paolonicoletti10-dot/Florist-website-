@@ -89,16 +89,25 @@
   <!-- header:end -->
 
   <main class="pg" id="main">
-    <svg class="pg-ribbon" aria-hidden="true" focusable="false"></svg>
-    <header class="pg-hero">
-      <nav class="crumbs" aria-label="Sei qui"><a href="../">Home</a><span aria-hidden="true"> / </span><span aria-current="page">Chi sono</span></nav>
-      <div class="pg-hero__copy">
-        <p class="eyebrow">Chi sono</p>
-        <h1 data-lines>Sono Riccardo, <em>e ci sono passato anch’io.</em></h1>
-        <p class="lead">Nutrizionista a Siena e online. Per anni ho avuto problemi gastrointestinali: so cosa significa raccontare i propri sintomi e sentirsi dire che non è niente.</p>
-        <a class="btn pg-hero__cta" href="../#questionario">Parliamone <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></a>
+
+    <header class="pg-hero pg-hero--big pg-hero--big-flip">
+      <nav class="crumbs sr-only" aria-label="Sei qui"><a href="../">Home</a><span aria-hidden="true"> / </span><span aria-current="page">Chi sono</span></nav>
+      <svg class="hero-big__ribbon" aria-hidden="true" focusable="false"><path pathLength="1"/></svg>
+      <p class="eyebrow hero-big__eyebrow">Nutrizionista a Siena e online</p>
+      <h1 class="hero-big__title" style="--fit:7.60;--wem:2.88"><span class="hero-big__w hero-big__w--1"><span>Riccardo</span></span> <span class="hero-big__w hero-big__w--2"><span>Lucioli.</span></span></h1>
+      <figure class="hero-big__fig"><img src="../assets/img/riccardo-intestino.webp" alt="Riccardo Lucioli, nutrizionista, in camice" width="680" height="961" fetchpriority="high"></figure>
+      <div class="hero-big__copy">
+        <p class="hero-big__sub"><span class="hero-big__m"><span style="--j:0">Ci</span></span> <span class="hero-big__m"><span style="--j:1">sono</span></span> <span class="hero-big__m"><span style="--j:2">passato</span></span> <span class="hero-big__m"><span style="--j:3">anch’io.</span></span></p>
+        <p class="lead">Per anni ho avuto problemi gastrointestinali: so cosa significa raccontare i propri sintomi e sentirsi dire che non è niente.</p>
+        <div class="pg-hero__actions"><a class="btn pg-hero__cta" href="../#questionario">Parliamone <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></a></div>
       </div>
-      <figure class="pg-hero__arch"><span class="pg-hero__disc" aria-hidden="true"></span><img class="pg-hero__photo" src="../assets/img/hero-portrait-01.webp" alt="Riccardo Lucioli, nutrizionista" width="456" height="640" data-pic="up"></figure>
+      <div class="marquee pg-marquee hero-big__band" aria-hidden="true">
+        <svg class="marquee__art" focusable="false">
+          <defs><linearGradient id="marquee-ribbon-hero" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#51394f"/><stop offset=".6" stop-color="#8d5a68"/><stop offset="1" stop-color="#e87c61"/></linearGradient></defs>
+          <path class="marquee__band" id="marquee-path-hero" d="M0 0" style="stroke:url(#marquee-ribbon-hero)"/>
+          <text class="marquee__text"><textPath href="#marquee-path-hero">Dietistica, Università di Siena • Certificato Monash per l’IBS • Siena e online • Ci sono passato anch’io • Dietistica, Università di Siena • Certificato Monash per l’IBS • Siena e online • Ci sono passato anch’io • Dietistica, Università di Siena • Certificato Monash per l’IBS • Siena e online • Ci sono passato anch’io • </textPath></text>
+        </svg>
+      </div>
     </header>
 
       <section class="pg-sec pg-sec--text" aria-labelledby="s1">
@@ -129,20 +138,26 @@
         </div>
       </section>
 
-      <section class="pg-sec pg-sec--steps" aria-labelledby="s3">
-        <div class="pg-head pg-head--note">
-          <div class="pg-head__main">
+      <section class="pg-sec pg-sec--rules" aria-labelledby="s3">
+        <div class="pg-head pg-head--split">
             <p class="eyebrow"><span class="chapter-num" aria-hidden="true">03</span>Come lavoro</p>
             <h2 id="s3" data-lines>Dal sintomo <em>a un nuovo equilibrio.</em></h2>
+            <p class="lead">Capiamo insieme cosa scatena il problema e costruiamo un percorso nutrizionale sostenibile, nel tempo. Due percorsi: <a href="../intestino/">intestino e digestione</a> e <a href="../ormoni-dimagrimento/">ormoni e dimagrimento</a>.</p>
           </div>
-          <p class="lead pg-head__lead">Capiamo insieme cosa scatena il problema e costruiamo un percorso nutrizionale sostenibile, nel tempo. Due percorsi: <a href="../intestino/">intestino e digestione</a> e <a href="../ormoni-dimagrimento/">ormoni e dimagrimento</a>.</p>
-        </div>
-        <ol class="pg-steps" style="--n:3">
-          <li class="pg-steps__item"><span class="pg-steps__node" aria-hidden="true">01</span><h3>Analisi personalizzata</h3><p>Ascolto la tua storia e analizzo le tue abitudini.</p></li>
-          <li class="pg-steps__item"><span class="pg-steps__node" aria-hidden="true">02</span><h3>Piano su misura</h3><p>Un percorso nutrizionale adatto ai tuoi obiettivi e al tuo stile di vita.</p></li>
-          <li class="pg-steps__item"><span class="pg-steps__node" aria-hidden="true">03</span><h3>Più serenità</h3><p>Sollievo, meno disagio per gonfiore e peso, una quotidianità più tranquilla.</p></li>
+        <ol class="rules" style="--n:3">
+          <li class="rule" style="--i:0"><p class="rule__label">Come lavoro <span>01</span></p><h3>Analisi personalizzata</h3><p class="rule__body">Ascolto la tua storia e analizzo le tue abitudini.</p></li>
+          <li class="rule" style="--i:1"><p class="rule__label">Come lavoro <span>02</span></p><h3>Piano su misura</h3><p class="rule__body">Un percorso nutrizionale adatto ai tuoi obiettivi e al tuo stile di vita.</p></li>
+          <li class="rule" style="--i:2"><p class="rule__label">Come lavoro <span>03</span></p><h3>Più serenità</h3><p class="rule__body">Sollievo, meno disagio per gonfiore e peso, una quotidianità più tranquilla.</p></li>
         </ol>
       </section>
+
+      <div class="marquee marquee--end pg-marquee" aria-hidden="true">
+        <svg class="marquee__art" focusable="false">
+          <defs><linearGradient id="marquee-ribbon" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#51394f"/><stop offset=".6" stop-color="#8d5a68"/><stop offset="1" stop-color="#e87c61"/></linearGradient></defs>
+          <path class="marquee__band" id="marquee-path-end" d="M0 0"/>
+          <text class="marquee__text"><textPath href="#marquee-path-end">Il primo passo • Bastano pochi minuti • Poi ne parliamo insieme • Il primo passo • Bastano pochi minuti • Poi ne parliamo insieme • Il primo passo • Bastano pochi minuti • Poi ne parliamo insieme • </textPath></text>
+        </svg>
+      </div>
 
       <section class="pg-cta" aria-labelledby="pg-cta-title">
         <svg class="pg-cta__sprig sprig" aria-hidden="true" focusable="false"><use href="#sprig"/></svg>

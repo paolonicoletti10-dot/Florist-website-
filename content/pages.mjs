@@ -101,16 +101,21 @@ export const pages = [
     // (Structured data: the page is about Riccardo; only what the page states.)
     person: { alumniOf: "Università di Siena" },
     crumbs: [{ label: "Chi sono" }],
-    eyebrow: "Chi sono",
+    eyebrow: "Nutrizionista a Siena e online",
     h1: "Sono Riccardo, <em>e ci sono passato anch’io.</em>",
-    lead: "Nutrizionista a Siena e online. Per anni ho avuto problemi gastrointestinali: so cosa significa raccontare i propri sintomi e sentirsi dire che non è niente.",
-    photo: { src: "assets/img/hero-portrait-01.webp", w: 456, h: 640, alt: "Riccardo Lucioli, nutrizionista" },
+    lead: "Per anni ho avuto problemi gastrointestinali: so cosa significa raccontare i propri sintomi e sentirsi dire che non è niente.",
+    ribbon: false, ctaMarquee: true,
+    // (Paolo, 2026-12-08: the big hero, as on the paths; the portrait,
+    // mirrored, so it isn't Intestino's picture twice.)
+    big: { words: ["Riccardo", "Lucioli."], sub: "Ci sono passato anch’io.", photo: "riccardo-intestino.webp", w: 680, h: 961, flip: true,
+      alt: "Riccardo Lucioli, nutrizionista, in camice",
+      band: "Dietistica, Università di Siena • Certificato Monash per l’IBS • Siena e online • Ci sono passato anch’io • " },
     sections: [
       { type: "text", eyebrow: "La mia storia", title: "Da paziente <em>a nutrizionista.</em>", body: [ph("la tua storia in 4–6 righe: quando sono iniziati i disturbi, cosa non ha funzionato, perché hai scelto questo lavoro")], quote: { text: "So cosa significa non sentirsi ascoltati.", by: "Riccardo Lucioli" } },
       { type: "list", eyebrow: "Formazione", title: "Cosa ho studiato, <em>dove ricevo.</em>", columns: [
         { h: "Formazione", items: ["Laurea in Dietistica, Università di Siena", "Certificato Monash per l’IBS", ph("iscrizione all’albo e numero, se previsto")] },
         { h: "Dove ricevo", items: ["In studio a Siena", `<a href="online/">Online in tutta Italia</a>`] } ] },
-      { type: "steps", eyebrow: "Come lavoro", title: "Dal sintomo <em>a un nuovo equilibrio.</em>", lead: `Capiamo insieme cosa scatena il problema e costruiamo un percorso nutrizionale sostenibile, nel tempo. Due percorsi: <a href="intestino/">intestino e digestione</a> e <a href="ormoni-dimagrimento/">ormoni e dimagrimento</a>.`, steps: [
+      { type: "rules", label: "Come lavoro", eyebrow: "Come lavoro", title: "Dal sintomo <em>a un nuovo equilibrio.</em>", lead: `Capiamo insieme cosa scatena il problema e costruiamo un percorso nutrizionale sostenibile, nel tempo. Due percorsi: <a href="intestino/">intestino e digestione</a> e <a href="ormoni-dimagrimento/">ormoni e dimagrimento</a>.`, steps: [
         { title: "Analisi personalizzata", body: "Ascolto la tua storia e analizzo le tue abitudini." },
         { title: "Piano su misura", body: "Un percorso nutrizionale adatto ai tuoi obiettivi e al tuo stile di vita." },
         { title: "Più serenità", body: "Sollievo, meno disagio per gonfiore e peso, una quotidianità più tranquilla." } ] },
@@ -121,12 +126,17 @@ export const pages = [
     title: "Come funziona il percorso · Riccardo Lucioli, nutrizionista",
     description: "Dal questionario alla prima call, fino al piano su misura: come funziona il percorso con Riccardo Lucioli, nutrizionista a Siena e online.",
     crumbs: [{ label: "Come funziona" }],
-    eyebrow: "Come funziona",
+    eyebrow: "Il percorso, passo dopo passo",
     h1: "Come funziona, <em>dal primo messaggio in poi.</em>",
     lead: "Un percorso guidato, costruito sulla tua situazione e adattato nel tempo. Ecco cosa succede, un passo alla volta.",
-    sticker: "Bastano pochi minuti",
+    ribbon: false, ctaMarquee: true,
+    // (Paolo, 2026-12-08: the big hero; the pointing picture in full and
+    // mirrored, so it isn't Ormoni's crop again.)
+    big: { words: ["Come", "funziona."], sub: "Dal primo messaggio in\u00a0poi.", photo: "final-photo-01.webp", w: 417, h: 708, flip: true,
+      alt: "Riccardo Lucioli, nutrizionista, indica in alto",
+      band: "Bastano pochi minuti • Il questionario • La prima call gratuita • Il tuo piano in 24–48 ore • Siena e online • " },
     sections: [
-      { type: "steps", eyebrow: "Il primo passo", title: "Dal questionario <em>alla prima call.</em>", steps: [
+      { type: "rules", label: "Il primo passo", eyebrow: "Il primo passo", title: "Dal questionario <em>alla prima call.</em>", steps: [
         { title: "Compili il questionario", body: "Bastano pochi minuti: il disturbo principale, da quanto tempo, quanto incide sulla tua giornata." },
         { title: "Me lo mandi su WhatsApp", body: "Le risposte partono solo quando premi invia su WhatsApp. Le leggo di persona." },
         { title: "Una call gratuita", body: "Senza impegno: capiamo la tua situazione e poi decidi tu se iniziare." },
