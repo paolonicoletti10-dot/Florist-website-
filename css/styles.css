@@ -166,6 +166,12 @@ img { max-width: 100%; }
 .btn:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; }
 .btn--small { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; padding: .7em 1.3em; }
 .btn--large { padding: 1em 2.1em; }
+/* (Mobile pass: a button keeps its label on one line; the large one a
+   little narrower, so «Compila il questionario» fits beside the ribbon.) */
+@media (max-width: 759px) { .btn { white-space: nowrap; } .btn--large { padding: 1em 1.6em; } }
+/* (The narrowest phones: a little smaller, and a label that still does not
+   fit may wrap, centred, rather than leave the screen.) */
+@media (max-width: 359.98px) { .btn { font-size: 15px; padding: .9em 1.2em; white-space: normal; text-align: center; } .btn--large { padding: 1em 1.2em; } }
 @media (prefers-reduced-motion: reduce) { .btn, .btn::before, .btn svg { transition: none; } }
 
 /* Secondary links (study H): the serif italic, a faint line under it, and
@@ -843,6 +849,9 @@ html.is-locked, html.is-locked body { overflow: hidden; }
 .site-footer strong { color: var(--cream); }
 /* The name, as wide as the page. */
 .site-footer__word { display: flex; align-items: center; gap: .1em; margin: 0 -.02em; font: 400 clamp(54px, 13.6vw, 196px)/.9 var(--serif); letter-spacing: -.025em; color: var(--cream); white-space: nowrap; }
+/* (Mobile pass: the word is about 6.7 times its size wide, so below 760px it
+   takes its size from the screen, not a floor that pushed "Lucioli" off it.) */
+@media (max-width: 759px) { .site-footer__word { font-size: calc((100vw - 48px) / 6.9); } }
 .site-footer__mark { flex: none; width: .62em; height: .66em; margin-right: .06em; --mark-paint: url(#brand-ribbon-dark); }
 .site-footer__name em { color: var(--coral); }
 .site-footer__name { display: inline-block; padding-bottom: .08em; }
@@ -1770,6 +1779,8 @@ html.lenis, html.lenis body { height: auto; }
 .sol__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 30px; margin-top: clamp(28px, 3vw, 40px); }
 .solution__details { display: inline-flex; gap: 8px; font-size: var(--fs-small); font-weight: 600; color: var(--plum-deep); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 .solution__details span { color: var(--coral-text); text-decoration: none; }
+/* (Mobile pass: a 44px tall target for a thumb, the layout unchanged.) */
+.solution__details { padding: 13px 0; margin: -13px 0; }
 
 /* Riccardo rises out of a soft circle (after the clinic poster Paolo sent):
    the circle's lower rim cuts him, his head stands above its top, and a
@@ -1796,7 +1807,9 @@ html.lenis, html.lenis body { height: auto; }
 @media (max-width: 999.98px) {
   .sol__spread { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .sol__spread .solution__intro { padding-bottom: 0; }
-  .sol__portrait { justify-self: center; width: min(100%, 460px); }
+  /* (Mobile pass: his head stands about a quarter of the box above it;
+     room for it, so it no longer covers the link above.) */
+  .sol__portrait { justify-self: center; width: min(100%, 460px); margin-top: min(24%, 110px); }
 }
 @media (max-width: 599.98px) {
   .solution h2 em { padding-left: 0; }
@@ -2122,6 +2135,9 @@ html.lenis, html.lenis body { height: auto; }
 }
 .journey--mirror .jtape--a { right: auto; left: calc(50% - 50vw); }
 .journey--mirror .jtape--b { left: auto; right: calc(50% - 50vw); }
+/* (Mobile pass: on phones the steps' column has no outer side, so the
+   mirrored tape keeps to the right, clear of the title, as on Ormoni.) */
+@media (max-width: 999px) { .journey--mirror .jtape--a { left: auto; right: calc(50% - 50vw); } }
 @media (prefers-reduced-motion: reduce) { .has-journey .journey__step h3, .has-journey .journey__step p { opacity: 1; transform: none; } }
 
 /* «Cosa ricevi, in pratica» (Ormoni, Paolo, 2026-12-07): one card at a
@@ -2177,11 +2193,15 @@ html.lenis, html.lenis body { height: auto; }
 .rule:nth-child(even) h3 { font-style: italic; color: var(--coral-ink); }
 .rule__body { margin: .35em 0 0; max-width: 25em; font-size: clamp(16px, 1.2vw, 18px); line-height: 1.5; color: var(--ink-soft); }
 @media (max-width: 759px) {
-  .rules { --step: 98px; --rule-h: 300px; --hold: 22vh; }
+  /* (Mobile pass, 2026-12-08: the strip each row keeps in the pile is one
+     step tall; a head, label and title (two lines at most), fits in it,
+     and the body starts below it, so no cut-off line of the body peeks
+     out under the next row.) */
+  .rules { --step: 104px; --rule-h: 300px; --hold: 22vh; }
   .sol__rules { --rule-h: 220px; --hold: 0px; }
   .rule { grid-template-columns: 1fr; grid-template-rows: auto auto 1fr; align-content: start; padding: 14px 0 0; }
-  .rule h3 { font-size: clamp(30px, 8.4vw, 40px); line-height: 1; }
-  .rule__body { margin-top: 14px; }
+  .rule h3 { font-size: clamp(28px, 7.6vw, 40px); line-height: 1; }
+  .rule__body { margin-top: 32px; }
 }
 
 /* The way back (a condition's page, Paolo 2026-12-08): a pill at the foot
@@ -2203,7 +2223,10 @@ html.lenis, html.lenis body { height: auto; }
 .pg-split--stack .chat { position: relative; z-index: 1; width: min(100%, 680px); margin: 48px 0 0 auto; padding-top: 0 !important; }
 @media (min-width: 1000px) { .pg-split--stack .chat { margin-right: 6%; } }
 @media (max-width: 999px) { .journey__step { text-align: left; padding-right: 0; width: auto; } }
-@media (max-width: 759px) { .twirl { width: 92px; } .twirl--r { right: -44px; } .pg-hero--art > .twirl, .pg-cta .twirl { display: none; } }
+/* (Mobile pass: phones have no gutter for them. Beside running text and
+   the chat their stroke reached over the words, so there they go; the
+   others keep only a sliver at the screen's edge.) */
+@media (max-width: 759px) { .twirl { width: 92px; } .twirl--l { left: -66px; } .twirl--r { right: -66px; } .pg-sec--text .twirl, .pg-sec--chat .twirl { display: none; } .pg-hero--art > .twirl, .pg-cta .twirl { display: none; } }
 
 /* Inner pages: the wave banner runs edge to edge before «Il primo passo». */
 .pg-marquee { width: 100vw; margin: clamp(40px, 6vw, 90px) 0 0 calc(50% - 50vw); }
