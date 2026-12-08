@@ -2224,3 +2224,7 @@ html.lenis, html.lenis body { height: auto; }
 @media (min-width: 1000px) { .pg-split--stack .chat { margin-right: 6%; } }
 @media (max-width: 999px) { .journey__step { text-align: left; padding-right: 0; width: auto; } }
 @media (max-width: 759px) { .twirl { width: 92px; } .twirl--r { right: -44px; } .pg-hero--art > .twirl, .pg-cta .twirl { display: none; } }
+
+/* Inner pages: the wave banner runs edge to edge before «Il primo passo». */
+.pg-marquee { width: 100vw; margin: clamp(40px, 6vw, 90px) 0 0 calc(50% - 50vw); }
+.pg-marquee + .pg-cta { padding-top: clamp(8px, 2vw, 32px); }

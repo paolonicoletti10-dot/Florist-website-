@@ -58,7 +58,7 @@ function condition(slug, name, full, kw, about) {
     eyebrow: full,
     h1: `Nutrizionista per ${name}, <em>a Siena e online.</em>`,
     lead: "Ti aiuto a capire cosa scatena i sintomi e a costruire un’alimentazione su misura, passo dopo passo.",
-    ribbon: false, ctaTwirl: ["r", "coral"], back: PERCORSI,
+    ribbon: false, ctaMarquee: true, back: PERCORSI,
     art: {
       word: me.short, next: "s1", nextLabel: "In breve", tagsLabel: "Come funziona il percorso",
       // (Kept off the band where the name sits on the disc.)
@@ -128,7 +128,7 @@ export const pages = [
     eyebrow: "Percorso Intestino",
     h1: "Intestino e digestione, <em>un passo alla volta.</em>",
     lead: "Gonfiore, digestione difficile, stipsi o diarrea: quando i sintomi si ripetono, i consigli generici spesso non bastano. Capiamo insieme cosa li scatena.",
-    ribbon: false, ctaTwirl: ["r", "coral"],
+    ribbon: false, ctaMarquee: true,
     art: {
       photo: "final-photo-01.webp", w: 417, h: 708, alt: "Riccardo Lucioli, nutrizionista, indica in alto",
       next: "s1", nextLabel: "Il mio metodo", tagsLabel: "Alcuni dei disturbi che seguo",
@@ -157,7 +157,7 @@ export const pages = [
     lead: "Un percorso di dimagrimento costruito sulla tua situazione individuale, con un ritmo sostenibile e indicazioni aggiornate.",
     // (Paolo, 2026-12-07: built like Intestino, same world, own story;
     // «Cosa ricevi» as cards stacking one over the other on scroll.)
-    ribbon: false, ctaTwirl: ["r", "coral"],
+    ribbon: false, ctaMarquee: true,
     art: {
       photo: "hero-portrait-01.webp", w: 456, h: 640, photoW: 86, alt: "Riccardo Lucioli, nutrizionista",
       next: "s1", nextLabel: "Il mio metodo", tagsLabel: "Come funziona il percorso",

@@ -380,7 +380,15 @@ ${p.art ? artHero(p, root, crumbHtml) : `    <header class="pg-hero">
 
 ${p.sections.map((s, i) => section(s, root, i + 1)).join("\n\n")}
 
-      <section class="pg-cta" aria-labelledby="pg-cta-title">
+${p.ctaMarquee ? `      <div class="marquee marquee--end pg-marquee" aria-hidden="true">
+        <svg class="marquee__art" focusable="false">
+          <defs><linearGradient id="marquee-ribbon" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#51394f"/><stop offset=".6" stop-color="#8d5a68"/><stop offset="1" stop-color="#e87c61"/></linearGradient></defs>
+          <path class="marquee__band" id="marquee-path-end" d="M0 0"/>
+          <text class="marquee__text"><textPath href="#marquee-path-end">${"Il primo passo • Bastano pochi minuti • Poi ne parliamo insieme • ".repeat(3)}</textPath></text>
+        </svg>
+      </div>
+
+` : ""}      <section class="pg-cta" aria-labelledby="pg-cta-title">
 ${p.ctaTwirl ? "        " + twirl(...p.ctaTwirl) + "\n" : ""}        <svg class="pg-cta__sprig sprig" aria-hidden="true" focusable="false"><use href="#sprig"/></svg>
         <p class="eyebrow"><span class="chapter-num" aria-hidden="true">${String(p.sections.length + 1).padStart(2, "0")}</span>Il primo passo</p>
         <h2 id="pg-cta-title" data-lines>Capiamo insieme <em>da dove partire.</em></h2>

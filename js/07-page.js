@@ -453,3 +453,47 @@
   window.addEventListener("resize", ask);
   ask();
 })();
+
+/* The ribbon marquee before «Il primo passo» (Paolo, 8 Dec: the hero's
+   wave banner in place of the twirl). Same band and drift as the home's
+   (js/05-ache.js), which inner pages don't load. */
+(function () {
+  "use strict";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  [].forEach.call(document.querySelectorAll(".pg-marquee"), function (mq) {
+    var svg = mq.querySelector("svg"), band = mq.querySelector(".marquee__band"), tp = mq.querySelector("textPath");
+    var text = mq.querySelector(".marquee__text"), period = 0, shown = false, last = 0, drift = 0, raf = 0;
+    var place = function () {
+      if (!period) return;
+      tp.setAttribute("startOffset", (-((drift + window.scrollY * .45) % period)).toFixed(1));
+    };
+    var lay = function () {
+      var W = svg.clientWidth, H = svg.clientHeight;
+      if (!W || !H) return;
+      band.setAttribute("d", "M" + (-W * .08) + " " + H * .7 +
+        " C" + W * .2 + " " + H * 1.02 + " " + W * .42 + " " + H * .02 + " " + W * .66 + " " + H * .34 +
+        " S" + W * .98 + " " + H * .62 + " " + W * 1.1 + " " + H * .28);
+      period = text.getComputedTextLength() / 3;
+      mq.classList.add("is-laid");
+      place();
+    };
+    var tick = function (now) {
+      raf = 0;
+      if (!shown) return;
+      if (last) drift += (now - last) * .03;
+      last = now;
+      place();
+      raf = requestAnimationFrame(tick);
+    };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(lay);
+    window.addEventListener("load", lay);
+    var lw = window.innerWidth;
+    window.addEventListener("resize", function () { if (window.innerWidth !== lw) { lw = window.innerWidth; lay(); } });
+    window.addEventListener("scroll", function () { if (reduce) return; place(); }, { passive: true });
+    lay();
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (e) {
+      shown = e[e.length - 1].isIntersecting;
+      if (shown && !raf && !reduce) { last = 0; raf = requestAnimationFrame(tick); }
+    }).observe(mq);
+  });
+})();
