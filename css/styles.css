@@ -2140,6 +2140,22 @@ html.lenis, html.lenis body { height: auto; }
   .jtape--a { top: -30px; }
   .jtape--b { display: none !important; }
 }
+/* Mirrored (Intestino, Paolo, 2026-12-08): in from the top right, out at the
+   bottom left; the words stay on the outside of the curve. */
+@media (min-width: 1000px) {
+  .journey--mirror .journey__step:nth-child(1) { --x: 73%; }
+  .journey--mirror .journey__steps .journey__step:nth-child(2) { --x: 61%; }
+  .journey--mirror .journey__steps .journey__step:nth-child(3) { --x: 30%; }
+  .journey--mirror .journey__steps .journey__step:nth-child(4) { --x: 41%; }
+  .journey--mirror .journey__step:nth-child(-n+2) { padding: 0 104px 0 0; text-align: right; margin-left: calc(var(--x) + 38px - var(--w)); }
+  .journey--mirror .journey__step:nth-child(-n+2) p { margin-left: auto; }
+  .journey--mirror .journey__step:nth-child(-n+2) .journey__node { left: auto; right: 0; }
+  .journey--mirror .journey__step:nth-child(n+3) { padding: 0 0 0 104px; text-align: left; margin-left: calc(var(--x) - 38px); }
+  .journey--mirror .journey__step:nth-child(n+3) p { margin-left: 0; }
+  .journey--mirror .journey__step:nth-child(n+3) .journey__node { left: 0; right: auto; }
+}
+.journey--mirror .jtape--a { right: auto; left: calc(50% - 50vw); }
+.journey--mirror .jtape--b { left: auto; right: calc(50% - 50vw); }
 @media (prefers-reduced-motion: reduce) { .has-journey .journey__step h3, .has-journey .journey__step p { opacity: 1; transform: none; } }
 
 /* «Cosa ricevi, in pratica» (Ormoni, Paolo, 2026-12-07): one card at a

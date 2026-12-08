@@ -301,6 +301,12 @@
     var nodes = jr.steps.map(function (st) { var b = at(st.querySelector(".journey__node")); return [b.x + b.w / 2, b.y + b.h / 2]; });
     // The page's own edges, in the ribbon's coordinates.
     var L = -o.left, R = document.documentElement.clientWidth - o.left;
+    // Mirrored (Intestino, 2026-12-08): the same route drawn round the
+    // nodes as seen in a mirror, then turned back, so it comes in from the
+    // right and leaves at the bottom left.
+    var mir = J.classList.contains("journey--mirror"), real = nodes;
+    var flip = function (p) { return [L + R - p[0], p[1]]; };
+    if (mir) nodes = nodes.map(flip);
     var pts = [];
     if (wide) {
       // (Paolo, 2026-12-07, after the "Four steps" reference.) Arcs only,
@@ -346,6 +352,7 @@
       var z = nodes[nodes.length - 1], zb = at(jr.steps[jr.steps.length - 1]);
       pts.push([z[0] - 4, zb.y + zb.h + 60], [W * .3, zb.y + zb.h + 170], [W * .75, zb.y + zb.h + 175], [R + 90, zb.y + zb.h + 90]);
     }
+    if (mir) { pts = pts.map(flip); nodes = real; }
     var d = relax(smooth(pts), nodes, wide ? 70 : 45);
     jr.svg.setAttribute("viewBox", "0 0 " + W.toFixed(0) + " " + H.toFixed(0));
     jr.line.setAttribute("d", d); jr.route.setAttribute("d", d);

@@ -138,7 +138,7 @@ export const pages = [
       tags: [["Gonfiore", 2, 16, "coral"], ["Stipsi", 72, 6, ""], ["Diarrea", 80, 40, "blush"], ["Acidità", -4, 50, "blush"], ["Digestione lenta", 58, 76, ""], ["Reflusso", 4, 84, "coral"]],
     },
     sections: [
-      { type: "journey", eyebrow: "Il mio metodo", title: "Quattro passi, <em>al tuo ritmo.</em>",
+      { type: "journey", mirror: true, eyebrow: "Il mio metodo", title: "Quattro passi, <em>al tuo ritmo.</em>",
         lead: "Non una lista di cibi vietati: un percorso in quattro fasi, costruito sui tuoi sintomi e sui tuoi tempi.",
         tapes: ["Un passo alla volta • Intestino e digestione • Al tuo ritmo", "Il mio metodo • Siena e online • Quattro passi"],
         steps: INTESTINO_SHORT },

@@ -276,8 +276,10 @@ ${s.cards.map((c, j) => `          <li><a class="ib-tile" href="${c.href}">${ill
     // (Paolo, 2026-12-07, after the "Four steps" reference: a step to a
     // screen, arcs only, big nodes, a visible track, the head set off to
     // the left and two printed tapes curling in from the page's edges.)
-    const tapes = (s.tapes || []).map((t, k) => jtape(k ? "b" : "a", k ? TAPE_B : TAPE_A, t)).join("\n");
-    inner = `<div class="journey" data-journey>
+    // (Paolo, 2026-12-08: `mirror` turns it round, from the top right down
+    // to the bottom left; the tapes swap edges with it.)
+    const tapes = (s.tapes || []).map((t, k) => jtape(k ? "b" : "a", (k ? 1 : 0) ^ (s.mirror ? 1 : 0) ? TAPE_B : TAPE_A, t)).join("\n");
+    inner = `<div class="journey${s.mirror ? " journey--mirror" : ""}" data-journey>
           <svg class="journey__ribbon" aria-hidden="true" focusable="false"><path class="journey__route"/><path class="journey__line"/></svg>${tapes ? "\n" + tapes : ""}
           <div class="pg-head pg-head--split">
             <p class="eyebrow"><span class="chapter-num" aria-hidden="true">${num(i)}</span>${s.eyebrow}</p>
