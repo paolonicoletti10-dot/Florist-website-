@@ -363,7 +363,7 @@ ${a.tags.map(([t, x, y, c], j) => `          <li class="sticker${c ? " sticker--
 }
 
 // The page's structured data: its breadcrumbs, plus what the page is about
-// (a condition, a service) and its questions, once every answer is written
+// (a condition, a service, a person) and its questions, once every answer is written
 // (a [DA COMPLETARE] answer stays out of FAQPage).
 function structured(p, ld, url) {
   const out = [ld];
@@ -372,7 +372,10 @@ function structured(p, ld, url) {
   if (p.service) out.push({ "@context": "https://schema.org", "@type": "Service", name: p.service.name, serviceType: p.service.serviceType, description: p.description, url, provider: { ...riccardo, url: SITE }, areaServed: { "@type": "Country", name: p.service.areaServed }, availableChannel: { "@type": "ServiceChannel", serviceUrl: url } });
   const strip = (h) => h.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
   const qa = p.sections.filter((s) => s.type === "chat").flatMap((s) => s.items).filter(([q, a]) => !/DA COMPLETARE/.test(q + a));
-  if (p.service && qa.length) out.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: qa.map(([q, a]) => ({ "@type": "Question", name: strip(q), acceptedAnswer: { "@type": "Answer", text: strip(a) } })) });
+  if (p.person) out.push({ "@context": "https://schema.org", "@type": "ProfilePage", url, mainEntity: { ...riccardo, url: SITE, alumniOf: { "@type": "CollegeOrUniversity", name: p.person.alumniOf } } });
+  // (FAQ rich results go only to well-known government and health sites
+  // since 2023, and the same answers recur across pages: marked up once.)
+  if (p.faqSchema && qa.length) out.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: qa.map(([q, a]) => ({ "@type": "Question", name: strip(q), acceptedAnswer: { "@type": "Answer", text: strip(a) } })) });
   return out.length === 1 ? ld : out;
 }
 

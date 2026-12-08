@@ -4,6 +4,9 @@
 // say is ph("…"): a highlighted [DA COMPLETARE: …] that tools/check-placeholders.sh
 // blocks launch on. Prices and the studio address are not shown, by choice.
 
+// A page title held to ~60 characters (what Google shows): the name only where it fits.
+const fit = (t) => (t + " · Riccardo Lucioli").length <= 60 ? t + " · Riccardo Lucioli" : t;
+
 export const ph = (what) => `<mark class="ph">[DA COMPLETARE: ${what}]</mark>`;
 
 // The method's four steps, in full (the condition pages' stacking rows).
@@ -57,8 +60,10 @@ function condition(slug, name, full, kw, about) {
   const me = CONDITIONS.find((c) => c.href === `intestino/${slug}/`);
   return {
     slug: `intestino/${slug}`,
-    title: `Nutrizionista per ${name} a Siena e online · Riccardo Lucioli`,
-    description: `Riccardo Lucioli, nutrizionista a Siena e online: un percorso alimentare su misura per ${full.toLowerCase()}, passo dopo passo.`,
+    // (SEO pass, 2026-12-08: titles held to ~60 characters; the name is
+    // added only where it fits.)
+    title: fit(`Nutrizionista per ${name} a Siena e online`),
+    description: `Riccardo Lucioli, nutrizionista a Siena e online: un percorso alimentare su misura per ${full.charAt(0).toLowerCase() + full.slice(1)}.`,
     keyword: kw,
     crumbs: [PERCORSI, { label: me.title }],
     eyebrow: full,
@@ -74,7 +79,7 @@ function condition(slug, name, full, kw, about) {
       tags: [["Su misura", -14, 6, "coral"], ["Passo dopo passo", 50, -10, ""], ["Siena e online", 90, 36, "blush"], ["Prima call gratuita", -22, 34, "blush"], ["Al tuo ritmo", 78, 96, "coral"]],
     },
     sections: [
-      { type: "text", twirl: ["l", "blush"], eyebrow: "In breve", title: `${Name}: <em>cosa sapere.</em>`, body: [ph(`3–5 righe con parole tue su ${full.toLowerCase()}: cos’è, i sintomi più comuni, per chi è questa pagina`)] },
+      { type: "text", twirl: ["l", "blush"], eyebrow: "In breve", title: `${Name}: <em>cosa sapere.</em>`, body: [ph(`3–5 righe con parole tue su ${full.toLowerCase()}: cos’è, i sintomi più comuni, per chi è questa pagina`)], link: { href: "online/", label: "Il percorso anche online" } },
       // (Paolo, 2026-12-08: not the ribbon path again on every page; the four
       // steps as rows stacking over each other.)
       { type: "rules", eyebrow: "Il mio metodo", title: "Quattro passi, <em>al tuo ritmo.</em>", label: "Il mio metodo",
@@ -92,7 +97,9 @@ export const pages = [
   {
     slug: "chi-sono",
     title: "Chi sono · Riccardo Lucioli, nutrizionista a Siena e online",
-    description: "Riccardo Lucioli, nutrizionista a Siena e online, laureato in Dietistica all’Università di Siena. Per anni ha avuto problemi gastrointestinali: sa cosa significa non sentirsi ascoltati.",
+    description: "Riccardo Lucioli, nutrizionista a Siena e online, laureato in Dietistica all’Università di Siena. Per anni ha avuto problemi gastrointestinali.",
+    // (Structured data: the page is about Riccardo; only what the page states.)
+    person: { alumniOf: "Università di Siena" },
     crumbs: [{ label: "Chi sono" }],
     eyebrow: "Chi sono",
     h1: "Sono Riccardo, <em>e ci sono passato anch’io.</em>",
@@ -102,8 +109,8 @@ export const pages = [
       { type: "text", eyebrow: "La mia storia", title: "Da paziente <em>a nutrizionista.</em>", body: [ph("la tua storia in 4–6 righe: quando sono iniziati i disturbi, cosa non ha funzionato, perché hai scelto questo lavoro")], quote: { text: "So cosa significa non sentirsi ascoltati.", by: "Riccardo Lucioli" } },
       { type: "list", eyebrow: "Formazione", title: "Cosa ho studiato, <em>dove ricevo.</em>", columns: [
         { h: "Formazione", items: ["Laurea in Dietistica, Università di Siena", "Certificato Monash per l’IBS", ph("iscrizione all’albo e numero, se previsto")] },
-        { h: "Dove ricevo", items: ["In studio a Siena", "Online in tutta Italia"] } ] },
-      { type: "steps", eyebrow: "Come lavoro", title: "Dal sintomo <em>a un nuovo equilibrio.</em>", lead: "Capiamo insieme cosa scatena il problema e costruiamo un percorso nutrizionale sostenibile, nel tempo.", steps: [
+        { h: "Dove ricevo", items: ["In studio a Siena", `<a href="online/">Online in tutta Italia</a>`] } ] },
+      { type: "steps", eyebrow: "Come lavoro", title: "Dal sintomo <em>a un nuovo equilibrio.</em>", lead: `Capiamo insieme cosa scatena il problema e costruiamo un percorso nutrizionale sostenibile, nel tempo. Due percorsi: <a href="intestino/">intestino e digestione</a> e <a href="ormoni-dimagrimento/">ormoni e dimagrimento</a>.`, steps: [
         { title: "Analisi personalizzata", body: "Ascolto la tua storia e analizzo le tue abitudini." },
         { title: "Piano su misura", body: "Un percorso nutrizionale adatto ai tuoi obiettivi e al tuo stile di vita." },
         { title: "Più serenità", body: "Sollievo, meno disagio per gonfiore e peso, una quotidianità più tranquilla." } ] },
@@ -111,7 +118,7 @@ export const pages = [
   },
   {
     slug: "come-funziona",
-    title: "Come funziona il percorso · Riccardo Lucioli, nutrizionista a Siena e online",
+    title: "Come funziona il percorso · Riccardo Lucioli, nutrizionista",
     description: "Dal questionario alla prima call, fino al piano su misura: come funziona il percorso con Riccardo Lucioli, nutrizionista a Siena e online.",
     crumbs: [{ label: "Come funziona" }],
     eyebrow: "Come funziona",
@@ -131,10 +138,11 @@ export const pages = [
   },
   {
     slug: "intestino",
-    title: "Nutrizionista per intestino e digestione a Siena e online · Riccardo Lucioli",
-    description: "Gonfiore, colon irritabile, SIBO, gastrite, MICI: Riccardo Lucioli, nutrizionista a Siena e online, costruisce con te un percorso alimentare su misura per intestino e digestione.",
+    title: "Nutrizionista per intestino e digestione a Siena e online",
+    description: "Gonfiore, colon irritabile, SIBO, gastrite, MICI: un percorso alimentare su misura per intestino e digestione con Riccardo Lucioli, a Siena e online.",
+    service: { name: "Percorso nutrizionale per intestino e digestione", serviceType: "Consulenza nutrizionale", areaServed: "Italia" },
     crumbs: [{ label: "Percorso Intestino" }],
-    eyebrow: "Percorso Intestino",
+    eyebrow: "Nutrizionista a Siena e online",
     h1: "Intestino e digestione, <em>un passo alla volta.</em>",
     lead: "Un percorso nutrizionale per chi convive con gonfiore, digestione difficile o irregolarità intestinale.",
     ribbon: false, ctaMarquee: true,
@@ -151,7 +159,7 @@ export const pages = [
         lead: "Non una lista di cibi vietati: un percorso in quattro fasi, costruito sui tuoi sintomi e sui tuoi tempi.",
         tapes: ["Un passo alla volta • Intestino e digestione • Al tuo ritmo", "Il mio metodo • Siena e online • Quattro passi"],
         steps: INTESTINO_SHORT },
-      { type: "tiles", twirl: ["r", "plum"], eyebrow: "Per chi è", title: "Il tuo disturbo, <em>la tua pagina.</em>", lead: "Quattro disturbi, quattro pagine: cosa sapere e come lavoriamo, per ognuno.", cards: CONDITIONS },
+      { type: "tiles", twirl: ["r", "plum"], eyebrow: "Per chi è", title: "Il tuo disturbo, <em>la tua pagina.</em>", lead: `Quattro disturbi, quattro pagine: cosa sapere e come lavoriamo, per ognuno. Tutti anche <a href="online/">online, in tutta Italia</a>.`, cards: CONDITIONS },
       { type: "chat", layout: "stack", twirl: ["l", "blush"], eyebrow: "Domande", title: "Prima di scrivermi, <em>le domande di tutti.</em>", items: FAQ_BASE.slice(0, 3) },
     ],
   },
@@ -161,10 +169,11 @@ export const pages = [
   condition("mici", "le MICI", "Malattie infiammatorie croniche intestinali (MICI)", "nutrizionista mici", "sulle MICI"),
   {
     slug: "ormoni-dimagrimento",
-    title: "Ormoni e dimagrimento · Riccardo Lucioli, nutrizionista a Siena e online",
+    title: "Nutrizionista per ormoni e dimagrimento a Siena e online",
     description: "Un percorso di dimagrimento costruito sulla tua situazione, con un ritmo sostenibile: Riccardo Lucioli, nutrizionista a Siena e online.",
+    service: { name: "Percorso nutrizionale per ormoni e dimagrimento", serviceType: "Consulenza nutrizionale", areaServed: "Italia" },
     crumbs: [{ label: "Ormoni e dimagrimento" }],
-    eyebrow: "Ormoni e dimagrimento",
+    eyebrow: "Nutrizionista a Siena e online",
     h1: "Ormoni e dimagrimento, <em>con gradualità.</em>",
     lead: "Un percorso di dimagrimento costruito sulla tua situazione individuale, con un ritmo sostenibile e indicazioni aggiornate.",
     // (Paolo, 2026-12-07: built like Intestino, same world, own story;
@@ -187,7 +196,7 @@ export const pages = [
           { title: "Stabilizzare e adattare", body: "Il piano si adatta a come rispondi." },
           { title: "Proseguire con gradualità", body: "Un ritmo più sostenibile, indicazioni aggiornate." },
           { title: "Consolidare nel tempo", body: "L’alimentazione, gestita nel tempo." } ] },
-      { type: "stack", eyebrow: "In pratica", title: "Cosa ricevi, <em>in pratica.</em>", lead: "Cosa succede, concretamente, quando inizi: dalla prima dieta al supporto di ogni settimana.", cards: RICEVI_STACK },
+      { type: "stack", eyebrow: "In pratica", title: "Cosa ricevi, <em>in pratica.</em>", lead: `Cosa succede, concretamente, quando inizi: dalla prima dieta al supporto di ogni settimana, in studio a Siena o <a href="online/">online</a>.`, cards: RICEVI_STACK },
       { type: "text", twirl: ["l", "blush"], eyebrow: "Per chi è", title: "Quando il peso <em>non cambia.</em>", body: [ph("per chi è questo percorso: quali situazioni ormonali segui e quando serve il medico")] },
       { type: "chat", layout: "stack", twirl: ["r", "plum"], eyebrow: "Domande", title: "Prima di scrivermi, <em>le domande di tutti.</em>", items: FAQ_BASE.slice(0, 3) },
     ],
@@ -209,6 +218,7 @@ export const pages = [
       alt: "Riccardo Lucioli, nutrizionista online, alla scrivania",
       band: "Da casa tua • In pausa pranzo • Dal divano • In viaggio • In tutta Italia • " },
     // (Structured data: the service, offered online across Italy.)
+    faqSchema: true,
     service: { name: "Consulenza nutrizionale online", serviceType: "Consulenza nutrizionale", areaServed: "Italia" },
     sections: [
       { type: "text", twirl: ["r", "plum"], eyebrow: "In breve", title: "Una consulenza nutrizionale online, <em>come in studio.</em>", body: [
