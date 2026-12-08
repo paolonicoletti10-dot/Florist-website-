@@ -24,6 +24,12 @@ const RICEVI = [
   { h: "All’inizio", items: ["La prima dieta entro 24–48 ore", "Note e protocollo di integrazione", "Una call per spiegarti tutto, dopo la consegna", "Assistenza continua", "In studio a Siena o online: lo stesso percorso"] },
   { h: "Durante il percorso", items: ["Almeno un contatto a settimana con Riccardo", "Una visita o call al mese", "WhatsApp 24/6, con risposta entro 24 ore", "Un’app dedicata al monitoraggio", "Call e revisioni quando servono", "Il supporto del team: Lisa, con 2 messaggi e 1 call a settimana"] },
 ];
+// «Cosa ricevi, in pratica» as stacking cards (Ormoni and Online).
+const RICEVI_STACK = [
+  { tone: "cream", when: "All’inizio", title: "Il tuo piano, <em>in 24–⁠48 ore.</em>", items: ["La prima dieta entro 24–⁠48 ore", "Note e protocollo di integrazione", "Una call per spiegarti tutto, dopo la consegna"] },
+  { tone: "plum", when: "Durante il percorso", title: "Riccardo, <em>ogni settimana.</em>", items: ["Almeno un contatto a settimana con Riccardo", "Una visita o call al mese", "Call e revisioni quando servono"] },
+  { tone: "coral", when: "Durante il percorso", title: "Sempre <em>raggiungibile.</em>", items: ["WhatsApp 24/6, con risposta entro 24 ore", "Un’app dedicata al monitoraggio", "Assistenza continua"] },
+  { tone: "blush", when: "Durante il percorso", title: "Non sei <em>da solo.</em>", items: ["Il supporto del team: Lisa, con 2 messaggi e 1 call a settimana", "In studio a Siena o online: lo stesso percorso"] } ];
 const FAQ_BASE = [
   ["Posso fare il percorso online?", "Sì. Seguo persone in studio a Siena e online in tutta Italia: si parte allo stesso modo, dal questionario e da una prima call."],
   ["Cosa succede dopo il questionario?", "Mi arriva su WhatsApp quando premi invia: prima non parte nulla. Ti ricontatto e ci sentiamo in una prima call, gratuita, per capire la tua situazione e decidere insieme come procedere."],
@@ -181,39 +187,53 @@ export const pages = [
           { title: "Stabilizzare e adattare", body: "Il piano si adatta a come rispondi." },
           { title: "Proseguire con gradualità", body: "Un ritmo più sostenibile, indicazioni aggiornate." },
           { title: "Consolidare nel tempo", body: "L’alimentazione, gestita nel tempo." } ] },
-      { type: "stack", eyebrow: "In pratica", title: "Cosa ricevi, <em>in pratica.</em>", lead: "Cosa succede, concretamente, quando inizi: dalla prima dieta al supporto di ogni settimana.", cards: [
-        { tone: "cream", when: "All’inizio", title: "Il tuo piano, <em>in 24–⁠48 ore.</em>", items: ["La prima dieta entro 24–⁠48 ore", "Note e protocollo di integrazione", "Una call per spiegarti tutto, dopo la consegna"] },
-        { tone: "plum", when: "Durante il percorso", title: "Riccardo, <em>ogni settimana.</em>", items: ["Almeno un contatto a settimana con Riccardo", "Una visita o call al mese", "Call e revisioni quando servono"] },
-        { tone: "coral", when: "Durante il percorso", title: "Sempre <em>raggiungibile.</em>", items: ["WhatsApp 24/6, con risposta entro 24 ore", "Un’app dedicata al monitoraggio", "Assistenza continua"] },
-        { tone: "blush", when: "Durante il percorso", title: "Non sei <em>da solo.</em>", items: ["Il supporto del team: Lisa, con 2 messaggi e 1 call a settimana", "In studio a Siena o online: lo stesso percorso"] } ] },
+      { type: "stack", eyebrow: "In pratica", title: "Cosa ricevi, <em>in pratica.</em>", lead: "Cosa succede, concretamente, quando inizi: dalla prima dieta al supporto di ogni settimana.", cards: RICEVI_STACK },
       { type: "text", twirl: ["l", "blush"], eyebrow: "Per chi è", title: "Quando il peso <em>non cambia.</em>", body: [ph("per chi è questo percorso: quali situazioni ormonali segui e quando serve il medico")] },
       { type: "chat", layout: "stack", twirl: ["r", "plum"], eyebrow: "Domande", title: "Prima di scrivermi, <em>le domande di tutti.</em>", items: FAQ_BASE.slice(0, 3) },
     ],
   },
   {
     slug: "online",
+    // (Paolo, 2026-12-08: more dedication and SEO. Searches: «nutrizionista
+    // online», «consulenza nutrizionale online», «dieta online
+    // personalizzata». Copy only from what the site already says.)
     title: "Nutrizionista online in tutta Italia · Riccardo Lucioli",
-    description: "Il percorso con Riccardo Lucioli, nutrizionista, anche online in tutta Italia: lo stesso percorso dello studio di Siena, dal questionario alla prima call.",
+    description: "Consulenza nutrizionale online con Riccardo Lucioli: prima call gratuita, piano su misura in 24–48 ore, un contatto ogni settimana. In tutta Italia.",
     crumbs: [{ label: "Online in tutta Italia" }],
-    eyebrow: "Nutrizionista online",
+    eyebrow: "In tutta Italia, da Siena",
     h1: "Nutrizionista online, <em>in tutta Italia.</em>",
-    lead: "In studio a Siena o online: lo stesso percorso. Si parte dal questionario e da una prima call, ovunque tu sia.",
+    lead: "Lo stesso percorso dello studio di Siena, a distanza. Si parte dal questionario e da una prima call gratuita, ovunque tu sia.",
     ribbon: false, ctaMarquee: true,
-    // (Paolo, 2026-12-08: the same big hero as the two paths; Riccardo at
-    // his desk, as on a video call.)
-    big: { words: ["Online, in", "tutta Italia."], sub: "Ovunque tu sia.", photo: "desk-riccardo-01.webp", w: 541, h: 447, wide: true,
-      alt: "Riccardo Lucioli, nutrizionista, alla scrivania come in videochiamata",
-      band: "Da casa tua • In pausa pranzo • Dal divano • In viaggio • Siena e online • " },
+    // (The big hero, as on the two paths; Riccardo at his desk, as on a call.)
+    big: { words: ["Nutrizionista", "online."], sub: "Ovunque tu sia.", photo: "desk-riccardo-01.webp", w: 541, h: 447, wide: true,
+      alt: "Riccardo Lucioli, nutrizionista online, alla scrivania",
+      band: "Da casa tua • In pausa pranzo • Dal divano • In viaggio • In tutta Italia • " },
+    // (Structured data: the service, offered online across Italy.)
+    service: { name: "Consulenza nutrizionale online", serviceType: "Consulenza nutrizionale", areaServed: "Italia" },
     sections: [
+      { type: "text", twirl: ["r", "plum"], eyebrow: "In breve", title: "Una consulenza nutrizionale online, <em>come in studio.</em>", body: [
+        "Seguo persone in studio a Siena e online in tutta Italia. Se abiti lontano, hai poco tempo per spostarti o sei spesso in viaggio, puoi fare il percorso da casa tua: cambia solo il luogo, non il percorso.",
+        "Il questionario, la prima call gratuita, il piano alimentare su misura e il contatto di ogni settimana sono gli stessi. Il percorso si costruisce sulla tua situazione e sui tuoi tempi, non su una dieta uguale per tutti." ] },
       { type: "rules", eyebrow: "Come funziona online", title: "Lo stesso percorso, <em>a distanza.</em>", label: "Online", steps: [
         { title: "Il questionario", body: "Bastano pochi minuti; me lo mandi su WhatsApp." },
         { title: "La prima call, gratuita", body: "Capiamo la tua situazione e decidiamo insieme come procedere, senza impegno." },
         { title: "Il tuo piano", body: "La prima dieta entro 24–48 ore, poi una call per spiegarti tutto." },
         { title: "Il contatto nel tempo", body: "Almeno un contatto a settimana, WhatsApp e un’app dedicata al monitoraggio." } ] },
-      { type: "chat", layout: "stack", twirl: ["l", "blush"], eyebrow: "Domande", title: "Le domande <em>sull’online.</em>", items: [
-        [ph("una domanda frequente sulle visite online"), ph("la tua risposta")],
-        [ph("una seconda domanda"), ph("la tua risposta")],
-        [ph("una terza domanda"), ph("la tua risposta")] ] },
+      { type: "stack", eyebrow: "Cosa ricevi", title: "Anche online, <em>tutto il percorso.</em>", lead: "Cosa succede, concretamente, quando inizi da casa: dalla prima dieta al supporto di ogni settimana.", cards: RICEVI_STACK },
+      { type: "cards", eyebrow: "I percorsi online", title: "Cosa seguo, <em>anche a distanza.</em>", lead: "Ogni percorso si può fare in studio a Siena oppure online.", cards: [
+        { href: "intestino/", title: "Intestino e digestione", body: "Gonfiore, stipsi, digestione lenta, reflusso" },
+        { href: "intestino/colon-irritabile/", title: "Colon irritabile (IBS)", body: "Sindrome dell’intestino irritabile" },
+        { href: "intestino/sibo/", title: "SIBO", body: "Sovracrescita batterica dell’intestino tenue" },
+        { href: "intestino/gastrite/", title: "Gastrite e reflusso", body: "Acidità, bruciore, digestione lenta" },
+        { href: "intestino/mici/", title: "MICI", body: "Malattie infiammatorie croniche intestinali" },
+        { href: "ormoni-dimagrimento/", title: "Ormoni e dimagrimento", body: "Un percorso con un ritmo sostenibile" } ] },
+      { type: "chat", layout: "stack", twirl: ["r", "plum"], eyebrow: "Domande", title: "Le domande <em>sull’online.</em>", items: [
+        ["La consulenza online funziona come quella in studio?", "Sì: è lo stesso percorso. Si parte allo stesso modo, dal questionario e da una prima call, e il contatto nel tempo è lo stesso."],
+        FAQ_BASE[1], FAQ_BASE[2],
+        ["In quanto tempo ricevo il piano?", "La prima dieta arriva entro 24–48 ore, insieme a note e protocollo di integrazione. Poi ci sentiamo in una call per spiegarti tutto."],
+        ["Come ci sentiamo durante il percorso?", "Almeno un contatto a settimana con me, una visita o call al mese, WhatsApp 24/6 con risposta entro 24 ore e un’app dedicata al monitoraggio."],
+        [ph("una domanda sulle call online: quale app usi, cosa serve al paziente"), ph("la tua risposta")],
+        FAQ_BASE[4] ] },
     ],
   },
 ];
