@@ -2203,6 +2203,27 @@ html.lenis, html.lenis body { height: auto; }
 }
 @media (prefers-reduced-motion: reduce) { .stack__inner { transform: none; filter: none; } }
 
+/* The method's steps as stacking rows (a condition's page, Paolo
+   2026-12-08): each row is opaque and sticks --step lower than the one
+   before, so the next slides up over it and the titles pile into a list;
+   once all four are up, the list holds a moment, then the page goes on. */
+/* (Each row is one step shorter than the one before, so all their feet
+   meet at the list's foot: once the last is up, the pile holds for
+   --hold, then leaves together, still in order.) */
+.rules { --step: clamp(92px, 9.4vw, 128px); --rule-h: clamp(300px, 44vh, 420px); --hold: 26vh; position: relative; margin: clamp(56px, 7vw, 100px) 0 0; padding: 0; list-style: none; }
+.rule { position: sticky; top: calc(var(--header-h) + 12px + var(--i) * var(--step)); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 25em); grid-template-rows: auto 1fr; column-gap: clamp(28px, 6vw, 110px); box-sizing: border-box; height: calc(var(--rule-h) + (var(--n) - 1 - var(--i)) * var(--step) + var(--hold)); padding: 16px 0 40px; border-top: 1px solid rgba(63, 36, 59, .22); background: var(--grain), var(--page-cream); }
+.rule__label { grid-column: 1 / -1; display: flex; gap: 10px; align-items: baseline; margin: 0 0 14px; font: 600 var(--fs-label)/1 var(--sans); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--muted); }
+.rule__label span { font: italic 400 18px/1 var(--serif); letter-spacing: 0; color: var(--coral-text); }
+.rule h3 { margin: 0; font: 400 clamp(40px, 5.4vw, 84px)/.95 var(--serif); letter-spacing: -.02em; color: var(--plum-deep); }
+.rule:nth-child(even) h3 { font-style: italic; color: var(--coral-ink); }
+.rule__body { margin: .35em 0 0; max-width: 25em; font-size: clamp(16px, 1.2vw, 18px); line-height: 1.5; color: var(--ink-soft); }
+@media (max-width: 759px) {
+  .rules { --step: 98px; --rule-h: 300px; --hold: 22vh; }
+  .rule { grid-template-columns: 1fr; grid-template-rows: auto auto 1fr; align-content: start; padding: 14px 0 0; }
+  .rule h3 { font-size: clamp(30px, 8.4vw, 40px); line-height: 1; }
+  .rule__body { margin-top: 14px; }
+}
+
 /* The way back (a condition's page, Paolo 2026-12-08): a pill at the foot
    of the screen, there once the hero has gone by, out of the way of the
    footer and the menu (js/07-page.js). */

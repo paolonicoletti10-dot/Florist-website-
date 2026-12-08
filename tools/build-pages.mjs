@@ -217,6 +217,18 @@ function section(s, root, i) {
         <ol class="pg-steps" style="--n:${s.steps.length}">
 ${s.steps.map((st, j) => `          <li class="pg-steps__item"><span class="pg-steps__node" aria-hidden="true">${num(j + 1)}</span><h3>${st.title}</h3><p>${st.body}</p></li>`).join("\n")}
         </ol>`;
+  } else if (s.type === "rules") {
+    // The method's four steps as stacking rows (a condition's page, Paolo
+    // 2026-12-08, after the "office rules" reference): each row sticks a
+    // little lower than the last, so the next slides up over it and the
+    // titles pile up into a list. No ribbon here: Intestino has it.
+    inner = `<div class="pg-head pg-head--split">
+            <p class="eyebrow"><span class="chapter-num" aria-hidden="true">${num(i)}</span>${s.eyebrow}</p>
+            <h2 id="s${i}" data-lines>${s.title}</h2>${s.lead ? `\n            <p class="lead">${s.lead}${s.link ? ` <a class="pg__more" href="${s.link.href}">${s.link.label} ${ARROW}</a>` : ""}</p>` : ""}
+          </div>
+        <ol class="rules" style="--n:${s.steps.length}">
+${s.steps.map((st, j) => `          <li class="rule" style="--i:${j}"><p class="rule__label">${s.label || "Passo"} <span>${num(j + 1)}</span></p><h3>${st.title}</h3><p class="rule__body">${st.body}</p></li>`).join("\n")}
+        </ol>`;
   } else if (s.type === "stack") {
     // «Cosa ricevi, in pratica» (Ormoni, Paolo, 2026-12-07): one card at a
     // time, each sliding up over the last as the page scrolls; the ones

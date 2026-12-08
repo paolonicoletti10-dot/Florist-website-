@@ -6,6 +6,13 @@
 
 export const ph = (what) => `<mark class="ph">[DA COMPLETARE: ${what}]</mark>`;
 
+// The method's four steps, in full (the condition pages' stacking rows).
+const INTESTINO_STEPS = [
+  { title: "Individuare i trigger", body: "Individuazione dei fattori alimentari coinvolti e modifiche iniziali personalizzate." },
+  { title: "Reintrodurre e osservare", body: "Reintroduzioni guidate per osservare la risposta ai diversi alimenti e preparare la fase successiva." },
+  { title: "Ampliare e consolidare", body: "Combinazioni alimentari e aumento graduale delle fibre, adattati alla risposta individuale." },
+  { title: "Stabilizzare e gestire", body: "Consolidamento del percorso e indicazioni per gestire l’alimentazione nella quotidianità con maggiore autonomia." },
+];
 // The method's four steps, short (the ribbon pages).
 const INTESTINO_SHORT = [
   { title: "Individuare i trigger", body: "Capiamo quali alimenti scatenano i sintomi." },
@@ -59,10 +66,11 @@ function condition(slug, name, full, kw, about) {
     },
     sections: [
       { type: "text", twirl: ["l", "blush"], eyebrow: "In breve", title: `${Name}: <em>cosa sapere.</em>`, body: [ph(`3–5 righe con parole tue su ${full.toLowerCase()}: cos’è, i sintomi più comuni, per chi è questa pagina`)] },
-      { type: "journey", eyebrow: "Il mio metodo", title: "Quattro passi, <em>al tuo ritmo.</em>",
-        lead: "Lo stesso metodo del percorso Intestino, costruito sui tuoi sintomi e sui tuoi tempi.",
-        tapes: [`${me.title} • Un passo alla volta • Siena e online`, "Il mio metodo • Quattro passi • Al tuo ritmo"],
-        steps: INTESTINO_SHORT },
+      // (Paolo, 2026-12-08: not the ribbon path again on every page; the four
+      // steps as rows stacking over each other.)
+      { type: "rules", eyebrow: "Il mio metodo", title: "Quattro passi, <em>al tuo ritmo.</em>", label: "Il mio metodo",
+        lead: "Lo stesso metodo del percorso Intestino, costruito sui tuoi sintomi e sui tuoi tempi.", link: { href: "intestino/#s1", label: "Il percorso intero" },
+        steps: INTESTINO_STEPS },
       { type: "text", twirl: ["r", "plum"], eyebrow: "Insieme al medico", title: "La diagnosi <em>la fa il medico.</em>", body: [ph("come lavori con il medico o il gastroenterologo, e quando mandi qualcuno da loro")] },
       { type: "chat", layout: "stack", twirl: ["l", "blush"], eyebrow: "Domande", title: `Le domande ${about}.`, items: [[ph(`una domanda frequente su ${full.toLowerCase()}`), ph("la tua risposta")], [ph("una seconda domanda"), ph("la tua risposta")]] },
       { type: "tiles", eyebrow: "Gli altri disturbi", title: "Non è il tuo? <em>Guarda gli altri.</em>", lead: "Oppure torna al percorso Intestino, con il metodo e tutti i disturbi.",
