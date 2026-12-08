@@ -198,14 +198,18 @@ export const pages = [
     eyebrow: "Online in tutta Italia",
     h1: "Nutrizionista online, <em>in tutta Italia.</em>",
     lead: "In studio a Siena o online: lo stesso percorso. Si parte dal questionario e da una prima call, ovunque tu sia.",
-    sticker: "Da casa tua",
+    // (Paolo, 2026-12-08: its own identity, not a path's. Direction A «Il
+    // segnale»: plum page, signal rings, the wave band, the four steps as
+    // banners lifting one over the other; «Gli strumenti» out.)
+    night: true, ribbon: false,
+    signal: { kicker: "Nutrizionista online in tutta Italia", title: "Ovunque <em>tu sia.</em>",
+      band: "Da casa tua • In pausa pranzo • Dal divano • In viaggio • Dall’ufficio • " },
     sections: [
-      { type: "steps", eyebrow: "Come funziona online", title: "Lo stesso percorso, <em>a distanza.</em>", steps: [
+      { type: "rules", banners: true, eyebrow: "Come funziona online", title: "Lo stesso percorso, <em>a distanza.</em>", label: "Online", steps: [
         { title: "Il questionario", body: "Bastano pochi minuti; me lo mandi su WhatsApp." },
         { title: "La prima call, gratuita", body: "Capiamo la tua situazione e decidiamo insieme come procedere, senza impegno." },
         { title: "Il tuo piano", body: "La prima dieta entro 24–48 ore, poi una call per spiegarti tutto." },
         { title: "Il contatto nel tempo", body: "Almeno un contatto a settimana, WhatsApp e un’app dedicata al monitoraggio." } ] },
-      { type: "text", eyebrow: "Gli strumenti", title: "Cosa ti serve: <em>poco.</em>", body: [ph("con quale app fai le videochiamate e cosa serve al paziente")] },
     ],
   },
 ];
