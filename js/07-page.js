@@ -530,3 +530,49 @@
   }, { threshold: .35 });
   [].forEach.call(all, function (el) { seen.observe(el); });
 })();
+
+/* The big hero's ribbon (Intestino, Paolo, 2026-12-08, after his sketch):
+   in from the right edge, a loop beside Riccardo, behind him and out off
+   the left edge under the button; it draws itself in once, on load. */
+(function () {
+  "use strict";
+  var H = document.querySelector(".pg-hero--big"), svg = H && H.querySelector(".hero-big__ribbon");
+  if (!svg) return;
+  var path = svg.querySelector("path");
+  function smooth(pts) {
+    var d = "M" + pts[0][0].toFixed(1) + " " + pts[0][1].toFixed(1);
+    for (var i = 0; i < pts.length - 1; i++) {
+      var p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+      d += "C" + (p1[0] + (p2[0] - p0[0]) / 6).toFixed(1) + " " + (p1[1] + (p2[1] - p0[1]) / 6).toFixed(1) + " " + (p2[0] - (p3[0] - p1[0]) / 6).toFixed(1) + " " + (p2[1] - (p3[1] - p1[1]) / 6).toFixed(1) + " " + p2[0].toFixed(1) + " " + p2[1].toFixed(1);
+    }
+    return d;
+  }
+  function lay() {
+    var o = svg.getBoundingClientRect(), W = o.width;
+    if (!W || window.innerWidth < 1000) return false;
+    var at = function (sel) { var r = H.querySelector(sel).getBoundingClientRect(); return { l: r.left - o.left, t: r.top - o.top, r: r.right - o.left, b: r.bottom - o.top, w: r.width, h: r.height }; };
+    var w2 = at(".hero-big__w--2"), f = at(".hero-big__fig"), btn = at(".pg-hero__cta"), band = at(".hero-big__band");
+    var fl = f.l - f.w * .11, fr = f.r + f.w * .11, R = W;
+    var y0 = w2.b + 50, out = Math.min(btn.b + 40, band.t + band.h * .22 - 36);
+    var sz = Math.min(105, (R - fr) * .26);
+    // The same leaning teardrop as the journey's loops, on the way from
+    // the right edge down to behind Riccardo.
+    var A = [R + 80, y0 - 20], B = [fr - f.w * .1, out - 60];
+    var dx = B[0] - A[0], dy = B[1] - A[1], len = Math.hypot(dx, dy), d = [dx / len, dy / len], n = [d[1], -d[0]];
+    var X = [A[0] + dx * .42, A[1] + dy * .42];
+    var LOOP = [[-.7, -.1], [0, 0], [.55, .48], [.62, 1.12], [.2, 1.55], [-.36, 1.48], [-.62, .92], [-.38, .3], [.1, -.12], [.78, -.24]];
+    var pts = [A];
+    LOOP.forEach(function (q) { pts.push([X[0] + d[0] * q[0] * sz + n[0] * q[1] * sz, X[1] + d[1] * q[0] * sz + n[1] * q[1] * sz]); });
+    pts.push(B, [fl + f.w * .45, out + 22], [btn.r + 70, out - 6], [btn.l + 30, out + 14], [-120, out]);
+    svg.setAttribute("viewBox", "0 0 " + W.toFixed(0) + " " + o.height.toFixed(0));
+    path.setAttribute("d", smooth(pts));
+    return true;
+  }
+  var go = function () {
+    if (!lay()) return;
+    requestAnimationFrame(function () { requestAnimationFrame(function () { H.classList.add("is-ribboned"); }); });
+  };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); else go();
+  var lw = window.innerWidth;
+  window.addEventListener("resize", function () { if (window.innerWidth !== lw) { lw = window.innerWidth; go(); } });
+})();

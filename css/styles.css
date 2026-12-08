@@ -2301,13 +2301,22 @@ html.lenis, html.lenis body { height: auto; }
 .hero-big__w--2 { margin-top: .36em; margin-right: -.02em; }
 .hero-big__fig { grid-column: 2; grid-row: 1 / 4; align-self: end; position: relative; z-index: 2; margin: clamp(16px, 2vw, 30px) 0 0; }
 .hero-big__fig img { display: block; width: 122%; max-width: none; height: auto; margin-left: -11%; }
-.hero-big__copy { grid-column: 1; grid-row: 3; position: relative; z-index: 3; align-self: start; margin-top: clamp(28px, 4vw, 70px); padding-bottom: calc(var(--band-h) * .7); }
+.hero-big__copy { grid-column: 1; grid-row: 3; position: relative; z-index: 4; align-self: start; margin-top: clamp(28px, 4vw, 70px); padding-bottom: calc(var(--band-h) * .7); }
 .hero-big__sub { margin: 0; font: italic 400 clamp(36px, 3.6vw, 64px)/1 var(--serif); letter-spacing: -.03em; color: var(--coral-ink); }
 .hero-big__copy .lead { margin-top: clamp(18px, 2vw, 30px); max-width: 16.5em; }
 .hero-big__copy .pg-hero__actions { margin-top: clamp(22px, 2.4vw, 36px); }
-.hero-big__band.marquee { grid-column: 1 / -1; grid-row: 4; z-index: 4; height: var(--band-h); width: 100vw; margin: calc(var(--band-h) * -.66) 0 0 calc(50% - 50vw); }
+.hero-big__band.marquee { grid-column: 1 / -1; grid-row: 4; z-index: 5; height: var(--band-h); width: 100vw; margin: calc(var(--band-h) * -.66) 0 0 calc(50% - 50vw); }
 /* (The page's sections start under the band.) */
 .pg-hero--big + * { margin-top: 0; }
+/* The coral ribbon (js/07-page.js draws its route): behind the words and
+   Riccardo, under the band; it draws itself in on load. */
+.hero-big__ribbon { position: absolute; z-index: 1; top: 0; left: calc(50% - 50vw); width: 100vw; height: 100%; overflow: visible; pointer-events: none; }
+.hero-big__ribbon path { fill: none; stroke: var(--coral); stroke-width: clamp(20px, 1.9vw, 30px); stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.is-ribboned .hero-big__ribbon path { stroke-dashoffset: 0; transition: stroke-dashoffset 2.6s .5s cubic-bezier(.45, 0, .2, 1); }
+.pg-hero--big .hero-big__title { z-index: 2; }
+.hero-big__fig { z-index: 3 !important; }
+@media (prefers-reduced-motion: reduce) { .is-ribboned .hero-big__ribbon path { transition: none; } }
+@media (max-width: 999px) { .hero-big__ribbon { display: none; } }
 /* On load: the words come up, Riccardo rises behind them. */
 @media (prefers-reduced-motion: no-preference) {
   .hero-big__w, .hero-big__eyebrow, .hero-big__copy > * { animation: big-up 1.1s cubic-bezier(.2, .7, .2, 1) both; }

@@ -311,6 +311,7 @@ function bigHero(p, root, crumbHtml) {
   const b = p.big;
   return `    <header class="pg-hero pg-hero--big">
       <nav class="crumbs sr-only" aria-label="Sei qui">${crumbHtml}</nav>
+      <svg class="hero-big__ribbon" aria-hidden="true" focusable="false"><path pathLength="1"/></svg>
       <p class="eyebrow hero-big__eyebrow">${p.eyebrow}</p>
       <h1 class="hero-big__title"><span class="hero-big__w hero-big__w--1">${b.words[0]}</span> <span class="hero-big__w hero-big__w--2">${b.words[1]}</span></h1>
       <figure class="hero-big__fig"><img src="${root}assets/img/${b.photo}" alt="${b.alt}" width="${b.w}" height="${b.h}" fetchpriority="high"></figure>
