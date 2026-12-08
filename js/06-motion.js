@@ -262,6 +262,10 @@
       if (a.hostname === location.hostname && !a.hash && a.pathname.replace(/index\.html$/, "") === here) a.setAttribute("aria-current", "page");
     });
     var closing = 0, lit = 0;
+    // Phones get the curtain rather than the circle (css: «The menu»), and
+    // the header's words turn light / dark on its timing.
+    var phoneMq = window.matchMedia("(max-width: 759.98px)");
+    var phone = function () { return phoneMq.matches; };
     var setMenu = function (open, quiet) {
       clearTimeout(closing);
       var r = menuBtn.getBoundingClientRect();
@@ -281,7 +285,7 @@
         menu.classList.remove("is-closing"); menu.hidden = false;
         void menu.offsetWidth; menu.classList.add("is-opening");
         hdr.classList.remove("is-menu-closing"); hdr.classList.add("is-menu-opening"); docEl2.classList.add("is-menu-open");
-        lit = setTimeout(function () { hdr.classList.add("is-menu-lit"); }, reduce ? 0 : 400);
+        lit = setTimeout(function () { hdr.classList.add("is-menu-lit"); }, reduce ? 0 : phone() ? 110 : 400);
         var first = menu.querySelector(".site-menu__main a"); if (first) first.focus({ preventScroll: true });
       } else {
         // The opening played backwards: the same circle and curve, shrinking
@@ -291,7 +295,7 @@
         var done = function () { clearTimeout(lit); hdr.classList.remove("is-menu-lit", "is-menu-closing"); menu.hidden = true; menu.classList.remove("is-closing"); docEl2.classList.remove("is-menu-open"); window.dispatchEvent(new CustomEvent("rl:menu", { detail: false })); };
         if (quiet || reduce) { done(); } else {
           menu.classList.add("is-closing"); hdr.classList.add("is-menu-closing");
-          lit = setTimeout(function () { hdr.classList.remove("is-menu-lit"); }, 400);
+          lit = setTimeout(function () { hdr.classList.remove("is-menu-lit"); }, phone() ? 520 : 400);
           closing = setTimeout(done, 720);
         }
         if (!quiet) menuBtn.focus({ preventScroll: true });

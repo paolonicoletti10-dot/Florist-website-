@@ -1159,6 +1159,31 @@ html.is-covering::after { content: ""; position: fixed; inset: 0; z-index: 199; 
   .site-menu.is-opening .site-menu__ribbon { animation: menu-fade .9s .25s ease both; }
 }
 @keyframes menu-fade { from { opacity: 0; } }
+/* Phones (Paolo, 2026-12-08: still rough): no circle. A clip-path circle
+   and the header's matching hole repaint the whole screen every frame; here
+   the plum drops from under the header as one moved layer (the GPU slides
+   it, nothing is repainted) while the header's ground fades out over it,
+   and lifts back the same way. */
+@media (max-width: 759.98px) {
+  .site-menu { clip-path: none; background: none; }
+  .site-menu::before { content: ""; position: fixed; inset: 0; z-index: -1; background: var(--plum-deep); }
+  .is-menu-open .site-header::before { -webkit-mask-image: none; mask-image: none; opacity: 0; }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 759.98px) {
+  /* The words stay put and fade; only the plum ground travels. */
+  .site-menu.is-opening, .site-menu.is-closing { animation: none; }
+  .site-menu.is-opening::before { animation: menu-drop .62s cubic-bezier(.65, 0, .25, 1) both; }
+  .site-menu.is-closing::before { animation: menu-lift .5s .12s cubic-bezier(.7, 0, .35, 1) both; }
+  .site-menu.is-closing .site-menu__main li, .site-menu.is-closing .site-menu__side > * { animation-duration: .28s; animation-delay: calc(var(--r, 0) * 12ms); }
+  .site-menu.is-closing .site-menu__ribbon { animation: menu-fade-out .2s ease both; }
+  .site-header.is-menu-opening::before { animation: menu-ground-out .22s ease both; }
+  .site-header.is-menu-closing::before { animation: menu-ground-in .18s .48s ease both; }
+}
+@keyframes menu-fade-out { to { opacity: 0; } }
+@keyframes menu-drop { from { transform: translateY(calc(var(--header-h) - 100%)); } }
+@keyframes menu-lift { to { transform: translateY(calc(var(--header-h) - 100%)); } }
+@keyframes menu-ground-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes menu-ground-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes menu-spread { from { clip-path: circle(0 at var(--mx) var(--my)); } to { clip-path: circle(150% at var(--mx) var(--my)); } }
 @keyframes menu-ribbon { from { stroke-dashoffset: 1; } }
 @keyframes menu-in { from { opacity: 0; transform: translateY(28px); } }
