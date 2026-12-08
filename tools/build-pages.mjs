@@ -381,8 +381,7 @@ ${p.ctaTwirl ? "        " + twirl(...p.ctaTwirl) + "\n" : ""}        <svg class=
         <a class="btn btn--large pg-cta__btn" href="${root}#questionario">Compila il questionario ${ARROW}</a>
         <p class="final__small">Preferisci scrivere? WhatsApp: ${WA}</p>
       </section>
-  </main>
-${p.back ? `  <a class="back-pill" href="${root}${p.back.href}" data-back><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M10 6l-6 6 6 6"/></svg><span><small>Torna al</small> ${p.back.label}</span></a>\n` : ""}
+  </main>${p.back ? `\n  <a class="back-pill" href="${root}${p.back.href}" data-back><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M10 6l-6 6 6 6"/></svg><span><small>Torna al</small> ${p.back.label}</span></a>` : ""}
 
   ${footer(root)}
 
