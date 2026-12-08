@@ -210,6 +210,10 @@ export const pages = [
         { title: "La prima call, gratuita", body: "Capiamo la tua situazione e decidiamo insieme come procedere, senza impegno." },
         { title: "Il tuo piano", body: "La prima dieta entro 24–48 ore, poi una call per spiegarti tutto." },
         { title: "Il contatto nel tempo", body: "Almeno un contatto a settimana, WhatsApp e un’app dedicata al monitoraggio." } ] },
+      { type: "chat", layout: "stack", twirl: ["l", "blush"], eyebrow: "Domande", title: "Le domande <em>sull’online.</em>", items: [
+        [ph("una domanda frequente sulle visite online"), ph("la tua risposta")],
+        [ph("una seconda domanda"), ph("la tua risposta")],
+        [ph("una terza domanda"), ph("la tua risposta")] ] },
     ],
   },
 ];
