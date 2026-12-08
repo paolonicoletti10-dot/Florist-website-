@@ -164,6 +164,9 @@ export const pages = [
     // (Paolo, 2026-12-07: built like Intestino, same world, own story;
     // «Cosa ricevi» as cards stacking one over the other on scroll.)
     ribbon: false, ctaMarquee: true,
+    // (Paolo, 2026-12-08: the same hero as Intestino, another picture.)
+    big: { words: ["Ormoni e", "dimagrimento."], sub: "Con gradualità.", photo: "riccardo-ormoni.webp", w: 417, h: 590, alt: "Riccardo Lucioli, nutrizionista, in camice, indica in alto",
+      band: "Ritmo sostenibile • Su misura • Gradualità • Siena e online • Un’app dedicata • " },
     art: {
       photo: "hero-portrait-01.webp", w: 456, h: 640, photoW: 86, alt: "Riccardo Lucioli, nutrizionista",
       next: "s1", nextLabel: "Il mio metodo", tagsLabel: "Come funziona il percorso",
