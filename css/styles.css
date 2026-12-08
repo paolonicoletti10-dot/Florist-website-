@@ -2320,7 +2320,7 @@ html.lenis, html.lenis body { height: auto; }
 .pg-hero--big .hero-big__title { z-index: 2; }
 .hero-big__fig { z-index: 3 !important; }
 @media (prefers-reduced-motion: reduce) { .is-ribboned .hero-big__ribbon path { transition: none; } }
-@media (max-width: 999px) { .hero-big__ribbon { display: none; } }
+@media (max-width: 999px) { .hero-big__ribbon path { stroke-width: clamp(20px, 5.6vw, 32px); } }
 /* On load (Paolo, 2026-12-08, "animate text and buttons reveal"): the
    label opens out, each word of the title rises out of its own line, the
    short line follows word by word, the lead lifts in and the button wipes
@@ -2353,7 +2353,7 @@ html.lenis, html.lenis body { height: auto; }
   .hero-big__w--2 { margin: 0; padding-left: .6em; }
   .hero-big__copy { grid-column: 1; grid-row: auto; margin-top: 24px; padding-bottom: 0; }
   .hero-big__sub { font-size: clamp(32px, 9vw, 48px); }
-  .hero-big__fig { grid-column: 1; grid-row: auto; justify-self: center; width: min(86%, 420px); margin-top: 36px; }
+  .hero-big__fig { grid-column: 1; grid-row: auto; justify-self: center; width: min(86%, 420px); margin-top: clamp(96px, 26vw, 150px); }
   .hero-big__fig img { width: 100%; margin: 0; }
   .pg-hero--big { --band-h: 150px; }
   .hero-big__copy { order: 1; } .hero-big__fig { order: 2; } .hero-big__band.marquee { order: 3; }

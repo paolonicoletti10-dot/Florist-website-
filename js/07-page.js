@@ -549,9 +549,22 @@
   }
   function lay() {
     var o = svg.getBoundingClientRect(), W = o.width;
-    if (!W || window.innerWidth < 1000) return false;
+    if (!W) return false;
     var at = function (sel) { var r = H.querySelector(sel).getBoundingClientRect(); return { l: r.left - o.left, t: r.top - o.top, r: r.right - o.left, b: r.bottom - o.top, w: r.width, h: r.height }; };
     var w2 = at(".hero-big__w--2"), f = at(".hero-big__fig"), btn = at(".pg-hero__cta"), band = at(".hero-big__band");
+    if (window.innerWidth < 1000) {
+      // Phones (Paolo, 2026-12-08): in from the right edge beside the
+      // button, a small loop in the open space above Riccardo's shoulder,
+      // down behind him and out off the left edge above the band.
+      var gap = f.t - btn.b, ps = Math.min(gap * .52, 76, W * .15), lc = [W * .7, btn.b + gap * .45];
+      var mp = [[W + 60, lc[1] - ps * 1.5], [lc[0] + ps * .3, lc[1] - ps * 1.05], [lc[0] - ps, lc[1] - ps * .1],
+        [lc[0] - ps * .25, lc[1] + ps * .95], [lc[0] + ps * .9, lc[1] + ps * .3], [lc[0] + ps * .45, lc[1] - ps * .8],
+        [lc[0] - ps * .55, lc[1] - ps * .35], [W * .88, f.t + f.h * .3], [f.l + f.w * .55, f.t + f.h * .64],
+        [f.l + f.w * .1, f.t + f.h * .6], [-90, f.t + f.h * .48]];
+      svg.setAttribute("viewBox", "0 0 " + W.toFixed(0) + " " + o.height.toFixed(0));
+      path.setAttribute("d", smooth(mp));
+      return true;
+    }
     var fl = f.l - f.w * .11, fr = f.r + f.w * .11, R = W, Wr = R - fr;
     // (Spacing follows the ribbon's own thickness, 2026-12-08.)
     var sw = parseFloat(getComputedStyle(path).strokeWidth) || 40;
