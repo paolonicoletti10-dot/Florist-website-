@@ -1778,12 +1778,6 @@ html.lenis, html.lenis body { height: auto; }
 .sol__cut img { position: absolute; left: 47%; bottom: -15%; width: 142%; max-width: none; height: auto; translate: -50% 0; }
 
 /* The contact bar the portrait stands on. */
-.sol__bar { position: relative; z-index: 2; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 28px; max-width: 1280px; margin: 0 auto; padding: 20px clamp(20px, 3vw, 40px); border-radius: 18px; color: var(--cream); background: linear-gradient(100deg, var(--plum-deep), #6a4562 60%, #8d5a68); box-shadow: 0 30px 50px -36px rgba(57, 34, 54, .8); }
-.sol__bar li { display: flex; align-items: center; gap: 14px; min-width: 0; }
-.sol__bar svg { flex: none; width: 38px; height: 38px; padding: 8px; border-radius: 50%; background: rgba(255, 248, 238, .12); fill: none; stroke: #f0a088; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.sol__bar span { display: grid; gap: 2px; font-size: var(--fs-label); letter-spacing: .12em; text-transform: uppercase; color: rgba(255, 248, 238, .66); }
-.sol__bar b, .sol__bar a { font-size: var(--fs-small); font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--cream); }
-.sol__bar a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 
 .sol__promises { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(48px, 6vw, 96px); }
 .sol__promises li { display: grid; align-content: start; gap: 10px; padding: clamp(22px, 2.2vw, 32px) clamp(14px, 2vw, 32px) 0 0; }
@@ -1796,7 +1790,6 @@ html.lenis, html.lenis body { height: auto; }
   .sol__spread { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .sol__spread .solution__intro { padding-bottom: 0; }
   .sol__portrait { justify-self: center; width: min(100%, 460px); }
-  .sol__bar { grid-template-columns: minmax(0, 1fr); padding: 18px 20px; }
   .sol__promises { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
   .sol__promises li:nth-child(3) { padding-left: 0; border-left: 0; }
 }
@@ -1969,7 +1962,6 @@ html.lenis, html.lenis body { height: auto; }
 .pg-hero__arch { position: relative; justify-self: end; width: min(100%, 400px); margin: 0; }
 .pg-hero__disc { position: absolute; left: 8%; right: -6%; bottom: -4%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--blush-pale), var(--blush) 70%); opacity: .7; }
 .pg-hero__arch .pg-hero__photo { position: relative; display: block; max-width: none; width: 100%; border-radius: 999px 999px 28px 28px; -webkit-mask-image: none; mask-image: none; background: var(--surface); box-shadow: 0 0 0 1px rgba(232, 124, 97, .35), 0 0 0 12px var(--page-cream, #fbf3ea), 0 0 0 13px rgba(232, 124, 97, .4); }
-.pg-bar { margin: 0 0 clamp(8px, 2vw, 24px); }
 /* The close: centred, with a sprig. */
 .pg-cta { text-align: center; border-top: 0; display: grid; justify-items: center; }
 .pg-cta .eyebrow { justify-content: center; }
@@ -1979,7 +1971,6 @@ html.lenis, html.lenis body { height: auto; }
 .pg-hero h1 { max-width: 11em; }
 @media (max-width: 999.98px) {
   .pg-hero__arch { justify-self: start; width: min(78%, 300px); margin-top: 12px; }
-  .sol__bar.pg-bar { grid-template-columns: minmax(0, 1fr); }
 }
 /* The inner pages' ribbon (2026-12-07): edge lines like the home's, and a
    lighter way still to go. */
