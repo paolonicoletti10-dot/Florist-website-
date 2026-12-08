@@ -2311,8 +2311,8 @@ html.lenis, html.lenis body { height: auto; }
 /* The coral ribbon (js/07-page.js draws its route): behind the words and
    Riccardo, under the band; it draws itself in on load. */
 .hero-big__ribbon { position: absolute; z-index: 1; top: 0; left: calc(50% - 50vw); width: 100vw; height: 100%; overflow: visible; pointer-events: none; }
-.hero-big__ribbon path { fill: none; stroke: var(--coral); stroke-width: clamp(20px, 1.9vw, 30px); stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
-.is-ribboned .hero-big__ribbon path { stroke-dashoffset: 0; transition: stroke-dashoffset 2.6s .5s cubic-bezier(.45, 0, .2, 1); }
+.hero-big__ribbon path { fill: none; stroke: var(--coral); stroke-width: clamp(18px, 1.6vw, 26px); stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.is-ribboned .hero-big__ribbon path { stroke-dashoffset: 0; transition: stroke-dashoffset 3s .45s cubic-bezier(.5, 0, .25, 1); }
 .pg-hero--big .hero-big__title { z-index: 2; }
 .hero-big__fig { z-index: 3 !important; }
 @media (prefers-reduced-motion: reduce) { .is-ribboned .hero-big__ribbon path { transition: none; } }

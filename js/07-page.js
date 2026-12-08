@@ -552,18 +552,20 @@
     if (!W || window.innerWidth < 1000) return false;
     var at = function (sel) { var r = H.querySelector(sel).getBoundingClientRect(); return { l: r.left - o.left, t: r.top - o.top, r: r.right - o.left, b: r.bottom - o.top, w: r.width, h: r.height }; };
     var w2 = at(".hero-big__w--2"), f = at(".hero-big__fig"), btn = at(".pg-hero__cta"), band = at(".hero-big__band");
-    var fl = f.l - f.w * .11, fr = f.r + f.w * .11, R = W;
-    var y0 = w2.b + 50, out = Math.min(btn.b + 40, band.t + band.h * .22 - 36);
-    var sz = Math.min(105, (R - fr) * .26);
-    // The same leaning teardrop as the journey's loops, on the way from
-    // the right edge down to behind Riccardo.
-    var A = [R + 80, y0 - 20], B = [fr - f.w * .1, out - 60];
+    var fl = f.l - f.w * .11, fr = f.r + f.w * .11, R = W, Wr = R - fr;
+    var y0 = w2.b, out = Math.min(btn.b + 40, band.t + band.h * .22 - 36);
+    // (Paolo, 2026-12-08, "improve the ribbon".) A long arc in from the
+    // right edge, a wide leaning teardrop (the journey's loop, drawn out
+    // along the way), a glide down behind Riccardo and one shallow curve
+    // out under the button, rising a little as it leaves the page.
+    var sz = Math.min(120, Wr * .28);
+    var A = [R + 90, y0 + 10], B = [fr - f.w * .08, out - 70];
     var dx = B[0] - A[0], dy = B[1] - A[1], len = Math.hypot(dx, dy), d = [dx / len, dy / len], n = [d[1], -d[0]];
-    var X = [A[0] + dx * .42, A[1] + dy * .42];
-    var LOOP = [[-.7, -.1], [0, 0], [.55, .48], [.62, 1.12], [.2, 1.55], [-.36, 1.48], [-.62, .92], [-.38, .3], [.1, -.12], [.78, -.24]];
+    var X = [A[0] + dx * .36, A[1] + dy * .36];
+    var LOOP = [[-.9, -.06], [0, 0], [.6, .45], [.72, 1.1], [.25, 1.5], [-.4, 1.45], [-.72, .92], [-.45, .3], [.15, -.12], [1, -.18]];
     var pts = [A];
-    LOOP.forEach(function (q) { pts.push([X[0] + d[0] * q[0] * sz + n[0] * q[1] * sz, X[1] + d[1] * q[0] * sz + n[1] * q[1] * sz]); });
-    pts.push(B, [fl + f.w * .45, out + 22], [btn.r + 70, out - 6], [btn.l + 30, out + 14], [-120, out]);
+    LOOP.forEach(function (q) { pts.push([X[0] + d[0] * q[0] * sz * 1.2 + n[0] * q[1] * sz, X[1] + d[1] * q[0] * sz * 1.2 + n[1] * q[1] * sz]); });
+    pts.push(B, [fl + f.w * .45, out + 18], [btn.r + 50, out + 6], [-130, out - 24]);
     svg.setAttribute("viewBox", "0 0 " + W.toFixed(0) + " " + o.height.toFixed(0));
     path.setAttribute("d", smooth(pts));
     return true;
