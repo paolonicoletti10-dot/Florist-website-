@@ -1112,7 +1112,17 @@ html.is-covering::after { content: ""; position: fixed; inset: 0; z-index: 199; 
 
 /* The header over the open menu: light once the plum has reached it
    (is-menu-lit), dark again as soon as it closes. */
-.is-menu-open .site-header::before { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+/* (Paolo, 2026-12-08: the header's ground stays; a hole opens in it with
+   the menu's own circle, same centre, size, timing and curve, so nothing
+   behind the header shows through while the menu spreads or shrinks.) */
+@property --menu-r { syntax: "<length>"; inherits: false; initial-value: 0px; }
+.is-menu-open .site-header::before { --menu-r: var(--menu-R, 300vmax); -webkit-mask-image: radial-gradient(circle at var(--menu-x, 100%) var(--menu-y, 50%), transparent var(--menu-r), #000 calc(var(--menu-r) + .5px)); mask-image: radial-gradient(circle at var(--menu-x, 100%) var(--menu-y, 50%), transparent var(--menu-r), #000 calc(var(--menu-r) + .5px)); }
+@media (prefers-reduced-motion: no-preference) {
+  .is-menu-opening .site-header::before { animation: header-open .7s cubic-bezier(.65, 0, .25, 1) both; }
+  .is-menu-closing .site-header::before { animation: header-close .7s cubic-bezier(.75, 0, .35, 1) both; }
+}
+@keyframes header-open { from { --menu-r: 0px; } to { --menu-r: var(--menu-R, 300vmax); } }
+@keyframes header-close { from { --menu-r: var(--menu-R, 300vmax); } to { --menu-r: 0px; } }
 .is-menu-open .site-header { border-bottom-color: transparent; box-shadow: none; }
 .is-menu-lit .site-header .brand__name, .is-menu-open .site-header .menu-btn { color: var(--cream); }
 .is-menu-lit .site-header .brand__role { color: var(--coral-on-dark); }

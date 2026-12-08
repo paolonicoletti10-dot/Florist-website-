@@ -281,22 +281,28 @@
       var r = menuBtn.getBoundingClientRect();
       menu.style.setProperty("--mx", (r.left + r.width / 2).toFixed(0) + "px");
       menu.style.setProperty("--my", (r.top + r.height / 2).toFixed(0) + "px");
+      // The header's ground opens with the same circle (css: .site-header::before),
+      // so nothing behind the header shows through while the menu spreads.
+      var hb = document.querySelector(".site-header").getBoundingClientRect();
+      docEl2.style.setProperty("--menu-x", (r.left + r.width / 2 - hb.left).toFixed(0) + "px");
+      docEl2.style.setProperty("--menu-y", (r.top + r.height / 2 - hb.top).toFixed(0) + "px");
+      docEl2.style.setProperty("--menu-R", (1.5 * Math.hypot(window.innerWidth, window.innerHeight) / Math.SQRT2).toFixed(0) + "px");
       menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
       if (label) label.textContent = open ? "Chiudi" : "Menu";
       if (open) {
         menu.classList.remove("is-closing"); menu.hidden = false;
         void menu.offsetWidth; menu.classList.add("is-opening");
-        docEl2.classList.add("is-menu-open");
-        lit = setTimeout(function () { docEl2.classList.add("is-menu-lit"); }, reduce ? 0 : 300);
+        docEl2.classList.remove("is-menu-closing"); docEl2.classList.add("is-menu-open", "is-menu-opening");
+        lit = setTimeout(function () { docEl2.classList.add("is-menu-lit"); }, reduce ? 0 : 400);
         var first = menu.querySelector(".site-menu__main a"); if (first) first.focus({ preventScroll: true });
       } else {
         // The opening played backwards: the same circle and curve, shrinking
         // from the bottom left back into the button, and the header turns
         // dark at the mirrored moment (300ms before the end).
-        menu.classList.remove("is-opening"); clearTimeout(lit);
-        var done = function () { clearTimeout(lit); docEl2.classList.remove("is-menu-lit"); menu.hidden = true; menu.classList.remove("is-closing"); docEl2.classList.remove("is-menu-open"); };
+        menu.classList.remove("is-opening"); docEl2.classList.remove("is-menu-opening"); clearTimeout(lit);
+        var done = function () { clearTimeout(lit); docEl2.classList.remove("is-menu-lit"); menu.hidden = true; menu.classList.remove("is-closing"); docEl2.classList.remove("is-menu-open", "is-menu-closing"); };
         if (quiet || reduce) { done(); } else {
-          menu.classList.add("is-closing");
+          menu.classList.add("is-closing"); docEl2.classList.remove("is-menu-opening"); docEl2.classList.add("is-menu-closing");
           lit = setTimeout(function () { docEl2.classList.remove("is-menu-lit"); }, 400);
           closing = setTimeout(done, 720);
         }
