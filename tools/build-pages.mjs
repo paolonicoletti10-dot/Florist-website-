@@ -215,6 +215,20 @@ function section(s, root, i) {
           </div>
         </div>`;
     if (s.quote) inner += `\n        <figure class="pg-pull"><span class="pg-pull__mark" aria-hidden="true">“</span><blockquote>${s.quote.text}</blockquote><figcaption><svg class="pg-pull__sig" aria-hidden="true" focusable="false"><use href="#mark"/></svg>${s.quote.by}</figcaption></figure>`;
+  } else if (s.type === "cross") {
+    // «Cercavi invece…?» (Paolo, 2026-12-08): the other path, in one card,
+    // just before the closing band; the whole card is the link.
+    return fix(`      <section class="pg-sec pg-sec--cross" aria-labelledby="s${i}">
+        <div class="cross">
+          <div class="cross__text">
+            <p class="eyebrow cross__kicker">Cercavi invece</p>
+            <h2 id="s${i}" class="cross__title"><a class="cross__link" href="${s.href}">${s.title}</a></h2>
+            <p class="cross__body">${s.body}</p>
+            <span class="cross__go" aria-hidden="true">${ARROW}</span>
+          </div>
+          <figure class="cross__pic"><img src="assets/img/${s.photo}" alt="" width="${s.w}" height="${s.h}" loading="lazy"></figure>
+        </div>
+      </section>`).replace(/src="assets\//g, `src="${root}assets/`);
   } else if (s.type === "rules") {
     // The method's four steps as stacking rows (a condition's page, Paolo
     // 2026-12-08, after the "office rules" reference): each row sticks a
@@ -420,7 +434,7 @@ ${p.ctaMarquee ? `      <div class="marquee marquee--end pg-marquee" aria-hidden
 
 ` : ""}      <section class="pg-cta" aria-labelledby="pg-cta-title">
 ${p.ctaTwirl ? "        " + twirl(...p.ctaTwirl) + "\n" : ""}        <svg class="pg-cta__sprig sprig" aria-hidden="true" focusable="false"><use href="#sprig"/></svg>
-        <p class="eyebrow"><span class="chapter-num" aria-hidden="true">${String(p.sections.length + 1).padStart(2, "0")}</span>Il primo passo</p>
+        <p class="eyebrow"><span class="chapter-num" aria-hidden="true">${String(p.sections.filter((s) => s.type !== "cross").length + 1).padStart(2, "0")}</span>Il primo passo</p>
         <h2 id="pg-cta-title" data-lines>Capiamo insieme <em>da dove partire.</em></h2>
         <p class="lead">Compila il questionario, bastano pochi minuti. Poi ci sentiamo in una prima call gratuita e senza impegno, per capire la tua situazione e decidere insieme come procedere.</p>
         <a class="btn btn--large pg-cta__btn" href="${root}#questionario">Compila il questionario ${ARROW}</a>

@@ -158,6 +158,7 @@ export const pages = [
         steps: INTESTINO_SHORT },
       { type: "tiles", twirl: ["r", "plum"], eyebrow: "Per chi è", title: "Il tuo disturbo, <em>la tua pagina.</em>", lead: `Quattro disturbi, quattro pagine: cosa sapere e come lavoriamo, per ognuno. Tutti anche <a href="online/">online, in tutta Italia</a>.`, cards: CONDITIONS },
       { type: "chat", layout: "stack", twirl: ["l", "blush"], eyebrow: "Domande", title: "Prima di scrivermi, <em>le domande di tutti.</em>", items: FAQ_BASE.slice(0, 3) },
+      { type: "cross", href: "ormoni-dimagrimento/", title: "Ormoni e <em>dimagrimento?</em>", body: "Un percorso di dimagrimento costruito sulla tua situazione, con un ritmo sostenibile.", photo: "riccardo-ormoni.webp", w: 417, h: 590 },
     ],
   },
   condition("colon-irritabile", "il colon irritabile", "Sindrome dell’intestino irritabile (IBS)", "nutrizionista colon irritabile", "sul colon irritabile"),
@@ -190,6 +191,7 @@ export const pages = [
       { type: "stack", eyebrow: "In pratica", title: "Cosa ricevi, <em>in pratica.</em>", lead: `Cosa succede, concretamente, quando inizi: dalla prima dieta al supporto di ogni settimana, in studio a Siena o <a href="online/">online</a>.`, cards: RICEVI_STACK },
       { type: "text", twirl: ["l", "blush"], eyebrow: "Per chi è", title: "Quando il peso <em>non cambia.</em>", body: [ph("per chi è questo percorso: quali situazioni ormonali segui e quando serve il medico")] },
       { type: "chat", layout: "stack", twirl: ["r", "plum"], eyebrow: "Domande", title: "Prima di scrivermi, <em>le domande di tutti.</em>", items: FAQ_BASE.slice(0, 3) },
+      { type: "cross", href: "intestino/", title: "Intestino e <em>digestione?</em>", body: "Gonfiore, stipsi, digestione lenta, reflusso: un percorso per intestino e digestione.", photo: "riccardo-intestino.webp", w: 680, h: 961 },
     ],
   },
   {
