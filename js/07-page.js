@@ -553,15 +553,17 @@
     var at = function (sel) { var r = H.querySelector(sel).getBoundingClientRect(); return { l: r.left - o.left, t: r.top - o.top, r: r.right - o.left, b: r.bottom - o.top, w: r.width, h: r.height }; };
     var w2 = at(".hero-big__w--2"), f = at(".hero-big__fig"), btn = at(".pg-hero__cta"), band = at(".hero-big__band");
     var fl = f.l - f.w * .11, fr = f.r + f.w * .11, R = W, Wr = R - fr;
-    var y0 = w2.b, out = Math.min(btn.b + 40, band.t + band.h * .22 - 36);
+    // (Spacing follows the ribbon's own thickness, 2026-12-08.)
+    var sw = parseFloat(getComputedStyle(path).strokeWidth) || 40;
+    var y0 = w2.b + sw * .3, out = btn.b + sw / 2 + 24;
     // (Paolo, 2026-12-08, "improve the ribbon".) A long arc in from the
     // right edge, a wide leaning teardrop (the journey's loop, drawn out
     // along the way), a glide down behind Riccardo and one shallow curve
     // out under the button, rising a little as it leaves the page.
-    var sz = Math.min(120, Wr * .28);
-    var A = [R + 90, y0 + 10], B = [fr - f.w * .08, out - 70];
+    var sz = Math.min(135, Wr * .26);
+    var A = [R + 90, y0 + 10], B = [fr - f.w * .08, out - 60 - sw * .4];
     var dx = B[0] - A[0], dy = B[1] - A[1], len = Math.hypot(dx, dy), d = [dx / len, dy / len], n = [d[1], -d[0]];
-    var X = [A[0] + dx * .36, A[1] + dy * .36];
+    var X = [A[0] + dx * .4, A[1] + dy * .4];
     var LOOP = [[-.9, -.06], [0, 0], [.6, .45], [.72, 1.1], [.25, 1.5], [-.4, 1.45], [-.72, .92], [-.45, .3], [.15, -.12], [1, -.18]];
     var pts = [A];
     LOOP.forEach(function (q) { pts.push([X[0] + d[0] * q[0] * sz * 1.2 + n[0] * q[1] * sz, X[1] + d[1] * q[0] * sz * 1.2 + n[1] * q[1] * sz]); });
