@@ -98,12 +98,12 @@ img { max-width: 100%; }
   border-bottom: 1px solid transparent;
   transition: border-color .3s, box-shadow .3s;
 }
-/* Keep the moving backdrop on its own layer behind the navigation. */
+/* The header's ground, on its own layer behind the navigation. */
 .site-header::before {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: rgba(255, 248, 238, .88);
-  backdrop-filter: saturate(1.5) blur(22px);
-  -webkit-backdrop-filter: saturate(1.5) blur(22px);
+  /* (Paolo, 2026-12-08: solid, so the coral and plum ribbons passing
+     under it no longer glow through as an orange tint.) */
+  background: var(--grain), var(--page-cream);
 }
 
 .site-header .btn { transition: transform .25s, box-shadow .25s; }
