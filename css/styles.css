@@ -2351,7 +2351,7 @@ html.lenis, html.lenis body { height: auto; }
 @keyframes big-rise { from { opacity: 0; transform: translateY(60px); } }
 @media (max-width: 999px) {
   .pg-hero--big { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
-  .hero-big__eyebrow { grid-row: auto; justify-self: start; letter-spacing: .24em; margin-bottom: 0; }
+  .hero-big__eyebrow { grid-row: auto; justify-self: start; letter-spacing: .16em; text-wrap: balance; margin-bottom: 0; }
   .pg-hero--big .hero-big__title { grid-row: auto; display: block; margin-top: 22px; font-size: clamp(40px, calc(var(--fit, 7.6) * 2vw), 96px); text-wrap: wrap; }
   .hero-big__w--2 { margin: 0; padding-left: .6em; }
   .hero-big__copy { grid-column: 1; grid-row: auto; margin-top: 24px; padding-bottom: 0; }
