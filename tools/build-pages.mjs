@@ -313,10 +313,10 @@ function bigHero(p, root, crumbHtml) {
       <nav class="crumbs sr-only" aria-label="Sei qui">${crumbHtml}</nav>
       <svg class="hero-big__ribbon" aria-hidden="true" focusable="false"><path pathLength="1"/></svg>
       <p class="eyebrow hero-big__eyebrow">${p.eyebrow}</p>
-      <h1 class="hero-big__title"><span class="hero-big__w hero-big__w--1">${b.words[0]}</span> <span class="hero-big__w hero-big__w--2">${b.words[1]}</span></h1>
+      <h1 class="hero-big__title"><span class="hero-big__w hero-big__w--1"><span>${b.words[0]}</span></span> <span class="hero-big__w hero-big__w--2"><span>${b.words[1]}</span></span></h1>
       <figure class="hero-big__fig"><img src="${root}assets/img/${b.photo}" alt="${b.alt}" width="${b.w}" height="${b.h}" fetchpriority="high"></figure>
       <div class="hero-big__copy">
-        <p class="hero-big__sub">${b.sub}</p>
+        <p class="hero-big__sub">${b.sub.split(" ").map((w, j) => `<span class="hero-big__m"><span style="--j:${j}">${w}</span></span>`).join(" ")}</p>
         <p class="lead">${p.lead}</p>
         <div class="pg-hero__actions"><a class="btn pg-hero__cta" href="${root}#questionario">Parliamone ${ARROW}</a></div>
       </div>
