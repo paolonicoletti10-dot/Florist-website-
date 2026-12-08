@@ -6,6 +6,7 @@
   <!-- Page transitions: a page reached through the ribbon starts covered
        (decided before the first paint); js/06-motion.js sweeps it away. -->
   <script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&sessionStorage.getItem("rl-cover")){sessionStorage.removeItem("rl-cover");sessionStorage.setItem("rl-opened","1");document.documentElement.classList.add("is-covering");window.rlOpening=new Promise(function(r){window.rlOpened=r;});setTimeout(function(){document.documentElement.classList.remove("is-covering");window.rlOpened();},4000);}}catch(e){}</script>
+  <script>if("IntersectionObserver"in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js-illus");</script>
   <title>Nutrizionista per gastrite e reflusso a Siena e online · Riccardo Lucioli</title>
   <meta name="description" content="Riccardo Lucioli, nutrizionista a Siena e online: un percorso alimentare su misura per gastrite e reflusso, passo dopo passo.">
   <meta name="robots" content="index,follow,max-image-preview:large">
@@ -92,7 +93,6 @@
   <main class="pg" id="main">
 
     <header class="pg-hero pg-hero--art">
-      <svg class="twirl twirl--r twirl--coral twirl--load" viewBox="0 0 240 640" aria-hidden="true" focusable="false"><path pathLength="1" d="M-20 6C70 70 150 140 178 238C204 330 176 430 104 452C40 472 -6 440 -60 470C-140 512 -150 300 -12 300C70 300 104 384 96 470C88 556 54 610 6 660"/></svg>
       <nav class="crumbs" aria-label="Sei qui"><a href="../../">Home</a><span aria-hidden="true"> / </span><a href="../../intestino/">Percorso Intestino</a><span aria-hidden="true"> / </span><span aria-current="page">Gastrite e reflusso</span></nav>
       <div class="hero-art__title">
         <p class="eyebrow">Gastrite e reflusso</p>

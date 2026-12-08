@@ -505,13 +505,16 @@
   var all = document.querySelectorAll(".illus");
   if (!all.length || !("IntersectionObserver" in window)) return;
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  // (The head sets .js-illus before the first paint, so the lines start
+  // undrawn; two frames later they draw, so the start state is painted.)
   document.documentElement.classList.add("js-illus");
   var seen = new IntersectionObserver(function (es) {
     es.forEach(function (e) {
       if (!e.isIntersecting) return;
       seen.unobserve(e.target);
       var el = e.target;
-      requestAnimationFrame(function () { el.classList.add("is-drawn"); });
+      el.getBoundingClientRect();
+      requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add("is-drawn"); }); });
     });
   }, { threshold: .35 });
   [].forEach.call(all, function (el) { seen.observe(el); });

@@ -307,8 +307,7 @@ function artHero(p, root, crumbHtml) {
   // of him and the buttons on the other; a twirl curls in from the edge.
   const a = p.art;
   return `    <header class="pg-hero pg-hero--art">
-      ${twirl("r", "coral", "twirl--load")}
-      <nav class="crumbs" aria-label="Sei qui">${crumbHtml}</nav>
+      ${a.illus ? "" : twirl("r", "coral", "twirl--load") + "\n      "}<nav class="crumbs" aria-label="Sei qui">${crumbHtml}</nav>
       <div class="hero-art__title">
         <p class="eyebrow">${p.eyebrow}</p>
         <h1 data-lines>${p.h1}</h1>
@@ -347,6 +346,7 @@ function page(p) {
   <!-- Page transitions: a page reached through the ribbon starts covered
        (decided before the first paint); js/06-motion.js sweeps it away. -->
   <script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&sessionStorage.getItem("rl-cover")){sessionStorage.removeItem("rl-cover");sessionStorage.setItem("rl-opened","1");document.documentElement.classList.add("is-covering");window.rlOpening=new Promise(function(r){window.rlOpened=r;});setTimeout(function(){document.documentElement.classList.remove("is-covering");window.rlOpened();},4000);}}catch(e){}</script>
+  <script>if("IntersectionObserver"in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js-illus");</script>
   <title>${p.title}</title>
   <meta name="description" content="${esc(p.description)}">
   <meta name="robots" content="index,follow,max-image-preview:large">
