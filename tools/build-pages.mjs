@@ -215,11 +215,6 @@ function section(s, root, i) {
           </div>
         </div>`;
     if (s.quote) inner += `\n        <figure class="pg-pull"><span class="pg-pull__mark" aria-hidden="true">“</span><blockquote>${s.quote.text}</blockquote><figcaption><svg class="pg-pull__sig" aria-hidden="true" focusable="false"><use href="#mark"/></svg>${s.quote.by}</figcaption></figure>`;
-  } else if (s.type === "steps") {
-    inner = `${head(s, i)}
-        <ol class="pg-steps" style="--n:${s.steps.length}">
-${s.steps.map((st, j) => `          <li class="pg-steps__item"><span class="pg-steps__node" aria-hidden="true">${num(j + 1)}</span><h3>${st.title}</h3><p>${st.body}</p></li>`).join("\n")}
-        </ol>`;
   } else if (s.type === "rules") {
     // The method's four steps as stacking rows (a condition's page, Paolo
     // 2026-12-08, after the "office rules" reference): each row sticks a
@@ -332,31 +327,20 @@ function bigHero(p, root, crumbHtml) {
 }
 
 function artHero(p, root, crumbHtml) {
-  // Centred, not split: the headline across the top, Riccardo in the
-  // middle on his disc with the symptoms round him, the lead on one side
-  // of him and the buttons on the other; a twirl curls in from the edge.
+  // A condition's page (2026-12-08): the headline across the top, its own
+  // drawing with the short name set large beside it, the lead on one side
+  // and the buttons on the other.
   const a = p.art;
   return `    <header class="pg-hero pg-hero--art">
-      ${a.illus ? "" : twirl("r", "coral", "twirl--load") + "\n      "}<nav class="crumbs" aria-label="Sei qui">${crumbHtml}</nav>
+      <nav class="crumbs" aria-label="Sei qui">${crumbHtml}</nav>
       <div class="hero-art__title">
         <p class="eyebrow">${p.eyebrow}</p>
         <h1 data-lines>${p.h1}</h1>
       </div>
       <p class="lead hero-art__lead">${p.lead}</p>
-      <figure class="hero-art${a.illus ? " hero-art--illus" : a.word ? " hero-art--word" : ""}">
-        ${a.illus
-    // (A condition's page, 2026-12-08: its own drawing, the short name set
-    // large beside it; no disc.)
-    ? `${illus(a.illus, "hero")}
-        <span class="hero-art__word" aria-hidden="true" style="--k:${Math.min(30, 112 / a.word.length).toFixed(1)}">${a.word}</span>`
-    : `<span class="hero-art__disc" aria-hidden="true"></span>
-        ${a.word
-    // (A condition's page: its short name on the disc, sized to fill it.)
-    ? `<span class="hero-art__word" aria-hidden="true" style="--k:${Math.min(34, 130 / a.word.length).toFixed(1)}"><span>${a.word}</span></span>`
-    : `<span class="disc-cut"><img class="pg-hero__photo hero-art__photo" src="${root}assets/img/${a.photo}"${a.photoW ? ` style="width:${a.photoW}%"` : ""} alt="${a.alt}" width="${a.w}" height="${a.h}" data-pic="up"></span>`}`}
-        ${a.illus ? "" /* (Paolo, 2026-12-08: no stickers round the drawings.) */ : `<ul class="hero-art__tags" aria-label="${a.tagsLabel}">
-${a.tags.map(([t, x, y, c], j) => `          <li class="sticker${c ? " sticker--" + c : ""} hero-art__tag" style="--x:${x}%;--y:${y}%;--d:${(j * .9).toFixed(1)}s">${t}</li>`).join("\n")}
-        </ul>`}
+      <figure class="hero-art hero-art--illus">
+        ${illus(a.illus, "hero")}
+        <span class="hero-art__word" aria-hidden="true" style="--k:${Math.min(30, 112 / a.word.length).toFixed(1)}">${a.word}</span>
       </figure>
       <div class="pg-hero__actions"><a class="btn pg-hero__cta" href="${root}#questionario">Parliamone ${ARROW}</a><a class="pg__more" href="#${a.next}">${a.nextLabel} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a></div>
     </header>`;
@@ -380,6 +364,7 @@ function structured(p, ld, url) {
 }
 
 function page(p) {
+  if (!p.big && !p.art) throw new Error(`${p.slug}: no hero (big or art)`);
   const depth = p.slug.split("/").length, root = "../".repeat(depth);
   const url = `${SITE}${p.slug}/`;
   const crumbs = [{ href: "", label: "Home" }].concat(p.crumbs);
@@ -421,16 +406,7 @@ ${sprite(true)}
   ${header(root)}
 
   <main class="pg" id="main">
-${p.ribbon === false ? "" : '    <svg class="pg-ribbon" aria-hidden="true" focusable="false"></svg>'}
-${p.big ? bigHero(p, root, crumbHtml) : p.art ? artHero(p, root, crumbHtml) : `    <header class="pg-hero">
-      <nav class="crumbs" aria-label="Sei qui">${crumbHtml}</nav>
-      <div class="pg-hero__copy">
-        <p class="eyebrow">${p.eyebrow}</p>
-        <h1 data-lines>${p.h1}</h1>
-        <p class="lead">${p.lead}</p>
-        <a class="btn pg-hero__cta" href="${root}#questionario">Parliamone ${ARROW}</a>${p.sticker ? `\n        <span class="sticker sticker--coral pg-hero__sticker">${p.sticker}</span>` : ""}
-      </div>${p.photo ? `\n      <figure class="pg-hero__arch"><span class="pg-hero__disc" aria-hidden="true"></span><img class="pg-hero__photo" src="${root}${p.photo.src}" alt="${p.photo.alt}" width="${p.photo.w}" height="${p.photo.h}" data-pic="up"></figure>` : ""}
-    </header>`}
+${p.big ? bigHero(p, root, crumbHtml) : artHero(p, root, crumbHtml)}
 
 ${p.sections.map((s, i) => section(s, root, i + 1)).join("\n\n")}
 

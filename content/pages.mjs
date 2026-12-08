@@ -69,15 +69,10 @@ function condition(slug, name, full, kw, about) {
     eyebrow: full,
     h1: `Nutrizionista per ${name}, <em>a Siena e online.</em>`,
     lead: "Ti aiuto a capire cosa scatena i sintomi e a costruire un’alimentazione su misura, passo dopo passo.",
-    ribbon: false, ctaMarquee: true, back: PERCORSI,
+    ctaMarquee: true, back: PERCORSI,
     // (Structured data: the page is about this condition; schema.org MedicalCondition.)
     condition: { name: full.replace(/ \(.*\)$/, ""), ...(full.match(/\((.*)\)$/) ? { alternateName: full.match(/\((.*)\)$/)[1] } : {}) },
-    art: {
-      word: me.short, illus: slug, next: "s1", nextLabel: "In breve", tagsLabel: "Come funziona il percorso",
-      // (Kept off the band where the name sits on the disc.)
-      // (Placed round the drawing, off the word at the bottom left.)
-      tags: [["Su misura", -14, 6, "coral"], ["Passo dopo passo", 50, -10, ""], ["Siena e online", 90, 36, "blush"], ["Prima call gratuita", -22, 34, "blush"], ["Al tuo ritmo", 78, 96, "coral"]],
-    },
+    art: { word: me.short, illus: slug, next: "s1", nextLabel: "In breve" },
     sections: [
       { type: "text", twirl: ["l", "blush"], eyebrow: "In breve", title: `${Name}: <em>cosa sapere.</em>`, body: [ph(`3–5 righe con parole tue su ${full.toLowerCase()}: cos’è, i sintomi più comuni, per chi è questa pagina`)], link: { href: "online/", label: "Il percorso anche online" } },
       // (Paolo, 2026-12-08: not the ribbon path again on every page; the four
@@ -102,9 +97,8 @@ export const pages = [
     person: { alumniOf: "Università di Siena" },
     crumbs: [{ label: "Chi sono" }],
     eyebrow: "Nutrizionista a Siena e online",
-    h1: "Sono Riccardo, <em>e ci sono passato anch’io.</em>",
     lead: "Per anni ho avuto problemi gastrointestinali: so cosa significa raccontare i propri sintomi e sentirsi dire che non è niente.",
-    ribbon: false, ctaMarquee: true,
+    ctaMarquee: true,
     // (Paolo, 2026-12-08: the big hero, as on the paths; the portrait,
     // mirrored, so it isn't Intestino's picture twice.)
     big: { words: ["Riccardo", "Lucioli."], sub: "Ci sono passato anch’io.", photo: "riccardo-intestino.webp", w: 680, h: 961, flip: true,
@@ -127,9 +121,8 @@ export const pages = [
     description: "Dal questionario alla prima call, fino al piano su misura: come funziona il percorso con Riccardo Lucioli, nutrizionista a Siena e online.",
     crumbs: [{ label: "Come funziona" }],
     eyebrow: "Il percorso, passo dopo passo",
-    h1: "Come funziona, <em>dal primo messaggio in poi.</em>",
     lead: "Un percorso guidato, costruito sulla tua situazione e adattato nel tempo. Ecco cosa succede, un passo alla volta.",
-    ribbon: false, ctaMarquee: true,
+    ctaMarquee: true,
     // (Paolo, 2026-12-08: the big hero; the pointing picture in full and
     // mirrored, so it isn't Ormoni's crop again.)
     big: { words: ["Come", "funziona."], sub: "Dal primo messaggio in\u00a0poi.", photo: "final-photo-01.webp", w: 417, h: 708, flip: true,
@@ -153,17 +146,11 @@ export const pages = [
     service: { name: "Percorso nutrizionale per intestino e digestione", serviceType: "Consulenza nutrizionale", areaServed: "Italia" },
     crumbs: [{ label: "Percorso Intestino" }],
     eyebrow: "Nutrizionista a Siena e online",
-    h1: "Intestino e digestione, <em>un passo alla volta.</em>",
     lead: "Un percorso nutrizionale per chi convive con gonfiore, digestione difficile o irregolarità intestinale.",
-    ribbon: false, ctaMarquee: true,
+    ctaMarquee: true,
     // (Paolo, 2026-12-08: the hero as in his sketch; tools/build-pages.mjs bigHero.)
     big: { words: ["Intestino e", "digestione."], sub: "Un passo alla volta.", photo: "riccardo-intestino.webp", w: 680, h: 961, alt: "Riccardo Lucioli, nutrizionista, in camice",
       band: "Gonfiore • Stipsi • Digestione lenta • Reflusso • Siena e online • " },
-    art: {
-      photo: "final-photo-01.webp", w: 417, h: 708, alt: "Riccardo Lucioli, nutrizionista, indica in alto",
-      next: "s1", nextLabel: "Il mio metodo", tagsLabel: "Alcuni dei disturbi che seguo",
-      tags: [["Gonfiore", 2, 16, "coral"], ["Stipsi", 72, 6, ""], ["Diarrea", 80, 40, "blush"], ["Acidità", -4, 50, "blush"], ["Digestione lenta", 58, 76, ""], ["Reflusso", 4, 84, "coral"]],
-    },
     sections: [
       { type: "journey", mirror: true, eyebrow: "Il mio metodo", title: "Quattro passi, <em>al tuo ritmo.</em>",
         lead: "Non una lista di cibi vietati: un percorso in quattro fasi, costruito sui tuoi sintomi e sui tuoi tempi.",
@@ -184,19 +171,13 @@ export const pages = [
     service: { name: "Percorso nutrizionale per ormoni e dimagrimento", serviceType: "Consulenza nutrizionale", areaServed: "Italia" },
     crumbs: [{ label: "Ormoni e dimagrimento" }],
     eyebrow: "Nutrizionista a Siena e online",
-    h1: "Ormoni e dimagrimento, <em>con gradualità.</em>",
     lead: "Un percorso di dimagrimento costruito sulla tua situazione individuale, con un ritmo sostenibile e indicazioni aggiornate.",
     // (Paolo, 2026-12-07: built like Intestino, same world, own story;
     // «Cosa ricevi» as cards stacking one over the other on scroll.)
-    ribbon: false, ctaMarquee: true,
+    ctaMarquee: true,
     // (Paolo, 2026-12-08: the same hero as Intestino, another picture.)
     big: { words: ["Ormoni e", "dimagrimento."], sub: "Con gradualità.", photo: "riccardo-ormoni.webp", w: 417, h: 590, alt: "Riccardo Lucioli, nutrizionista, in camice, indica in alto",
       band: "Ritmo sostenibile • Su misura • Gradualità • Siena e online • Un’app dedicata • " },
-    art: {
-      photo: "hero-portrait-01.webp", w: 456, h: 640, photoW: 86, alt: "Riccardo Lucioli, nutrizionista",
-      next: "s1", nextLabel: "Il mio metodo", tagsLabel: "Come funziona il percorso",
-      tags: [["Ritmo sostenibile", -6, 14, "coral"], ["Su misura", 74, 6, ""], ["Gradualità", 80, 42, "blush"], ["WhatsApp 24/6", -8, 52, "blush"], ["Siena e online", 60, 78, ""], ["Un’app dedicata", 0, 84, "coral"]],
-    },
     sections: [
       { type: "journey", eyebrow: "Il mio metodo", title: "Quattro fasi, <em>un ritmo sostenibile.</em>",
         lead: "Non una dieta lampo: un percorso in quattro fasi, costruito sulla tua situazione e adattato nel tempo.",
@@ -220,9 +201,8 @@ export const pages = [
     description: "Consulenza nutrizionale online con Riccardo Lucioli: prima call gratuita, piano su misura in 24–48 ore, un contatto ogni settimana. In tutta Italia.",
     crumbs: [{ label: "Online in tutta Italia" }],
     eyebrow: "In tutta Italia, da Siena",
-    h1: "Nutrizionista online, <em>in tutta Italia.</em>",
     lead: "Lo stesso percorso dello studio di Siena, a distanza. Si parte dal questionario e da una prima call gratuita, ovunque tu sia.",
-    ribbon: false, ctaMarquee: true,
+    ctaMarquee: true,
     // (The big hero, as on the two paths; Riccardo at his desk, as on a call.)
     big: { words: ["Nutrizionista", "online."], sub: "Ovunque tu sia.", photo: "desk-riccardo-01.webp", w: 541, h: 447, wide: true,
       alt: "Riccardo Lucioli, nutrizionista online, alla scrivania",
