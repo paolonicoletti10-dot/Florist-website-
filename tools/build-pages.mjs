@@ -351,7 +351,7 @@ function artHero(p, root, crumbHtml) {
 // (a [DA COMPLETARE] answer stays out of FAQPage).
 function structured(p, ld, url) {
   const out = [ld];
-  const riccardo = { "@type": "Person", name: "Riccardo Lucioli", jobTitle: "Nutrizionista" };
+  const riccardo = { "@type": "Person", "@id": SITE + "#riccardo", name: "Riccardo Lucioli", jobTitle: "Nutrizionista" }; // (the home's Person)
   if (p.condition) out.push({ "@context": "https://schema.org", "@type": "MedicalWebPage", name: p.title, description: p.description, url, inLanguage: "it-IT", about: { "@type": "MedicalCondition", ...p.condition }, author: riccardo });
   if (p.service) out.push({ "@context": "https://schema.org", "@type": "Service", name: p.service.name, serviceType: p.service.serviceType, description: p.description, url, provider: { ...riccardo, url: SITE }, areaServed: { "@type": "Country", name: p.service.areaServed }, availableChannel: { "@type": "ServiceChannel", serviceUrl: url } });
   const strip = (h) => h.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();

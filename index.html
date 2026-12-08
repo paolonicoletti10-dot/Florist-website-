@@ -9,7 +9,7 @@
   <!-- The opening (site plan, step 3): once per visit, not with reduced
        motion. Decided before the first paint so the hero never flashes. -->
   <script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!document.documentElement.classList.contains("is-covering")&&(!sessionStorage.getItem("rl-opened")||/[?&]intro\b/.test(location.search))){document.documentElement.classList.add("is-opening");sessionStorage.setItem("rl-opened","1");window.rlOpening=new Promise(function(r){window.rlOpened=r;});setTimeout(function(){document.documentElement.classList.remove("is-opening");window.rlOpened();},9000);}}catch(e){}</script>
-  <title>Riccardo Lucioli · Nutrizionista a Siena e online</title>
+  <title>Nutrizionista a Siena e online · Riccardo Lucioli</title>
   <meta name="description" content="Riccardo Lucioli, nutrizionista a Siena e online in tutta Italia. Percorsi su misura per IBS, SIBO, gonfiore e disturbi digestivi, con supporto continuo.">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://YOUR-DOMAIN.it/">
@@ -44,6 +44,10 @@
   <link rel="preload" href="assets/img/hero-portrait-01.webp" as="image" type="image/webp" fetchpriority="high">
   <link rel="stylesheet" href="css/styles.css">
 
+  <!-- (SEO pass, 2026-12-08: who the site is about, from what it states;
+       the patient and review counts stay out until Riccardo confirms them.
+       FAQPage is on /online/ only: the answers recur there.) -->
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://YOUR-DOMAIN.it/#site","name":"Riccardo Lucioli · Nutrizionista","url":"https://YOUR-DOMAIN.it/","inLanguage":"it-IT","publisher":{"@id":"https://YOUR-DOMAIN.it/#riccardo"}},{"@context":"https://schema.org","@type":"Person","@id":"https://YOUR-DOMAIN.it/#riccardo","name":"Riccardo Lucioli","jobTitle":"Nutrizionista","url":"https://YOUR-DOMAIN.it/","image":"https://YOUR-DOMAIN.it/assets/img/hero-portrait-01.webp","alumniOf":{"@type":"CollegeOrUniversity","name":"Università di Siena"},"knowsAbout":["Intestino e digestione","Sindrome dell’intestino irritabile (IBS)","SIBO","Gastrite e reflusso","MICI","Ormoni e dimagrimento"],"sameAs":["https://www.instagram.com/riccardo_lucioli_nutrizionista/"]}]</script>
 </head>
 <body id="top">
   <!-- The brand sprite: the mark and the drawn flourish (brand pass, 2026-12-02). -->
@@ -286,7 +290,7 @@
                why it matters to understand it. One clearly after the other. -->
             <article class="ache__beat" data-beat="0">
               <h3>Il problema non è un cibo. <em>È non sapere quale.</em></h3>
-              <p>Togli glutine, lattosio, frutta: i sintomi restano. E intanto rimandi le cene fuori, scegli i vestiti in base alla pancia, l’energia finisce a metà giornata. Con IBS, SIBO o gastrite i consigli generici non bastano.</p>
+              <p>Togli glutine, lattosio, frutta: i sintomi restano. E intanto rimandi le cene fuori, scegli i vestiti in base alla pancia, l’energia finisce a metà giornata. Con <a href="intestino/colon-irritabile/">IBS</a>, <a href="intestino/sibo/">SIBO</a> o <a href="intestino/gastrite/">gastrite</a> i consigli generici non bastano.</p>
             </article>
             <article class="ache__beat" data-beat="1">
               <h3>Capire il perché <em>cambia tutto.</em></h3>
@@ -501,7 +505,9 @@
            booking, as a chat with Riccardo. DA COMPLETARE: the answers are
            drafts written from what the site already says; Riccardo approves
            or rewrites them (and the price answer, once his prices are known).
-           Then add FAQPage structured data. -->
+           (FAQPage is marked up on /online/ only: the same answers recur
+           there, and Google shows FAQ results only for health and government
+           sites.) -->
       <section class="j-sec faq" id="domande" aria-labelledby="faq-title">
         <div class="faq__head">
           <p class="eyebrow">Domande frequenti</p>
@@ -510,7 +516,7 @@
         </div>
         <ol class="chat">
           <li class="chat__q"><p>Posso fare il percorso online?</p></li>
-          <li class="chat__a"><p>Sì. Seguo persone in studio a Siena e online in tutta Italia: si parte allo stesso modo, dal questionario e da una prima call.</p></li>
+          <li class="chat__a"><p>Sì. Seguo persone in studio a Siena e <a href="online/">online in tutta Italia</a>: si parte allo stesso modo, dal questionario e da una prima call.</p></li>
           <li class="chat__q"><p>Cosa succede dopo il questionario?</p></li>
           <li class="chat__a"><p>Mi arriva su WhatsApp quando premi invia: prima non parte nulla. Ti ricontatto e ci sentiamo in una prima call, gratuita, per capire la tua situazione e decidere insieme come procedere.</p></li>
           <li class="chat__q"><p>La prima call è gratuita?</p></li>
