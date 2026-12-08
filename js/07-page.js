@@ -431,3 +431,25 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
   if (J && "ResizeObserver" in window) new ResizeObserver(relayout).observe(J);
 })();
+
+/* The way back to Intestino on a condition's page (Paolo, 2026-12-08): the
+ * pill comes up once the hero has gone by and steps aside again where the
+ * footer comes in. Keyboard users can always reach it.
+ */
+(function () {
+  "use strict";
+  var pill = document.querySelector("[data-back]");
+  if (!pill) return;
+  var hero = document.querySelector(".pg-hero"), main = document.querySelector("main"), raf = 0;
+  function frame() {
+    raf = 0;
+    var vh = window.innerHeight, past = !hero || hero.getBoundingClientRect().bottom < vh * .35;
+    var before = !main || main.getBoundingClientRect().bottom > vh - 40;
+    pill.classList.toggle("is-shown", past && before);
+  }
+  function ask() { if (!raf) raf = requestAnimationFrame(frame); }
+  pill.addEventListener("focus", function () { pill.classList.add("is-shown"); });
+  window.addEventListener("scroll", ask, { passive: true });
+  window.addEventListener("resize", ask);
+  ask();
+})();

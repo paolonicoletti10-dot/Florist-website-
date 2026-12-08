@@ -6,11 +6,12 @@
 
 export const ph = (what) => `<mark class="ph">[DA COMPLETARE: ${what}]</mark>`;
 
-const INTESTINO_STEPS = [
-  { title: "Individuare i trigger", body: "Individuazione dei fattori alimentari coinvolti e modifiche iniziali personalizzate." },
-  { title: "Reintrodurre e osservare", body: "Reintroduzioni guidate per osservare la risposta ai diversi alimenti e preparare la fase successiva." },
-  { title: "Ampliare e consolidare", body: "Combinazioni alimentari e aumento graduale delle fibre, adattati alla risposta individuale." },
-  { title: "Stabilizzare e gestire", body: "Consolidamento del percorso e indicazioni per gestire l’alimentazione nella quotidianità con maggiore autonomia." },
+// The method's four steps, short (the ribbon pages).
+const INTESTINO_SHORT = [
+  { title: "Individuare i trigger", body: "Capiamo quali alimenti scatenano i sintomi." },
+  { title: "Reintrodurre e osservare", body: "Reintroduzioni guidate, una alla volta." },
+  { title: "Ampliare e consolidare", body: "Più varietà e più fibre, al tuo ritmo." },
+  { title: "Stabilizzare e gestire", body: "La quotidianità, con più autonomia." },
 ];
 const RICEVI = [
   { h: "All’inizio", items: ["La prima dieta entro 24–48 ore", "Note e protocollo di integrazione", "Una call per spiegarti tutto, dopo la consegna", "Assistenza continua", "In studio a Siena o online: lo stesso percorso"] },
@@ -25,23 +26,47 @@ const FAQ_BASE = [
 ];
 const PERCORSI = { href: "intestino/", label: "Percorso Intestino" };
 
+// The four conditions under Intestino: their cards (on /intestino and, as
+// "the others", at the foot of each condition's page).
+const CONDITIONS = [
+  { href: "intestino/colon-irritabile/", short: "IBS", title: "Colon irritabile", body: "Sindrome dell’intestino irritabile" },
+  { href: "intestino/sibo/", short: "SIBO", title: "SIBO", body: "Sovracrescita batterica dell’intestino tenue" },
+  { href: "intestino/gastrite/", short: "Gastrite", title: "Gastrite e reflusso", body: "Acidità, bruciore, digestione lenta" },
+  { href: "intestino/mici/", short: "MICI", title: "MICI", body: "Malattie infiammatorie croniche intestinali" },
+];
+
+// A condition's page (Paolo, 2026-12-08: in the design of the Percorsi,
+// with a way back to Intestino always at hand). The hero puts the
+// condition's short name on Riccardo's disc; then what to know, the method's
+// ribbon, the doctor, the questions, and the other three conditions.
 function condition(slug, name, full, kw, about) {
   const Name = name.charAt(0).toUpperCase() + name.slice(1);
+  const me = CONDITIONS.find((c) => c.href === `intestino/${slug}/`);
   return {
     slug: `intestino/${slug}`,
     title: `Nutrizionista per ${name} a Siena e online · Riccardo Lucioli`,
     description: `Riccardo Lucioli, nutrizionista a Siena e online: un percorso alimentare su misura per ${full.toLowerCase()}, passo dopo passo.`,
     keyword: kw,
-    crumbs: [PERCORSI, { label: name }],
+    crumbs: [PERCORSI, { label: me.title }],
     eyebrow: full,
     h1: `Nutrizionista per ${name}, <em>a Siena e online.</em>`,
     lead: "Ti aiuto a capire cosa scatena i sintomi e a costruire un’alimentazione su misura, passo dopo passo.",
-    sticker: "Siena e online",
+    ribbon: false, ctaTwirl: ["r", "coral"], back: PERCORSI,
+    art: {
+      word: me.short, next: "s1", nextLabel: "In breve", tagsLabel: "Come funziona il percorso",
+      // (Kept off the band where the name sits on the disc.)
+      tags: [["Su misura", 2, 8, "coral"], ["Passo dopo passo", 58, 2, ""], ["Siena e online", 78, 24, "blush"], ["Prima call gratuita", -12, 88, "blush"], ["Al tuo ritmo", 72, 92, "coral"]],
+    },
     sections: [
-      { type: "text", eyebrow: "In breve", title: `${Name}: <em>cosa sapere.</em>`, body: [ph(`3–5 righe con parole tue su ${full.toLowerCase()}: cos’è, i sintomi più comuni, per chi è questa pagina`)] },
-      { type: "steps", eyebrow: "Il percorso", title: "Quattro passi per <em>fare chiarezza.</em>", lead: "Un percorso guidato, costruito sulla tua situazione e adattato nel tempo.", steps: INTESTINO_STEPS },
-      { type: "text", eyebrow: "Insieme al medico", title: "La diagnosi <em>la fa il medico.</em>", body: [ph("come lavori con il medico o il gastroenterologo, e quando mandi qualcuno da loro")] },
-      { type: "chat", eyebrow: "Domande", title: `Le domande ${about}.`, items: [[ph(`una domanda frequente su ${full.toLowerCase()}`), ph("la tua risposta")], [ph("una seconda domanda"), ph("la tua risposta")]] },
+      { type: "text", twirl: ["l", "blush"], eyebrow: "In breve", title: `${Name}: <em>cosa sapere.</em>`, body: [ph(`3–5 righe con parole tue su ${full.toLowerCase()}: cos’è, i sintomi più comuni, per chi è questa pagina`)] },
+      { type: "journey", eyebrow: "Il mio metodo", title: "Quattro passi, <em>al tuo ritmo.</em>",
+        lead: "Lo stesso metodo del percorso Intestino, costruito sui tuoi sintomi e sui tuoi tempi.",
+        tapes: [`${me.title} • Un passo alla volta • Siena e online`, "Il mio metodo • Quattro passi • Al tuo ritmo"],
+        steps: INTESTINO_SHORT },
+      { type: "text", twirl: ["r", "plum"], eyebrow: "Insieme al medico", title: "La diagnosi <em>la fa il medico.</em>", body: [ph("come lavori con il medico o il gastroenterologo, e quando mandi qualcuno da loro")] },
+      { type: "chat", layout: "stack", twirl: ["l", "blush"], eyebrow: "Domande", title: `Le domande ${about}.`, items: [[ph(`una domanda frequente su ${full.toLowerCase()}`), ph("la tua risposta")], [ph("una seconda domanda"), ph("la tua risposta")]] },
+      { type: "tiles", eyebrow: "Gli altri disturbi", title: "Non è il tuo? <em>Guarda gli altri.</em>", lead: "Oppure torna al percorso Intestino, con il metodo e tutti i disturbi.",
+        cards: CONDITIONS.filter((c) => c !== me).concat([{ href: "intestino/", short: "Tutti", title: "Percorso Intestino", body: "Il metodo e tutti i disturbi" }]) },
     ],
   };
 }
@@ -105,16 +130,8 @@ export const pages = [
       { type: "journey", eyebrow: "Il mio metodo", title: "Quattro passi, <em>al tuo ritmo.</em>",
         lead: "Non una lista di cibi vietati: un percorso in quattro fasi, costruito sui tuoi sintomi e sui tuoi tempi.",
         tapes: ["Un passo alla volta • Intestino e digestione • Al tuo ritmo", "Il mio metodo • Siena e online • Quattro passi"],
-        steps: [
-          { title: "Individuare i trigger", body: "Capiamo quali alimenti scatenano i sintomi." },
-          { title: "Reintrodurre e osservare", body: "Reintroduzioni guidate, una alla volta." },
-          { title: "Ampliare e consolidare", body: "Più varietà e più fibre, al tuo ritmo." },
-          { title: "Stabilizzare e gestire", body: "La quotidianità, con più autonomia." } ] },
-      { type: "tiles", twirl: ["r", "plum"], eyebrow: "Per chi è", title: "Il tuo disturbo, <em>la tua pagina.</em>", lead: "Quattro disturbi, quattro pagine: cosa sapere e come lavoriamo, per ognuno.", cards: [
-        { href: "intestino/colon-irritabile/", short: "IBS", title: "Colon irritabile", body: "Sindrome dell’intestino irritabile" },
-        { href: "intestino/sibo/", short: "SIBO", title: "SIBO", body: "Sovracrescita batterica dell’intestino tenue" },
-        { href: "intestino/gastrite/", short: "Gastrite", title: "Gastrite e reflusso", body: "Acidità, bruciore, digestione lenta" },
-        { href: "intestino/mici/", short: "MICI", title: "MICI", body: "Malattie infiammatorie croniche intestinali" } ] },
+        steps: INTESTINO_SHORT },
+      { type: "tiles", twirl: ["r", "plum"], eyebrow: "Per chi è", title: "Il tuo disturbo, <em>la tua pagina.</em>", lead: "Quattro disturbi, quattro pagine: cosa sapere e come lavoriamo, per ognuno.", cards: CONDITIONS },
       { type: "chat", layout: "stack", twirl: ["l", "blush"], eyebrow: "Domande", title: "Prima di scrivermi, <em>le domande di tutti.</em>", items: FAQ_BASE.slice(0, 3) },
     ],
   },

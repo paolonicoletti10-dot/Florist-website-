@@ -300,9 +300,12 @@ function artHero(p, root, crumbHtml) {
         <h1 data-lines>${p.h1}</h1>
       </div>
       <p class="lead hero-art__lead">${p.lead}</p>
-      <figure class="hero-art">
+      <figure class="hero-art${a.word ? " hero-art--word" : ""}">
         <span class="hero-art__disc" aria-hidden="true"></span>
-        <span class="disc-cut"><img class="pg-hero__photo hero-art__photo" src="${root}assets/img/${a.photo}"${a.photoW ? ` style="width:${a.photoW}%"` : ""} alt="${a.alt}" width="${a.w}" height="${a.h}" data-pic="up"></span>
+        ${a.word
+    // (A condition's page: its short name on the disc, sized to fill it.)
+    ? `<span class="hero-art__word" aria-hidden="true" style="--k:${Math.min(34, 130 / a.word.length).toFixed(1)}"><span>${a.word}</span></span>`
+    : `<span class="disc-cut"><img class="pg-hero__photo hero-art__photo" src="${root}assets/img/${a.photo}"${a.photoW ? ` style="width:${a.photoW}%"` : ""} alt="${a.alt}" width="${a.w}" height="${a.h}" data-pic="up"></span>`}
         <ul class="hero-art__tags" aria-label="${a.tagsLabel}">
 ${a.tags.map(([t, x, y, c], j) => `          <li class="sticker${c ? " sticker--" + c : ""} hero-art__tag" style="--x:${x}%;--y:${y}%;--d:${(j * .9).toFixed(1)}s">${t}</li>`).join("\n")}
         </ul>
@@ -379,6 +382,7 @@ ${p.ctaTwirl ? "        " + twirl(...p.ctaTwirl) + "\n" : ""}        <svg class=
         <p class="final__small">Preferisci scrivere? WhatsApp: ${WA}</p>
       </section>
   </main>
+${p.back ? `  <a class="back-pill" href="${root}${p.back.href}" data-back><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M10 6l-6 6 6 6"/></svg><span><small>Torna al</small> ${p.back.label}</span></a>\n` : ""}
 
   ${footer(root)}
 

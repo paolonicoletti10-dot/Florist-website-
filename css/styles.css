@@ -1137,6 +1137,12 @@ html.is-covering::after { content: ""; position: fixed; inset: 0; z-index: 199; 
 @keyframes menu-shrink { from { clip-path: circle(150% at var(--mx) var(--my)); } to { clip-path: circle(0 at var(--mx) var(--my)); } }
 @keyframes menu-out { to { opacity: 0; transform: translateY(28px); } }
 .is-menu-open { overflow: hidden; }
+/* (Paolo, 2026-12-08: «Chiudi» vanished when the menu was opened down the
+   page.) With the root's overflow hidden, body's own overflow-x stopped
+   passing to the window, so body became a scroll box of its own and the
+   sticky header fell back to the top of the document. Body lets go of it
+   while the menu is open; the root still holds the page still. */
+.is-menu-open body { overflow: visible; }
 
 /* Placeholders for what only Riccardo can write: visible, and caught by
    tools/check-placeholders.sh before launch. */
@@ -2020,6 +2026,16 @@ html.lenis, html.lenis body { height: auto; }
 .ib-tile:hover .ib-tile__go, .ib-tile:focus-visible .ib-tile__go { background: var(--coral); rotate: -45deg; }
 .ib-tile:hover .ib-tile__go svg, .ib-tile:focus-visible .ib-tile__go svg { stroke: var(--plum-deep); }
 .ib-tile:focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; }
+/* (Paolo, 2026-12-08: the cards sank into the page.) Each its own tint of
+   the palette, lifted off the page by a soft shadow, with a ribbon ring in
+   its corner; the plum still fills them from the corner on hover. */
+.ib-tile { --tint: var(--blush-pale); background: var(--tint); box-shadow: 0 1px 0 rgba(255, 255, 255, .7) inset, 0 26px 50px -30px rgba(57, 34, 54, .5); transition: color .45s ease, box-shadow .45s, translate .45s cubic-bezier(.2, .8, .2, 1); }
+.ib-tiles li:nth-child(4n+2) .ib-tile { --tint: #e3d9ea; }
+.ib-tiles li:nth-child(4n+3) .ib-tile { --tint: #f7cdbf; }
+.ib-tiles li:nth-child(4n+4) .ib-tile { --tint: #ecdfcd; }
+.ib-tile::after { content: ""; position: absolute; z-index: -1; right: -70px; top: -70px; width: 210px; height: 210px; border-radius: 50%; border: 24px solid var(--plum-deep); opacity: .06; transition: opacity .45s, border-color .45s; }
+.ib-tile:hover, .ib-tile:focus-visible { translate: 0 -6px; box-shadow: 0 34px 60px -30px rgba(57, 34, 54, .7); }
+.ib-tile:hover::after, .ib-tile:focus-visible::after { border-color: var(--coral); opacity: .22; }
 .pg-sec--tiles { padding-bottom: clamp(96px, 11vw, 160px); }
 
 @media (max-width: 560px) { .ib-tile { min-height: 220px; } }
@@ -2056,6 +2072,12 @@ html.lenis, html.lenis body { height: auto; }
 .disc-cut { position: absolute; left: 6%; right: 6%; top: -20%; bottom: 0; -webkit-mask: linear-gradient(#000, #000) top / 100% calc(100% - 44cqw) no-repeat, radial-gradient(closest-side, #000 calc(100% - 1px), transparent 100%) bottom / 88cqw 88cqw no-repeat; mask: linear-gradient(#000, #000) top / 100% calc(100% - 44cqw) no-repeat, radial-gradient(closest-side, #000 calc(100% - 1px), transparent 100%) bottom / 88cqw 88cqw no-repeat; }
 .hero-art__disc { position: absolute; left: 6%; right: 6%; bottom: 0; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 34% 28%, var(--blush-pale), var(--blush) 78%); }
 .hero-art .hero-art__photo { position: absolute; left: 50%; bottom: 0; width: 72.7%; max-width: none; height: auto; translate: -50% 0; -webkit-mask-image: none; mask-image: none; filter: drop-shadow(0 26px 30px rgba(57, 34, 54, .22)); }
+/* A condition's page: its short name sits on the disc, filling it. */
+.hero-art__word { position: absolute; left: 6%; right: 6%; bottom: 0; height: 88cqw; display: grid; place-items: center; overflow: hidden; border-radius: 50%; }
+.hero-art__word span { font: italic 400 calc(var(--k) * 1cqw)/1 var(--serif); letter-spacing: -.02em; color: var(--plum-deep); translate: 0 .04em; animation: art-word 1.1s .35s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes art-word { from { opacity: 0; transform: translateY(40%) rotate(4deg); } }
+.hero-art--word { aspect-ratio: 460 / 520; }
+@media (prefers-reduced-motion: reduce) { .hero-art__word span { animation: none; } }
 .hero-art__tags { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
 .hero-art__tag { position: absolute; left: var(--x); top: var(--y); opacity: 0; animation: art-tag .8s calc(.9s + var(--d) * .35) cubic-bezier(.2, .8, .2, 1) forwards, art-bob 6s calc(1.8s + var(--d)) ease-in-out infinite; }
 .hero-art__tag:nth-child(odd) { rotate: 4deg; } .hero-art__tag:nth-child(3n) { rotate: -5deg; }
@@ -2180,6 +2202,18 @@ html.lenis, html.lenis body { height: auto; }
   .stack__card + .stack__card { margin-top: 46vh; }
 }
 @media (prefers-reduced-motion: reduce) { .stack__inner { transform: none; filter: none; } }
+
+/* The way back (a condition's page, Paolo 2026-12-08): a pill at the foot
+   of the screen, there once the hero has gone by, out of the way of the
+   footer and the menu (js/07-page.js). */
+.back-pill { position: fixed; left: clamp(16px, 2.4vw, 32px); bottom: calc(clamp(16px, 2.4vw, 28px) + env(safe-area-inset-bottom, 0px)); z-index: 26; display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 22px 0 16px; border-radius: 999px; background: var(--plum-deep); color: var(--cream); font: 600 var(--fs-small)/1.15 var(--sans); text-decoration: none; box-shadow: 0 18px 40px -18px rgba(28, 15, 25, .7); translate: 0 calc(100% + 40px); opacity: 0; transition: translate .6s cubic-bezier(.2, .8, .2, 1), opacity .4s ease, background .3s; }
+.back-pill small { display: block; font: 600 10px/1.2 var(--sans); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--coral-on-dark); }
+.back-pill svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: translate .3s; }
+.back-pill:hover { background: var(--plum); } .back-pill:hover svg { translate: -4px 0; }
+.back-pill:focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; }
+.back-pill.is-shown { translate: none; opacity: 1; }
+.is-menu-open .back-pill { opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .back-pill { transition: none; } }
 
 /* The questions, stacked: the head centred, the chat set off to the right. */
 .pg-split--stack { display: block; }
