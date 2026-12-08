@@ -2218,7 +2218,7 @@ html.lenis, html.lenis body { height: auto; }
 
 /* The questions, stacked: the head centred, the chat set off to the right. */
 .pg-split--stack { display: block; }
-.pg-split--stack > .pg-head { text-align: center; } .pg-split--stack > .pg-head .eyebrow { justify-content: center; }
+.pg-split--stack > .pg-head { position: static; text-align: center; } /* stays in place: the questions no longer slide over it */ .pg-split--stack > .pg-head .eyebrow { justify-content: center; }
 .pg-split--stack > .pg-head h2 { margin-left: auto; margin-right: auto; max-width: 12em; }
 .pg-split--stack .chat { position: relative; z-index: 1; width: min(100%, 680px); margin: 48px 0 0 auto; padding-top: 0 !important; }
 @media (min-width: 1000px) { .pg-split--stack .chat { margin-right: 6%; } }
