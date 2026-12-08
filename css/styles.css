@@ -1130,15 +1130,15 @@ html.is-covering::after { content: ""; position: fixed; inset: 0; z-index: 199; 
 @property --menu-r { syntax: "<length>"; inherits: false; initial-value: 0px; }
 .is-menu-open .site-header::before { --menu-r: var(--menu-R, 300vmax); -webkit-mask-image: radial-gradient(circle at var(--menu-x, 100%) var(--menu-y, 50%), transparent var(--menu-r), #000 calc(var(--menu-r) + .5px)); mask-image: radial-gradient(circle at var(--menu-x, 100%) var(--menu-y, 50%), transparent var(--menu-r), #000 calc(var(--menu-r) + .5px)); }
 @media (prefers-reduced-motion: no-preference) {
-  .is-menu-opening .site-header::before { animation: header-open .7s cubic-bezier(.65, 0, .25, 1) both; }
-  .is-menu-closing .site-header::before { animation: header-close .7s cubic-bezier(.75, 0, .35, 1) both; }
+  .site-header.is-menu-opening::before { animation: header-open .7s cubic-bezier(.65, 0, .25, 1) both; }
+  .site-header.is-menu-closing::before { animation: header-close .7s cubic-bezier(.75, 0, .35, 1) both; }
 }
 @keyframes header-open { from { --menu-r: 0px; } to { --menu-r: var(--menu-R, 300vmax); } }
 @keyframes header-close { from { --menu-r: var(--menu-R, 300vmax); } to { --menu-r: 0px; } }
 .is-menu-open .site-header { box-shadow: none; }
-.is-menu-lit .site-header .brand__name, .is-menu-open .site-header .menu-btn { color: var(--cream); }
-.is-menu-lit .site-header .brand__role { color: var(--coral-on-dark); }
-.is-menu-lit .site-header .brand__mark { --mark-paint: url(#brand-ribbon-dark); }
+.site-header.is-menu-lit .brand__name, .is-menu-open .site-header .menu-btn { color: var(--cream); }
+.site-header.is-menu-lit .brand__role { color: var(--coral-on-dark); }
+.site-header.is-menu-lit .brand__mark { --mark-paint: url(#brand-ribbon-dark); }
 .is-menu-open .site-header .menu-btn { box-shadow: inset 0 0 0 1.5px rgba(255, 248, 238, .3); }
 .is-menu-open .site-header .site-nav__link, .is-menu-open .site-header .btn--talk { visibility: hidden; }
 
@@ -1151,6 +1151,14 @@ html.is-covering::after { content: ""; position: fixed; inset: 0; z-index: 199; 
   .site-menu.is-opening .site-menu__main li, .site-menu.is-opening .site-menu__side > * { animation: menu-in .8s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(.22s + var(--i, 0) * 55ms); }
   .site-menu.is-closing .site-menu__main li, .site-menu.is-closing .site-menu__side > * { animation: menu-out .45s cubic-bezier(.8, 0, .8, .2) both; animation-delay: calc(var(--r, 0) * 25ms); }
 }
+/* Phones: the page behind the open menu stands still, and the menu's
+   ribbon fades in rather than redrawing a full-screen stroke each frame. */
+.is-menu-open .reviews__track, .is-menu-open .gallery__track, .is-menu-open .reel__words { animation-play-state: paused; }
+@media (prefers-reduced-motion: no-preference) and (max-width: 759.98px) {
+  .site-menu.is-opening .site-menu__ribbon path { animation: none; }
+  .site-menu.is-opening .site-menu__ribbon { animation: menu-fade .9s .25s ease both; }
+}
+@keyframes menu-fade { from { opacity: 0; } }
 @keyframes menu-spread { from { clip-path: circle(0 at var(--mx) var(--my)); } to { clip-path: circle(150% at var(--mx) var(--my)); } }
 @keyframes menu-ribbon { from { stroke-dashoffset: 1; } }
 @keyframes menu-in { from { opacity: 0; transform: translateY(28px); } }

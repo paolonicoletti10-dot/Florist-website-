@@ -43,7 +43,7 @@
     };
     var tick = function (now) {
       raf = 0;
-      if (!shown) return;
+      if (!shown || document.documentElement.classList.contains("is-menu-open")) return;
       if (last) drift += (now - last) * .03;
       last = now;
       place();
@@ -58,6 +58,8 @@
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(function (e) { shown = e[e.length - 1].isIntersecting; go(); }).observe(mq);
     }
+    // Still while the menu covers the page; on again once it closes.
+    window.addEventListener("rl:menu", function (e) { if (!e.detail) go(); });
   });
 
   /* ---------- The printed tapes in «Come iniziare» ---------- */

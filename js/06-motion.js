@@ -269,33 +269,35 @@
       menu.style.setProperty("--my", (r.top + r.height / 2).toFixed(0) + "px");
       // The header's ground opens with the same circle (css: .site-header::before),
       // so nothing behind the header shows through while the menu spreads.
-      var hb = document.querySelector(".site-header").getBoundingClientRect();
-      docEl2.style.setProperty("--menu-x", (r.left + r.width / 2 - hb.left).toFixed(0) + "px");
-      docEl2.style.setProperty("--menu-y", (r.top + r.height / 2 - hb.top).toFixed(0) + "px");
-      docEl2.style.setProperty("--menu-R", (1.5 * Math.hypot(window.innerWidth, window.innerHeight) / Math.SQRT2).toFixed(0) + "px");
+      // Set on the header, not the root: a custom property on the root is
+      // inherited by every element on the page and restyles all of them.
+      var hb = hdr.getBoundingClientRect();
+      hdr.style.setProperty("--menu-x", (r.left + r.width / 2 - hb.left).toFixed(0) + "px");
+      hdr.style.setProperty("--menu-y", (r.top + r.height / 2 - hb.top).toFixed(0) + "px");
+      hdr.style.setProperty("--menu-R", (1.5 * Math.hypot(window.innerWidth, window.innerHeight) / Math.SQRT2).toFixed(0) + "px");
       menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
       if (label) label.textContent = open ? "Chiudi" : "Menu";
       if (open) {
         menu.classList.remove("is-closing"); menu.hidden = false;
         void menu.offsetWidth; menu.classList.add("is-opening");
-        docEl2.classList.remove("is-menu-closing"); docEl2.classList.add("is-menu-open", "is-menu-opening");
-        lit = setTimeout(function () { docEl2.classList.add("is-menu-lit"); }, reduce ? 0 : 400);
+        hdr.classList.remove("is-menu-closing"); hdr.classList.add("is-menu-opening"); docEl2.classList.add("is-menu-open");
+        lit = setTimeout(function () { hdr.classList.add("is-menu-lit"); }, reduce ? 0 : 400);
         var first = menu.querySelector(".site-menu__main a"); if (first) first.focus({ preventScroll: true });
       } else {
         // The opening played backwards: the same circle and curve, shrinking
         // from the bottom left back into the button, and the header turns
         // dark at the mirrored moment (300ms before the end).
-        menu.classList.remove("is-opening"); docEl2.classList.remove("is-menu-opening"); clearTimeout(lit);
-        var done = function () { clearTimeout(lit); docEl2.classList.remove("is-menu-lit"); menu.hidden = true; menu.classList.remove("is-closing"); docEl2.classList.remove("is-menu-open", "is-menu-closing"); };
+        menu.classList.remove("is-opening"); hdr.classList.remove("is-menu-opening"); clearTimeout(lit);
+        var done = function () { clearTimeout(lit); hdr.classList.remove("is-menu-lit", "is-menu-closing"); menu.hidden = true; menu.classList.remove("is-closing"); docEl2.classList.remove("is-menu-open"); window.dispatchEvent(new CustomEvent("rl:menu", { detail: false })); };
         if (quiet || reduce) { done(); } else {
-          menu.classList.add("is-closing"); docEl2.classList.remove("is-menu-opening"); docEl2.classList.add("is-menu-closing");
-          lit = setTimeout(function () { docEl2.classList.remove("is-menu-lit"); }, 400);
+          menu.classList.add("is-closing"); hdr.classList.add("is-menu-closing");
+          lit = setTimeout(function () { hdr.classList.remove("is-menu-lit"); }, 400);
           closing = setTimeout(done, 720);
         }
         if (!quiet) menuBtn.focus({ preventScroll: true });
       }
     };
-    var docEl2 = document.documentElement;
+    var docEl2 = document.documentElement, hdr = document.querySelector(".site-header");
     menuBtn.addEventListener("click", function () { setMenu(menuBtn.getAttribute("aria-expanded") !== "true"); });
     menu.addEventListener("click", function (e) {
       var a = e.target.closest("a[href]"); if (!a) return;
