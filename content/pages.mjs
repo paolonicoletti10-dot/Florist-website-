@@ -195,10 +195,15 @@ export const pages = [
     title: "Nutrizionista online in tutta Italia · Riccardo Lucioli",
     description: "Il percorso con Riccardo Lucioli, nutrizionista, anche online in tutta Italia: lo stesso percorso dello studio di Siena, dal questionario alla prima call.",
     crumbs: [{ label: "Online in tutta Italia" }],
-    eyebrow: "Online in tutta Italia",
+    eyebrow: "Nutrizionista online",
     h1: "Nutrizionista online, <em>in tutta Italia.</em>",
     lead: "In studio a Siena o online: lo stesso percorso. Si parte dal questionario e da una prima call, ovunque tu sia.",
-    sticker: "Da casa tua",
+    ribbon: false, ctaMarquee: true,
+    // (Paolo, 2026-12-08: the same big hero as the two paths; Riccardo at
+    // his desk, as on a video call.)
+    big: { words: ["Online, in", "tutta Italia."], sub: "Ovunque tu sia.", photo: "desk-riccardo-01.webp", w: 541, h: 447, wide: true,
+      alt: "Riccardo Lucioli, nutrizionista, alla scrivania come in videochiamata",
+      band: "Da casa tua • In pausa pranzo • Dal divano • In viaggio • Siena e online • " },
     sections: [
       { type: "rules", eyebrow: "Come funziona online", title: "Lo stesso percorso, <em>a distanza.</em>", label: "Online", steps: [
         { title: "Il questionario", body: "Bastano pochi minuti; me lo mandi su WhatsApp." },

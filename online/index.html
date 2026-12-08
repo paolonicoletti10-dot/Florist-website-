@@ -89,15 +89,24 @@
   <!-- header:end -->
 
   <main class="pg" id="main">
-    <svg class="pg-ribbon" aria-hidden="true" focusable="false"></svg>
-    <header class="pg-hero">
-      <nav class="crumbs" aria-label="Sei qui"><a href="../">Home</a><span aria-hidden="true"> / </span><span aria-current="page">Online in tutta Italia</span></nav>
-      <div class="pg-hero__copy">
-        <p class="eyebrow">Online in tutta Italia</p>
-        <h1 data-lines>Nutrizionista online, <em>in tutta Italia.</em></h1>
+
+    <header class="pg-hero pg-hero--big pg-hero--big-wide">
+      <nav class="crumbs sr-only" aria-label="Sei qui"><a href="../">Home</a><span aria-hidden="true"> / </span><span aria-current="page">Online in tutta Italia</span></nav>
+      <svg class="hero-big__ribbon" aria-hidden="true" focusable="false"><path pathLength="1"/></svg>
+      <p class="eyebrow hero-big__eyebrow">Nutrizionista online</p>
+      <h1 class="hero-big__title" style="--fit:6.14;--wem:4.68"><span class="hero-big__w hero-big__w--1"><span>Online, in</span></span> <span class="hero-big__w hero-big__w--2"><span>tutta Italia.</span></span></h1>
+      <figure class="hero-big__fig"><img src="../assets/img/desk-riccardo-01.webp" alt="Riccardo Lucioli, nutrizionista, alla scrivania come in videochiamata" width="541" height="447" fetchpriority="high"></figure>
+      <div class="hero-big__copy">
+        <p class="hero-big__sub"><span class="hero-big__m"><span style="--j:0">Ovunque</span></span> <span class="hero-big__m"><span style="--j:1">tu</span></span> <span class="hero-big__m"><span style="--j:2">sia.</span></span></p>
         <p class="lead">In studio a Siena o online: lo stesso percorso. Si parte dal questionario e da una prima call, ovunque tu sia.</p>
-        <a class="btn pg-hero__cta" href="../#questionario">Parliamone <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></a>
-        <span class="sticker sticker--coral pg-hero__sticker">Da casa tua</span>
+        <div class="pg-hero__actions"><a class="btn pg-hero__cta" href="../#questionario">Parliamone <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></a></div>
+      </div>
+      <div class="marquee pg-marquee hero-big__band" aria-hidden="true">
+        <svg class="marquee__art" focusable="false">
+          <defs><linearGradient id="marquee-ribbon-hero" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#51394f"/><stop offset=".6" stop-color="#8d5a68"/><stop offset="1" stop-color="#e87c61"/></linearGradient></defs>
+          <path class="marquee__band" id="marquee-path-hero" d="M0 0" style="stroke:url(#marquee-ribbon-hero)"/>
+          <text class="marquee__text"><textPath href="#marquee-path-hero">Da casa tua • In pausa pranzo • Dal divano • In viaggio • Siena e online • Da casa tua • In pausa pranzo • Dal divano • In viaggio • Siena e online • Da casa tua • In pausa pranzo • Dal divano • In viaggio • Siena e online • </textPath></text>
+        </svg>
       </div>
     </header>
 
@@ -113,6 +122,14 @@
           <li class="rule" style="--i:3"><p class="rule__label">Online <span>04</span></p><h3>Il contatto nel tempo</h3><p class="rule__body">Almeno un contatto a settimana, WhatsApp e un’app dedicata al monitoraggio.</p></li>
         </ol>
       </section>
+
+      <div class="marquee marquee--end pg-marquee" aria-hidden="true">
+        <svg class="marquee__art" focusable="false">
+          <defs><linearGradient id="marquee-ribbon" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#51394f"/><stop offset=".6" stop-color="#8d5a68"/><stop offset="1" stop-color="#e87c61"/></linearGradient></defs>
+          <path class="marquee__band" id="marquee-path-end" d="M0 0"/>
+          <text class="marquee__text"><textPath href="#marquee-path-end">Il primo passo • Bastano pochi minuti • Poi ne parliamo insieme • Il primo passo • Bastano pochi minuti • Poi ne parliamo insieme • Il primo passo • Bastano pochi minuti • Poi ne parliamo insieme • </textPath></text>
+        </svg>
+      </div>
 
       <section class="pg-cta" aria-labelledby="pg-cta-title">
         <svg class="pg-cta__sprig sprig" aria-hidden="true" focusable="false"><use href="#sprig"/></svg>

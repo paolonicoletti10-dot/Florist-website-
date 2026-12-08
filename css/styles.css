@@ -2305,6 +2305,9 @@ html.lenis, html.lenis body { height: auto; }
 .hero-big__w--2 { margin-top: .4em; margin-right: -.02em; }
 .hero-big__fig { grid-column: 2; grid-row: 2 / 4; align-self: end; position: relative; z-index: 2; margin: 0; }
 .hero-big__fig img { display: block; width: 100%; height: auto; margin: 0; }
+/* (A landscape picture, Riccardo at his desk on the Online page: wider
+   than the column, centred on it, the same height as the others.) */
+.pg-hero--big-wide .hero-big__fig { justify-self: center; width: 172%; }
 .hero-big__copy { grid-column: 1; grid-row: 3; position: relative; z-index: 4; align-self: center; margin-top: clamp(20px, 2vw, 32px); padding-bottom: calc(var(--band-h) * .62 + clamp(60px, 5vw, 80px)); }
 .hero-big__sub { margin: 0; font: italic 400 clamp(32px, 2.9vw, 52px)/1 var(--serif); letter-spacing: -.03em; color: var(--coral-ink); }
 .hero-big__copy .lead { margin-top: clamp(16px, 1.6vw, 24px); max-width: min(100%, 22em); font-size: clamp(16px, 1.2vw, 19px); line-height: 1.5; }
@@ -2375,69 +2378,4 @@ html.lenis, html.lenis body { height: auto; }
   .pg-hero--art:has(.hero-art--illus) .hero-art__lead { margin-top: 20px !important; }
   .pg-hero--art:has(.hero-art--illus) .pg-hero__actions { margin-top: 28px !important; }
   .pg-hero--art .hero-art--illus { width: min(84%, 380px); margin-top: 40px; }
-}
-
-/* ── Online in tutta Italia (Paolo, 2026-12-08, direction A «Il segnale») ──
-   The site turned inside out: plum ground, cream type. */
-.pg-body--night { --ink-soft: #e6d3dc; --muted: #cdb8c3; --line: rgba(255, 248, 238, .14); background: var(--grain), var(--plum-deep); color: var(--cream); }
-.pg-body--night .pg h2, .pg-body--night .pg h1 { color: var(--cream); }
-.pg-body--night .pg h2 em, .pg-body--night .pg h1 em { color: var(--coral); }
-.pg-body--night .pg .eyebrow { color: var(--blush-pale); }
-.pg-body--night .pg .chapter-num { color: var(--coral-on-dark); }
-.pg-body--night .pg-cta .btn { background: var(--coral); color: var(--plum-deep); }
-.pg-body--night .pg-cta .final__small a { color: var(--coral-on-dark); }
-.pg-body--night .site-footer__wave { display: none; }
-.pg-body--night .site-footer { border-top: 1px solid rgba(255, 248, 238, .12); }
-/* The hero: the words on the left, the signal pulsing out from Siena. */
-.pg-hero--signal { display: block; position: relative; min-height: clamp(520px, calc(100svh - var(--header-h) - 200px), 760px); padding: clamp(56px, 8vw, 120px) 0 clamp(40px, 5vw, 80px); isolation: isolate; }
-.signal { position: absolute; z-index: -1; left: 72%; top: 52%; width: max(140vw, 1400px); height: auto; translate: -50% -50%; overflow: visible; pointer-events: none; }
-.signal circle { fill: none; stroke: var(--coral); stroke-width: 1.6; vector-effect: non-scaling-stroke; transform-origin: 500px 500px; transform: scale(.06); opacity: 0; animation: signal 6.4s linear infinite; }
-.signal circle:nth-child(2) { animation-delay: 1.6s; } .signal circle:nth-child(3) { animation-delay: 3.2s; } .signal circle:nth-child(4) { animation-delay: 4.8s; }
-@keyframes signal { 0% { opacity: .95; transform: scale(.02); } 100% { opacity: 0; transform: scale(1); } }
-.signal__pin { position: absolute; left: 72%; top: 52%; width: 20px; height: 20px; translate: -50% -50%; border-radius: 50%; background: var(--coral); box-shadow: 0 0 0 10px rgba(232, 124, 97, .22); animation: pin-beat 1.6s ease-in-out infinite; }
-.signal__pin span { position: absolute; left: 34px; top: 50%; translate: 0 -50%; font: 600 var(--fs-label)/1 var(--sans); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--blush-pale); }
-@keyframes pin-beat { 50% { box-shadow: 0 0 0 18px rgba(232, 124, 97, .08); } }
-.signal__copy { position: relative; max-width: min(100%, 40em); }
-.pg-hero--signal h1 { margin: 0; }
-.signal__kicker { display: block; margin-bottom: clamp(18px, 2vw, 28px); font-family: var(--sans); }
-.signal__big { display: block; font: 400 clamp(60px, 10vw, 168px)/.9 var(--serif); letter-spacing: -.03em; color: var(--cream); }
-.pg-hero--signal .lead { margin-top: clamp(22px, 2.4vw, 34px); max-width: 24em; color: var(--ink-soft); }
-.pg-hero--signal .pg-hero__actions { margin-top: clamp(26px, 2.8vw, 40px); }
-.pg-hero--signal .btn { background: var(--coral); color: var(--plum-deep); }
-.signal__band.marquee { width: 131.5789%; margin: 0 0 0 -10.5263%; }
-.signal__band .marquee__text { fill: var(--plum-deep); }
-@media (prefers-reduced-motion: reduce) { .signal circle { animation: none; opacity: .35; } .signal circle:nth-child(1) { transform: scale(.25); } .signal circle:nth-child(2) { transform: scale(.5); } .signal circle:nth-child(3) { transform: scale(.75); } .signal circle:nth-child(4) { transform: scale(1); } .signal__pin { animation: none; } }
-@media (max-width: 759px) {
-  .pg-hero--signal { min-height: 0; padding-bottom: 220px; }
-  .signal, .signal__pin { left: 70%; top: auto; bottom: 90px; }
-  .signal { bottom: auto; top: calc(100% - 90px); }
-  .signal__pin { bottom: 80px; }
-}
-/* The four steps as banners, each lifting over the last: full-bleed,
-   rounded at the top, one colour each. */
-.rules--banners { --step: clamp(84px, 8vw, 110px); --rule-h: clamp(300px, 46vh, 420px); --hold: 18vh; width: 131.5789%; margin-left: -10.5263%; }
-.rules--banners .rule { padding: clamp(22px, 2.6vw, 36px) max(5vw, 20px) 40px; border: 0; border-radius: clamp(22px, 3vw, 40px) clamp(22px, 3vw, 40px) 0 0; box-shadow: 0 -18px 40px -24px rgba(20, 8, 18, .55); }
-.rules--banners .rule:nth-child(1) { background: var(--grain), var(--cream); }
-.rules--banners .rule:nth-child(2) { background: var(--grain), var(--blush-pale); }
-.rules--banners .rule:nth-child(3) { background: var(--grain), var(--coral); }
-.rules--banners .rule:nth-child(4) { background: var(--grain), #5e4159; }
-.rules--banners .rule h3, .rules--banners .rule:nth-child(even) h3 { color: var(--plum-deep); }
-.rules--banners .rule:nth-child(2) h3 { color: #a9503d; }
-.rules--banners .rule__body { color: #5b4659; }
-.rules--banners .rule__label { color: #6a5566; }
-.rules--banners .rule__label span { color: #ad4b39; }
-.rules--banners .rule:nth-child(3) .rule__body, .rules--banners .rule:nth-child(3) .rule__label { color: var(--plum-deep); }
-.rules--banners .rule:nth-child(3) .rule__label span { color: var(--cream); }
-.rules--banners .rule:nth-child(4) h3 { color: var(--cream); }
-.rules--banners .rule:nth-child(4) .rule__body { color: #e6d3dc; }
-.rules--banners .rule:nth-child(4) .rule__label { color: #cdb8c3; }
-.rules--banners .rule:nth-child(4) .rule__label span { color: var(--coral-on-dark); }
-.rules--banners .rule:last-child { height: auto; min-height: clamp(240px, 32vh, 320px); padding-bottom: clamp(48px, 6vw, 80px); }
-.pg-body--night .rules--banners + * , .pg-body--night .pg-cta { padding-top: clamp(64px, 8vw, 110px); }
-.pg-body--night .pg-sec--rules { padding-bottom: 0; }
-/* (main carries the page's ground; .pg is set off-centre, 8% / 16%, so the
-   full-bleed pieces reach the page's edges by those shares.) */
-.has-reveal .pg-body--night main, .pg-body--night main { background: var(--grain), var(--plum-deep); }
-@media (max-width: 999.98px) {
-  .signal__band.marquee, .rules--banners { width: calc(100% + 88px); margin-left: -24px; }
 }
