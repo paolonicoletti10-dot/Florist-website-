@@ -1851,10 +1851,20 @@ html.lenis, html.lenis body { height: auto; }
   .start__end { margin-top: 0; padding-right: 40%; }
 }
 @media (max-width: 759.98px) {
-  .start { padding: 196px 20px 140px; }
-  .start__step { position: relative; padding: 0 0 64px 64px; }
-  .start__node { position: absolute; left: 6px; top: 0; width: 42px; height: 42px; }
-  .start__end { padding-left: 64px; }
+  /* Phones: the same zig-zag as on a wide screen, folded into one column.
+     The nodes swap sides (01, 03 left; 02, 04 right) with the words beside
+     them, and the gaps leave the ribbon room to cross over, with the tall
+     one between 02 and 03 holding its loop. */
+  .start { padding: 196px 20px 190px; }
+  .start__steps { margin-top: 96px; }
+  .start__step { position: relative; min-height: 52px; padding: 2px 0 0 70px; }
+  .start__step + .start__step { margin-top: 150px; }
+  .start__step:nth-child(3) { margin-top: clamp(250px, 70vw, 300px); }
+  .start__step:nth-child(even) { padding: 2px 70px 0 0; text-align: right; }
+  .start__node { position: absolute; left: 0; top: 0; width: 52px; height: 52px; }
+  .start__step:nth-child(even) .start__node { left: auto; right: 0; }
+  .start__text h3 { font-size: clamp(28px, 8vw, 34px); }
+  .start__end { margin-top: 110px; padding-right: 70px; }
 }
 .tape { display: none; }
 .start .tape { display: block; position: absolute; z-index: 3; width: clamp(170px, 19vw, 290px); height: auto; overflow: visible; pointer-events: none; }

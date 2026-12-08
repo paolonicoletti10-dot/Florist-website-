@@ -194,15 +194,31 @@
           [W + 60, n4[1] + W * .085, -26]             // out through the right edge
         ];
       } else {
-        var x = c[0][0], eb = er ? er.bottom - sr.top : c[3][1] + 160, rp = 15;
-        var cy = c[1][1] + (c[2][1] - c[1][1]) * .5;
-        var ap = ring(x - rp, cy, rp, 0, 1);         // a ring off the gutter, round once
+        // Phones: the zig-zag folded into one column. In from the left edge
+        // over 01, down the side of each step's words and across the gap to
+        // the next node; between 02 and 03 one round loop in the open, out
+        // across its own way; after 04 down past the button and a wide U
+        // out through the left edge.
+        var tb = steps.map(function (s) { var t = s.querySelector(".start__text"); return (t || s).getBoundingClientRect().bottom - sr.top; });
+        var eb = er ? er.bottom - sr.top : c[3][1] + 200;
+        var Rp = Math.min(66, W * .17), lcx2 = W * .54, lcy2 = tb[1] + (c[2][1] - tb[1]) * .48;
+        var lq = ring(lcx2, lcy2, Rp, 180, -1);
         way = [
-          [x, c[0][1] - 54, 90], [c[0][0], c[0][1], 90], [c[1][0], c[1][1], 90],
-          [ap[0][0], ap[0][1], 90, null, K * rp], ap[1], ap[2], ap[3],
-          [x + 2, cy + rp * 2.4, 90, K * rp * 2, null],
-          [c[2][0], c[2][1], 90], [c[3][0], c[3][1], 90],
-          [x, eb - 30, 90], [x + 40, eb + 36, 10], [W * .62, eb + 44, -4], [W + 40, eb + 20, -6]
+          [-60, c[0][1] + 14, -42],                   // in from the left edge
+          [c[0][0] + 10, c[0][1] - 66, 4],            // an arc over
+          [c[0][0], c[0][1], 96],                     // 01
+          [c[0][0], tb[0] + 22, 90],                  // down by its words
+          [c[1][0], c[1][1], 90],                     // across to 02
+          [c[1][0], tb[1] + 18, 90],
+          [lq[0][0], lq[0][1], 90, null, K * Rp],     // the loop
+          lq[1], lq[2],
+          [lq[3][0], lq[3][1], 180, K * Rp, null],
+          [c[2][0], c[2][1], 90],                     // 03
+          [c[2][0], tb[2] + 22, 90],
+          [c[3][0], c[3][1], 90],                     // 04
+          [c[3][0], eb + 6, 90],                      // past the button
+          [W * .5, eb + 96, 180],                     // a wide U
+          [-60, eb + 30, 205]                         // out through the left edge
         ];
       }
       pts = way;
@@ -210,7 +226,7 @@
       svg.setAttribute("width", W); svg.setAttribute("height", H);
       svg.setAttribute("viewBox", "0 0 " + W.toFixed(0) + " " + H.toFixed(0));
       grad.setAttribute("y1", c[0][1]); grad.setAttribute("y2", c[3][1] + 200);
-      var sw = wide ? Math.max(24, Math.min(40, W * .026)) : 16, last = pts[pts.length - 1];
+      var sw = wide ? Math.max(24, Math.min(40, W * .026)) : 22, last = pts[pts.length - 1];
       dot.setAttribute("cx", last[0]); dot.setAttribute("cy", last[1]); dot.setAttribute("r", 0);
       track.setAttribute("d", d); rib.setAttribute("d", d);
       track.setAttribute("stroke-width", sw); rib.setAttribute("stroke-width", sw);
