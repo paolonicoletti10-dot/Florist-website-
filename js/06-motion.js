@@ -252,7 +252,7 @@
   // section. Never the buttons the ribbons land on (they are measured).
   var risers = [].slice.call(document.querySelectorAll(
     ".solution__intro .lead, .faq__head .lead, .final .lead, .final__small, " +
-    ".pg-sec > .lead, .pg-sec > .pg__p, .pg-sec > .pg__quote, .pg-sec > .pg__more, .pg-steps__item, .pg-cards > li, .pg-cols__col, .pg-story, .pg-cta > .lead, .pg-cta > .final__small"));
+    ".pg-sec > .lead, .pg-sec > .pg__p, .pg-sec > .pg__quote, .pg-sec > .pg__more, .pg-cards > li, .pg-cols__col, .pg-story, .pg-cta > .lead, .pg-cta > .final__small"));
   if (!reduce && io && risers.length) {
     risers.forEach(function (n) {
       var sibs = [].slice.call(n.parentNode.children).filter(function (c) { return risers.indexOf(c) >= 0; });
