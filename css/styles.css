@@ -356,19 +356,20 @@ h2 em, .hero__title em, .approach__title em{ font-style: italic; color: var(--co
    wrapped in the ribbon, drawn by the script over the placeholder at the
    top. The copy starts just under the band that crosses his chest (the
    placeholder's height scales with the width, the copy does not: the pull-up
-   is in vw). The numbers follow the button, then the S of the other
-   symptoms (its end runs down the left edge, beside the approach). */
+   is in vw). The band carries all five symptoms; the numbers follow the
+   button. */
 @media (max-width: 759.98px) {
   .stage { padding-top: 0; }
   .ribbon--phone { display: block; order: 0; width: calc(100% + 40px); max-width: none; height: auto; margin: 0 -20px; }
   .hero__portrait-mobile { display: none; }
-  .hero { order: 1; margin-top: calc(14px - 16.25vw); }
+  .hero { order: 1; margin-top: calc(16px - 11.75vw); }
   .hero__title { font-size: clamp(40px, 11.6vw, 54px); margin-top: 10px; }
   .hero__lead { margin-top: 14px; }
   .hero__cta { margin-top: 22px; }
   .tally { order: 2; margin-top: 30px; }
-  .ribbon--mobile { order: 3; margin-top: 22px; }
-  .approach { margin-top: 36px; }
+  .ribbon--mobile { display: none; }
+  .approach { margin-top: 56px; }
+  .ribbon__label { font-size: 13px; }
 }
 @media (min-width: 640px) and (max-width: 1179.98px) {
   .ribbon--mobile { width: min(100%, 520px); margin: -40px 0 0 -20px; }

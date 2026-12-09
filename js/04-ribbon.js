@@ -95,40 +95,28 @@
     },
     // Phones (Paolo, 2026-12-09, option B of the hero mockups): Riccardo
     // opens the page with the ribbon wrapped round him, behind his head and
-    // across his chest in front, carrying «Gonfiore». It leaves on the right,
-    // runs down out of sight past the copy and comes back in under the
-    // button as the S of the other four symptoms (the `tail`, laid out by
-    // its own placeholder, .ribbon--mobile, under the numbers).
+    // across his chest in front, carrying all five symptoms. It leaves on
+    // the right and the page goes on without it (Paolo, same day: no S).
     phone: {
       speed: 330,
-      ring: 30,
-      lineHeight: 18,
+      ring: 21,
+      lineHeight: 15,
       points: [
-        [480, 170], [400, 118], [310, 92], [220, 92], [140, 118], [84, 168], [64, 226], [82, 276],
-        [130, 306], [200, 322], [270, 322], [340, 302], [404, 286], [470, 292], [540, 340], [570, 440]
+        [480, 160], [400, 108], [310, 80], [220, 78], [140, 100], [80, 150], [50, 220], [64, 282],
+        [120, 318], [200, 336], [280, 334], [350, 312], [410, 294], [470, 300], [540, 340]
       ],
-      widths: [40, 46, 50, 52, 54, 58, 62, 68, 76, 82, 86, 86, 82, 76, 70, 64],
-      portrait: [62, 14, 276, 388],
+      widths: [44, 66, 70, 72, 76, 84, 88, 90, 92, 94, 96, 96, 92, 86, 80],
+      portrait: [66, 12, 272, 382],
       // Riccardo sits in front of the ribbon's far side and is cut along the
       // upper edge of the stretch that crosses in front of him.
       portraitOver: true,
-      portraitClip: [6, 13],
-      tail: {
-        sel: ".ribbon--mobile",
-        points: [
-          [560, -120], [470, 64], [340, 54], [205, 82], [108, 146], [74, 246], [112, 342], [212, 400], [306, 462],
-          [330, 562], [286, 654], [176, 702], [70, 760], [26, 850], [18, 960]
-        ],
-        // (It ends slimmer and closer to the edge than on tablets: the
-        // approach's copy starts right beside it.)
-        widths: [64, 96, 126, 128, 128, 128, 128, 128, 128, 128, 126, 104, 56, 30, 28]
-      },
+      portraitClip: [6, 12],
       segments: [
-        { at: 10.4, icon: "gonfiore", label: ["Gonfiore"], ring: 23, lh: 16 },
-        { at: 16 + 3, icon: "digestione", label: ["Digestione"] },
-        { at: 16 + 5.2, icon: "diete", label: ["Diete che", "non durano"] },
-        { at: 16 + 7.6, icon: "confusione", label: ["Confusione", "alimentare"] },
-        { at: 16 + 10, icon: "energia", label: ["Poca energia"] }
+        { at: 1.9, icon: "gonfiore", label: ["Gonfiore"] },
+        { at: 5.05, icon: "digestione", label: ["Digestione"] },
+        { at: 6.65, icon: "diete", label: ["Diete che", "non durano"] },
+        { at: 8.85, icon: "confusione", label: ["Confusione", "alimentare"] },
+        { at: 10.6, icon: "energia", label: ["Poca energia"] }
       ]
     }
   };
@@ -810,6 +798,11 @@
     // and comes back in from the right, down its lane into the knot, which
     // lets go of it at the gallery's entry.
     var acheEl = J.querySelector("#problema"), mqEl = J.querySelector(".marquee"), handover = null, pts, from2 = null;
+    // (Phones: the hero's ribbon leaves through the right edge. It crosses
+    // over out of sight, at zero width, to the left, where the route goes on.)
+    var lead = start.x - start.w / 2 > W
+      ? [[start.x + 40, start.y + 80, 0], [off, start.y + 160, 0], [off, start.y + 220, w]]
+      : [[20, start.y + 90, w]];
     if (!lap && acheEl) {
       var ar = rel(acheEl, J.o), e0 = early[0], knotIn = !!e0 && Math.abs(e0.top - ar.bottom) < 60;
       var back = mqEl ? rel(mqEl, J.o).top - 40 : ar.top - 300, y1 = Math.max(start.y + 300, back - 240);
@@ -817,19 +810,19 @@
       if (knotIn) {
         // (2026-12-05: out of sight on the left all the way down to the
         // gallery, which brings it in from the left edge.)
-        pts = [[20, start.y + 90, w]].concat(offRun(off, start.y + 260, e0.top - 300, w));
+        pts = lead.concat(offRun(off, start.y + 260, e0.top - 300, w));
         e0.entry = off; e0.fromLeft = true; e0.fromLane = false;
         var ey = seamRun(pts, early, w);
         from2 = { x: pts[pts.length - 1][0], y: ey };
         handover = { x: off, w: slim };
       } else {
-        pts = [[20, start.y + 90, w]].concat(offRun(off, start.y + 260, y1, w));
+        pts = lead.concat(offRun(off, start.y + 260, y1, w));
         pts.push([off, y1 + 20, 0], [W + w * 2, y1 + 40, 0], [W + w, y1 + 100, slim], [L, y1 + 220, slim]);
         meander(pts, L, y1 + 300, startY, slim, 7, { hold: [ar.top, ar.bottom], seed: .9 });
         handover = { x: L, w: slim };
       }
     } else {
-      pts = [[20, start.y + 90, w]].concat(offRun(off, start.y + 260, startY, w));
+      pts = lead.concat(offRun(off, start.y + 260, startY, w));
       pts.push([off, startY + 100, 0]);
       if (!lap) pts.push([W + w * 2, startY + 140, 0]);
     }
@@ -938,8 +931,6 @@
     var pts = [], heroCount = 0;
     if (map) {
       cfg.points.forEach(function (p, i) { pts.push([map.x(p[0]), map.y(p[1]), cfg.widths[i] * map.s, 1]); });
-      var tail = cfg.tail, tsvg = tail && J.querySelector(tail.sel), tmap = tsvg && heroMap(tsvg, J);
-      if (tmap) tail.points.forEach(function (p, i) { pts.push([tmap.x(p[0]), tmap.y(p[1]), tail.widths[i] * tmap.s, 1]); });
       // A narrow hero can sit inside a wider page: let the band come in from the edge.
       if (pts[0][0] > 0 && pts[0][0] < W + 20) { pts[0][0] = W + 80; pts[0][2] = pts[1][2]; }
       heroCount = pts.length;
@@ -1063,21 +1054,7 @@
     // With the desk, the ribbon waits out of sight until the problem's
     // stage lets go of the laptop it comes out from under.
     var lap = laptopAt(J);
-    // On phones the hero stretch leaves the screen on the right and runs
-    // down out of sight past the copy: the drawing skips that stretch.
-    var heroSkip = null;
-    if (cfg && cfg.tail && heroCount) {
-      var sa = -1, sb = -1;
-      for (var sk = 0; sk < heroEnd; sk++) {
-        var sf = g.frames[sk], outR = sf.x - sf.w / 2 > W + 4;
-        if (sa < 0) { if (outR && sk > 20) sa = sk; }
-        else if (!outR) { sb = sk - 8; break; }
-      }
-      if (sa >= 0 && sb > sa) heroSkip = [sa, sb];
-    }
-
     return {
-      heroSkip: heroSkip,
       g: g, paint: p, prefix: prefix, marks: marks, resume: lap ? lap.release : null,
       heroEnd: autoEnd, exitEnd: exitEnd, gone: gone, backIn: backIn, pin: pin, wide: wide,
       hide: hide, releases: releases, covers: covers,
@@ -1355,8 +1332,7 @@
         // Trying to scroll while the page is locked speeds the ribbon up.
         heroClock += Math.max(0, Math.min(100, now - (lastNow || now))) * (hurry ? 3 : 1);
         lastNow = now;
-        var t = heroClock / 1000 * state.speed, hs = state.heroSkip;
-        if (hs && t > hs[0] && t < hs[1]) { heroClock += (hs[1] - t) / state.speed * 1000; t = hs[1]; }
+        var t = heroClock / 1000 * state.speed;
         // Scrolled on past the hero before it has finished (phones and
         // tablets have no lock): it finishes out of sight at once, so the
         // rest of the ribbon is not held back behind it.
