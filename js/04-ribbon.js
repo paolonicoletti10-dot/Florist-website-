@@ -34,6 +34,11 @@
       '<rect x="2.2" y="7" width="17" height="10" rx="2"/><path d="M21.6 10.4v3.2M8 3.4l.6 1.6M12 3v1.7M16 3.4l-.6 1.6"/>' +
       '<rect class="glyph-anim" x="4.2" y="9" width="3" height="6" rx=".6"/>'
   };
+  // Optical centring inside the ring (grid units): each glyph moved so its
+  // weight, not its bounding box, sits in the middle (the battery's rays
+  // make it read high, the head's open chin pulls it right, the crossed-out
+  // calendar is heavy bottom right).
+  var OPTICAL = { gonfiore: [.25, .2], digestione: [.25, .1], diete: [-.15, -.5], confusione: [-.55, .35], energia: [1.2, 1.25] };
 
   // Hero centrelines (viewBox units). The desktop one is traced from the
   // reference image; widths are smoothed along the ribbon afterwards.
@@ -497,8 +502,8 @@
       var icon = el("g", { class: "seg__icon" }, anchor);
       var badge = el("g", { class: "seg__badge" }, icon);
       el("circle", { class: "ribbon__ring", cx: 0, cy: iconY, r: r }, badge);
-      var size = r * 1.18, scale = size / 24;
-      var glyph = el("g", { class: "ribbon__glyph", transform: "translate(" + (-size / 2).toFixed(1) + " " + (iconY - size / 2).toFixed(1) + ") scale(" + scale.toFixed(3) + ")" }, badge);
+      var size = r * 1.18, scale = size / 24, opt = OPTICAL[seg.icon] || [0, 0];
+      var glyph = el("g", { class: "ribbon__glyph", transform: "translate(" + (-size / 2 + opt[0] * scale).toFixed(2) + " " + (iconY - size / 2 + opt[1] * scale).toFixed(2) + ") scale(" + scale.toFixed(3) + ")" }, badge);
       glyph.innerHTML = ICONS[seg.icon];
       var text = el("text", { class: "ribbon__label", "text-anchor": "middle" }, icon);
       lines.forEach(function (line, j) {
@@ -1153,7 +1158,7 @@
       [-1, 1].forEach(function (side) {
         for (var i = 0; i < n; i++) {
           var d = "", prev = null, open = false, pts = [];
-          for (var k = Math.max(0, c0 - 3); k <= Math.min(heroEnd, c0 + chunk); k += 3) {
+          for (var k = c0; k <= Math.min(heroEnd, c0 + chunk); k += 3) {
             var f = g.frames[k], off = side * (f.w / 2 + 20 + i * gap);
             var x = f.x + f.nx * off, y = f.y + f.ny * off;
             // Break the line where it would fold back on itself on the inside of a bend.
@@ -1515,7 +1520,7 @@
     }
     function line(a, b, side, i) {
       var d = "", prev = null, open = false, step = o.step || 3;
-      for (var k = Math.max(from, a - step); k <= b; k += step) {
+      for (var k = a; k <= b; k += step) {
         var f = at(k);
         if (!f) break;
         var off = side * (f.w / 2 + o.first + i * o.gap), x = f.x + f.nx * off, y = f.y + f.ny * off;
