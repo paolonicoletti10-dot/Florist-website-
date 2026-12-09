@@ -303,8 +303,8 @@ h2 em, .hero__title em, .approach__title em{ font-style: italic; color: var(--co
   .hero__cta { margin-top: 1.3cqi; gap: 1.2cqi; }
   .hero__cta .btn { font-size: 1.15cqi; }
 
-  .tally { position: absolute; left: 88%; top: 21%; gap: 2.4cqi; }
-  .tally li { gap: .35cqi; padding-left: 1cqi; border-left: 1px solid rgba(232, 124, 97, .7); }
+  .tally { position: absolute; left: 90.6%; top: 21%; gap: 2.4cqi; }
+  .tally li { gap: .35cqi; }
   .tally strong { font-size: 2.35cqi; }
   .tally span:not(.count):not(.tally__plus) { font-size: max(var(--fs-label), .72cqi); }
   .approach { position: absolute; left: 49%; top: 61.9%; }
@@ -342,7 +342,7 @@ h2 em, .hero__title em, .approach__title em{ font-style: italic; color: var(--co
   .ribbon--mobile { order: 3; width: calc(100% + 40px); margin: -40px -20px 0; height: auto; max-width: none; }
   .ribbon__label { font-size: 16px; }
   .tally { order: 2; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 32px; }
-  .tally li { gap: 4px; padding-left: 10px; border-left: 1px solid rgba(232, 124, 97, .7); }
+  .tally li { gap: 4px; }
   .tally strong { font-size: clamp(26px, 6.6vw, 32px); }
   .tally span:not(.count):not(.tally__plus) { font-size: var(--fs-label); letter-spacing: .1em; }
   .hero__portrait-mobile { order: 3; }
