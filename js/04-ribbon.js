@@ -92,6 +92,44 @@
         { at: 8, icon: "confusione", label: ["Confusione", "alimentare"] },
         { at: 10, icon: "energia", label: ["Poca energia"] }
       ]
+    },
+    // Phones (Paolo, 2026-12-09, option B of the hero mockups): Riccardo
+    // opens the page with the ribbon wrapped round him, behind his head and
+    // across his chest in front, carrying «Gonfiore». It leaves on the right,
+    // runs down out of sight past the copy and comes back in under the
+    // button as the S of the other four symptoms (the `tail`, laid out by
+    // its own placeholder, .ribbon--mobile, under the numbers).
+    phone: {
+      speed: 330,
+      ring: 30,
+      lineHeight: 18,
+      points: [
+        [480, 170], [400, 118], [310, 92], [220, 92], [140, 118], [84, 168], [64, 226], [82, 276],
+        [130, 306], [200, 322], [270, 322], [340, 302], [404, 286], [470, 292], [540, 340], [570, 440]
+      ],
+      widths: [40, 46, 50, 52, 54, 58, 62, 68, 76, 82, 86, 86, 82, 76, 70, 64],
+      portrait: [62, 14, 276, 388],
+      // Riccardo sits in front of the ribbon's far side and is cut along the
+      // upper edge of the stretch that crosses in front of him.
+      portraitOver: true,
+      portraitClip: [6, 13],
+      tail: {
+        sel: ".ribbon--mobile",
+        points: [
+          [560, -120], [470, 64], [340, 54], [205, 82], [108, 146], [74, 246], [112, 342], [212, 400], [306, 462],
+          [330, 562], [286, 654], [176, 702], [70, 760], [26, 850], [18, 960]
+        ],
+        // (It ends slimmer and closer to the edge than on tablets: the
+        // approach's copy starts right beside it.)
+        widths: [64, 96, 126, 128, 128, 128, 128, 128, 128, 128, 126, 104, 56, 30, 28]
+      },
+      segments: [
+        { at: 10.4, icon: "gonfiore", label: ["Gonfiore"], ring: 23, lh: 16 },
+        { at: 16 + 3, icon: "digestione", label: ["Digestione"] },
+        { at: 16 + 5.2, icon: "diete", label: ["Diete che", "non durano"] },
+        { at: 16 + 7.6, icon: "confusione", label: ["Confusione", "alimentare"] },
+        { at: 16 + 10, icon: "energia", label: ["Poca energia"] }
+      ]
     }
   };
 
@@ -414,14 +452,15 @@
         class: "ribbon__portrait", href: portraitSrc, preserveAspectRatio: "xMidYMax meet",
         x: map.x(pr[0]).toFixed(1), y: map.y(pr[1]).toFixed(1), width: (pr[2] * map.s).toFixed(1), height: (pr[3] * map.s).toFixed(1)
       });
-      svg.insertBefore(img, defs.nextSibling);
+      // (On phones he stands in front of the ribbon's far side.)
+      if (cfg.portraitOver) svg.insertBefore(img, layer.nextSibling); else svg.insertBefore(img, defs.nextSibling);
       // The cut-out's shoulders end at the photo's own edges, and its foot
       // is a straight cut: those three edges fade into the cream (Paolo,
       // 9 Nov: no hard cut), the band passing in front where the fade ends.
       // The head and the chest stay whole.
       var mask = el("mask", { id: "ribbon-portrait-fade", maskContentUnits: "objectBoundingBox" }, defs);
       el("rect", { width: 1, height: 1, fill: "#fff" }, mask);
-      [["l", 0, 0, .14, 1, 1, 0, 0, 0], ["r", .86, 0, .14, 1, 0, 0, 1, 0], ["b", 0, .64, 1, .36, 0, 0, 0, 1]].forEach(function (e) {
+      [["l", 0, 0, .14, 1, 1, 0, 0, 0], ["r", .86, 0, .14, 1, 0, 0, 1, 0], ["b", 0, .64, 1, .36, 0, 0, 0, 1]].filter(function (e) { return !(cfg.portraitOver && e[0] === "b"); }).forEach(function (e) {
         var gr = el("linearGradient", { id: "ribbon-portrait-fade-" + e[0], x1: e[5], y1: e[6], x2: e[7], y2: e[8] }, defs);
         [[0, 0], [.55, .4], [1, 1]].forEach(function (st) { el("stop", { offset: st[0], "stop-color": "#000", "stop-opacity": st[1] }, gr); });
         el("rect", { x: e[1], y: e[2], width: e[3], height: e[4], fill: "url(#ribbon-portrait-fade-" + e[0] + ")" }, mask);
@@ -431,8 +470,21 @@
         // Clip along the centreline so Riccardo never shows below the band
         // that passes in front of him.
         var ca = g.indexAt(cfg.portraitClip[0]), cb = g.indexAt(cfg.portraitClip[1]), pts = [];
-        for (var k = ca; k <= cb; k++) pts.push(g.frames[k].x.toFixed(1) + "," + g.frames[k].y.toFixed(1));
-        pts.push("-300," + (g.frames[cb].y + 60).toFixed(1), "-300,-300", g.frames[ca].x.toFixed(1) + ",-300");
+        if (cfg.portraitOver) {
+          // Along the band's upper edge, left to right, then round the top.
+          var A, B;
+          for (var k = ca; k <= cb; k++) {
+            var f = g.frames[k], h = f.w / 2, sg = f.ny * h < 0 ? 1 : -1;
+            var q = [f.x + f.nx * h * sg, f.y + f.ny * h * sg];
+            if (k === ca) A = q; B = q;
+            pts.push(q[0].toFixed(1) + "," + q[1].toFixed(1));
+          }
+          pts.push((B[0] + 400).toFixed(1) + "," + B[1].toFixed(1), (B[0] + 400).toFixed(1) + ",-300",
+            (A[0] - 400).toFixed(1) + ",-300", (A[0] - 400).toFixed(1) + "," + A[1].toFixed(1));
+        } else {
+          for (var k2 = ca; k2 <= cb; k2++) pts.push(g.frames[k2].x.toFixed(1) + "," + g.frames[k2].y.toFixed(1));
+          pts.push("-300," + (g.frames[cb].y + 60).toFixed(1), "-300,-300", g.frames[ca].x.toFixed(1) + ",-300");
+        }
         var clip = el("clipPath", { id: "ribbon-portrait" }, defs);
         el("polygon", { points: pts.join(" ") }, clip);
         img.setAttribute("clip-path", "url(#ribbon-portrait)");
@@ -450,7 +502,7 @@
     });
 
     cfg.segments.forEach(function (seg) {
-      var k = g.indexAt(seg.at), f = g.frames[k], lines = seg.label, r = cfg.ring, lh = cfg.lineHeight;
+      var k = g.indexAt(seg.at), f = g.frames[k], lines = seg.label, r = seg.ring || cfg.ring, lh = seg.lh || cfg.lineHeight;
       var group = el("g", { class: "seg", "data-icon": seg.icon }, svg);
       var iconY = -(2 * r + 10 + lines.length * lh) / 2 + r;
       var anchor = el("g", { transform: "translate(" + f.x.toFixed(1) + " " + f.y.toFixed(1) + ") scale(" + map.s.toFixed(4) + ")" }, group);
@@ -886,6 +938,8 @@
     var pts = [], heroCount = 0;
     if (map) {
       cfg.points.forEach(function (p, i) { pts.push([map.x(p[0]), map.y(p[1]), cfg.widths[i] * map.s, 1]); });
+      var tail = cfg.tail, tsvg = tail && J.querySelector(tail.sel), tmap = tsvg && heroMap(tsvg, J);
+      if (tmap) tail.points.forEach(function (p, i) { pts.push([tmap.x(p[0]), tmap.y(p[1]), tail.widths[i] * tmap.s, 1]); });
       // A narrow hero can sit inside a wider page: let the band come in from the edge.
       if (pts[0][0] > 0 && pts[0][0] < W + 20) { pts[0][0] = W + 80; pts[0][2] = pts[1][2]; }
       heroCount = pts.length;
@@ -1009,8 +1063,21 @@
     // With the desk, the ribbon waits out of sight until the problem's
     // stage lets go of the laptop it comes out from under.
     var lap = laptopAt(J);
+    // On phones the hero stretch leaves the screen on the right and runs
+    // down out of sight past the copy: the drawing skips that stretch.
+    var heroSkip = null;
+    if (cfg && cfg.tail && heroCount) {
+      var sa = -1, sb = -1;
+      for (var sk = 0; sk < heroEnd; sk++) {
+        var sf = g.frames[sk], outR = sf.x - sf.w / 2 > W + 4;
+        if (sa < 0) { if (outR && sk > 20) sa = sk; }
+        else if (!outR) { sb = sk - 8; break; }
+      }
+      if (sa >= 0 && sb > sa) heroSkip = [sa, sb];
+    }
 
     return {
+      heroSkip: heroSkip,
       g: g, paint: p, prefix: prefix, marks: marks, resume: lap ? lap.release : null,
       heroEnd: autoEnd, exitEnd: exitEnd, gone: gone, backIn: backIn, pin: pin, wide: wide,
       hide: hide, releases: releases, covers: covers,
@@ -1288,7 +1355,8 @@
         // Trying to scroll while the page is locked speeds the ribbon up.
         heroClock += Math.max(0, Math.min(100, now - (lastNow || now))) * (hurry ? 3 : 1);
         lastNow = now;
-        var t = heroClock / 1000 * state.speed;
+        var t = heroClock / 1000 * state.speed, hs = state.heroSkip;
+        if (hs && t > hs[0] && t < hs[1]) { heroClock += (hs[1] - t) / state.speed * 1000; t = hs[1]; }
         // Scrolled on past the hero before it has finished (phones and
         // tablets have no lock): it finishes out of sight at once, so the
         // rest of the ribbon is not held back behind it.
