@@ -1026,6 +1026,71 @@
     J.style.setProperty("--story", "linear-gradient(var(--page-cream), var(--page-cream))");
   }
 
+  // The hero's signature (2026-12-09): on a desktop with a mouse, the flow
+  // lines part around the pointer like water round a finger and settle back
+  // behind it. Only the few lines near the pointer are rewritten each frame,
+  // and nothing runs while the pointer is away or the page is scrolled past.
+  var warp = (function () {
+    var list = [], group = null, raf = 0, px = 0, py = 0, cx = 0, cy = 0, amp = 0, want = 0, on = false, R = 190, PUSH = 42;
+    var fine = window.matchMedia("(hover: hover) and (pointer: fine)");
+    function draw(item, bend) {
+      var d = "", most = 0;
+      for (var i = 0; i < item.pts.length; i++) {
+        var q = item.pts[i], x = q[0], y = q[1];
+        if (bend) {
+          var dx = x - cx, dy = y - cy, dd = Math.hypot(dx, dy);
+          if (dd < R && dd > .01) { var t = 1 - dd / R, e = t * t * (3 - 2 * t), m = e * PUSH * amp; x += dx / dd * m; y += dy / dd * m; if (e > most) most = e; }
+        }
+        d += (q[2] ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1);
+      }
+      item.el.setAttribute("d", d);
+      // and the parted lines catch a little light
+      item.el.style.opacity = bend ? Math.min(.6, item.o + most * amp * .32).toFixed(3) : "";
+    }
+    function frame() {
+      raf = 0;
+      if (!group) return;
+      cx += (px - cx) * .16; cy += (py - cy) * .16;
+      amp += (want - amp) * .1;
+      var reach = R + PUSH;
+      list.forEach(function (it) {
+        var near = amp > .01 && cx > it.x0 - reach && cx < it.x1 + reach && cy > it.y0 - reach && cy < it.y1 + reach;
+        if (near) { draw(it, true); it.bent = true; }
+        else if (it.bent) { it.el.setAttribute("d", it.d); it.el.style.opacity = ""; it.bent = false; }
+      });
+      // Settled (still pointer, or gone and faded): stop until the next move.
+      if (Math.abs(want - amp) > .01 || Math.abs(px - cx) > .5 || Math.abs(py - cy) > .5) raf = requestAnimationFrame(frame);
+    }
+    var last = null;
+    function move(e) {
+      if (!group || !fine.matches) return;
+      last = { clientX: e.clientX, clientY: e.clientY };
+      var m = group.getScreenCTM();
+      if (!m) return;
+      var p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
+      // Only over the hero's own stretch of lines.
+      var inside = list.length && p.y > list.y0 - 40 && p.y < list.y1 + 40;
+      if (!on && inside) { cx = p.x; cy = p.y; }
+      on = inside; px = p.x; py = p.y; want = inside ? 1 : 0;
+      if (!raf) raf = requestAnimationFrame(frame);
+    }
+    if (!reduceMotion) {
+      window.addEventListener("pointermove", move, { passive: true });
+      // A still pointer over a scrolling page: the lines part where it now is.
+      window.addEventListener("scroll", function () { if (last && on) move(last); }, { passive: true });
+      document.addEventListener("pointerleave", function () { want = 0; if (!raf) raf = requestAnimationFrame(frame); });
+    }
+    return {
+      reset: function (g) { list = []; list.y0 = 1e9; list.y1 = -1e9; group = reduceMotion ? null : g; amp = 0; },
+      add: function (path, pts, d) {
+        if (!group) return;
+        var xs = pts.map(function (q) { return q[0]; }), ys = pts.map(function (q) { return q[1]; });
+        var it = { el: path, pts: pts, d: d, o: +path.getAttribute("opacity") || .2, bent: false, x0: Math.min.apply(null, xs), x1: Math.max.apply(null, xs), y0: Math.min.apply(null, ys), y1: Math.max.apply(null, ys) };
+        list.push(it); list.y0 = Math.min(list.y0, it.y0); list.y1 = Math.min(Math.max(list.y1, it.y1), 1600);
+      }
+    };
+  })();
+
   // Thin, regular lines after Paolo's original reference, running alongside
   // the hero ribbon like ripples.
   function flowLines(J, g, heroEnd, W, passage) {
@@ -1035,6 +1100,7 @@
     svg.setAttribute("width", W); svg.setAttribute("height", J.scrollHeight);
     svg.setAttribute("viewBox", "0 0 " + W + " " + J.scrollHeight);
     var hero = el("g", { "class": "lines lines--hero" }, svg);
+    warp.reset(hero);
     var gap = W >= 1180 ? 15 : 10, n = W >= 1180 ? 5 : 3, chunk = 45, marks = [];
     // Drawn in short pieces that fade in as the ribbon reaches them.
     for (var c0 = 0; c0 < heroEnd; c0 += chunk) {
@@ -1042,16 +1108,18 @@
       marks.push({ k: c0, el: piece });
       [-1, 1].forEach(function (side) {
         for (var i = 0; i < n; i++) {
-          var d = "", prev = null, open = false;
+          var d = "", prev = null, open = false, pts = [];
           for (var k = Math.max(0, c0 - 3); k <= Math.min(heroEnd, c0 + chunk); k += 3) {
             var f = g.frames[k], off = side * (f.w / 2 + 20 + i * gap);
             var x = f.x + f.nx * off, y = f.y + f.ny * off;
             // Break the line where it would fold back on itself on the inside of a bend.
             var ok = !prev || ((x - prev[0]) * (f.x - prev[2]) + (y - prev[1]) * (f.y - prev[3])) > 0;
             d += (open && ok ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1);
+            pts.push([x, y, open && ok]);
             open = ok; prev = [x, y, f.x, f.y];
           }
-          el("path", { d: d, opacity: (.2 - i * .035).toFixed(3) }, piece);
+          var line = el("path", { d: d, opacity: (.2 - i * .035).toFixed(3) }, piece);
+          if (W >= 1180) warp.add(line, pts, d);
         }
       });
     }
