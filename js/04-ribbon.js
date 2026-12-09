@@ -1332,6 +1332,8 @@
     rows.forEach(function (items, r) {
       var row = document.createElement("div");
       row.className = "reviews__row" + (r ? " reviews__row--reverse" : "");
+      // With reduced motion the rows scroll by hand: reachable by keyboard too.
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { row.tabIndex = 0; row.setAttribute("role", "region"); row.setAttribute("aria-label", "Recensioni" + (rows.length > 1 ? ", riga " + (r + 1) : "")); }
       var track = document.createElement("ul");
       track.className = "reviews__track";
       // Two copies so the loop is seamless; the copy is hidden from screen readers.
