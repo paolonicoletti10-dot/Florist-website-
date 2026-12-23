@@ -683,7 +683,11 @@
   // load), the drawn stage, «Ti riconosci?», the stories, the four steps,
   // the sticky rules and cards, the chat and the dialogs.
   var KEEP = ".pg-hero, .stage, .ache, .tales, .start__steps, .rule, .stack__card, .chat, .cross, dialog, .site-menu";
-  function own(n) { var k = n.closest(KEEP); return !k || (n.closest(".approach") && k.matches(".stage")); }
+  // (On a repeat visit the hero is there finished, js/04-ribbon.js: what
+  // stands on its first screen does not play again either.)
+  var approach = document.querySelector(".approach");
+  var there = approach && !document.documentElement.classList.contains("is-opening") && approach.getBoundingClientRect().top + window.scrollY < window.innerHeight;
+  function own(n) { var k = n.closest(KEEP); return !k || (!there && n.closest(".approach") && k.matches(".stage")); }
   function all(sel) { return [].slice.call(document.querySelectorAll(sel)).filter(own); }
   // Titles: only text and <em> (a split keeps nothing else: no links).
   // (Plus the titles that always rose this way, wherever they sit.)

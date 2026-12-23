@@ -1216,37 +1216,17 @@
     requestAnimationFrame(tick);
   }
 
-  // The hero stretch draws itself at a slow constant speed once the hero is
-  // on screen; after that the scroll drives the tip (and rewinds it, down to
-  // the end of the hero stretch).
+  // The hero stretch is there whole (`show`: a repeat visit, a return from
+  // another page), or the opening's logo becomes it (`hold`, `land`), or it
+  // draws itself at a slow constant speed once the hero is on screen (`play`:
+  // a first visit where the opening could not reach it). After that the
+  // scroll drives the tip (and rewinds it, down to the end of the hero
+  // stretch). The page is never held still for any of it (Paolo, 2026-12-23).
   function initRibbon(J, getHero, stages) {
     var state = null, current = 0, heroStart = null, heroDone = reduceMotion, lastTick = 0;
     if (reduceMotion) J.classList.add("is-drawn");
     var holding = false, landing = null, STEP = 60;
-    var heroClock = 0, lastNow = 0, hurry = false, root = document.documentElement;
-
-    // The page stays still until the hero ribbon reaches its end point, so
-    // the first thing everyone sees is the whole path drawing itself.
-    function onTry(e) {
-      if (!root.classList.contains("is-locked")) return;
-      if (e.type === "keydown" && [32, 33, 34, 35, 38, 40].indexOf(e.keyCode) < 0) return;
-      e.preventDefault();
-      hurry = true;
-    }
-    function lock() {
-      if (reduceMotion || !state || !state.wide || window.scrollY > 10 || location.hash) return;
-      root.classList.add("is-locked");
-      window.addEventListener("wheel", onTry, { passive: false });
-      window.addEventListener("touchmove", onTry, { passive: false });
-      window.addEventListener("keydown", onTry);
-      setTimeout(unlock, 15000); // never trap anyone if something goes wrong
-    }
-    function unlock() {
-      root.classList.remove("is-locked");
-      window.removeEventListener("wheel", onTry);
-      window.removeEventListener("touchmove", onTry);
-      window.removeEventListener("keydown", onTry);
-    }
+    var heroClock = 0, lastNow = 0;
 
     // Where the scroll is in the slow stretch (0 to 1), and how far the hero
     // has slid down with it.
@@ -1282,9 +1262,8 @@
       // but without any geometry changing. Do not tear down and recreate its
       // SVG in that case.
       if (state && geometryStamp() === builtStamp) return;
-      var svg = J.querySelector(".journey__ribbon");
       // Rebuilt marks take their state at once instead of popping in again.
-      if (state) svg.classList.add("is-rebuilding");
+      if (state) still();
       var previous=state;
       state = build(J, getHero(), stages);
       if (landing) cascade();
@@ -1294,12 +1273,16 @@
       if (!heroDone && previous && previous.heroEnd && state.speed) {
         current = Math.min(state.heroEnd,current/previous.heroEnd*state.heroEnd);
         heroClock = current/state.speed*1000;
-      }
+      } else if (heroDone && previous && Math.abs(current - previous.heroEnd) < 1) current = state.heroEnd;
       measure();
       if (reduceMotion) current = state.g.count;
       apply(current);
-      requestAnimationFrame(function () { requestAnimationFrame(function () { svg.classList.remove("is-rebuilding"); }); });
       kick();
+    }
+    // What is on the ribbon changes without its transitions for two frames.
+    function still() {
+      J.classList.add("is-rebuilding");
+      requestAnimationFrame(function () { requestAnimationFrame(function () { J.classList.remove("is-rebuilding"); }); });
     }
     var at = { top: 0, page: 0 };
     function measure() {
@@ -1385,17 +1368,13 @@
       var target;
       if (!heroDone) {
         if (heroStart === null) return;
-        // Trying to scroll while the page is locked speeds the ribbon up.
-        heroClock += Math.max(0, Math.min(100, now - (lastNow || now))) * (hurry ? 3 : 1);
+        heroClock += Math.max(0, Math.min(100, now - (lastNow || now)));
         lastNow = now;
         var t = heroClock / 1000 * state.speed;
-        // Scrolled on past the hero before it has finished (phones and
-        // tablets have no lock): it finishes out of sight at once, so the
-        // rest of the ribbon is not held back behind it.
+        // Scrolled on past the hero before it has finished: it finishes out
+        // of sight at once, so the rest of the ribbon is not held back.
         if (window.scrollY - at.top > state.g.frames[state.heroEnd].y) t = state.heroEnd;
-        // The page frees up just before the ribbon reaches the edge.
-        if (t >= state.heroEnd * .9) unlock();
-        if (t >= state.heroEnd) { heroDone = true; t = state.heroEnd; J.classList.add("is-drawn"); unlock(); }
+        if (t >= state.heroEnd) { heroDone = true; t = state.heroEnd; J.classList.add("is-drawn"); }
         current = t;
       } else {
         var k = pinAt(), pinning = state.pin.len && k < 1;
@@ -1450,12 +1429,18 @@
       play: function () {
         if (heroStart !== null || heroDone) return;
         heroStart = performance.now();
-        lock();
         kick();
       },
+      // The hero stretch, whole and still, from the first frame.
+      show: function () {
+        if (heroStart !== null || heroDone) return;
+        heroDone = true; J.classList.add("is-drawn");
+        if (!state) return;
+        still(); current = state.heroEnd;
+        apply(current); kick();
+      },
       // The opening's way in (js/06-motion.js): the logo itself becomes the
-      // hero's ribbon, so the ribbon does not draw itself, and the page is
-      // never locked. `path` is the hero's stretch on the screen right now
+      // hero's ribbon, so the ribbon does not draw itself. `path` is the hero's stretch on the screen right now
       // (null when it is out of view); `hold` keeps this ribbon back while
       // the logo unfurls over it, `land` puts it there, whole.
       path: function () {
@@ -2608,6 +2593,11 @@
       for (var i = 0; i < heroes.length; i++) if (heroes[i].getBoundingClientRect().width) return heroes[i];
       return null;
     }
+    // The opening plays once per visit. Without it (a repeat visit, a return
+    // from another page, reduced motion) the hero is simply there, finished:
+    // ribbon, icons, copy and numbers, with nothing to wait for (Paolo,
+    // 2026-12-23).
+    var finished = !document.documentElement.classList.contains("is-opening");
     var journey = document.getElementById("journey");
     if (journey) {
       var ribbon = initRibbon(journey, visibleHero, [initProcess({ compact: true }), initTales()].filter(Boolean));
@@ -2615,7 +2605,8 @@
       var stage = document.querySelector(".stage");
       // After the opening, when there is one (site plan, step 3).
       var play = function () { if (window.rlOpening) window.rlOpening.then(function () { ribbon.play(); }); else ribbon.play(); };
-      if (!("IntersectionObserver" in window) || !stage) play();
+      if (finished) ribbon.show();
+      else if (!("IntersectionObserver" in window) || !stage) play();
       else {
         var watched = visibleHero() || stage, started = false;
         var start = function () {
@@ -2636,7 +2627,7 @@
     }
     // The numbers on the right of the hero count up once they are on screen.
     var tally = document.querySelector(".tally");
-    if (tally) {
+    if (tally && !finished) {
       var counts = [].slice.call(tally.querySelectorAll(".count"));
       // (Each one counts from the moment it is there: after the opening they
       // come in along the ribbon.)
@@ -2659,6 +2650,7 @@
         tio.observe(tally);
       }
     }
+    if (finished) document.documentElement.classList.add("is-finished");
     // One primary "Parliamone" in view: the header's fills in only once the
     // hero's own button has left the screen.
     var heroCta = document.querySelector(".hero__cta"), siteHeader = document.querySelector(".site-header");

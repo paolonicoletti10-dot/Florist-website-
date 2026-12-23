@@ -72,9 +72,9 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-/* Keep the layout viewport the same width while the opening scroll lock
-   hides and restores the scrollbar. Otherwise the hero and SVG recenter
-   together just as its ribbon finishes drawing. */
+/* Keep the layout viewport the same width while the opening hides and
+   restores the scrollbar. Otherwise the hero and its ribbon would recenter
+   together as the logo unfurls into them. */
 html { scroll-behavior: smooth; scrollbar-gutter: stable; }
 
 body {
@@ -242,7 +242,7 @@ h2 em, .hero__title em, .approach__title em{ font-style: italic; color: var(--co
 .seg.is-in .seg__badge:hover { transform: scale(1.14); }
 .seg.is-in .seg__badge:hover .ribbon__ring { fill: rgba(255, 248, 243, 0.18); stroke: var(--cream); }
 
-.is-rebuilding .seg__icon, .is-rebuilding .ribbon__divider { transition: none !important; }
+.is-rebuilding .seg__icon, .is-rebuilding .ribbon__divider, .is-rebuilding .lines__seg { transition: none !important; }
 
 /* Per-icon micro animations: played once on reveal, looped on hover */
 .glyph-anim { transform-box: fill-box; transform-origin: center; }
@@ -267,6 +267,10 @@ h2 em, .hero__title em, .approach__title em{ font-style: italic; color: var(--co
 /* Entrance for the hero copy */
 .reveal { opacity: 0; transform: translateY(14px); transition: opacity .8s ease, transform .8s cubic-bezier(.2, .7, .2, 1); }
 .is-ready .reveal { opacity: 1; transform: none; }
+/* (No opening this time: the page waits for its ribbon, set in the <head>,
+   and the copy is there with it, js/04.) */
+.is-again body { visibility: hidden; }
+.is-finished .reveal { opacity: 1; transform: none; transition: none; }
 .hero .eyebrow { transition-delay: .3s; }
 .hero__title { transition-delay: .45s; }
 .hero__lead { transition-delay: .65s; }
@@ -420,7 +424,6 @@ h2 em, .hero__title em, .approach__title em{ font-style: italic; color: var(--co
 /* While the pinned stages cover the screen, the page's ribbon under them is
    not drawn (it would only hold a phone's tile memory). */
 .is-covered .journey__ribbon, .is-covered .journey__lines { visibility: hidden; }
-html.is-locked, html.is-locked body { overflow: hidden; }
 /* The slow stretch: the hero, its ribbon and its lines slide down over the
    spacer while the page scrolls past it, so they move at a fraction of the
    scroll. Positions come from the script. */
