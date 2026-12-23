@@ -96,6 +96,16 @@ Static HTML, CSS and JavaScript. Visitors need no build step, but the inner page
 
 Checked in Chromium at phone, tablet and desktop sizes: all five tests pass, no script errors, no sideways scrolling.
 
+### Awards pass, later the same day
+Paolo wants to enter the site for Awwwards (Site of the Day, then the Developer Award) and CSS Winner. Only Site of the Day winners reach the Awwwards developer jury.
+
+1. **Black flash:** real, and fixed. In a dark-mode browser the tab stayed black until the stylesheet arrived. The page colour is now in each page's `<head>` and the stylesheet link is the first thing in `<body>`: keep both there.
+2. **Phone freeze** on Intestino and Ormoni: 12 to 15 s at a 4x slowdown, now about 0.1 s. The method's ribbon is worked out from the curve's own numbers (`js/07-page.js`), same shape within 0.2px.
+3. **Nearly empty screens:** 57 on desktop, now 5. Stacked rows have larger titles and less space; in «Ti riconosci?» the symptoms arrive as the words leave.
+4. **Accessibility:** names and small-text contrast corrected on every page, `brand.html` included. Small coral text uses `--coral-text`, never `--coral-ink`.
+5. **Release step:** `tools/release.mjs` (section 7). Lighthouse on it, phone: home 93, Intestino 100; desktop home 99; accessibility, best practices and SEO 100.
+6. **Five design moves** were mocked up for Paolo to choose from. None is on the site until he picks.
+
 ## 6. Still open
 
 ### Waiting for Riccardo
@@ -123,7 +133,7 @@ Checked in Chromium at phone, tablet and desktop sizes: all five tests pass, no 
 
 ### Small known points
 - In the test browser, which has no graphics card, the desktop icon sequence ran at about 40 frames per second and phones at 60. Paolo was asked to watch it once on a real computer.
-- On 320px screens (very small phones) `brand.html` is slightly too wide. Older than this work, not fixed. The overflow script also names `intestino/` at 320px: that is a false alarm, the card title looks right.
+- At 320px the overflow script names `intestino/`: a false alarm, the card title looks right.
 
 ## 7. How to work on it
 
@@ -144,6 +154,8 @@ for t in tests/*.cjs; do node $t >/dev/null 2>&1; echo "$t $?"; done
 3. Send only the changed files with `publish_files`, using that version as `base_version`. Files not listed are kept.
 
 The preview follows the site's own rule: opening once per visit. To see it again, open a new tab.
+
+**Put it online:** `npm i --no-save esbuild`, commit, then `node tools/release.mjs <empty folder>` and upload that folder. It minifies the styles and scripts, gives them a version in their address and writes the cache rules (`_headers`, `.htaccess`). It reads the last commit, not unsaved changes.
 
 **Make the client zip:** `bash zip.sh <previous zip> <YYYY-MM-DD>` (appendix). It takes `LEGGIMI.txt`, the Italian note for Riccardo, from the previous zip because that note is not in the repo. Update its date and its "Cosa manca" list when they change.
 
