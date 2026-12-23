@@ -117,7 +117,7 @@ Checked: 9 of 9 tests pass; 1440 full-page compared with the previous commit (on
 
 # Riccardo · Paolo's step10 and a calmer hero · 9 November 2026
 
-**Merged.** Paolo's step10 (files split, self-hosted fonts, SEO head, robots and sitemap, typography tokens, 44px tap targets, accessible video fallbacks, the two-step questionnaire handing off to WhatsApp, `privacy.html`; see `HANDOFF.md`) was built on the Galleria-Diretta version, so it did not have the smoother ribbon or the line layer. Both lines are now together. The quiet-text grey is Paolo's `#595760` everywhere (4.5:1 or more on the pale blush too); scripts are `js/01-…` to `js/04-…`, images and fonts are under `assets/img` and `assets/fonts`.
+**Merged.** Paolo's step10 (files split, self-hosted fonts, SEO head, robots and sitemap, typography tokens, 44px tap targets, accessible video fallbacks, the two-step questionnaire handing off to WhatsApp, `privacy.html`; see the 9 November version of `HANDOFF.md` in the history) was built on the Galleria-Diretta version, so it did not have the smoother ribbon or the line layer. Both lines are now together. The quiet-text grey is Paolo's `#595760` everywhere (4.5:1 or more on the pale blush too); scripts are `js/01-…` to `js/04-…`, images and fonts are under `assets/img` and `assets/fonts`.
 
 **The hero** (Paolo, 9 Nov: cluttered, the button on a node, two equal buttons, the portrait cut, the lead too light):
 
