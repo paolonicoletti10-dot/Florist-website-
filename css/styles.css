@@ -236,7 +236,7 @@ h2 em, .hero__title em, .approach__title em{ font-style: italic; color: var(--co
 .ribbon__glyph { fill: none; stroke: var(--cream); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 .ribbon__divider { stroke: var(--cream); stroke-width: 3; opacity: 0; transition: opacity .4s; }
 .ribbon__divider.is-in { opacity: 1; }
-.seg__icon { opacity: 0; transform: scale(.6); transform-box: fill-box; transform-origin: center; transition: opacity .7s ease, transform .9s cubic-bezier(.34, 1.4, .64, 1); }
+.seg__icon { opacity: 0; transform: scale(.6); transform-box: fill-box; transform-origin: center; transition: opacity .5s ease, transform .75s cubic-bezier(.34, 1.4, .64, 1); }
 .seg.is-in .seg__icon { opacity: 1; transform: scale(1); }
 .seg__badge { transform-box: fill-box; transform-origin: center; transition: transform .4s cubic-bezier(.34, 1.56, .64, 1); cursor: default; }
 .seg.is-in .seg__badge:hover { transform: scale(1.14); }
@@ -295,29 +295,34 @@ h2 em, .hero__title em, .approach__title em{ font-style: italic; color: var(--co
   .stage { width: 100%; aspect-ratio: 1448 / 1086; container-type: inline-size; }
   .ribbon--desktop { position: absolute; inset: 0; width: 100%; height: 100%; }
   .ribbon--mobile, .hero__portrait-mobile { display: none; }
-  .ribbon__label { font-size: 20.5px; }
+  .ribbon__label { font-size: 19.5px; }
   /* The copy sits in the middle of the ribbon's loop (Paolo, 9 Nov): centred
      on the loop's axis (29.95% down the stage), and centred across the room
      the loop leaves between the portrait and the band's right arm. The loop
      narrows to the right, so the lines are centred too: the short ones
-     (the label, the button) stay clear of the arms where they close in. */
-  .hero { position: absolute; left: 42.2%; top: 29.95%; width: 36cqi; transform: translate(-50%, -50%); text-align: center; }
+     (the label, the button) stay clear of the arms where they close in.
+     (Moved right on 23 Dec: as far from Riccardo's shoulder as from the
+     band.) */
+  .hero { position: absolute; left: 46.8%; top: 30.5%; width: 36cqi; transform: translate(-50%, -50%); text-align: center; }
   .hero__lead { margin-inline: auto; }
   .hero__cta { justify-content: center; }
   .hero .eyebrow { font-size: max(var(--fs-label), .97cqi); }
   /* The serif headline is taller: the spacing under it is tighter, so the
      button keeps its place inside the ribbon's loop. */
-  .hero__title { font-size: calc(4.3cqi * var(--serif-k)); margin-top: .6cqi; }
+  .hero__title { font-size: calc(4.9cqi * var(--serif-k)); margin-top: .6cqi; }
   .hero__lead { font-size: 1.45cqi; line-height: 1.4; margin-top: .9cqi; max-width: 27cqi; }
   .hero__cta { margin-top: 1.3cqi; gap: 1.2cqi; }
   .hero__cta .btn { font-size: 1.15cqi; }
 
-  .tally { position: absolute; left: 90.6%; top: 21%; gap: 2.4cqi; }
+  .tally { position: absolute; left: 91.2%; top: 21%; gap: 2.4cqi; }
   .tally li { gap: .35cqi; }
+  /* The plus hangs outside: the figures and their labels share one edge. */
+  .tally strong { position: relative; }
+  .tally .tally__plus { position: absolute; right: 100%; margin-right: .06em; }
   /* The flow lines part round the numbers. */
   .tally::before { content: ""; position: absolute; z-index: -1; inset: -1.6cqi -1.2cqi -1.6cqi -.3cqi; background: var(--grain), var(--page-cream); filter: blur(.7cqi); }
   .tally strong { font-size: calc(2.35cqi * var(--serif-k)); }
-  .tally span:not(.count):not(.tally__plus) { font-size: max(var(--fs-label), .72cqi); }
+  .tally span:not(.count):not(.tally__plus) { font-size: max(var(--fs-label), .72cqi); letter-spacing: .08em; }
   .approach { position: absolute; left: 49%; top: 61.9%; }
   .approach .eyebrow { font-size: max(var(--fs-label), .9cqi); }
   .approach__title { font-size: calc(3.05cqi * var(--serif-k)); margin-top: .5cqi; }
@@ -332,7 +337,7 @@ h2 em, .hero__title em, .approach__title em{ font-style: italic; color: var(--co
    while the loop shrinks: the copy's spacing tightens a touch so it keeps
    its clearance from the band. */
 @media (min-width: 1180px) and (max-width: 1439.98px) {
-  .hero__title { font-size: calc(4.15cqi * var(--serif-k)); margin-top: .45cqi; }
+  .hero__title { font-size: calc(4.7cqi * var(--serif-k)); margin-top: .45cqi; }
   .hero__lead { margin-top: .75cqi; }
   .hero__cta { margin-top: 1.05cqi; }
 }
@@ -1076,7 +1081,13 @@ html.is-locked, html.is-locked body { overflow: hidden; }
 .is-unfurling .hero__title { transition-delay: .1s; }
 .is-unfurling .hero__lead { transition-delay: .25s; }
 .is-unfurling .hero__cta { transition-delay: .4s; }
-.ribbon__portrait, .tally, .stage .cards--hero, .stage .approach, .journey__lines { transition: opacity .55s ease; }
+.stage .cards--hero, .stage .approach { transition: opacity .55s ease; }
+/* (The lines last, once the icons are in.) */
+.journey__lines { transition: opacity .8s ease .5s; }
+.is-unfurling .lines__seg { transition: none; }
+/* (The numbers come in with the icons, one after the other: js/04.) */
+.tally li { transition: opacity .5s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
+.tally li.is-out { opacity: 0; transform: translateY(10px); transition: none; }
 :is(.is-opening, .is-unfurling:not(.is-landed)) :is(.ribbon__portrait, .ribbon__route, .tally, .stage .cards--hero, .stage .approach, .journey__lines) { opacity: 0; transition: none; }
 /* No hero on the screen to unfurl into: a short fade. */
 .is-fading .opening { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; overflow: hidden; pointer-events: none; background: var(--grain), var(--page-cream); animation: opening-out .4s ease both; }

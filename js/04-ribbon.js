@@ -48,8 +48,8 @@
       // logo's bowl and knot turn into as the R unfurls into the ribbon.
       mark: [15, 30],
       speed: 700, // viewBox units per second, constant (was 400; faster, Paolo 2026-12-05)
-      ring: 40,
-      lineHeight: 23,
+      ring: 36,
+      lineHeight: 22,
       points: [
         // (The arm over the copy runs a little higher and slimmer than traced,
         // to leave the copy room on smaller screens; Paolo, 9 Nov.)
@@ -495,7 +495,7 @@
         x1: (f.x + f.nx * h).toFixed(1), y1: (f.y + f.ny * h).toFixed(1),
         x2: (f.x - f.nx * h).toFixed(1), y2: (f.y - f.ny * h).toFixed(1)
       }, layer);
-      marks.push({ k: k, el: line });
+      marks.push({ k: k, el: line, divider: true });
     });
 
     cfg.segments.forEach(function (seg) {
@@ -513,7 +513,7 @@
       lines.forEach(function (line, j) {
         el("tspan", { x: 0, y: (iconY + r + lh * (j + 1) - 2).toFixed(1) }, text).textContent = line;
       });
-      marks.push({ k: k, el: group });
+      marks.push({ k: k, el: group, seg: true });
     });
     return marks;
   }
@@ -1067,7 +1067,10 @@
       g: g, paint: p, prefix: prefix, marks: marks, resume: lap ? lap.release : null,
       // (`to` stops just short of the hero's end, which bends towards the
       // next section out of the frame.)
-      unfurl: map && cfg.mark ? { to: g.indexAt(heroCount - 1.5), bowl: g.indexAt(cfg.mark[0]), knot: g.indexAt(cfg.mark[1]) } : null,
+      unfurl: map && cfg.mark ? { to: g.indexAt(heroCount - 1.5), bowl: g.indexAt(cfg.mark[0]), knot: g.indexAt(cfg.mark[1]),
+        // Riccardo, and the stretch of band that crosses in front of him.
+        portrait: cfg.portrait && { x: map.x(cfg.portrait[0]), y: map.y(cfg.portrait[1]), w: cfg.portrait[2] * map.s, h: cfg.portrait[3] * map.s,
+          over: !!cfg.portraitOver, from: g.indexAt(cfg.portraitClip[0]), to: g.indexAt(cfg.portraitClip[1]) } } : null,
       colourAt: function (k) { return tone ? tone(k) : blend(FROM, TO, k / (g.count - 1)); },
       heroEnd: autoEnd, exitEnd: exitEnd, gone: gone, backIn: backIn, pin: pin, wide: wide,
       hide: hide, releases: releases, covers: covers,
@@ -1219,7 +1222,7 @@
   function initRibbon(J, getHero, stages) {
     var state = null, current = 0, heroStart = null, heroDone = reduceMotion, lastTick = 0;
     if (reduceMotion) J.classList.add("is-drawn");
-    var holding = false, landing = null, LAND = 750;
+    var holding = false, landing = null, STEP = 60;
     var heroClock = 0, lastNow = 0, hurry = false, root = document.documentElement;
 
     // The page stays still until the hero ribbon reaches its end point, so
@@ -1284,6 +1287,7 @@
       if (state) svg.classList.add("is-rebuilding");
       var previous=state;
       state = build(J, getHero(), stages);
+      if (landing) cascade();
       builtStamp = geometryStamp();
       // A genuine reflow keeps the same place within the opening drawing,
       // even if the new geometry has a different number of sampled points.
@@ -1326,11 +1330,10 @@
     }
     function apply(tip) {
       state.paint.reveal(tip);
-      // (Just landed from the opening: what sits on the ribbon comes in
-      // along it, though the ribbon itself is already whole.)
-      if (landing) tip = Math.min(tip, landing.tip);
       state.marks.forEach(function (m) {
-        var on = tip >= m.k;
+        // (Just landed from the opening: what sits on the ribbon comes in
+        // along it, though the ribbon itself is already whole.)
+        var on = landing && m.at !== undefined ? landing.t >= m.at : tip >= m.k;
         if (on !== m.el.classList.contains("is-in")) {
           m.el.classList.toggle("is-in", on);
           var c = on && m.station && m.el.querySelector(".count");
@@ -1338,14 +1341,41 @@
         }
       });
     }
+    // After the opening the icons and the hero's numbers come in one by one,
+    // STEP apart, in the order the ribbon meets them: each number joins where
+    // the band passes it (on phones they stand under the band: they follow
+    // it). A divider comes with the icon after it. The flow lines are all there
+    // at once and fade in as one layer (css): piece by piece they repainted
+    // the whole drawing at every frame and the cascade stuttered.
+    function cascade() {
+      var stats = [].slice.call(document.querySelectorAll(".tally li")), origin = J.getBoundingClientRect();
+      var m = J.querySelector(".journey__ribbon").getScreenCTM(), dx = m ? m.e - origin.left : 0;
+      var seq = state.marks.filter(function (k) { return k.seg && k.k <= state.heroEnd; }).concat(stats.map(function (li, i) {
+        var r = rel(li, origin);
+        return { k: state.wide ? state.g.nearest(r.cx - dx, r.cy) : state.heroEnd + 1 + i, li: li };
+      })).sort(function (a, b) { return a.k - b.k; });
+      seq.forEach(function (s, i) { s.at = i * STEP; });
+      var span = seq.length * STEP;
+      state.marks.forEach(function (k) {
+        if (k.seg || k.station || k.k > state.heroEnd) return;
+        var next = seq.filter(function (s) { return s.k >= k.k; })[0];
+        k.at = k.divider && next ? next.at : k.divider ? span : -1;
+      });
+      landing.stats = seq.filter(function (s) { return s.li; });
+      landing.end = span;
+    }
     var covered = false;
     function frame(now) {
       if (!state || holding) return;
       if (landing) {
         if (!landing.t0) landing.t0 = now;
-        var lt = (now - landing.t0) / LAND;
-        landing.tip = state.heroEnd * (.2 + .8 * lt);
-        if (lt >= 1) landing = null;
+        landing.t = now - landing.t0;
+        landing.stats.forEach(function (s) {
+          if (landing.t < s.at || !s.li.classList.contains("is-out")) return;
+          s.li.classList.remove("is-out");
+          s.li.dispatchEvent(new CustomEvent("ribbon:in"));
+        });
+        if (landing.t > landing.end) landing = null;
       }
       // Under the pinned stages (from where the first pins to where the last
       // lets go) nothing of this ribbon shows: it is not drawn there at all.
@@ -1439,12 +1469,19 @@
           if (x > 0 && x < window.innerWidth && y > 0 && y < window.innerHeight) seen++;
           pts.push([x, y, f.w * m.a, state.colourAt(k)]);
         }
-        return { pts: pts, bowl: u.bowl / 2, knot: u.knot / 2, seen: seen / pts.length };
+        var p = u.portrait;
+        return { pts: pts, bowl: u.bowl / 2, knot: u.knot / 2, seen: seen / pts.length,
+          portrait: p && { x: m.a * p.x + m.e, y: m.d * p.y + m.f, w: p.w * m.a, h: p.h * m.a, over: p.over, from: p.from / 2, to: p.to / 2 } };
       },
-      hold: function () { if (!heroDone && heroStart === null) { holding = true; heroStart = performance.now(); } },
+      hold: function () {
+        if (heroDone || heroStart !== null) return;
+        holding = true; heroStart = performance.now();
+        document.querySelectorAll(".tally li").forEach(function (li) { li.classList.add("is-out"); });
+      },
       land: function () {
         if (!holding) return;
-        holding = false; heroDone = true; landing = { t0: 0, tip: 0 };
+        holding = false; heroDone = true; landing = { t0: 0, t: -1 };
+        cascade();
         current = state.heroEnd; J.classList.add("is-drawn");
         apply(current); kick();
       }
@@ -2601,7 +2638,13 @@
     var tally = document.querySelector(".tally");
     if (tally) {
       var counts = [].slice.call(tally.querySelectorAll(".count"));
-      var go = function () { counts.forEach(function (c, i) { setTimeout(function () { countUp(c); }, 500 + i * 220); }); };
+      // (Each one counts from the moment it is there: after the opening they
+      // come in along the ribbon.)
+      var go = function () { counts.forEach(function (c, i) {
+        var li = c.closest("li");
+        if (li.classList.contains("is-out")) li.addEventListener("ribbon:in", function () { countUp(c); }, { once: true });
+        else setTimeout(function () { countUp(c); }, 500 + i * 220);
+      }); };
       // Behind the opening they wait at 0 and count once the page is there.
       if (window.rlOpening && !reduceMotion) {
         var count = go;

@@ -367,6 +367,26 @@
       setTimeout(function () { root.classList.remove("is-fading"); }, 420);
     };
 
+    // Riccardo as the hero shows him (js/04-ribbon.js, heroDecor: his
+    // shoulders fade into the cream, and his foot where the band passes in
+    // front), painted once at the size he has there. `im` is his photo, below.
+    var dprOf = function () { return Math.min(window.devicePixelRatio || 1, 2); };
+    var cut = null, portraitAt = function (p) {
+      if (!p || !im.complete || !im.naturalWidth) return null;
+      var d = dprOf(), w = Math.round(p.w * d), h = Math.round(p.h * d);
+      if (cut && cut.width === w && cut.height === h) return cut;
+      cut = document.createElement("canvas"); cut.width = w; cut.height = h;
+      var c = cut.getContext("2d"), k = Math.min(w / im.naturalWidth, h / im.naturalHeight), iw = im.naturalWidth * k, ih = im.naturalHeight * k;
+      c.drawImage(im, (w - iw) / 2, h - ih, iw, ih);
+      c.globalCompositeOperation = "destination-out";
+      [[.14, 0, 0, 0, 0, 0, .14, 1], [.86, 0, 1, 0, .86, 0, .14, 1], [0, .64, 0, 1, 0, .64, 1, .36]].slice(0, p.over ? 2 : 3).forEach(function (e) {
+        var g = c.createLinearGradient(e[0] * w, e[1] * h, e[2] * w, e[3] * h);
+        g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(.55, "rgba(0,0,0,.4)"); g.addColorStop(1, "#000");
+        c.fillStyle = g; c.fillRect(e[4] * w, e[5] * h, e[6] * w, e[7] * h);
+      });
+      return cut;
+    };
+
     // The R, sample by sample, turned into the hero's stretch of ribbon. Both
     // are described around their own centre and size; the size grows evenly
     // to the eye (by ratio) while one shape turns into the other. Drawn on a
@@ -376,7 +396,7 @@
       var canvas = document.createElement("canvas"), ctx = canvas.getContext && canvas.getContext("2d");
       var m = pathEl && pathEl.getScreenCTM && pathEl.getScreenCTM();
       if (!ctx || !m) return false;
-      var N = window.innerWidth < 760 ? 240 : 380, MORPH = 950, HAND = 260, W = window.innerWidth, H = window.innerHeight;
+      var N = window.innerWidth < 760 ? 240 : 380, MORPH = 950, HAND = 180, W = window.innerWidth, H = window.innerHeight;
       var mix = function (a, b, t) { return a + (b - a) * t; };
       var lerp3 = function (a, b, t) { return [mix(a[0], b[0], t), mix(a[1], b[1], t), mix(a[2], b[2], t)]; };
       // The logo's gradient (#brand-ribbon) at a point of its own space.
@@ -445,7 +465,7 @@
         for (j = 0; j < 24; j++) { q = (lo + hi) / 2; if (3 * .28 * q * (1 - q) * (1 - q) + 3 * .1 * q * q * (1 - q) + q * q * q < x) lo = q; else hi = q; }
         return x <= 0 ? 0 : x >= 1 ? 1 : 3 * q * q * (1 - q) + q * q * q;
       };
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var dpr = dprOf();
       canvas.className = "opening__ribbon"; canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
       canvas.style.width = W + "px"; canvas.style.height = H + "px";
       ctx.lineCap = "round";
@@ -457,17 +477,62 @@
         var B = target(way, from, Math.pow(g, 6)), fb = frameOf(way.pts), s = fa.s * Math.pow(fb.s / fa.s, g);
         var far = (s - fa.s) / (fb.s - fa.s), cx = mix(fa.x, fb.x, far), cy = mix(fa.y, fb.y, far), tint = g * g;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-        var px, py;
-        for (var i = 0; i < N; i++) {
+        var px, py, Q = [], i;
+        for (i = 0; i < N; i++) {
           var a = A[i], b = B[i];
-          var x = cx + s * mix((a[0] - fa.x) / fa.s, (b[0] - fb.x) / fb.s, g), y = cy + s * mix((a[1] - fa.y) / fa.s, (b[1] - fb.y) / fb.s, g);
-          var w = s * mix(a[2] / fa.s, b[2] / fb.s, g), col = lerp3(a[3], b[3], tint);
+          Q.push([cx + s * mix((a[0] - fa.x) / fa.s, (b[0] - fb.x) / fb.s, g), cy + s * mix((a[1] - fa.y) / fa.s, (b[1] - fb.y) / fb.s, g), s * mix(a[2] / fa.s, b[2] / fb.s, g)]);
+        }
+        var P = way.portrait, man = portraitAt(P);
+        if (man && !P.over) uncover(man, P, Q, g);
+        for (i = 0; i < N; i++) {
+          var x = Q[i][0], y = Q[i][1], w = Q[i][2], col = lerp3(A[i][3], B[i][3], tint);
           if (i && !(Math.max(x, px) + w < 0 || Math.min(x, px) - w > W || Math.max(y, py) + w < 0 || Math.min(y, py) - w > H)) {
             ctx.strokeStyle = "rgb(" + Math.round(col[0]) + "," + Math.round(col[1]) + "," + Math.round(col[2]) + ")";
             ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(x, y); ctx.stroke();
           }
           px = x; py = y;
         }
+        if (man && P.over) rise(man, P, Q, from, t, function (x, y) { return [cx + s * (x - fb.x) / fb.s, cy + s * (y - fb.y) / fb.s]; }, s / fb.s);
+      };
+      // Riccardo's way in is the ribbon's own movement. Wide screens: he
+      // stands behind it, and is seen only inside its loop, so the band
+      // uncovers him as it sweeps open: up past his head, down across his
+      // chest. The loop's open side, between its two ends, is a soft edge.
+      var uncover = function (man, P, Q, g) {
+        var end = Math.round(knot / 400 * (N - 1)), a = Q[0], b = Q[end], x = P.x + (1 - g) * 70, y = P.y;
+        var dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = dy / l, ny = -dx / l, out = 110 * Math.max(0, (g - .9) / .1), soft = 60 + 40 * g;
+        if (nx < 0) { nx = -nx; ny = -ny; }
+        ctx.save(); ctx.beginPath();
+        for (var i = 0; i <= end; i++) ctx.lineTo(Q[i][0], Q[i][1]);
+        // (By the time the edge moves out past the ends he is all inside.)
+        ctx.lineTo(b[0] - out * 2, b[1]); ctx.lineTo(a[0] - out * 2, a[1]); ctx.closePath(); ctx.clip();
+        ctx.drawImage(man, x, y, P.w, P.h);
+        var mx = (a[0] + b[0]) / 2 - nx * out, my = (a[1] + b[1]) / 2 - ny * out;
+        var e = ctx.createLinearGradient(mx, my, mx + nx * soft, my + ny * soft);
+        e.addColorStop(0, "rgba(0,0,0,0)"); e.addColorStop(1, "#000");
+        ctx.beginPath(); ctx.rect(x - 2, y - 2, P.w + 4, P.h + 4); ctx.clip();
+        ctx.globalCompositeOperation = "destination-in"; ctx.fillStyle = e; ctx.fillRect(x - 2, y - 2, P.w + 4, P.h + 4);
+        ctx.restore();
+      };
+      // Phones: the band runs behind his head and across his chest. He rises
+      // out of it as it opens, from behind the stretch in front.
+      var rise = function (man, P, Q, from, t, at, k) {
+        var e = Math.max(0, (t - .3) / .7); if (!e) return;
+        e = 1 - Math.pow(1 - e, 3);
+        var edge = [], i;
+        for (i = 1; i < N; i++) {
+          var on = aim(along(i, from)); if (on < P.from || on > P.to) continue;
+          var dx = Q[i][0] - Q[i - 1][0], dy = Q[i][1] - Q[i - 1][1], l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l;
+          if (ny > 0) { nx = -nx; ny = -ny; }
+          edge.push([Q[i][0] + nx * Q[i][2] / 2, Q[i][1] + ny * Q[i][2] / 2]);
+        }
+        if (edge.length < 2) return;
+        var a = edge[0], b = edge[edge.length - 1], o = at(P.x, P.y);
+        ctx.save(); ctx.beginPath();
+        edge.forEach(function (q) { ctx.lineTo(q[0], q[1]); });
+        ctx.lineTo(b[0] + 400, b[1]); ctx.lineTo(b[0] + 400, -300); ctx.lineTo(a[0] - 400, -300); ctx.lineTo(a[0] - 400, a[1]); ctx.closePath(); ctx.clip();
+        ctx.drawImage(man, o[0], o[1] + (1 - e) * P.h * k * .8, P.w * k, P.h * k);
+        ctx.restore();
       };
       hero.hold();
       opening.appendChild(canvas); draw(0);
@@ -508,7 +573,11 @@
     var tick = function (now) {
       if (done) return;
       var real = !want || now - t0 > CAP ? 1 : got / want;
-      if (shown >= SET && set < 3 && !set++) root.classList.add("is-set");
+      if (shown >= SET && set < 3 && !set++) {
+        root.classList.add("is-set");
+        var way = window.heroRibbon && window.heroRibbon.path && window.heroRibbon.path();
+        if (way) portraitAt(way.portrait);
+      }
       if (set < 3) real = Math.min(real, SET + set * .04);
       shown = Math.min(Math.max(shown, real), shown + Math.min(50, last ? now - last : 0) / MIN); last = now;
       if (shown > .999) shown = 1;
