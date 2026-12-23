@@ -75,7 +75,9 @@
 /* Keep the layout viewport the same width while the opening hides and
    restores the scrollbar. Otherwise the hero and its ribbon would recenter
    together as the logo unfurls into them. */
-html { scroll-behavior: smooth; scrollbar-gutter: stable; }
+/* (Transparent again once this file is here: the ground set in the <head> is
+   only for the wait, and the page's own cream belongs to the body.) */
+html { scroll-behavior: smooth; scrollbar-gutter: stable; background: transparent; }
 
 body {
   margin: 0;
@@ -1022,15 +1024,17 @@ h2 em, .hero__title em, .approach__title em{ font-style: italic; color: var(--co
 /* The route map: the five chapters as checkpoints. Desktops: a small
    vertical route at the left edge (the ribbon keeps the right); the label shows on hover or focus.
    Phones and tablets: a progress line under the header. */
-.route-map { position: fixed; left: 18px; top: 50%; z-index: 25; translate: 0 -50%; opacity: 0; pointer-events: none; transition: opacity .5s ease; }
+/* (On a small ground of its own, and with only the current number written:
+   it runs over photographs, ribbons and the footer; awards pass, 2026-12-23.) */
+.route-map { position: fixed; left: 12px; top: 50%; z-index: 25; translate: 0 -50%; padding: 14px 9px; border-radius: 999px; background: var(--page-cream); box-shadow: inset 0 0 0 1px var(--line), 0 14px 30px -18px rgba(57, 34, 54, .4); opacity: 0; pointer-events: none; transition: opacity .5s ease; }
 .route-map.is-on { opacity: 1; pointer-events: auto; }
-.route-map ol { position: relative; display: grid; gap: 30px; }
-.route-map__track { position: absolute; left: 5px; top: 10px; bottom: 10px; width: 2px; border-radius: 2px; background: rgba(81, 57, 79, .16); }
+.route-map ol { position: relative; display: grid; gap: 22px; }
+.route-map__track { position: absolute; left: 14px; top: 25px; bottom: 25px; width: 2px; border-radius: 2px; background: rgba(81, 57, 79, .16); }
 .route-map__fill { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(var(--plum), var(--coral)); transform-origin: top; transform: scaleY(0); }
 .route-map a { position: relative; display: flex; align-items: center; justify-content: flex-start; gap: 8px; min-height: 22px; color: var(--plum); text-decoration: none; }
-.route-map__num { font: italic 400 15px/1 var(--serif); color: var(--muted); transition: color .3s; }
+.route-map__num { position: absolute; left: 32px; font: italic 400 17px/1 var(--serif); color: var(--coral-text); opacity: 0; pointer-events: none; transition: opacity .3s; }
 .route-map__dot { width: 12px; height: 12px; border-radius: 50%; background: var(--page-cream); box-shadow: inset 0 0 0 2px rgba(81, 57, 79, .35); transition: background .3s, box-shadow .3s, transform .3s; }
-.route-map__label { position: absolute; left: 44px; white-space: nowrap; padding: 6px 12px; border-radius: 999px; background: var(--plum-deep); color: var(--cream); font-size: var(--fs-small); font-weight: 600; opacity: 0; translate: -6px 0; pointer-events: none; transition: opacity .25s, translate .25s; }
+.route-map__label { position: absolute; left: 30px; white-space: nowrap; padding: 6px 12px; border-radius: 999px; background: var(--plum-deep); color: var(--cream); font-size: var(--fs-small); font-weight: 600; opacity: 0; translate: -6px 0; pointer-events: none; transition: opacity .25s, translate .25s; }
 .route-map a:hover .route-map__label, .route-map a:focus-visible .route-map__label { opacity: 1; translate: 0 0; }
 .route-map a.is-past .route-map__dot { background: var(--plum); box-shadow: none; }
 .route-map a.is-here .route-map__dot { background: var(--coral); box-shadow: 0 0 0 4px rgba(232, 124, 97, .25); transform: scale(1.15); }
@@ -1606,7 +1610,7 @@ html.lenis, html.lenis body { height: auto; }
 .chapter-num {
   display: inline-flex; align-items: center; gap: .75em; margin-right: .85em;
   font: italic 400 1.7em/1 var(--serif); letter-spacing: 0; text-transform: none;
-  color: var(--coral-ink); vertical-align: -.16em;
+  color: var(--coral-text); vertical-align: -.16em;
 }
 .chapter-num::after { content: ""; width: 44px; height: 1px; background: currentColor; opacity: .45; }
 
@@ -1857,7 +1861,7 @@ html.lenis, html.lenis body { height: auto; }
 .reel__face--brand p { font-family: var(--serif); font-size: calc(clamp(30px, 2.6vw, 40px) * var(--serif-k)); line-height: 1.02; letter-spacing: -.02em; }
 .reel__face--brand em { display: block; color: #f0a088; }
 .reel__face--brand span { font-size: var(--fs-label); letter-spacing: .14em; text-transform: uppercase; opacity: .7; }
-.reel__cursor { position: absolute; left: 0; top: 0; z-index: 3; display: grid; place-items: center; width: 92px; height: 92px; border-radius: 50%; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--cream); background: var(--coral); pointer-events: none; transform: translate(var(--cx, 50%), var(--cy, 50%)) translate(-50%, -50%); scale: 0; transition: scale .35s cubic-bezier(.34, 1.5, .64, 1); }
+.reel__cursor { position: absolute; left: 0; top: 0; z-index: 3; display: grid; place-items: center; width: 92px; height: 92px; border-radius: 50%; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--plum-deep); background: var(--coral); pointer-events: none; transform: translate(var(--cx, 50%), var(--cy, 50%)) translate(-50%, -50%); scale: 0; transition: scale .35s cubic-bezier(.34, 1.5, .64, 1); }
 @media (hover: hover) and (pointer: fine) {
   .reel .vid__play { display: none; }
   .reel.is-aiming .reel__cursor { scale: 1; }
@@ -1888,7 +1892,7 @@ html.lenis, html.lenis body { height: auto; }
    headline set large beside Riccardo in an arch, with a thin offset arch
    behind it and a slowly turning badge on its shoulder; the four promises
    in a numbered row along a hairline. */
-.solution { position: relative; padding: clamp(72px, 9vw, 132px) clamp(20px, 6vw, 96px) clamp(88px, 10vw, 150px); }
+.solution { position: relative; padding: clamp(72px, 9vw, 132px) clamp(20px, 6vw, 96px) clamp(40px, 4vw, 64px); }
 .sol__meta, .sol__spread, .sol__rules { position: relative; z-index: 1; max-width: 1280px; margin-left: auto; margin-right: auto; }
 .sol__meta { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
 .sol__meta .eyebrow { margin: 0; }
@@ -2054,7 +2058,7 @@ html.lenis, html.lenis body { height: auto; }
 .pg-index { list-style: none; padding: 0; margin-top: clamp(40px, 5vw, 64px); border-top: 1px solid var(--line); }
 .pg-index__row { position: relative; display: grid; grid-template-columns: 64px minmax(0, 1.3fr) minmax(0, 1fr) 56px; align-items: center; gap: 16px 24px; padding: clamp(22px, 2.4vw, 34px) 8px; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; isolation: isolate; }
 .pg-index__row::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 18px; background: var(--blush-pale); opacity: 0; transform: scaleY(.6); transition: opacity .4s, transform .5s cubic-bezier(.2, .8, .2, 1); }
-.pg-index__num { font: italic 400 calc(22px * var(--serif-s))/1 var(--serif); color: var(--coral-ink); }
+.pg-index__num { font: italic 400 calc(22px * var(--serif-s))/1 var(--serif); color: var(--coral-text); }
 .pg-index__title { font: 400 calc(clamp(30px, 3.2vw, 50px) * var(--serif-k))/1.02 var(--serif); letter-spacing: -.02em; color: var(--plum-deep); transition: transform .5s cubic-bezier(.2, .8, .2, 1), color .3s; }
 .pg-index__body { font-size: var(--fs-small); line-height: 1.5; color: var(--ink-soft); }
 .pg-index__go { justify-self: end; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; color: var(--plum); box-shadow: inset 0 0 0 1px rgba(81, 57, 79, .25); transition: background .35s, color .35s, box-shadow .35s; }
@@ -2116,7 +2120,7 @@ html.lenis, html.lenis body { height: auto; }
 @media (max-width: 560px) { .ib-tiles li:nth-child(even) { translate: none; } }
 .ib-tile { position: relative; display: flex; flex-direction: column; min-height: clamp(300px, 30vw, 420px); padding: 24px 24px 26px; border-radius: 28px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); color: var(--plum-deep); text-decoration: none; overflow: hidden; isolation: isolate; transition: color .45s ease, box-shadow .45s; }
 .ib-tile::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--plum-deep); clip-path: circle(0 at 85% 100%); transition: clip-path .7s cubic-bezier(.65, 0, .25, 1); }
-.ib-tile__num { font: italic 400 16px/1 var(--serif); color: var(--coral-ink); transition: color .45s; }
+.ib-tile__num { font: italic 400 16px/1 var(--serif); color: var(--plum); transition: color .45s; }
 .ib-tile__short { margin-top: auto; font: 400 calc(clamp(46px, 4.6vw, 72px) * var(--serif-k))/.95 var(--serif); letter-spacing: -.02em; overflow-wrap: anywhere; }
 .ib-tile__foot { display: grid; gap: 6px; margin-top: 18px; padding-right: 52px; }
 .ib-tile__title { font-weight: 600; font-size: var(--fs-body); }
@@ -2316,26 +2320,40 @@ html.lenis, html.lenis body { height: auto; }
    before, so the next slides up over it and the titles pile into a list;
    once all four are up, the list holds a moment, then the page goes on. */
 /* (Each row is one step shorter than the one before, so all their feet
-   meet at the list's foot: once the last is up, the pile holds for
-   --hold, then leaves together, still in order.) */
-.rules { --step: clamp(92px, 9.4vw, 128px); --rule-h: clamp(300px, 44vh, 420px); --hold: 26vh; position: relative; margin: clamp(56px, 7vw, 100px) 0 0; padding: 0; list-style: none; }
-.sol__rules { --rule-h: clamp(200px, 26vh, 260px); --hold: 0px; margin-left: auto; margin-right: auto; } /* home: the four promises, stacked like the method rows */
-.rule { position: sticky; top: calc(var(--header-h) + 12px + var(--i) * var(--step)); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 25em); grid-template-rows: auto 1fr; column-gap: clamp(28px, 6vw, 110px); box-sizing: border-box; height: calc(var(--rule-h) + (var(--n) - 1 - var(--i)) * var(--step) + var(--hold)); padding: 16px 0 40px; border-top: 1px solid rgba(63, 36, 59, .22); background: var(--grain), var(--page-cream); }
-.rule__label { grid-column: 1 / -1; display: flex; gap: 10px; align-items: baseline; margin: 0 0 14px; font: 600 var(--fs-label)/1 var(--sans); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--muted); }
+   meet at the list's foot and the pile leaves together, still in order.
+   In the flow they overlap, so the next one is only --gap away: with every
+   row standing at its full height, most of the way down was empty cream;
+   awards pass, 2026-12-23.) */
+.rules { --type: min(clamp(44px, 6.9vw, 118px), 14.5vh); --step: calc(var(--type) * var(--serif-k) + 58px); --gap: calc(var(--step) + 11vh); --rule-h: calc(var(--step) + 32px); position: relative; margin: clamp(48px, 5vw, 76px) 0 0; padding: 0; list-style: none; }
+.sol__rules { margin-left: auto; margin-right: auto; } /* home: the four promises, stacked like the method rows */
+.rule { --tall: calc(var(--rule-h) + (var(--n) - 1 - var(--i)) * var(--step)); position: sticky; top: calc(var(--header-h) + 12px + var(--i) * var(--step)); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 19em); grid-template-rows: auto 1fr; column-gap: clamp(24px, 3.4vw, 72px); box-sizing: border-box; height: var(--tall); padding: 16px 0 0; background: var(--grain), var(--page-cream); }
+.rule + .rule { margin-top: calc(var(--gap) - var(--tall) - var(--step)); }
+@media (min-width: 760px) and (max-width: 1279.98px) {
+  .rules { --type: min(6.2vw, 14.5vh); }
+  .rule { grid-template-columns: minmax(0, 1fr) minmax(0, 15em); }
+}
+/* The line over each row is the ribbon, thin: plum to coral, drawn across
+   as the row comes up (where the browser can tie it to the scroll). */
+.rule::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--plum), var(--mauve) 55%, var(--coral)); transform-origin: 0 50%; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .rule::before { animation: rule-line linear both; animation-timeline: view(); animation-range: entry 0% cover 34%; }
+  }
+}
+@keyframes rule-line { from { transform: scaleX(0); } to { transform: none; } }
+.rule__label { grid-column: 1 / -1; display: flex; gap: 10px; align-items: baseline; margin: 0 0 10px; font: 600 var(--fs-label)/1 var(--sans); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--muted); }
 .rule__label span { font: italic 400 18px/1 var(--serif); letter-spacing: 0; color: var(--coral-text); }
-.rule h3 { margin: 0; font: 400 calc(clamp(40px, 5.4vw, 84px) * var(--serif-k))/.95 var(--serif); letter-spacing: -.02em; color: var(--plum-deep); }
+.rule h3 { margin: 0; white-space: nowrap; font: 400 calc(var(--type) * var(--serif-k))/.95 var(--serif); letter-spacing: -.03em; color: var(--plum-deep); }
 .rule:nth-child(even) h3 { font-style: italic; color: var(--coral-ink); }
-.rule__body { margin: .35em 0 0; max-width: 25em; font-size: clamp(16px, 1.2vw, 18px); line-height: 1.5; color: var(--ink-soft); }
+.rule__body { margin: .35em 0 0; max-width: 21em; font-size: clamp(16px, 1.2vw, 18px); line-height: 1.5; color: var(--ink-soft); }
 @media (max-width: 759px) {
-  /* (Mobile pass, 2026-12-08: the strip each row keeps in the pile is one
-     step tall; a head, label and title (two lines at most), fits in it,
-     and the body starts below it, so no cut-off line of the body peeks
-     out under the next row.) */
-  .rules { --step: 104px; --rule-h: 300px; --hold: 22vh; }
-  .sol__rules { --rule-h: 220px; --hold: 0px; }
+  /* (The strip each row keeps in the pile is one step tall: the label and
+     the title, on one line, fit in it, and the body starts below it, so no
+     cut-off line of the body peeks out under the next row.) */
+  .rules { --type: clamp(26px, 8.2vw, 46px); --step: calc(var(--type) * var(--serif-k) + 54px); --gap: calc(var(--step) + 96px); --rule-h: calc(var(--step) + 96px); }
   .rule { grid-template-columns: 1fr; grid-template-rows: auto auto 1fr; align-content: start; padding: 14px 0 0; }
-  .rule h3 { font-size: calc(clamp(28px, 7.6vw, 40px) * var(--serif-k)); line-height: 1; }
-  .rule__body { margin-top: 32px; }
+  .rule h3 { line-height: 1; }
+  .rule__body { margin-top: 20px; }
   /* The ribbon runs down the right edge here: the words stop short of it. */
   .sol__rules .rule__body { padding-right: 20px; }
 }
@@ -2515,7 +2533,7 @@ html.lenis, html.lenis body { height: auto; }
 .cross__text { padding: clamp(32px, 4vw, 60px) 0; }
 .cross__kicker { margin: 0; }
 .cross__title { margin: 14px 0 0; font: 400 calc(clamp(40px, 5.6vw, 88px) * var(--serif-k))/.95 var(--serif); letter-spacing: -.025em; color: var(--plum-deep); }
-.cross__title em { color: var(--coral-ink); }
+.cross__title em { color: var(--coral-text); }
 .cross__link { color: inherit; text-decoration: none; }
 .cross__link::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; }
 .cross__link:focus-visible { outline: none; }

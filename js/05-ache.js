@@ -4,12 +4,13 @@
  * The section holds one screen still (CSS: .ache.is-live) while the scroll
  * runs through it, as progress p from 0 to 1 (concept C «Il filo da seguire», 2026-12-05):
  *   .02–.30  the words fill in one by one; the stickers land on theirs
- *   .34–.44  the words leave upwards
- *   .42–.60  the symptoms land scattered, joined by faint aimless lines
- *   .48–.80  the beats take turns (the problem, its cost, «è solo ansia», «Capire il perché»);
+ *   .33–.41  the words leave upwards
+ *   .36–.54  the symptoms land scattered, joined by faint aimless lines
+ *   .41–.80  the beats take turns (the problem, its cost, «è solo ansia», «Capire il perché»);
  *            with the cost, the evenings put off land too («rimandata»)
  *   .62–.88  the ribbon threads them one by one and they fall into one calm line
- *   .90–.97  the stickers let go; .92–1 the ribbon slides out through the right edge
+ *   .88–1    the calm line holds, and goes up with the page: it used to slide
+ *            out first, and left the screen empty (awards pass, 2026-12-23)
  * Loaded before js/04-ribbon.js, so the section already has its final height
  * when the ribbon measures its route. Without the script, or with reduced
  * motion, the content stands in order and the marquee holds still.
@@ -476,19 +477,19 @@
     set("--twirl", ease(ramp(p, 0, .2)).toFixed(3));
     set("--twirl-r", ease(ramp(p, .06, .28)).toFixed(3));
     // ...and as the words leave they unwind, running out at their far end.
-    set("--twirl-out", ease(ramp(p, .3, .46)).toFixed(3));
-    var out = ease(ramp(p, .34, .44));
+    set("--twirl-out", ease(ramp(p, .29, .43)).toFixed(3));
+    var out = ease(ramp(p, .33, .405));
     set("--words-o", (1 - out).toFixed(3));
     set("--words-y", (-70 * out).toFixed(1) + "px");
     set("--words-s", (1 - .06 * out).toFixed(3));
 
     var g = geo, list = g.list, m = list.length;
-    // .44–.60 the faint lines wander between the stickers; they fade as the
+    // .36–.54 the faint lines wander between the stickers; they fade as the
     // ribbon arrives. The ribbon threads from .62 to .86, and the stickers
-    // fall into line from .68 to .88; at the end they let the ribbon go on alone.
-    set("--scribble", (ease(ramp(p, .44, .6))).toFixed(3));
+    // fall into line from .68 to .88 and stay on it.
+    set("--scribble", (ease(ramp(p, .36, .54))).toFixed(3));
     set("--scribble-o", (1 - ease(ramp(p, .6, .74))).toFixed(3));
-    var pull = ease(ramp(p, .68, .88)), thread = ease(ramp(p, .62, .86)), gone = ease(ramp(p, .9, .97));
+    var pull = ease(ramp(p, .68, .88)), thread = ease(ramp(p, .62, .86));
     var at = g.pre - 1, all = g.pts.pre.slice(), places = [];
     for (i = 0; i < m; i++) {
       var q = [g.sc[i][0] + (g.ln[i][0] - g.sc[i][0]) * pull, g.sc[i][1] + (g.ln[i][1] - g.sc[i][1]) * pull];
@@ -509,40 +510,32 @@
       gMid.setAttribute("stop-color", hexMix("6a4a5e", "a8606a", pull));
     }
     var drawn = g.stub + (g.total - g.stub) * thread;
-    // Once flat, it slides on out through the right edge, so the screen
-    // lets go clean and the gallery's ribbon comes back in from the left.
-    var leave = ease(ramp(p, .92, 1));
-    if (leave > 0) {
-      line.setAttribute("stroke-dasharray", g.total.toFixed(1) + " " + (g.total + 40).toFixed(1));
-      line.setAttribute("stroke-dashoffset", (-leave * (g.total + 20)).toFixed(1));
-      here.setAttribute("visibility", "hidden");
-    } else if (drawn < g.total - 1) {
-      line.removeAttribute("stroke-dashoffset");
+    if (drawn < g.total - 1) {
       line.setAttribute("stroke-dasharray", drawn.toFixed(1) + " " + (g.total + 40).toFixed(1));
       var pt = line.getPointAtLength(drawn);
       here.setAttribute("transform", "translate(" + pt.x.toFixed(1) + " " + pt.y.toFixed(1) + ")");
       here.setAttribute("visibility", "visible");
     } else {
-      line.removeAttribute("stroke-dasharray"); line.removeAttribute("stroke-dashoffset");
+      line.removeAttribute("stroke-dasharray");
       here.setAttribute("visibility", "hidden");
     }
     tags.forEach(function (t) { if (list.indexOf(t) < 0) t.el.style.display = "none"; else t.el.style.display = ""; });
     list.forEach(function (t, j) {
-      var from = t.s.late ? .58 : .42, span = t.s.late ? .06 : .1;
+      var from = t.s.late ? .56 : .365, span = t.s.late ? .06 : .1;
       var inAt = from + span * j / Math.max(1, m - 1);
       var on = p >= inAt, threaded = drawn >= g.cum[at + 1 + j] - 4;
       var x = places[j][0] + g.side[j][0] * pull, y = places[j][1] + g.side[j][1] * pull;
       var r = (1 - pull) * (j % 2 ? 5 : -6);
       t.el.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px) translate(-50%,-50%) rotate(" + r.toFixed(1) + "deg)";
-      t.el.style.opacity = on ? (1 - gone).toFixed(3) : "";
+      t.el.style.opacity = on ? "1" : "";
       t.el.classList.toggle("is-on", on);
       t.el.classList.toggle("is-threaded", threaded && thread > 0);
     });
 
-    // The beats take turns from .48 to .72 (the last one stays while the
+    // The beats take turns from .41 to .72 (the last one stays while the
     // line settles), however many there are.
     var onB = -1, nb = beats.length;
-    for (var bi = 0; bi < nb; bi++) if (p >= .48 + (nb > 1 ? .24 * bi / (nb - 1) : 0)) onB = bi;
+    for (var bi = 0; bi < nb; bi++) if (p >= .41 + (nb > 1 ? .31 * bi / (nb - 1) : 0)) onB = bi;
     beats.forEach(function (b, j) { b.classList.toggle("is-on", j === onB); b.classList.toggle("is-past", onB > j); });
   }
   function ask() { if (!raf) raf = requestAnimationFrame(frame); }

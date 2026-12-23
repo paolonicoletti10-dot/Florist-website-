@@ -15,7 +15,7 @@
   <meta name="description" content="Riccardo Lucioli, nutrizionista a Siena e online in tutta Italia. Percorsi su misura per IBS, SIBO, gonfiore e disturbi digestivi, con supporto continuo.">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://YOUR-DOMAIN.it/">
-  <meta name="theme-color" content="#3f243b">
+  <meta name="theme-color" content="#fff8ee">
   <meta name="author" content="Riccardo Lucioli">
 
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -44,7 +44,13 @@
   <link rel="preload" href="assets/fonts/FrauncesSoft-480-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/Figtree-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/img/hero-portrait-01.webp" as="image" type="image/webp" fetchpriority="high">
-  <link rel="stylesheet" href="css/styles.css">
+  <!-- The tab turns cream as soon as the page answers (Paolo, 2026-12-23: no
+       black flash). A browser in dark mode shows an empty tab in black, and a
+       stylesheet in the <head> kept it empty until it had all arrived: so the
+       ground is set here and the stylesheet opens the <body>. The empty script
+       makes Firefox wait for it before drawing anything unstyled. -->
+  <meta name="color-scheme" content="light">
+  <style>html{background:#fff8ee}html.is-covering{background:#3f243b}</style>
 
   <!-- (SEO pass, 2026-12-08: who the site is about, from what it states;
        the patient and review counts stay out until Riccardo confirms them.
@@ -52,6 +58,8 @@
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://YOUR-DOMAIN.it/#site","name":"Riccardo Lucioli · Nutrizionista","url":"https://YOUR-DOMAIN.it/","inLanguage":"it-IT","publisher":{"@id":"https://YOUR-DOMAIN.it/#riccardo"}},{"@context":"https://schema.org","@type":"Person","@id":"https://YOUR-DOMAIN.it/#riccardo","name":"Riccardo Lucioli","jobTitle":"Nutrizionista","url":"https://YOUR-DOMAIN.it/","image":"https://YOUR-DOMAIN.it/assets/img/hero-portrait-01.webp","alumniOf":{"@type":"CollegeOrUniversity","name":"Università di Siena"},"knowsAbout":["Intestino e digestione","Sindrome dell’intestino irritabile (IBS)","SIBO","Gastrite e reflusso","MICI","Ormoni e dimagrimento"],"sameAs":["https://www.instagram.com/riccardo_lucioli_nutrizionista/"]}]</script>
 </head>
 <body id="top">
+  <link rel="stylesheet" href="css/styles.css">
+  <script> </script>
   <!-- The brand sprite: the mark and the drawn flourish (brand pass, 2026-12-02). -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
@@ -80,9 +88,9 @@
 <!-- header:start (written by tools/build-pages.mjs) -->
   <header class="site-header">
     <div class="site-header__inner">
-      <a class="brand" href="#top" aria-label="Riccardo Lucioli, Nutrizionista">
+      <a class="brand" href="#top">
         <svg class="brand__mark" aria-hidden="true" focusable="false"><use href="#mark"/></svg>
-        <span class="brand__text"><span class="brand__name">Riccardo Lucioli</span><span class="brand__role">Nutrizionista</span></span>
+        <span class="brand__text"><span class="brand__name">Riccardo Lucioli</span> <span class="brand__role">Nutrizionista</span></span>
       </a>
       <nav class="site-nav" aria-label="Principale">
         <a class="site-nav__link" href="intestino/">Percorsi</a>
@@ -226,13 +234,13 @@
           </ul>
         </div>
         <div class="rating rise">
-          <strong class="stars" aria-label="5 stelle"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></strong>
+          <strong class="stars" role="img" aria-label="5 stelle"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></strong>
           <span>Recensioni su Google</span>
         </div>
         <!-- Real Google reviews only. Maria V.'s review is one review (it used to be
              split across six cards). DA COMPLETARE: the other cards are waiting for
              real Google reviews from Riccardo's profile, copied with name as shown. -->
-        <div class="reviews" data-reviews aria-label="Recensioni dei pazienti">
+        <div class="reviews" data-reviews role="group" aria-label="Recensioni dei pazienti">
           <ul class="reviews__src">
             <li><b>Maria V.</b><p>«Scelta più giusta che avessi mai fatto! Già fin dalla prima settimana qualche problema intestinale si è risolto.»</p></li>
             <li><b>Maria V.</b><p>«Ho smesso di avere quei forti crampi alla pancia che avevo durante e post pasti. Si prendono a cuore il loro paziente senza lasciarlo allo sbaraglio.»</p></li>
@@ -463,7 +471,7 @@
             <div class="reel__cube">
           <article class="reel__face" data-face="0" aria-label="Video testimonianza 1">
               <noscript><a class="vid__nojs" href="assets/video/video-1.mp4">Guarda la video testimonianza 1 (video MP4, 1 minuto e 18 secondi)</a></noscript>
-              <button class="vid" type="button" data-src="assets/video/video-1.mp4" data-title="Video testimonianza 1" aria-label="Guarda la video testimonianza 1, durata 1 minuto e 18 secondi">
+              <button class="vid" type="button" data-src="assets/video/video-1.mp4" data-title="Video testimonianza 1" aria-label="Ascolta la sua storia: video testimonianza 1, durata 1 minuto e 18 secondi">
               <video muted playsinline preload="none" poster="assets/img/video-poster-01.webp" data-src="assets/video/video-1.mp4"></video>
               <span class="vid__fallback" aria-hidden="true">Testimonianza 01</span>
               <span class="vid__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
@@ -472,7 +480,7 @@
             </article>
           <article class="reel__face" data-face="1" aria-label="Video testimonianza 2">
               <noscript><a class="vid__nojs" href="assets/video/video-2.mp4">Guarda la video testimonianza 2 (video MP4, 2 minuti e 11 secondi)</a></noscript>
-              <button class="vid" type="button" data-src="assets/video/video-2.mp4" data-title="Video testimonianza 2" aria-label="Guarda la video testimonianza 2, durata 2 minuti e 11 secondi">
+              <button class="vid" type="button" data-src="assets/video/video-2.mp4" data-title="Video testimonianza 2" aria-label="Ascolta la sua storia: video testimonianza 2, durata 2 minuti e 11 secondi">
               <video muted playsinline preload="none" poster="assets/img/video-poster-02.webp" data-src="assets/video/video-2.mp4"></video>
               <span class="vid__fallback" aria-hidden="true">Testimonianza 02</span>
               <span class="vid__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
@@ -481,7 +489,7 @@
             </article>
           <article class="reel__face" data-face="2" aria-label="Video testimonianza 3">
               <noscript><a class="vid__nojs" href="assets/video/video-3.mp4">Guarda la video testimonianza 3 (video MP4, 1 minuto e 6 secondi)</a></noscript>
-              <button class="vid" type="button" data-src="assets/video/video-3.mp4" data-title="Video testimonianza 3" aria-label="Guarda la video testimonianza 3, durata 1 minuto e 6 secondi">
+              <button class="vid" type="button" data-src="assets/video/video-3.mp4" data-title="Video testimonianza 3" aria-label="Ascolta la sua storia: video testimonianza 3, durata 1 minuto e 6 secondi">
               <video muted playsinline preload="none" poster="assets/img/video-poster-03.webp" data-src="assets/video/video-3.mp4"></video>
               <span class="vid__fallback" aria-hidden="true">Testimonianza 03</span>
               <span class="vid__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>

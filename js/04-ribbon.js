@@ -1529,7 +1529,7 @@
           card.className = "review";
           if (copy) card.setAttribute("aria-hidden", "true");
           card.innerHTML = '<header><span class="review__avatar" aria-hidden="true">' + name.charAt(0) + '</span>' +
-            '<span><strong>' + name + '</strong><small><span class="review__stars" aria-label="5 stelle">★★★★★</span> Google</small></span></header>';
+            '<span><strong>' + name + '</strong><small><span class="review__stars" role="img" aria-label="5 stelle">★★★★★</span> Google</small></span></header>';
           card.appendChild(li.querySelector("p").cloneNode(true));
           track.appendChild(card);
         });

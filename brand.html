@@ -7,13 +7,19 @@
   <meta name="description" content="Le regole dell’identità visiva di Riccardo Lucioli: marchio, colori, caratteri, il nastro, i componenti e il tono di voce.">
   <!-- Internal reference, not a page for patients: keep it out of search and out of sitemap.xml. -->
   <meta name="robots" content="noindex,nofollow">
-  <meta name="theme-color" content="#3f243b">
+  <meta name="theme-color" content="#fff8ee">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/FrauncesSoft-560.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/Figtree-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css">
+  <!-- The tab turns cream as soon as the page answers (Paolo, 2026-12-23: no
+       black flash). A browser in dark mode shows an empty tab in black, and a
+       stylesheet in the <head> kept it empty until it had all arrived: so the
+       ground is set here and the stylesheet opens the <body>. The empty script
+       makes Firefox wait for it before drawing anything unstyled. -->
+  <meta name="color-scheme" content="light">
+  <style>html{background:#fff8ee}html.is-covering{background:#3f243b}</style>
   <style>
     /* Everything here uses the site's own tokens from css/styles.css, so this
        page shows the system as it really is. */
@@ -58,6 +64,11 @@
     .lockup { display: flex; align-items: center; gap: 14px; }
     .lockup svg { width: 52px; height: 54px; overflow: visible; }
     .lockup .brand__name { font-size: 40px; }
+    @media (max-width: 359px) {
+      .lockup .brand__name { font-size: 30px; } .clear { padding-left: 14px !important; padding-right: 14px !important; }
+      .pairs { font-size: 13px; } .pairs th, .pairs td { padding-left: 4px; padding-right: 4px; } .pairs .demo { padding: 4px 6px; }
+    }
+    .site-footer__sign .brand__role { color: var(--coral-on-dark); }
     .tile--dark .brand__name { color: var(--cream); }
     .tile--dark .brand__role { color: var(--coral-on-dark); }
     .tile--dark .lockup svg, .tile--dark .solo { --mark-paint: url(#brand-ribbon-dark); }
@@ -85,6 +96,7 @@
     .pairs th, .pairs td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--line); }
     .pairs th { font-size: var(--fs-label); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--muted); font-weight: 600; }
     .pairs .demo { display: inline-block; padding: 4px 10px; border-radius: 6px; font-weight: 600; }
+    .pairs tr:nth-child(4) .demo { font-size: 24px; } /* the headline coral: 24px and up only */
     .table-scroll { overflow-x: auto; }
 
     /* Type */
@@ -138,6 +150,8 @@
   </style>
 </head>
 <body id="top" class="bk">
+  <link rel="stylesheet" href="css/styles.css">
+  <script> </script>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
       <linearGradient id="brand-ribbon" gradientUnits="userSpaceOnUse" x1="14" y1="54" x2="56" y2="50"><stop offset="0" stop-color="#51394f"/><stop offset=".55" stop-color="#8d5a68"/><stop offset="1" stop-color="#e87c61"/></linearGradient>
@@ -150,9 +164,9 @@
 
   <header class="site-header is-scrolled">
     <div class="site-header__inner">
-      <a class="brand" href="./" aria-label="Riccardo Lucioli, Nutrizionista: torna alla home">
+      <a class="brand" href="./">
         <svg class="brand__mark" aria-hidden="true" focusable="false"><use href="#mark"/></svg>
-        <span class="brand__text"><span class="brand__name">Riccardo Lucioli</span><span class="brand__role">Nutrizionista</span></span>
+        <span class="brand__text"><span class="brand__name">Riccardo Lucioli</span> <span class="brand__role">Nutrizionista</span></span>
       </a>
       <nav class="site-nav" aria-label="Principale">
         <a href="./"><span aria-hidden="true">←</span>&nbsp;Torna al sito</a>
@@ -195,10 +209,10 @@
         <p class="lead">Un solo tratto: sale come l’asta della R, fa un giro (il nodo) e se ne esce dritto verso il corallo. È sempre disegnato con la sfumatura del nastro; si usa con il nome accanto in tutte le intestazioni, da solo solo dove lo spazio è quadrato (icona, avatar, timbro).</p>
         <div class="grid g2">
           <div class="tile stage-box">
-            <div class="lockup"><svg aria-hidden="true"><use href="#mark"/></svg><span class="brand__text"><span class="brand__name">Riccardo Lucioli</span><span class="brand__role">Nutrizionista</span></span></div>
+            <div class="lockup"><svg aria-hidden="true"><use href="#mark"/></svg><span class="brand__text"><span class="brand__name">Riccardo Lucioli</span> <span class="brand__role">Nutrizionista</span></span></div>
           </div>
           <div class="tile tile--dark stage-box">
-            <div class="lockup"><svg aria-hidden="true"><use href="#mark"/></svg><span class="brand__text"><span class="brand__name">Riccardo Lucioli</span><span class="brand__role">Nutrizionista</span></span></div>
+            <div class="lockup"><svg aria-hidden="true"><use href="#mark"/></svg><span class="brand__text"><span class="brand__name">Riccardo Lucioli</span> <span class="brand__role">Nutrizionista</span></span></div>
           </div>
         </div>
         <div class="grid g4">
@@ -378,9 +392,9 @@
   <footer class="site-footer">
     <div class="site-footer__inner">
       <div class="site-footer__sign">
-        <a class="brand" href="./" aria-label="Riccardo Lucioli, Nutrizionista: torna alla home">
+        <a class="brand" href="./">
           <svg class="brand__mark" aria-hidden="true" focusable="false"><use href="#mark"/></svg>
-          <span class="brand__text"><span class="brand__name">Riccardo Lucioli</span><span class="brand__role">Nutrizionista</span></span>
+          <span class="brand__text"><span class="brand__name">Riccardo Lucioli</span> <span class="brand__role">Nutrizionista</span></span>
         </a>
         <p class="site-footer__line">Il tuo percorso <em>verso l’equilibrio.</em></p>
       </div>

@@ -33,13 +33,40 @@
       return { el: t, tp: t.querySelector("textPath"), text: t.querySelector(".tape__text"), period: 0, par: 0 };
     });
   }
-  function smooth(pts) {
-    var d = "M" + pts[0][0].toFixed(1) + " " + pts[0][1].toFixed(1);
+  // The curve through the points, as its Bézier pieces [from, c1, c2, to].
+  function curve(pts) {
+    var out = [];
     for (var i = 0; i < pts.length - 1; i++) {
       var p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
-      d += "C" + (p1[0] + (p2[0] - p0[0]) / 6).toFixed(1) + " " + (p1[1] + (p2[1] - p0[1]) / 6).toFixed(1) + " " + (p2[0] - (p3[0] - p1[0]) / 6).toFixed(1) + " " + (p2[1] - (p3[1] - p1[1]) / 6).toFixed(1) + " " + p2[0].toFixed(1) + " " + p2[1].toFixed(1);
+      out.push([p1, [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6], [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6], p2]);
     }
-    return d;
+    return out;
+  }
+  function pathOf(segs) {
+    var f = function (p) { return p[0].toFixed(1) + " " + p[1].toFixed(1); };
+    return segs.reduce(function (d, s) { return d + "C" + f(s[1]) + " " + f(s[2]) + " " + f(s[3]); }, "M" + f(segs[0][0]));
+  }
+  // Points spread evenly along the curve (`count` of the length, or a plain
+  // number), worked out here rather than asked of the browser: thousands of
+  // getPointAtLength calls froze phones for seconds. `per` is how finely
+  // each piece is cut to measure it.
+  function spread(segs, count, per) {
+    var X = [segs[0][0][0]], Y = [segs[0][0][1]], S = [0];
+    segs.forEach(function (s) {
+      for (var k = 1; k <= per; k++) {
+        var t = k / per, u = 1 - t, a = u * u * u, b = 3 * u * u * t, c = 3 * u * t * t, e = t * t * t;
+        var x = a * s[0][0] + b * s[1][0] + c * s[2][0] + e * s[3][0], y = a * s[0][1] + b * s[1][1] + c * s[2][1] + e * s[3][1], n = X.length - 1;
+        S.push(S[n] + Math.hypot(x - X[n], y - Y[n])); X.push(x); Y.push(y);
+      }
+    });
+    var T = S[S.length - 1], N = typeof count === "function" ? count(T) : count, P = [], j = 0;
+    for (var i = 0; i <= N; i++) {
+      var l = T * i / N;
+      while (j < S.length - 2 && S[j + 1] < l) j++;
+      var f = (l - S[j]) / (S[j + 1] - S[j] || 1);
+      P.push([X[j] + (X[j + 1] - X[j]) * f, Y[j] + (Y[j + 1] - Y[j]) * f]);
+    }
+    return P;
   }
   // From a to b with a loop on the way, drawn the way a hand would (Paolo's
   // reference, 2026-12-07): the line runs on past where it will cross,
@@ -61,10 +88,9 @@
   // while the ends and a short stretch through each node hold still (the
   // line still runs through the nodes, at the angle it had); then draw it
   // again through every few samples.
-  function relax(d, nodes, n) {
-    jr.line.setAttribute("d", d);
-    var T = jr.line.getTotalLength(), step = 6, N = Math.max(2, Math.round(T / step)), P = [], fix = [];
-    for (var i = 0; i <= N; i++) { var q = jr.line.getPointAtLength(T * i / N); P.push([q.x, q.y]); fix.push(i < 3 || i > N - 3); }
+  function relax(pts, nodes, n) {
+    var P = spread(curve(pts), function (T) { return Math.max(2, Math.round(T / 6)); }, 48), N = P.length - 1;
+    var fix = P.map(function (p, i) { return i < 3 || i > N - 3; });
     nodes.forEach(function (nd) {
       var bi = 0, bd = 1e9;
       P.forEach(function (p, i) { var dd = Math.hypot(p[0] - nd[0], p[1] - nd[1]); if (dd < bd) { bd = dd; bi = i; } });
@@ -81,7 +107,7 @@
     var out = [];
     for (var m = 0; m < N; m += 4) out.push(P[m]);
     out.push(P[N]);
-    return smooth(out);
+    return curve(out);
   }
   function layout() {
     if (!J) return;
@@ -144,13 +170,18 @@
       pts.push([z[0] - 4, zb.y + zb.h + 60], [W * .3, zb.y + zb.h + 170], [W * .75, zb.y + zb.h + 175], [R + 90, zb.y + zb.h + 90]);
     }
     if (mir) { pts = pts.map(flip); nodes = real; }
-    var d = relax(smooth(pts), nodes, wide ? 70 : 45);
+    // (Asked again when the fonts land, on load and on a resize: drawn again
+    // only if something it hangs from has moved.)
+    var key = [].concat.apply([wide, W, H, L, R], pts.concat(nodes)).map(function (v) { return Math.round(v * 2); }).join();
+    if (key === jr.key) return;
+    jr.key = key;
+    var segs = relax(pts, nodes, wide ? 70 : 45), d = pathOf(segs);
     jr.svg.setAttribute("viewBox", "0 0 " + W.toFixed(0) + " " + H.toFixed(0));
     jr.line.setAttribute("d", d); jr.route.setAttribute("d", d);
     jr.line.setAttribute("stroke-width", wide ? 44 : 24); jr.route.setAttribute("stroke-width", wide ? 44 : 24);
     jr.total = jr.line.getTotalLength();
     jr.table = []; var best = -1e9;
-    for (var q = 0; q <= 400; q++) { var len = jr.total * q / 400, pt = jr.line.getPointAtLength(len); best = Math.max(best, pt.y); jr.table.push([best, len, pt.x, pt.y]); }
+    spread(segs, 400, 12).forEach(function (pt, q) { best = Math.max(best, pt[1]); jr.table.push([best, jr.total * q / 400, pt[0], pt[1]]); });
     jr.marks = nodes.map(function (nd) {
       var bestD = 1e9, bl = 0;
       jr.table.forEach(function (t) { var dd = Math.hypot(t[2] - nd[0], t[3] - nd[1]); if (dd < bestD) { bestD = dd; bl = t[1]; } });
