@@ -11,8 +11,8 @@
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="preload" href="assets/fonts/InstrumentSerif-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/Inter-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/FrauncesSoft-560.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Figtree-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
   <style>
     /* Everything here uses the site's own tokens from css/styles.css, so this
@@ -92,7 +92,7 @@
     .spec__k { font-size: var(--fs-label); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--muted); font-weight: 600; }
     .spec__k small { display: block; letter-spacing: 0; text-transform: none; font-weight: 400; margin-top: 4px; }
     @media (max-width: 640px) { .spec { grid-template-columns: 1fr; } }
-    .t-display { font: 400 clamp(48px, 6vw, 84px)/.98 var(--serif); letter-spacing: -.01em; }
+    .t-display { font: 400 calc(clamp(48px, 6vw, 84px) * var(--serif-k))/1 var(--serif); letter-spacing: -.02em; }
     .t-display em, .t-h2 em, .t-h3 em { color: var(--coral-ink); }
     .t-h2 { font: 400 var(--fs-h2)/1.02 var(--serif); }
     .t-h3 { font: 400 var(--fs-h3)/1.1 var(--serif); }
@@ -269,17 +269,17 @@
       <div class="wrap">
         <p class="eyebrow">04 · Caratteri</p>
         <h2>Il titolo a due voci.</h2>
-        <p class="lead">Instrument Serif per tutto ciò che emoziona, Inter per tutto ciò che informa. La firma del marchio è il titolo a due voci: la prima parte, in tondo, dice dove sei; la seconda, in corsivo corallo, dice dove andiamo.</p>
+        <p class="lead">Fraunces Soft per tutto ciò che emoziona, Figtree per tutto ciò che informa. La firma del marchio è il titolo a due voci: la prima parte, in tondo, dice dove sei; la seconda, in corsivo corallo, dice dove andiamo.</p>
         <div style="margin-top:36px">
-          <div class="spec"><div class="spec__k">Display<small>Instrument Serif · solo l’hero</small></div><div class="t-display">Il tuo percorso <em>verso l’equilibrio.</em></div></div>
-          <div class="spec"><div class="spec__k">Titolo<small>--fs-h2 · 40–60 px</small></div><div class="t-h2">Capiamo insieme <em>da dove partire.</em></div></div>
-          <div class="spec"><div class="spec__k">Sottotitolo<small>--fs-h3 · 30–40 px</small></div><div class="t-h3">Un piano su misura. <em>Una guida nel tempo.</em></div></div>
+          <div class="spec"><div class="spec__k">Display<small>Fraunces Soft · solo l’hero</small></div><div class="t-display">Il tuo percorso <em>verso l’equilibrio.</em></div></div>
+          <div class="spec"><div class="spec__k">Titolo<small>--fs-h2 · 36–44 px</small></div><div class="t-h2">Capiamo insieme <em>da dove partire.</em></div></div>
+          <div class="spec"><div class="spec__k">Sottotitolo<small>--fs-h3 · 24–32 px</small></div><div class="t-h3">Un piano su misura. <em>Una guida nel tempo.</em></div></div>
           <div class="spec"><div class="spec__k">Nota<small>Serif corsivo · --fs-note</small></div><div class="t-note">Un passo alla volta.</div></div>
-          <div class="spec"><div class="spec__k">Lead<small>Inter · --fs-lead</small></div><div class="t-lead">Nutrizionista a Siena e online. Ti aiuto a capire cosa ti fa stare male e a costruire una strategia su misura.</div></div>
-          <div class="spec"><div class="spec__k">Testo<small>Inter · 16 px · 1.6</small></div><div class="t-body">Individuazione dei fattori alimentari coinvolti e modifiche iniziali personalizzate.</div></div>
-          <div class="spec"><div class="spec__k">Etichetta<small>Inter 600 · 12–14 px · .18em</small></div><div><span class="eyebrow"><span class="chapter-num" aria-hidden="true">03</span>Il mio approccio</span></div></div>
+          <div class="spec"><div class="spec__k">Lead<small>Figtree · --fs-lead</small></div><div class="t-lead">Nutrizionista a Siena e online. Ti aiuto a capire cosa ti fa stare male e a costruire una strategia su misura.</div></div>
+          <div class="spec"><div class="spec__k">Testo<small>Figtree · 16 px · 1.6</small></div><div class="t-body">Individuazione dei fattori alimentari coinvolti e modifiche iniziali personalizzate.</div></div>
+          <div class="spec"><div class="spec__k">Etichetta<small>Figtree 600 · 12–14 px · .18em</small></div><div><span class="eyebrow"><span class="chapter-num" aria-hidden="true">03</span>Il mio approccio</span></div></div>
         </div>
-        <p class="cap">Regole: un solo corsivo corallo per titolo, sempre alla fine. Niente grassetto nel serif. Maiuscolo solo per le etichette in Inter, sempre spaziate.</p>
+        <p class="cap">Regole: un solo corsivo corallo per titolo, sempre alla fine. Il serif ha un solo peso, morbido e pieno: niente grassetto in più. Il nome nel logo resta in Instrument Serif. Maiuscolo solo per le etichette in Figtree, sempre spaziate.</p>
       </div>
     </section>
 

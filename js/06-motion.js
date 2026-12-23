@@ -370,7 +370,7 @@
     // gives up waiting at 6s so a slow line never keeps anyone out.
     var got = 0, want = 0;
     var track = function (pr) { want++; pr.then(function () { got++; }, function () { got++; }); };
-    if (document.fonts && document.fonts.load) ["400 1em 'Instrument Serif'", "italic 400 1em 'Instrument Serif'", "400 1em Inter"].forEach(function (f) { track(document.fonts.load(f)); });
+    if (document.fonts && document.fonts.load) ["400 1em 'Fraunces Soft'", "italic 400 1em 'Fraunces Soft'", "400 1em Figtree", "400 1em 'Instrument Serif'"].forEach(function (f) { track(document.fonts.load(f)); });
     var heroSrc = "assets/img/hero-portrait-01.webp", im = new Image();
     track(new Promise(function (r) { im.onload = im.onerror = r; im.src = heroSrc; if (im.complete) r(); }));
     track(new Promise(function (r) { if (document.readyState === "complete") r(); else window.addEventListener("load", r); }));

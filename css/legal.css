@@ -3,9 +3,9 @@
 .legal-page { background: var(--page-cream); color: var(--plum-deep); min-height: 100vh; display: flex; flex-direction: column; }
 .legal__back { font-weight: 600; font-size: var(--fs-small); }
 .legal { flex: 1; width: 100%; max-width: 720px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 32px) 96px; }
-.legal h1 { font: 400 var(--fs-h2)/1.02 var(--serif); letter-spacing: -.01em; margin-top: 10px; text-wrap: balance; }
+.legal h1 { font: 400 var(--fs-h2)/1.02 var(--serif); letter-spacing: -.02em; margin-top: 10px; text-wrap: balance; }
 .legal h1 em { color: var(--coral-ink); }
-.legal h2 { font: 400 var(--fs-h3)/1.1 var(--serif); letter-spacing: -.01em; margin: 0 0 14px; }
+.legal h2 { font: 400 var(--fs-h3)/1.1 var(--serif); letter-spacing: -.02em; margin: 0 0 14px; }
 .legal section { margin-top: 44px; scroll-margin-top: calc(var(--header-h) + 24px); }
 .legal p, .legal li { font-size: 17px; line-height: 1.6; color: var(--ink-soft); }
 .legal p { margin-top: 12px; }

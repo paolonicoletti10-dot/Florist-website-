@@ -11,7 +11,7 @@ How we work (Paolo's rule): for each step **plan → fix → check only what was
 
 ## 2. Done today (all verified in headless Chromium at 1440/1180/768/390/360, some also 1919)
 1. **Split project** from one 29 MB HTML into files.
-2. **Images and fonts**: first load 2.31 MB → ~0.8 MB. **2b**: only 3 font files (Inter variable, Instrument Serif 400 + italic).
+2. **Images and fonts**: first load 2.31 MB → ~0.8 MB. **2b**: font files: Figtree variable, Fraunces Soft upright + italic, plus two tiny Instrument Serif files for the wordmark.
 3. **Head SEO**: title, description (153 chars), canonical, robots, OG/Twitter, favicons, preloads, `sitemap.xml`, `robots.txt`. Placeholder domain `https://YOUR-DOMAIN.it` replaced by `./set-domain.sh https://real-domain` (now covers all `*.html`).
 7. **Typography/readability**: tokens in `:root` (`--fs-h2`, `--fs-h3`, `--fs-lead`, `--fs-small` 14, `--fs-label` 12, `--fs-caption` 13), tap targets ≥44px (`.btn{min-height:44px}`), contrast fixes.
 8. **Layout**: "Persone reali" H2 now uses `var(--fs-h2)`; new token `--gap-head-lead: 18px`; final CTA left padding 24px on mobile (the 64px side margins elsewhere are deliberate lanes for the ribbon, leave them).

@@ -408,9 +408,9 @@ function page(p) {
   <meta property="og:description" content="${esc(p.description)}">
   <meta property="og:url" content="${url}">
   <meta property="og:image" content="${SITE}assets/img/og-share.jpg">
-  <link rel="preload" href="${root}assets/fonts/InstrumentSerif-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="${root}assets/fonts/InstrumentSerif-400-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="${root}assets/fonts/Inter-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="${root}assets/fonts/FrauncesSoft-560.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="${root}assets/fonts/FrauncesSoft-480-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="${root}assets/fonts/Figtree-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${root}css/styles.css">
   <script type="application/ld+json">${JSON.stringify(structured(p, ld, url))}</script>
 </head>
@@ -483,9 +483,9 @@ writeFileSync(join(ROOT, "404.html"), `<!doctype html>
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="preload" href="/assets/fonts/InstrumentSerif-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/InstrumentSerif-400-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/Inter-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/FrauncesSoft-560.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/FrauncesSoft-480-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/Figtree-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body id="top" class="pg-body nf-body">
