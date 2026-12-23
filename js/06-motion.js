@@ -100,8 +100,7 @@
   // page loads. That page starts covered (html.is-covering, set in its
   // <head>) and the way in plays back: the plum draws back up the curve,
   // then the coral, and the page is there.
-  // window.rlOpening holds the hero's ribbon until then. The loader ends the
-  // same way (below).
+  // window.rlOpening holds the hero's ribbon until then.
   var wipe = (function () {
     if (reduce || !document.body.animate) return null;
     // (Paolo, 2026-12-07: heavy and laggy on phones.) On touch screens and
@@ -327,15 +326,18 @@
   if (location.hash === "#questionario") {
     window.addEventListener("load", function () {
       var opener = document.querySelector("[data-open-quiz]");
-      setTimeout(function () { if (opener) opener.click(); }, window.rlOpening ? 1700 : 300);
+      setTimeout(function () { if (opener) opener.click(); }, window.rlOpening ? 1200 : 300);
     });
   }
 
   /* ---------- The opening ---------- */
   // <html>.is-opening is set in the <head> (once per visit, not with reduced
-  // motion). On the cream, the ribbon writes the R as the page loads
-  // (a counter keeps the number) and the name rises; then one huge ribbon
-  // sweeps across, the page is left in its wake and the hero's ribbon starts (window.rlOpening, which js/04-ribbon.js waits for).
+  // motion). On the cream, the ribbon writes the R as the page loads (a
+  // counter keeps the number) and the name rises. Then the R unfurls: its
+  // stem runs off the screen, its bowl and its knot open into the hero's two
+  // bends, and it IS the hero's ribbon, with the headline coming up inside it
+  // (Paolo, 2026-12-23: the opening already tells the story, and nobody waits
+  // for it). window.rlOpening holds the page's own entrances until then.
   var opening = document.querySelector(".opening"), root = document.documentElement;
   if (opening && root.classList.contains("is-opening")) {
     // The name rises letter by letter (its label stays one piece).
@@ -350,46 +352,171 @@
       nameEl.replaceChild(frag, nameEl.firstChild);
     }
     if (nameEl) nameEl.classList.add("is-split");
-    // The way out: the ribbon sweeps in, coral then plum, then draws back.
+    var pathEl = opening.querySelector(".opening__mark path"), countEl = opening.querySelector(".opening__count b");
+    var opened = function () { if (window.rlOpened) window.rlOpened(); };
     var done = false, finish = function () {
       if (done) return; done = true;
-      opening.classList.add("is-leaving");
-      var out = function () { root.classList.remove("is-opening"); };
-      if (!wipe) { if (window.rlOpened) window.rlOpened(); out(); return; }
-      // The same way out as between pages: the ribbon covers, then opens.
-      wipe.cover().then(function () {
-        out();
-        var opened = wipe.reveal();
-        setTimeout(function () { if (window.rlOpened) window.rlOpened(); }, 260);
-        opened.then(wipe.off, wipe.off);
-      });
+      // (The <head>'s safety net got here first: nothing left to open.)
+      if (!root.classList.contains("is-opening")) { opened(); return; }
+      var hero = window.heroRibbon, way = hero && hero.path && hero.path();
+      if (way && way.seen > .35 && unfurl(hero, way)) return;
+      // The hero is not on the screen (a link to a section, a tablet whose
+      // ribbon sits further down): a plain, short fade.
+      root.classList.add("is-fading"); root.classList.remove("is-opening", "is-set");
+      opened();
+      setTimeout(function () { root.classList.remove("is-fading"); }, 420);
     };
-    // The preloader: what the first screen needs (the three fonts, the hero
-    // portrait, the page itself) counts towards 100. The number shown eases
-    // after the real one, never faster than a calm ~1.6s from 0 to 100, and
-    // gives up waiting at 6s so a slow line never keeps anyone out.
+
+    // The R, sample by sample, turned into the hero's stretch of ribbon. Both
+    // are described around their own centre and size; the size grows evenly
+    // to the eye (by ratio) while one shape turns into the other. Drawn on a
+    // canvas under the header, then handed over to the real ribbon, which by
+    // then stands in exactly the same place.
+    var unfurl = function (hero, way) {
+      var canvas = document.createElement("canvas"), ctx = canvas.getContext && canvas.getContext("2d");
+      var m = pathEl && pathEl.getScreenCTM && pathEl.getScreenCTM();
+      if (!ctx || !m) return false;
+      var N = window.innerWidth < 760 ? 240 : 380, MORPH = 950, HAND = 260, W = window.innerWidth, H = window.innerHeight;
+      var mix = function (a, b, t) { return a + (b - a) * t; };
+      var lerp3 = function (a, b, t) { return [mix(a[0], b[0], t), mix(a[1], b[1], t), mix(a[2], b[2], t)]; };
+      // The logo's gradient (#brand-ribbon) at a point of its own space.
+      var ink = function (x, y) {
+        var t = Math.max(0, Math.min(1, ((x - 14) * 42 + (y - 54) * -4) / (42 * 42 + 16)));
+        return t < .55 ? lerp3([81, 57, 79], [141, 90, 104], t / .55) : lerp3([141, 90, 104], [232, 124, 97], (t - .55) / .45);
+      };
+      // Its outline, as 401 evenly spaced points. (Worked out from the curves:
+      // getPointAtLength took over half a second of a slow phone, at 100.)
+      var logo = [], bowl = 0, knot = 0, i, j, sw = 8.5 * m.a;
+      var c = pathEl.getAttribute("d").match(/-?[\d.]+/g).map(Number), fine = [[c[0], c[1], 0]];
+      for (i = 0; i + 7 < c.length; i += 6) for (j = 1; j <= 60; j++) {
+        var v = j / 60, r = 1 - v, o = fine[fine.length - 1], at = function (k) { return r * r * r * c[i + k] + 3 * r * r * v * c[i + 2 + k] + 3 * r * v * v * c[i + 4 + k] + v * v * v * c[i + 6 + k]; };
+        var fx = at(0), fy = at(1); fine.push([fx, fy, o[2] + Math.hypot(fx - o[0], fy - o[1])]);
+      }
+      for (i = 0, j = 1; i <= 400; i++) {
+        var d = fine[fine.length - 1][2] * i / 400;
+        while (j < fine.length - 1 && fine[j][2] < d) j++;
+        var p0 = fine[j - 1], p1 = fine[j], f = (d - p0[2]) / (p1[2] - p0[2]);
+        logo.push([mix(p0[0], p1[0], f), mix(p0[1], p1[1], f)]);
+        if (i < 240 && logo[i][0] > logo[bowl][0]) bowl = i;
+      }
+      for (knot = bowl, i = bowl; i <= 400; i++) if (logo[i][0] < logo[knot][0]) knot = i;
+      // The R from `from` (0 its foot, 1 its tip) to the end, in N samples.
+      var foot = way.bowl ? 0 : bowl / 400, A = [];
+      var along = function (i, from) { return from + (1 - from) * i / (N - 1); };
+      var letter = function (from) {
+        var S = [];
+        for (var i = 0; i < N; i++) {
+          var v = along(i, from) * 400, v0 = Math.min(399, Math.floor(v)), x = mix(logo[v0][0], logo[v0 + 1][0], v - v0), y = mix(logo[v0][1], logo[v0 + 1][1], v - v0);
+          S.push([m.a * x + m.c * y + m.e, m.b * x + m.d * y + m.f, sw, ink(x, y)]);
+        }
+        return S;
+      };
+      // Where along the hero each of those samples goes: bowl to bend, knot
+      // to bend, end to end. The phone's hero starts at the bend itself: the
+      // R's stem slips up and round the bowl into it as it opens (`foot`).
+      var aim = function (u) {
+        var a = bowl / 400, b = knot / 400;
+        return u < a ? way.bowl * u / a : u < b ? mix(way.bowl, way.knot, (u - a) / (b - a)) : mix(way.knot, way.pts.length - 1, (u - b) / (1 - b));
+      };
+      var target = function (way, from, bend) {
+        // (Its last stretch turns down towards the next section: while the tip
+        // is on the screen it runs straight on instead of hooking.)
+        var P = way.pts, B = [], z = Math.round(P.length * .86), q = P[z], o = P[z - 12];
+        for (var i = 0; i < N; i++) {
+          var k = aim(along(i, from)), k0 = Math.floor(k), k1 = Math.min(P.length - 1, k0 + 1), f = k - k0;
+          B.push([mix(P[k0][0], P[k1][0], f), mix(P[k0][1], P[k1][1], f), mix(P[k0][2], P[k1][2], f), P[k0][3]]);
+          if (k > z && bend < 1) {
+            var b = B[i], d = (k - z) / 12;
+            b[0] = mix(q[0] + (q[0] - o[0]) * d, b[0], bend); b[1] = mix(q[1] + (q[1] - o[1]) * d, b[1], bend);
+          }
+        }
+        return B;
+      };
+      var frameOf = function (S) {
+        var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+        S.forEach(function (p) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); });
+        return { x: (x0 + x1) / 2, y: (y0 + y1) / 2, s: Math.max(x1 - x0, y1 - y0) };
+      };
+      A = letter(0);
+      var fa = frameOf(A);
+      // Quick off the mark, soft on arrival: cubic-bezier(.28, 0, .1, 1).
+      var ease = function (x) {
+        var lo = 0, hi = 1, q = .5, j;
+        for (j = 0; j < 24; j++) { q = (lo + hi) / 2; if (3 * .28 * q * (1 - q) * (1 - q) + 3 * .1 * q * q * (1 - q) + q * q * q < x) lo = q; else hi = q; }
+        return x <= 0 ? 0 : x >= 1 ? 1 : 3 * q * q * (1 - q) + q * q * q;
+      };
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.className = "opening__ribbon"; canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      canvas.style.width = W + "px"; canvas.style.height = H + "px";
+      ctx.lineCap = "round";
+      var draw = function (t) {
+        // (Asked again every frame: the page may scroll meanwhile.)
+        var now = hero.path(); if (now) way = now;
+        var g = ease(t), from = foot * Math.min(1, g / .45);
+        if (foot) A = letter(from);
+        var B = target(way, from, Math.pow(g, 6)), fb = frameOf(way.pts), s = fa.s * Math.pow(fb.s / fa.s, g);
+        var far = (s - fa.s) / (fb.s - fa.s), cx = mix(fa.x, fb.x, far), cy = mix(fa.y, fb.y, far), tint = g * g;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+        var px, py;
+        for (var i = 0; i < N; i++) {
+          var a = A[i], b = B[i];
+          var x = cx + s * mix((a[0] - fa.x) / fa.s, (b[0] - fb.x) / fb.s, g), y = cy + s * mix((a[1] - fa.y) / fa.s, (b[1] - fb.y) / fb.s, g);
+          var w = s * mix(a[2] / fa.s, b[2] / fb.s, g), col = lerp3(a[3], b[3], tint);
+          if (i && !(Math.max(x, px) + w < 0 || Math.min(x, px) - w > W || Math.max(y, py) + w < 0 || Math.min(y, py) - w > H)) {
+            ctx.strokeStyle = "rgb(" + Math.round(col[0]) + "," + Math.round(col[1]) + "," + Math.round(col[2]) + ")";
+            ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(x, y); ctx.stroke();
+          }
+          px = x; py = y;
+        }
+      };
+      hero.hold();
+      opening.appendChild(canvas); draw(0);
+      opening.classList.add("is-leaving");
+      root.classList.add("is-unfurling"); root.classList.remove("is-opening", "is-set");
+      var t0 = 0, called = false, step = function (now) {
+        if (!t0) t0 = now;
+        var t = Math.min(1, (now - t0) / MORPH);
+        draw(t);
+        if (t > .4 && !called) { called = true; opened(); }
+        if (t < 1) { requestAnimationFrame(step); return; }
+        hero.land();
+        root.classList.add("is-landed");
+        requestAnimationFrame(function () { requestAnimationFrame(function () {
+          canvas.style.transition = "opacity " + HAND + "ms ease"; canvas.style.opacity = 0;
+          setTimeout(function () { root.classList.remove("is-unfurling", "is-landed"); canvas.remove(); }, HAND + 40);
+        }); });
+      };
+      requestAnimationFrame(function () { requestAnimationFrame(step); });
+      return true;
+    };
+
+    // The preloader: what the first screen needs (the fonts and the hero
+    // portrait) counts towards 100. The number runs at one even pace, 700ms
+    // from 0 to 100 at the fastest, and waits only for what is really still
+    // missing; at 100 it leaves at once. It gives up waiting after 3s, so a
+    // slow line never keeps anyone out. (It was 1.6s, plus a slow last
+    // stretch, plus a pause at 100, plus every image on the page.)
     var got = 0, want = 0;
     var track = function (pr) { want++; pr.then(function () { got++; }, function () { got++; }); };
     if (document.fonts && document.fonts.load) ["400 1em 'Fraunces Soft'", "italic 400 1em 'Fraunces Soft'", "400 1em Figtree", "400 1em 'Instrument Serif'"].forEach(function (f) { track(document.fonts.load(f)); });
     var heroSrc = "assets/img/hero-portrait-01.webp", im = new Image();
     track(new Promise(function (r) { im.onload = im.onerror = r; im.src = heroSrc; if (im.complete) r(); }));
-    track(new Promise(function (r) { if (document.readyState === "complete") r(); else window.addEventListener("load", r); }));
-    var countEl = opening.querySelector(".opening__count b"), pathEl = opening.querySelector(".opening__mark path");
-    var t0 = performance.now(), shown = 0, MIN = 1600, CAP = 6000, START = 150;
+    // The page's own first paint counts too: it happens behind the cream, once
+    // the rest is in, so that nothing is left to do at 100.
+    var set = 0, SET = .82;
+    var t0 = performance.now(), last = 0, shown = 0, MIN = 700, CAP = 3000;
     var tick = function (now) {
-      var el = now - t0, real = want ? got / want : 1;
-      if (el > CAP) real = 1;
-      // Never ahead of the clock (calm), never ahead of the real load.
-      var clock = Math.max(0, Math.min(1, (el - START) / MIN));
-      var target = Math.min(real, clock);
-      shown += (target - shown) * .12;
-      if (target === 1 && 1 - shown < .004) shown = 1;
-      var e = 1 - Math.pow(1 - shown, 2);
+      if (done) return;
+      var real = !want || now - t0 > CAP ? 1 : got / want;
+      if (shown >= SET && set < 3 && !set++) root.classList.add("is-set");
+      if (set < 3) real = Math.min(real, SET + set * .04);
+      shown = Math.min(Math.max(shown, real), shown + Math.min(50, last ? now - last : 0) / MIN); last = now;
+      if (shown > .999) shown = 1;
+      var e = 1 - Math.pow(1 - shown, 1.6);
       opening.style.setProperty("--p", e.toFixed(4));
       if (pathEl) { pathEl.style.strokeDashoffset = (1 - e).toFixed(4); pathEl.style.opacity = e > .003 ? 1 : 0; }
       if (countEl) countEl.textContent = Math.round(shown * 100);
-      if (shown < 1) requestAnimationFrame(tick);
-      else setTimeout(finish, 200);
+      if (shown < 1) requestAnimationFrame(tick); else finish();
     };
     requestAnimationFrame(tick);
     opening.addEventListener("click", finish);

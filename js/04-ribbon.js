@@ -44,6 +44,9 @@
   // reference image; widths are smoothed along the ribbon afterwards.
   var HERO = {
     desktop: {
+      // The opening (js/06-motion.js): the points of this path that the
+      // logo's bowl and knot turn into as the R unfurls into the ribbon.
+      mark: [15, 30],
       speed: 700, // viewBox units per second, constant (was 400; faster, Paolo 2026-12-05)
       ring: 40,
       lineHeight: 23,
@@ -103,6 +106,7 @@
     // across his chest in front, carrying all five symptoms. It leaves on
     // the right and the page goes on without it (Paolo, same day: no S).
     phone: {
+      mark: [0, 6],
       speed: 330,
       ring: 21,
       lineHeight: 15,
@@ -1061,6 +1065,10 @@
     var lap = laptopAt(J);
     return {
       g: g, paint: p, prefix: prefix, marks: marks, resume: lap ? lap.release : null,
+      // (`to` stops just short of the hero's end, which bends towards the
+      // next section out of the frame.)
+      unfurl: map && cfg.mark ? { to: g.indexAt(heroCount - 1.5), bowl: g.indexAt(cfg.mark[0]), knot: g.indexAt(cfg.mark[1]) } : null,
+      colourAt: function (k) { return tone ? tone(k) : blend(FROM, TO, k / (g.count - 1)); },
       heroEnd: autoEnd, exitEnd: exitEnd, gone: gone, backIn: backIn, pin: pin, wide: wide,
       hide: hide, releases: releases, covers: covers,
       speed: map ? cfg.speed * map.s / g.step : 0 // samples per second
@@ -1147,7 +1155,10 @@
     if (!svg) return [];
     while (svg.firstChild) svg.removeChild(svg.firstChild);
     svg.setAttribute("width", W); svg.setAttribute("height", J.scrollHeight);
-    svg.setAttribute("viewBox", "0 0 " + W + " " + J.scrollHeight);
+    // The ribbon's own box stands a little to the side of this one
+    // (.journey__ribbon in the CSS): the lines go where the ribbon is.
+    var box = J.querySelector(".journey__ribbon").getScreenCTM(), dx = box ? box.e - J.getBoundingClientRect().left : 0;
+    svg.setAttribute("viewBox", (-dx).toFixed(1) + " 0 " + W + " " + J.scrollHeight);
     var hero = el("g", { "class": "lines lines--hero" }, svg);
     warp.reset(hero);
     var gap = W >= 1180 ? 15 : 10, n = W >= 1180 ? 5 : 3, chunk = 45, marks = [];
@@ -1208,6 +1219,7 @@
   function initRibbon(J, getHero, stages) {
     var state = null, current = 0, heroStart = null, heroDone = reduceMotion, lastTick = 0;
     if (reduceMotion) J.classList.add("is-drawn");
+    var holding = false, landing = null, LAND = 750;
     var heroClock = 0, lastNow = 0, hurry = false, root = document.documentElement;
 
     // The page stays still until the hero ribbon reaches its end point, so
@@ -1314,6 +1326,9 @@
     }
     function apply(tip) {
       state.paint.reveal(tip);
+      // (Just landed from the opening: what sits on the ribbon comes in
+      // along it, though the ribbon itself is already whole.)
+      if (landing) tip = Math.min(tip, landing.tip);
       state.marks.forEach(function (m) {
         var on = tip >= m.k;
         if (on !== m.el.classList.contains("is-in")) {
@@ -1325,7 +1340,13 @@
     }
     var covered = false;
     function frame(now) {
-      if (!state) return;
+      if (!state || holding) return;
+      if (landing) {
+        if (!landing.t0) landing.t0 = now;
+        var lt = (now - landing.t0) / LAND;
+        landing.tip = state.heroEnd * (.2 + .8 * lt);
+        if (lt >= 1) landing = null;
+      }
       // Under the pinned stages (from where the first pins to where the last
       // lets go) nothing of this ribbon shows: it is not drawn there at all.
       var y = window.scrollY - at.top, c = false;
@@ -1373,7 +1394,7 @@
       }
       lastTick = now;
       apply(current);
-      if (!heroDone || current !== target) ticker.request(frame);
+      if (!heroDone || landing || current !== target) ticker.request(frame);
       else lastTick = 0;
     }
     function kick() { ticker.request(frame); }
@@ -1401,6 +1422,31 @@
         heroStart = performance.now();
         lock();
         kick();
+      },
+      // The opening's way in (js/06-motion.js): the logo itself becomes the
+      // hero's ribbon, so the ribbon does not draw itself, and the page is
+      // never locked. `path` is the hero's stretch on the screen right now
+      // (null when it is out of view); `hold` keeps this ribbon back while
+      // the logo unfurls over it, `land` puts it there, whole.
+      path: function () {
+        var u = state && state.unfurl;
+        if (!u || heroDone) return null;
+        var m = J.querySelector(".journey__ribbon").getScreenCTM(), seen = 0, pts = [];
+        if (!m) return null;
+        // (Every other sample is plenty to draw from.)
+        for (var k = 0; k <= u.to; k += 2) {
+          var f = state.g.frames[k], x = m.a * f.x + m.e, y = m.d * f.y + m.f;
+          if (x > 0 && x < window.innerWidth && y > 0 && y < window.innerHeight) seen++;
+          pts.push([x, y, f.w * m.a, state.colourAt(k)]);
+        }
+        return { pts: pts, bowl: u.bowl / 2, knot: u.knot / 2, seen: seen / pts.length };
+      },
+      hold: function () { if (!heroDone && heroStart === null) { holding = true; heroStart = performance.now(); } },
+      land: function () {
+        if (!holding) return;
+        holding = false; heroDone = true; landing = { t0: 0, tip: 0 };
+        current = state.heroEnd; J.classList.add("is-drawn");
+        apply(current); kick();
       }
     };
   }
@@ -2528,6 +2574,7 @@
     var journey = document.getElementById("journey");
     if (journey) {
       var ribbon = initRibbon(journey, visibleHero, [initProcess({ compact: true }), initTales()].filter(Boolean));
+      window.heroRibbon = ribbon;
       var stage = document.querySelector(".stage");
       // After the opening, when there is one (site plan, step 3).
       var play = function () { if (window.rlOpening) window.rlOpening.then(function () { ribbon.play(); }); else ribbon.play(); };
@@ -2554,7 +2601,13 @@
     var tally = document.querySelector(".tally");
     if (tally) {
       var counts = [].slice.call(tally.querySelectorAll(".count"));
-      var go = function () { counts.forEach(function (c, i) { setTimeout(function () { countUp(c); }, 900 + i * 350); }); };
+      var go = function () { counts.forEach(function (c, i) { setTimeout(function () { countUp(c); }, 500 + i * 220); }); };
+      // Behind the opening they wait at 0 and count once the page is there.
+      if (window.rlOpening && !reduceMotion) {
+        var count = go;
+        counts.forEach(function (c) { c.textContent = "0"; });
+        go = function () { window.rlOpening.then(count); };
+      }
       if (!("IntersectionObserver" in window)) go();
       else {
         var tio = new IntersectionObserver(function (entries) {

@@ -314,6 +314,8 @@ h2 em, .hero__title em, .approach__title em{ font-style: italic; color: var(--co
 
   .tally { position: absolute; left: 90.6%; top: 21%; gap: 2.4cqi; }
   .tally li { gap: .35cqi; }
+  /* The flow lines part round the numbers. */
+  .tally::before { content: ""; position: absolute; z-index: -1; inset: -1.6cqi -1.2cqi -1.6cqi -.3cqi; background: var(--grain), var(--page-cream); filter: blur(.7cqi); }
   .tally strong { font-size: calc(2.35cqi * var(--serif-k)); }
   .tally span:not(.count):not(.tally__plus) { font-size: max(var(--fs-label), .72cqi); }
   .approach { position: absolute; left: 49%; top: 61.9%; }
@@ -1029,8 +1031,7 @@ html.is-locked, html.is-locked body { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .route-map, .route-map__label, .route-map__dot { transition: none; } }
 
 /* The opening (site plan, step 3): once per visit, the ribbon draws the R,
-   then the screen wipes up to the hero, whose ribbon starts drawing only
-   then. <html>.is-opening is set in the <head>; js/06-motion.js times the
+   then the R itself unfurls into the hero's ribbon (Paolo, 2026-12-23). <html>.is-opening is set in the <head>; js/06-motion.js times the
    rest. Not shown with reduced motion or on a second page view. */
 .opening { display: none; }
 /* On the cream from the first paint (no rising panels, Paolo 2026-12-07):
@@ -1045,11 +1046,11 @@ html.is-locked, html.is-locked body { overflow: hidden; }
    a hairline below follow the same number. */
 .opening { --p: 0; }
 .opening__mark path { fill: none; stroke: url(#brand-ribbon); stroke-width: 8.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--p)); }
-.opening__foot { position: absolute; left: clamp(20px, 4vw, 56px); right: clamp(20px, 4vw, 56px); bottom: clamp(26px, 5vh, 52px); display: flex; justify-content: space-between; align-items: flex-end; opacity: 0; animation: opening-name .6s ease .15s forwards; }
+.opening__foot { position: absolute; left: clamp(20px, 4vw, 56px); right: clamp(20px, 4vw, 56px); bottom: clamp(26px, 5vh, 52px); display: flex; justify-content: space-between; align-items: flex-end; opacity: 0; animation: opening-name .3s ease forwards; }
 .opening__cue { font: 600 var(--fs-label)/1 var(--sans); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--plum); }
 .opening__count { font: 400 calc(clamp(56px, 8vw, 112px) * var(--serif-k))/.8 var(--serif); color: var(--plum-deep); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
 .opening__count small { font: italic 400 .36em/1 var(--serif); color: var(--coral-text); margin-left: .08em; vertical-align: top; }
-.opening__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--line); opacity: 0; animation: opening-name .6s ease .15s forwards; }
+.opening__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--line); opacity: 0; animation: opening-name .3s ease forwards; }
 .opening__bar i { position: absolute; inset: 0; transform-origin: 0 50%; transform: scaleX(var(--p)); background: linear-gradient(90deg, var(--plum), var(--coral)); }
 .opening.is-leaving .opening__foot, .opening.is-leaving .opening__bar { animation: none; opacity: 0; transition: opacity .3s ease; }
 @media (max-width: 600px) { .opening__cue { font-size: 11px; } }
@@ -1058,11 +1059,28 @@ html.is-locked, html.is-locked body { overflow: hidden; }
    nothing flashes on the first paint.) */
 .opening__name:not(.is-split) { visibility: hidden; }
 .opening__mark path { opacity: 0; }
-.opening__name .opening__ch { display: inline-block; opacity: 0; transform: translateY(.55em); animation: opening-name .5s cubic-bezier(.2, .7, .2, 1) calc(.3s + var(--c) * 28ms) forwards; }
-.opening__name span:not(.opening__ch) { display: block; margin-top: 10px; font: 600 var(--fs-label)/1 var(--sans); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--coral-text); opacity: 0; animation: opening-name .5s ease .8s forwards; }
+.opening__name .opening__ch { display: inline-block; opacity: 0; transform: translateY(.55em); animation: opening-name .36s cubic-bezier(.2, .7, .2, 1) calc(40ms + var(--c) * 16ms) forwards; }
+.opening__name span:not(.opening__ch) { display: block; margin-top: 10px; font: 600 var(--fs-label)/1 var(--sans); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--coral-text); opacity: 0; animation: opening-name .32s ease .3s forwards; }
 /* While the ribbon sweeps in, the name lifts away under it; once the screen
    is covered the cream behind goes and the page is there in its wake. */
-.opening.is-leaving .opening__card { transition: transform .6s cubic-bezier(.7, 0, .3, 1), opacity .35s ease .08s; transform: translateY(-10vh); opacity: 0; }
+.opening.is-leaving .opening__mark { visibility: hidden; }
+.opening.is-leaving .opening__name { transition: transform .4s cubic-bezier(.5, 0, .8, .4), opacity .28s ease; transform: translateY(18px); opacity: 0; }
+/* The R unfurls into the hero's ribbon (js/06-motion.js): the cream is the
+   page's own by now, the ribbon is drawn on a canvas under the header, and
+   what stands round it comes in with it. */
+.is-unfurling .opening { position: fixed; inset: 0; z-index: 29; display: grid; place-items: center; overflow: hidden; pointer-events: none; }
+.opening__ribbon { position: absolute; left: 0; top: 0; }
+/* (What is in the header, not the header: the footer waits behind the page.) */
+.is-unfurling .site-header__inner { animation: menu-fade .5s ease .3s both; }
+/* (The copy follows the ribbon more closely than on a plain load.) */
+.is-unfurling .hero__title { transition-delay: .1s; }
+.is-unfurling .hero__lead { transition-delay: .25s; }
+.is-unfurling .hero__cta { transition-delay: .4s; }
+.ribbon__portrait, .tally, .stage .cards--hero, .stage .approach, .journey__lines { transition: opacity .55s ease; }
+:is(.is-opening, .is-unfurling:not(.is-landed)) :is(.ribbon__portrait, .ribbon__route, .tally, .stage .cards--hero, .stage .approach, .journey__lines) { opacity: 0; transition: none; }
+/* No hero on the screen to unfurl into: a short fade. */
+.is-fading .opening { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; overflow: hidden; pointer-events: none; background: var(--grain), var(--page-cream); animation: opening-out .4s ease both; }
+@keyframes opening-out { to { opacity: 0; } }
 @keyframes opening-name { to { opacity: 1; transform: none; } }
 
 /* Page transitions (Paolo, 2026-12-07): the loader's way out, between
@@ -2068,7 +2086,8 @@ html.lenis, html.lenis body { height: auto; }
 .page-wipe--lite:not(.is-on) i { display: none; }
 /* While the loader covers it, the page is laid out (the ribbons measure it)
    but not painted: on phones that painting made the loader stutter. */
-.is-opening main, .is-opening .site-header, .is-opening .site-footer { visibility: hidden; }
+/* (.is-set: near 100 the page is painted behind the cream, see js/06.) */
+.is-opening:not(.is-set) main, .is-opening:not(.is-set) .site-header, .is-opening:not(.is-set) .site-footer { visibility: hidden; }
 
 /* ===== Intestino, a page of its own (Paolo, 2026-12-07) =====
    Hero: Riccardo pointing up on a blush disc, the symptoms floating round
@@ -2165,6 +2184,8 @@ html.lenis, html.lenis body { height: auto; }
 .journey { position: relative; padding-bottom: clamp(260px, 26vw, 380px); }
 /* (Lets the ribbon and tapes leave by the page's edge; .pg clips sideways.) */
 .pg-sec--journey .journey { overflow: visible; }
+/* (The home's own ribbon takes this box too, and its sections are laid out
+   round where that puts it: do not scope it to the inner pages.) */
 .journey__ribbon { position: absolute; left: -10.5263%; top: 0; width: 131.5789%; height: 100%; overflow: visible; pointer-events: none; z-index: 0; }
 .journey__route { fill: none; stroke: #ecdccd; stroke-linecap: round; stroke-linejoin: round; }
 .journey__line { fill: none; stroke: var(--coral); stroke-linecap: round; stroke-linejoin: round; }
