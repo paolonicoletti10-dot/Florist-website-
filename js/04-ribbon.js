@@ -893,7 +893,7 @@
       // The social proof must stay out of view until the stretch is over.
       var banner = J.querySelector(".creds");
       if (banner) frameY = Math.max(0, Math.min(frameY, banner.getBoundingClientRect().top + window.scrollY - vh - 10));
-      var len = vh * 1.2, dist = Math.min(len * .3, frameY);
+      var len = vh * .95, dist = Math.min(len * .3, frameY);
       pin = { from: Math.round(frameY - dist), len: Math.round(len), shift: Math.round(len - dist) };
     }
     J.style.setProperty("--pin-space", pin.shift + "px");
@@ -912,7 +912,7 @@
       // reviews have scrolled past.
       var f2 = bottom - vh * .3;
       var from2 = Math.max(pin.from + pin.len, top - vh * .4), dist2 = f2 - from2;
-      if (dist2 > 0) { var len2 = dist2 / .45; proof = { from: Math.round(from2), len: Math.round(len2), shift: Math.round(len2 - dist2) }; }
+      if (dist2 > 0) { var len2 = dist2 / .62; proof = { from: Math.round(from2), len: Math.round(len2), shift: Math.round(len2 - dist2) }; }
     }
     J.style.setProperty("--proof-space", proof.shift + "px");
     J.style.setProperty("--proof-shift", proof.shift + "px");

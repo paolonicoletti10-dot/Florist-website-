@@ -555,7 +555,7 @@ h2 em, .hero__title em, .approach__title em{ font-style: italic; color: var(--co
    everything inside simply uses the usual names; the day's palette is put
    back once the light has filled the screen (.is-day) and on the layer that
    brings it in (.ache__day). */
-.ache { --ground: #3f243b; --plum-deep: #fff8ee; --coral-ink: #f0937b; --coral-text: #f6b3a2; --ink-soft: #ead9dc; --muted: #d9c3ca; --ache-eyebrow: #ead9dc; --unlit: #7d6478;
+.ache { --ground: #3f243b; --plum-deep: #fff8ee; --coral-ink: #f0937b; --coral-text: #f6b3a2; --ink-soft: #ead9dc; --muted: #d9c3ca; --ache-eyebrow: #ead9dc; --unlit: #97808f;
   padding: clamp(64px, 7vw, 104px) 8% clamp(80px, 9vw, 130px); background: var(--ground); }
 .ache.is-day, .ache__day { --plum-deep: #3f243b; --coral-ink: #c4614d; --coral-text: #ad4b39; --ink-soft: #5b4659; --muted: #595760; --ache-eyebrow: #51394f; }
 /* (Standing in plain order, it is a sheet with four round corners.) */
@@ -592,7 +592,7 @@ h2 em, .hero__title em, .approach__title em{ font-style: italic; color: var(--co
 .ache__bridge:hover svg { transform: translateY(3px); }
 
 /* The held screen. */
-.ache.is-live { height: var(--ache-run, 540vh); padding: 0; }
+.ache.is-live { height: var(--ache-run, 410vh); padding: 0; }
 .ache.is-live { background: none; }
 .ache.is-live .ache__pin { position: sticky; top: var(--header-h); height: calc(100vh - var(--header-h)); overflow: hidden; display: grid; place-items: center; padding: 0 6%; background: var(--ground); border-radius: calc(var(--ache-r, 1) * clamp(28px, 4vw, 56px)) calc(var(--ache-r, 1) * clamp(28px, 4vw, 56px)) 0 0; }
 .ache.is-live.is-day .ache__pin { background: var(--grain), var(--page-cream); }
@@ -609,9 +609,15 @@ h2 em, .hero__title em, .approach__title em{ font-style: italic; color: var(--co
 .ache.is-live .ache__pin { touch-action: pan-y pinch-zoom; }
 .ache__pin.is-near { cursor: grab; }
 .ache__pin.is-held { cursor: grabbing; -webkit-user-select: none; user-select: none; }
-.ache__pull { position: absolute; left: 0; top: 0; z-index: 5; margin: 0; font: italic 400 var(--fs-note)/1 var(--serif); color: #f6b3a2; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .35s ease; }
+.ache__pull { position: absolute; left: 0; top: 0; z-index: 5; margin: 0; font: italic 400 clamp(21px, 1.75vw, 30px)/1 var(--serif); color: #f6b3a2; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .35s ease; }
 .ache__pull.is-on { opacity: 1; }
 .ache__pull svg { position: absolute; right: 60%; top: calc(100% + 6px); width: 46px; height: 34px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.ache__bead { position: absolute; left: -9px; top: -9px; z-index: 5; width: 18px; height: 18px; pointer-events: none; }
+.ache__bead::before, .ache__bead::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--coral); scale: 0; transition: scale .5s cubic-bezier(.2, 1.7, .4, 1); }
+.ache__bead::before { background: none; box-shadow: 0 0 0 1.5px var(--coral); }
+.ache__bead.is-on::after { scale: 1; }
+.ache__bead.is-on::before { scale: 1; animation: ache-bead 2.6s ease-out .6s infinite; }
+@keyframes ache-bead { 0% { transform: scale(1); opacity: .9; } 70%, 100% { transform: scale(3.1); opacity: 0; } }
 .ache.is-live .ache__tangle { display: none; }
 .ache.is-live .ache__phase--words, .ache.is-live .ache__beats, .ache.is-live .ache__eyebrow { position: relative; z-index: 2; }
 .ache__twirl { display: none; }
@@ -668,7 +674,7 @@ h2 em, .hero__title em, .approach__title em{ font-style: italic; color: var(--co
 .ache.is-live .ache__beat > p { margin-left: auto; margin-right: auto; max-width: 32em; }
 @media (max-width: 759.98px) {
   .ache { padding-left: 24px; padding-right: 24px; }
-  .ache.is-live { --ache-run: 500vh; }
+  .ache.is-live { --ache-run: 390vh; }
   .ache.is-live .ache__pin { padding: 0 24px; }
   /* The marquee's band dips below its box on narrow screens: room before the chapter. */
   .marquee { margin-bottom: 56px; }
@@ -862,7 +868,7 @@ h2 em, .hero__title em, .approach__title em{ font-style: italic; color: var(--co
 .tales:not(.is-pinned) .tale__shot { max-width: 48%; }
 .tales:not(.is-pinned) .tale__shot img { max-width: 100%; }
 
-.tales.is-pinned { --run: 300vh; height: calc(100vh + var(--run)); padding: 0; }
+.tales.is-pinned { --run: 180vh; height: calc(100vh + var(--run)); padding: 0; }
 /* (2026-12-05) The gallery holds one more screen once it is done, while
    «La soluzione» lifts up over it on a panel (later in the page, on the
    same layer, so it covers it). */
@@ -896,7 +902,7 @@ h2 em, .hero__title em, .approach__title em{ font-style: italic; color: var(--co
 .is-pinned .tales__position { position: absolute; bottom: 22px; right: 5vw; display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: var(--fs-label); letter-spacing: .14em; opacity: var(--story-enter, 0); }
 .tales__position-rule { width: 38px; height: 1px; background: var(--line); }
 @supports (height: 100svh) {
-  .tales.is-pinned { --run: 300svh; height: calc(100svh + var(--run)); }
+  .tales.is-pinned { --run: 180svh; height: calc(100svh + var(--run)); }
   .tales.is-pinned[data-cover] { --cover: 100svh; height: calc(100svh + var(--run) + var(--cover)); }
   .tales.is-pinned[data-cover] + .solution { --lift: 100svh; }
   .is-pinned .tales__pin { height: 100svh; }
@@ -1194,15 +1200,15 @@ html.is-covering::after { content: ""; position: fixed; inset: 0; z-index: 199; 
 /* Domande: the questions people search before booking, as a chat with
    Riccardo. The visitor's messages on the right, his answers on the left
    under his mark; each one comes in as it is reached (js/06-motion.js). */
-.faq { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 6%; align-items: start; padding: clamp(96px, 10vw, 150px) 14% clamp(72px, 8vw, 120px) 8%; }
+.faq { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 6%; align-items: start; padding: clamp(80px, 8vw, 126px) 14% clamp(60px, 6vw, 96px) 8%; }
 .faq h2 { margin-top: 16px; font-size: var(--fs-statement); line-height: .95; letter-spacing: -.03em; }
 .faq .lead { margin-top: clamp(22px, 2vw, 32px); max-width: 26em; color: var(--ink-soft); }
 .faq__head { position: sticky; top: calc(var(--header-h) + 48px); }
-.chat { display: grid; gap: 14px; }
+.chat { display: grid; gap: 10px; }
 .chat li { display: flex; max-width: 88%; }
 .chat p { padding: 14px 18px; border-radius: 22px; font-size: var(--fs-body); line-height: 1.5; text-wrap: pretty; }
 .chat__q { justify-self: end; }
-.chat__q p { background: var(--plum); color: var(--cream); border-bottom-right-radius: 6px; font-weight: 500; }
+.chat__q p { background: var(--plum); color: var(--cream); border-bottom-right-radius: 6px; font: 400 clamp(20px, 1.6vw, 25px)/1.2 var(--serif); letter-spacing: -.01em; }
 .chat__a { justify-self: start; align-items: flex-end; gap: 10px; margin-bottom: 14px; }
 .chat__a::before { content: ""; flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--surface) url("../assets/brand/mark.svg") center / 18px no-repeat; box-shadow: inset 0 0 0 1px var(--line); }
 .chat__a p { background: #fff; color: var(--plum-deep); border-bottom-left-radius: 6px; box-shadow: 0 10px 26px -18px rgba(57, 34, 54, .45); }
@@ -1213,7 +1219,7 @@ html.is-covering::after { content: ""; position: fixed; inset: 0; z-index: 199; 
   .has-chat .chat li.is-in { opacity: 1; translate: none; scale: none; }
 }
 @media (max-width: 1179.98px) {
-  .faq { grid-template-columns: minmax(0, 1fr); gap: 40px; padding: 96px 64px 72px 24px; }
+  .faq { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 80px 64px 60px 24px; }
   .faq__head { position: static; }
   .chat li { max-width: 94%; }
 }
@@ -2022,7 +2028,7 @@ html.lenis, html.lenis body { height: auto; }
    left and a short line right; four steps along a ribbon of its own over a
    pale track (js/05-ache.js draws both from the nodes' places), the nodes
    grey until the ribbon reaches them; two printed ribbon tapes at the edges. */
-.start { position: relative; overflow: hidden; padding: clamp(96px, 10vw, 150px) 8% clamp(150px, 14vw, 220px); }
+.start { position: relative; overflow: hidden; padding: clamp(84px, 8vw, 130px) 8% clamp(130px, 11vw, 180px); }
 .start__path { position: absolute; left: 0; top: 0; z-index: 0; overflow: visible; pointer-events: none; }
 .start__track { fill: none; stroke: rgba(81, 57, 79, .11); stroke-linecap: round; stroke-linejoin: round; }
 .start__ribbon { fill: none; stroke: url(#start-grad); stroke-linecap: round; stroke-linejoin: round; }
@@ -2035,11 +2041,13 @@ html.lenis, html.lenis body { height: auto; }
 .start__steps { list-style: none; padding: 0; margin-top: clamp(40px, 6vw, 170px); }
 .start__node { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: #74696f; color: var(--cream); font-family: var(--serif); font-size: calc(20px * var(--serif-s)); font-variant-numeric: tabular-nums; scale: .72; transition: background-color .45s ease, color .45s ease, scale .55s cubic-bezier(.2, 1.5, .4, 1); }
 .start__step.is-reached .start__node { background: var(--plum-deep); color: #f0a088; scale: 1; }
-.start__text h3 { font-family: var(--serif); font-weight: 400; font-size: calc(clamp(30px, 3vw, 46px) * var(--serif-k)); line-height: 1.02; letter-spacing: -.02em; color: var(--plum-deep); }
+.start__text h3 { font-family: var(--serif); font-weight: 400; font-size: calc(clamp(32px, 3.6vw, 60px) * var(--serif-k)); line-height: 1; letter-spacing: -.025em; color: var(--plum-deep); text-wrap: balance; }
 .start__text p { margin-top: 14px; font-size: var(--fs-body); line-height: 1.45; color: var(--ink-soft); text-wrap: pretty; }
 .start__end-dot { fill: #e87c61; }
-.start.is-live .start__text { opacity: .8; transition: opacity .5s ease; }
-.start.is-live .start__step.is-reached .start__text { opacity: 1; }
+/* The step the ribbon has reached stands out by its colour; the words of the
+   others are not faded, so they can be read ahead. */
+.start.is-live .start__text h3 { transition: color .5s ease; }
+.start.is-live .start__step:not(.is-reached) .start__text h3 { color: #857680; }
 .start__end { margin-top: 24px; }
 .start__note { margin-top: 14px; font-size: var(--fs-small); color: var(--ink-soft); }
 @media (min-width: 760px) {
@@ -2050,12 +2058,14 @@ html.lenis, html.lenis body { height: auto; }
   .start__head h2 { grid-column: 1 / -1; grid-row: 2; }
   .start__head .lead { grid-column: 2; grid-row: 2; align-self: start; margin: 1.7em 0 0; font-size: clamp(16px, 1.25vw, 20px); }
   /* Far right, far left, right, left: the zig-zag of the reference. */
-  .start__step { position: relative; height: clamp(300px, 25vw, 420px); --nx: 29%; }
-  .start__step:nth-child(2) { --nx: 45%; height: clamp(400px, 34vw, 540px); }
+  .start__step { position: relative; height: clamp(250px, 20vw, 340px); --nx: 29%; }
+  .start__step:nth-child(2) { --nx: 45%; height: clamp(350px, 28.5vw, 460px); }
   .start__step:nth-child(3) { --nx: 68%; }
   .start__step:nth-child(4) { --nx: 60%; }
   .start__node { position: absolute; left: var(--nx); top: 30%; translate: -50% -50%; width: clamp(60px, 5.6vw, 82px); height: clamp(60px, 5.6vw, 82px); font-size: calc(clamp(22px, 2vw, 30px) * var(--serif-s)); }
-  .start__text { position: absolute; top: calc(30% - .5em - 10px); left: calc(var(--nx) + clamp(80px, 9vw, 150px)); width: min(30ch, 36%); }
+  .start__text { position: absolute; top: calc(30% - .5em - 10px); left: calc(var(--nx) + clamp(92px, 10.5vw, 180px)); width: min(33ch, 40%); }
+  .start__step:nth-child(1) .start__text { width: 50%; }
+  .start__step:nth-child(1) .start__text p { max-width: 27ch; }
   .start__step:nth-child(n+3) .start__text { width: min(520px, 46%); left: auto; right: calc(100% - var(--nx) + clamp(60px, 5.5vw, 90px)); text-align: right; }
   .start__end { margin-top: 0; padding-right: 40%; }
 }
@@ -2064,16 +2074,16 @@ html.lenis, html.lenis body { height: auto; }
      The nodes swap sides (01, 03 left; 02, 04 right) with the words beside
      them, and the gaps leave the ribbon room to cross over, with the tall
      one between 02 and 03 holding its loop. */
-  .start { padding: 196px 20px 190px; }
-  .start__steps { margin-top: 96px; }
+  .start { padding: 180px 20px 160px; }
+  .start__steps { margin-top: 84px; }
   .start__step { position: relative; min-height: 52px; padding: 2px 0 0 70px; }
-  .start__step + .start__step { margin-top: 150px; }
-  .start__step:nth-child(3) { margin-top: clamp(250px, 70vw, 300px); }
+  .start__step + .start__step { margin-top: 112px; }
+  .start__step:nth-child(3) { margin-top: clamp(220px, 60vw, 262px); }
   .start__step:nth-child(even) { padding: 2px 70px 0 0; text-align: right; }
   .start__node { position: absolute; left: 0; top: 0; width: 52px; height: 52px; }
   .start__step:nth-child(even) .start__node { left: auto; right: 0; }
   .start__text h3 { font-size: calc(clamp(28px, 8vw, 34px) * var(--serif-s)); }
-  .start__end { margin-top: 110px; padding-right: 70px; }
+  .start__end { margin-top: 84px; padding-right: 70px; }
 }
 .tape { display: none; }
 .start .tape { display: block; position: absolute; z-index: 3; width: clamp(170px, 19vw, 290px); height: auto; overflow: visible; pointer-events: none; }
@@ -2410,7 +2420,7 @@ html.lenis, html.lenis body { height: auto; }
    In the flow they overlap, so the next one is only --gap away: with every
    row standing at its full height, most of the way down was empty cream;
    awards pass, 2026-12-23.) */
-.rules { --type: min(clamp(44px, 6.9vw, 118px), 14.5vh); --step: calc(var(--type) * var(--serif-k) + 58px); --gap: calc(var(--step) + 11vh); --rule-h: calc(var(--step) + 32px); position: relative; margin: clamp(48px, 5vw, 76px) 0 0; padding: 0; list-style: none; }
+.rules { --type: min(clamp(44px, 6.9vw, 118px), 14.5vh); --step: calc(var(--type) * var(--serif-k) + 58px); --gap: calc(var(--step) + 6vh); --rule-h: calc(var(--step) + 32px); position: relative; margin: clamp(48px, 5vw, 76px) 0 0; padding: 0; list-style: none; }
 .sol__rules { margin-left: auto; margin-right: auto; } /* home: the four promises, stacked like the method rows */
 .rule { --tall: calc(var(--rule-h) + (var(--n) - 1 - var(--i)) * var(--step)); position: sticky; top: calc(var(--header-h) + 12px + var(--i) * var(--step)); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 19em); grid-template-rows: auto 1fr; column-gap: clamp(24px, 3.4vw, 72px); box-sizing: border-box; height: var(--tall); padding: 16px 0 0; background: var(--grain), var(--page-cream); }
 .rule + .rule { margin-top: calc(var(--gap) - var(--tall) - var(--step)); }

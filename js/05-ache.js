@@ -4,14 +4,14 @@
  * The section holds one screen still (CSS: .ache.is-live) while the scroll
  * runs through it, as progress p from 0 to 1. The chapter is a sheet of deep
  * plum that turns to cream (Paolo's choices 1 and 2, 2026-12-24):
- *   .02–.30  the words fill in one by one; the stickers land on theirs
- *   .33–.41  the words leave upwards
- *   .36–.54  the symptoms land scattered, joined by one tangled thread
- *   .41–.72  the beats take turns (the problem and its cost, then «Capire il
+ *   .01–.21  the words fill in one by one; the stickers land on theirs
+ *   .26–.34  the words leave upwards
+ *   .29–.47  the symptoms land scattered, joined by one tangled thread
+ *   .34–.69  the beats take turns (the problem and its cost, then «Capire il
  *            perché»); with the cost, the evenings put off land too
- *   .60–.88  the thread comes loose and grows into the ribbon, by the scroll
- *            or pulled by hand; .63–.80 the light opens behind it
- *   .88–1    the calm line holds, on cream, and goes up with the page
+ *   .56–.86  the thread comes loose and grows into the ribbon, by the scroll
+ *            or pulled by hand; .59–.77 the light opens behind it
+ *   .86–1    the calm line holds, on cream, and goes up with the page
  * Loaded before js/04-ribbon.js, so the section already has its final height
  * when the ribbon measures its route. Without the script, or with reduced
  * motion, the content stands in order and the marquee holds still.
@@ -179,7 +179,7 @@
         // One big round loop between 02 and 03, off to the left: straight
         // down from 02 along its right side, round under and up the left,
         // over the top, and out across its own way towards 03.
-        var R = Math.max(80, Math.min(150, W * .095)), lcx = n2[0] - R, lcy = n2[1] + Math.max(R * 1.75, R + 150);
+        var R = Math.max(72, Math.min(124, W * .078)), lcx = n2[0] - R, lcy = n2[1] + Math.max(R * 1.5, R + 85);
         var lp = ring(lcx, lcy, R, 0, 1);
         way = [
           [-60, n1[1] + W * .03, -52],                // in from the left edge
@@ -323,7 +323,7 @@
      is a sheet of deep plum. The symptoms land on it joined by one tangled
      thread: a real string of points (canvas), each held by a spring to its
      place on the tangle and tied to its neighbours, so it trails the scroll,
-     gives way to the cursor and can be pulled. From .60 the scroll loosens it
+     gives way to the cursor and can be pulled. From .56 the scroll loosens it
      from the left: it lies down into one calm line and grows into the page's
      ribbon, the symptoms fall in beside it, and the light opens behind it
      from the point where it comes in (.ache__day, a cream copy of the chapter
@@ -345,7 +345,25 @@
   var tip = document.createElement("p");
   tip.className = "ache__pull"; tip.setAttribute("aria-hidden", "true");
   tip.innerHTML = 'Tira il filo<svg viewBox="0 0 60 44" focusable="false"><path d="M54 4C50 24 34 34 10 34M20 25L9 34l12 7"/></svg>';
-  [day, cv, tip].forEach(function (n) { pin.appendChild(n); });
+  // Where to take hold: a bead on the thread, by the words. The thread gives
+  // a small tug there when they appear, so it shows that it can be pulled.
+  var bead = document.createElement("span");
+  bead.className = "ache__bead"; bead.setAttribute("aria-hidden", "true");
+  [day, cv, bead, tip].forEach(function (n) { pin.appendChild(n); });
+  var beadAt = 0, asked = false, tugs = 0, tugging = 0;
+  function tug() {
+    clearTimeout(tugging);
+    if (!asked || grab >= 0 || tugs > 2) return;
+    tugs++;
+    for (var q = -16; q <= 16; q++) if (beadAt + q > 0 && beadAt + q < N - 1) { var f = 1 - Math.abs(q) / 17; vx[beadAt + q] -= 260 * f; vy[beadAt + q] += 520 * f; }
+    ask();
+    tugging = setTimeout(tug, 2600);
+  }
+  function invite(on) {
+    if (on === asked) return;
+    asked = on; tip.classList.toggle("is-on", on); bead.classList.toggle("is-on", on);
+    if (on) { tugs = 0; tugging = setTimeout(tug, 420); } else clearTimeout(tugging);
+  }
 
   // The stickers. `late` ones arrive with the cost beat (concept B,
   // 2026-12-05). Their scattered places are fractions of the free space:
@@ -479,6 +497,13 @@
     geo = { key: now, W: W, H: H, dpr: dpr, lw: lw, thin: across ? 2.2 : 1.8, list: list, side: side, hold: hold, slot: slots.slice(pre.length, pre.length + n), sun: sun, reach: Math.hypot(Math.max(sun[0], W - sun[0]), Math.max(sun[1], H - sun[1])) + 4 };
     var tp = stray(across ? [.95, .02] : [.66, -.02]);
     tip.style.transform = "translate(" + tp[0].toFixed(0) + "px," + tp[1].toFixed(0) + "px) translate(-50%,-50%) rotate(-3deg)";
+    // The bead: the spot on the thread the arrow points at, clear of the stickers.
+    var bx = tp[0] - (across ? 74 : 58), by = tp[1] + (across ? 52 : 46), near = 1e9;
+    for (var q = 8; q < N - 8; q++) {
+      var clear = 1e9; for (var z = 0; z < list.length; z++) clear = Math.min(clear, Math.abs(kx[q] - kx[hold[z]]) / 1.6 + Math.abs(ky[q] - ky[hold[z]]));
+      var dd = Math.hypot(kx[q] - bx, ky[q] - by) + (clear < 44 ? 400 : 0);
+      if (dd < near) { near = dd; beadAt = q; }
+    }
     lastP = -1; fresh = true; // (a new layout is drawn even where the scroll has not moved)
   }
 
@@ -503,32 +528,32 @@
   // Everything the scroll decides.
   function story(p) {
     var i, n = words.length;
-    for (i = 0; i < n; i++) words[i].classList.toggle("is-on", p >= .02 + .28 * i / Math.max(1, n - 1));
+    for (i = 0; i < n; i++) words[i].classList.toggle("is-on", p >= .01 + .2 * i / Math.max(1, n - 1));
     set("--cue-o", (1 - ramp(p, 0, .04)).toFixed(3));
     // The twirls beside the words draw with the first stretch of scroll.
-    set("--twirl", ease(ramp(p, 0, .2)).toFixed(3));
-    set("--twirl-r", ease(ramp(p, .06, .28)).toFixed(3));
+    set("--twirl", ease(ramp(p, 0, .15)).toFixed(3));
+    set("--twirl-r", ease(ramp(p, .04, .2)).toFixed(3));
     // ...and as the words leave they unwind, running out at their far end.
-    set("--twirl-out", ease(ramp(p, .29, .43)).toFixed(3));
-    var out = ease(ramp(p, .33, .405));
+    set("--twirl-out", ease(ramp(p, .22, .36)).toFixed(3));
+    var out = ease(ramp(p, .26, .335));
     set("--words-o", (1 - out).toFixed(3));
     set("--words-y", (-70 * out).toFixed(1) + "px");
     set("--words-s", (1 - .06 * out).toFixed(3));
 
-    // .36–.54 the thread runs from sticker to sticker; .60–.88 it comes
-    // loose, from the left; .63–.80 the light opens.
-    reveal = ease(ramp(p, .36, .54));
-    var s = ramp(p, .6, .88);
+    // .29–.47 the thread runs from sticker to sticker; .56–.86 it comes
+    // loose, from the left; .59–.77 the light opens.
+    reveal = ease(ramp(p, .29, .47));
+    var s = ramp(p, .56, .86);
     for (i = 0; i < N; i++) {
       var k = loose[i] = ease(clamp(s * 1.45 - i / (N - 1) * .45));
       gx[i] = kx[i] + (lx[i] - kx[i]) * k; gy[i] = ky[i] + (ly[i] - ky[i]) * k;
     }
-    light = ease(ramp(p, .63, .8)) * geo.reach;
+    light = ease(ramp(p, .59, .77)) * geo.reach;
     day.style.clipPath = "circle(" + light.toFixed(1) + "px at " + geo.sun[0].toFixed(1) + "px " + geo.sun[1].toFixed(1) + "px)";
     sec.classList.toggle("is-dawn", light > 0);
     sec.classList.toggle("is-day", light >= geo.reach);
     geo.list.forEach(function (t, j) {
-      var from = t.s.late ? .56 : .365, span = t.s.late ? .06 : .1;
+      var from = t.s.late ? .5 : .295, span = t.s.late ? .06 : .1;
       var on = p >= from + span * j / Math.max(1, geo.list.length - 1), h = geo.hold[j];
       // Each one that lands makes the thread jump.
       if (on && !t.on && !fresh) for (var q = -7; q <= 7; q++) if (h + q > 0 && h + q < N - 1) vy[h + q] += 190 * (1 - Math.abs(q) / 8);
@@ -536,12 +561,12 @@
       t.el.classList.toggle("is-on", on);
       t.el.classList.toggle("is-threaded", loose[h] > .85);
     });
-    tip.classList.toggle("is-on", !pulled && p > .5 && p < .64);
+    invite(!pulled && p > .43 && p < .6);
 
-    // The beats take turns from .41 to .72 (the last one stays while the
+    // The beats take turns from .34 to .69 (the last one stays while the
     // line settles), however many there are.
     var onB = -1, nb = beats.length;
-    for (i = 0; i < nb; i++) if (p >= .41 + (nb > 1 ? .31 * i / (nb - 1) : 0)) onB = i;
+    for (i = 0; i < nb; i++) if (p >= .34 + (nb > 1 ? .35 * i / (nb - 1) : 0)) onB = i;
     [beats, dayBeats].forEach(function (set) {
       set.forEach(function (b, j) { b.classList.toggle("is-on", j === onB); b.classList.toggle("is-past", onB > j); });
     });
@@ -585,11 +610,14 @@
       var lit = Math.hypot(px[i - 1] - g.sun[0], py[i - 1] - g.sun[1]) < light;
       var band = u < .5 ? blend(lit ? first : DUSK, MID, u * 2) : blend(MID, CORAL, u * 2 - 1);
       cx.strokeStyle = css(blend(lit ? THIN_DAY : THIN_NIGHT, band, clamp(k * 5)));
-      cx.lineWidth = g.thin + (g.lw - g.thin) * k;
+      // (Each stretch swells as it turns into the ribbon, then settles: seen
+      // together, a wave running along it with the light.)
+      cx.lineWidth = g.thin + (g.lw - g.thin) * k * (1 + .42 * Math.sin(Math.PI * clamp((k - .35) / .65)));
       cx.beginPath(); cx.moveTo(px[i - 1], py[i - 1]);
       cx.lineTo(px[i - 1] + (px[i] - px[i - 1]) * f, py[i - 1] + (py[i] - py[i - 1]) * f);
       cx.stroke();
     }
+    bead.style.transform = "translate(" + px[beadAt].toFixed(1) + "px," + py[beadAt].toFixed(1) + "px)";
     g.list.forEach(function (t, j) {
       var h = g.hold[j], q = g.slot[j], k = loose[h];
       var x = px[h] + (px[q] + g.side[j][0] - px[h]) * k, y = py[h] + (py[q] + g.side[j][1] - py[h]) * k;
@@ -613,13 +641,13 @@
     if (rail !== wasRail) { wasRail = rail; root.classList.toggle("is-rail-night", rail); }
     if (fresh) { px.set(gx); py.set(gy); vx.fill(0); vy.fill(0); }
     var dt = lastT ? Math.min(.032, (now - lastT) / 1000) : .016;
-    if (!away && p > .34 && (moved || moving || fresh || hand)) {
+    if (!away && p > .27 && (moved || moving || fresh || hand)) {
       moving = fresh ? false : swing(dt);
       draw();
       if (!moving && !moved && !hand) { px.set(gx); py.set(gy); vx.fill(0); vy.fill(0); draw(); }
     } else { if (moved || fresh) { px.set(gx); py.set(gy); vx.fill(0); vy.fill(0); if (reveal > 0 || inked || fresh) draw(); } moving = false; }
     fresh = false;
-    if (moving && !away) { lastT = now; ask(); } else { lastT = 0; if (moved && !away && p > .34) ask(); }
+    if (moving && !away) { lastT = now; ask(); } else { lastT = 0; if (moved && !away && p > .27) ask(); }
   }
   function ask() { if (!raf) raf = requestAnimationFrame(frame); }
   function relayout() { measure(); ask(); }
@@ -640,10 +668,10 @@
   }
   pin.addEventListener("pointerdown", function (e) {
     if (!ready() || e.button > 0 || (e.target.closest && e.target.closest("a, button"))) return;
-    var m = spot(e), at = nearest(m, e.pointerType === "mouse" ? 44 : 60);
+    var m = spot(e), at = nearest(m, e.pointerType === "mouse" ? 44 : 72);
     if (at < 0) return;
     grab = at; hand = m; goal = window.scrollY; pulled = true;
-    tip.classList.remove("is-on"); pin.classList.add("is-held");
+    invite(false); pin.classList.add("is-held");
     try { pin.setPointerCapture(e.pointerId); } catch (err) { /* the pointer has gone */ }
     ask();
   });
