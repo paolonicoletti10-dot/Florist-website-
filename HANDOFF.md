@@ -101,9 +101,9 @@ Paolo wants to enter the site for Awwwards (Site of the Day, then the Developer 
 
 1. **Black flash:** real, and fixed. In a dark-mode browser the tab stayed black until the stylesheet arrived. The page colour is now in each page's `<head>` and the stylesheet link is the first thing in `<body>`: keep both there.
 2. **Phone freeze** on Intestino and Ormoni: 12 to 15 s at a 4x slowdown, now about 0.1 s. The method's ribbon is worked out from the curve's own numbers (`js/07-page.js`), same shape within 0.2px.
-3. **Nearly empty screens:** 57 on desktop, now 5. Stacked rows have larger titles and less space; in «Ti riconosci?» the symptoms arrive as the words leave.
+3. **Nearly empty screens:** 57 on desktop, now 6 (none on the home page). Stacked rows have larger titles and less space; in «Ti riconosci?» the symptoms arrive as the words leave.
 4. **Accessibility:** names and small-text contrast corrected on every page, `brand.html` included. Small coral text uses `--coral-text`, never `--coral-ink`.
-5. **Release step:** `tools/release.mjs` (section 7). Lighthouse on it, phone: home 93, Intestino 100; desktop home 99; accessibility, best practices and SEO 100.
+5. **Release step:** `tools/release.mjs` (section 7). Lighthouse on it, phone: home 94, Intestino 100; desktop home 91 to 99 over three runs; accessibility, best practices and SEO 100.
 6. **Five design moves** were mocked up for Paolo to choose from. He picked four (24 December); the fifth, before/after photos in pairs, was not picked: the gallery stays as it is.
 
 ### The four design moves (24 December)
