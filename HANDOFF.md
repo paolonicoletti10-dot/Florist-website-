@@ -114,6 +114,15 @@ Paolo wants to enter the site for Awwwards (Site of the Day, then the Developer 
 
 With reduced motion or without scripts the plum chapter simply stands in order, thread drawn, nothing moving.
 
+### After the second review (24 December)
+A strict review put the site at 6.98/10 and «Ti riconosci?» at 9. What needed no decision is done:
+- **Pace.** The last call to action is 18% closer on desktop (19,695 to 16,147 px) and 13% on phones (17,184 to 14,970), with nothing removed. The chapter lengths are `--ache-run` and `.tales.is-pinned --run` in the styles; the hero's and the credentials' extra scroll are the two `slowStretch` calls in `js/04-ribbon.js`. Chapters are timed by progress from 0 to 1, so changing a length changes the pace and nothing else.
+- **The thread's handle** (`.ache__bead`): a coral bead that tugs the string up to three times while «Tira il filo» is showing. Touch grabs reach 72 px round the thread. The words not yet lit are at 3.8:1.
+- **The four steps**: larger titles, closer together, steps not yet reached in a solid colour instead of faded. **The questions**: larger than their answers, less empty room.
+- **Declined:** buttons to jump between the four steps. All four fit in about two screens, so they would only add keyboard stops.
+
+The larger moves the review asks for (calmer hero, benefits on the ribbon, one review first, patient stories, videos on the ribbon, the ribbon ending in the R) are mock-ups for Paolo to choose from. None is on the site.
+
 ## 6. Still open
 
 ### Waiting for Riccardo
