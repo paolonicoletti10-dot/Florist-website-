@@ -10,11 +10,11 @@ For a new Claude chat. Everything here was checked against the site on 23 Decemb
 
 - **What it is:** the website of Riccardo Lucioli, nutritionist in Siena and online (gut problems: IBS, SIBO, gastritis, IBD; plus hormones and weight). Made by Paolo, who is Egida Studio.
 - **State:** design and build are finished to the current requests. The site is **not online**. It is waiting for Riccardo's material (section 6).
-- **No request is open.** Paolo's last redesign list (preloader, portrait entrance, hero proportions, final reveal) is done, and so is the follow-up (repeat visits, scroll block).
-- **Repo:** `paolonicoletti10-dot/Florist-website-`. The name is historical; it holds this site only. Its default and only branch is `claude/egida-studio-redesign-yi72e5`, so a new session starts with all the work. There are no pull requests.
+- **No request is open.** Paolo's last one (four design moves out of six mock-ups) is built: see «The next four moves» in section 5.
+- **Repo:** `paolonicoletti10-dot/Florist-website-`. The name is historical; it holds this site only. Default branch `claude/egida-studio-redesign-yi72e5`; the work since 23 December is on `claude/quirky-clarke-nrbejg`, in a draft pull request.
 - **The repo is public.** Anything committed can be read by anyone. Never commit private details about Paolo, Riccardo or patients.
 - **Preview (private to Paolo):** https://claude.ai/artifact/8jNGKYqmWPkZo5jFwMANjk
-- **Client delivery:** `riccardo-lucioli-sito-2026-12-23.zip` (82 files, about 13 MB), sent to Paolo in the old chat.
+- **Client delivery:** `riccardo-lucioli-sito-2026-12-24-v3.zip`, sent to Paolo in the chat.
 
 This file replaces the handoff of 9 November. `README.md` is the detailed history and is worth searching for a specific part. Keep this file up to date when something here changes.
 
@@ -37,12 +37,14 @@ This file replaces the handoff of 9 November. `README.md` is the detailed histor
 | Colours | Cream `#fff8ee`, plum `#51394f`, deep plum `#3f243b`, coral `#e87c61`; flat cream ground with a slight grain |
 | Fonts | Headlines Fraunces Soft, text Figtree (chosen from mockups, "warmer, thicker, softer") |
 | Logo name | Stays in thin Instrument Serif |
-| Numbers in the hero | +300 patients and +100 reviews **confirmed**; 4 = "Fasi verso l'autonomia" (phases) |
+| Numbers | Beside the credentials, no longer in the hero (Paolo, 24 December). +300 patients and +100 reviews **confirmed**; 4 = "Fasi verso l'autonomia" (phases) |
 | Hero on phones | Option B: Riccardo wrapped in the ribbon, all five symptoms on it |
 | Icons in circles | Centred for the eye, not by the box |
 | Pages cut | Contatti, Storie reali, Domande frequenti and Guide: their links go to home sections |
 | Online page | Shares the cream design; its own plum identity was dropped |
 | Illness pages | Drawn with one ribbon line |
+| Benefits, main review, videos | On the ribbon, without boxes; Maria V. as one large quotation; three portraits on a ribbon, never moving by themselves (24 December). The turning cube is gone |
+| Not chosen | The ribbon ending in the R; patient stories in place of the photo gallery |
 | Opening | About 700 ms, once per visit, the logo's ribbon becomes the hero's |
 | Repeat visits | Finished hero straight away; scrolling is never locked after the opening |
 
@@ -74,14 +76,14 @@ Static HTML, CSS and JavaScript. Visitors need no build step, but the inner page
 ### The hero, where to adjust it
 
 - **Ribbon shape, symptoms, portrait:** the `HERO` object near the top of `js/04-ribbon.js`, with `desktop` and `mobile` versions (ring size, label height, points, widths).
-- **Copy and numbers:** `.hero`, `.hero__title` and `.tally` in `css/styles.css`. Wide layout starts at 1180px and scales with the hero's width (`cqi` units).
-- **Values now (wide):** copy at left 46.8%, top 30.5%; headline 4.9cqi (4.7cqi from 1180 to 1439px); numbers at left 91.2%; icon rings 36.
+- **Copy:** `.hero` and `.hero__title` in `css/styles.css`. Wide layout starts at 1180px and scales with the hero's width (`cqi` units).
+- **Values now (wide):** copy at left 48.6%, top 30.6%, width 43cqi; headline 5.75cqi (5.5cqi from 1180 to 1439px); portrait `[74, 146, 374, 525]`; icon rings 36.
 - **Three ways the ribbon starts** (`window.heroRibbon`):
   - `hold()` then `land()`: first visit, the logo unfurls into it (`unfurl` in `js/06-motion.js`, on a canvas).
   - `show()`: repeat visit or return from an inner page, everything finished at once.
   - `play()`: first visit where the ribbon isn't on the first screen (tablets); it draws itself, scrolling stays free.
 - **Riccardo's entrance:** on wide screens he is visible only inside the ribbon's loop as it opens (`uncover`); on phones he rises from behind the front band (`rise`).
-- **Final reveal:** `cascade()`, 60 ms per element (`STEP`), in the order the ribbon reaches them. On phones the numbers follow the icons.
+- **Final reveal:** `cascade()`, 60 ms per element (`STEP`), in the order the ribbon reaches them.
 - **States on `<html>`:** `is-opening`, `is-set`, `is-unfurling`, `is-landed`, `is-fading`, `is-covering` (page transition), `is-again` (repeat visit, page held back until scripts run, 1.5 s at most), `is-finished`.
 - Add `?intro` to the address to replay the opening.
 
@@ -121,14 +123,23 @@ A strict review put the site at 6.98/10 and «Ti riconosci?» at 9. What needed 
 - **The four steps**: larger titles, closer together, steps not yet reached in a solid colour instead of faded. **The questions**: larger than their answers, less empty room.
 - **Declined:** buttons to jump between the four steps. All four fit in about two screens, so they would only add keyboard stops.
 
-The larger moves the review asks for (calmer hero, benefits on the ribbon, one review first, patient stories, videos on the ribbon, the ribbon ending in the R) are mock-ups for Paolo to choose from. None is on the site.
+### The next four moves (24 December)
+Paolo chose four of six mock-ups. Built, all in `index.html`, `css/styles.css` and `js/04-ribbon.js`:
+1. **A calmer opening.** One large headline, portrait clear of the band, quieter dividers and flow lines. The numbers (`.tally`) moved to `#fiducia`, beside the credentials, and count up when they come on screen.
+2. **Benefits on the ribbon.** Each benefit has a ring (`.stop`) on the hero's own band; it wakes when the ribbon reaches it. Phones and tablets have a separate band (`initStops`). The stops are measured **before** the stretch below the hero shifts the page: don't subtract `pin.shift` from them.
+3. **One review first** (`.praise`). Maria V.'s words are unchanged; «[…]» stands where the headline sentence was lifted from. The four empty cards run in one row under it.
+4. **Videos along the ribbon** (`initReel`). One number, `pos`, says which portrait is in the middle; place, size and shade follow from it. Arrows, a click on a side portrait, or a drag move them. They never move alone, so there is no pause button to provide. Only the middle one can be reached with the keyboard.
+
+Also fixed: between 1180 and about 1195px, with a classic scrollbar, the styles drew the desktop and the script the tablet; both now ask `wideScreen()`. The hero's headline shows without scripts. The ribbon's shadow fades at the tip instead of ending square.
+
+Page length now: last call to action at 16,135 px on desktop, 15,392 on phones (about 420 more than before these moves). Phone speed unchanged: 94 to 95 in three runs each of the build before and after, run in turn.
 
 ## 6. Still open
 
 ### Waiting for Riccardo
 `tools/check-placeholders.sh` lists these. Paolo has already asked him for new material.
 
-- **Home:** four real Google reviews (Maria V.'s is one real review shown on two cards); length of the first visit; his approval of the "Domande" answers, which are drafts based on what the site already says.
+- **Home:** four real Google reviews (Maria V.'s is real, the four cards under it are empty); the address of his Google profile; a name and one line for each video; length of the first visit; his approval of the "Domande" answers, which are drafts based on what the site already says.
 - **Chi sono:** new photos, his story in 4–6 lines, professional register and number if it applies.
 - **Come funziona:** new photos.
 - **IBS, gastritis, IBD and SIBO pages, each:** 3–5 lines in his words, how he works with the doctor, two questions with answers.
@@ -181,6 +192,7 @@ The preview follows the site's own rule: opening once per visit. To see it again
 - **Don't limit `.journey__ribbon` to inner pages** in the CSS. It looks wrong but the home relies on it; "fixing" it moved the ribbon 75px and broke the sections below.
 - **Compare the whole page before and after** hero changes, not only the hero. The ribbon runs through everything.
 - Wait for lazy images before a full-page screenshot, or photos look missing.
+- To ask whether the screen is wide, use `wideScreen()` in the script, never the page's own width: a scrollbar makes the two differ.
 - Film motion **one run at a time**: parallel runs distort the timing.
 - Don't fade the header itself during the opening: the fixed footer shows through. Fade what is inside it.
 - Flow lines are shown as one layer at the end: revealing them piece by piece made the sequence stutter.
