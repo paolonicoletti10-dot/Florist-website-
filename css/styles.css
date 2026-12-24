@@ -41,7 +41,13 @@
   /* The type scale (review, 2026-10-15): one size per role, everywhere,
      growing from phones to desktops. The hero's composition sizes its own
      type with it (in cqi) and its headline stays the largest. */
-  --fs-h2: calc(clamp(40px, 3.9vw, 60px) * var(--serif-k));      /* section headlines */
+  --fs-h2: calc(clamp(44px, 4.9vw, 92px) * var(--serif-k));      /* section headlines */
+  /* The page's big moments, at full size (Paolo's choice, 2026-12-24): the
+     chapters that open a turn of the page, and the two that end it. Sized
+     straight from the screen, without the serif's factor. */
+  --fs-statement: clamp(46px, 6.3vw, 106px);
+  --fs-display: clamp(46px, 8.6vw, 158px);
+  --fs-h2-stage: calc(clamp(40px, 3.9vw, 60px) * var(--serif-k)); /* inside the drawn stages */
   --fs-h3: calc(clamp(30px, 2.8vw, 40px) * var(--serif-m));      /* headlines inside a section */
   --fs-quote: calc(clamp(26px, 2.3vw, 34px) * var(--serif-s));   /* quotes */
   --fs-note: calc(clamp(22px, 1.95vw, 28px) * var(--serif-s));   /* the italic notes */
@@ -69,6 +75,7 @@
 }
 
 @media (min-width: 760px) { :root { --serif-k: .74; --serif-m: .8; --serif-s: .88; } }
+@media (max-width: 759.98px) { :root { --fs-statement: clamp(42px, 13.4vw, 76px); --fs-display: clamp(46px, 15.2vw, 96px); } }
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -214,6 +221,16 @@ img { max-width: 100%; }
    switch is atomic, like the header's tone. */
 .site-header:not(.is-loud) .btn--talk,
 .site-header:not(.is-loud) .btn--talk:hover { background: transparent; color: var(--plum-deep); box-shadow: inset 0 0 0 1.5px var(--plum); }
+
+/* Over the plum chapter (is-night, set by js/05-ache.js) the header takes its
+   ground, and the chapter rail its light. */
+.site-header::before { transition: box-shadow .3s, background-color .3s; }
+.is-night .site-header, .is-night .site-header.is-scrolled { box-shadow: none; }
+.is-night .site-header::before, .is-night .site-header.is-scrolled::before { background: #3f243b; box-shadow: none; }
+.is-night .site-header { --mark-paint: url(#brand-ribbon-dark); }
+.is-night .site-header .brand__name, .is-night .site-nav a:not(.btn), .is-night .site-header .menu-btn { color: var(--cream); }
+.is-night .site-header .brand__role { color: var(--coral-on-dark); }
+.is-night .site-header .btn--talk, .is-night .site-header:not(.is-loud) .btn--talk { background: var(--cream); color: #3f243b; box-shadow: none; }
 
 /* Shared type */
 .eyebrow { color: var(--plum); font-weight: 600; font-size: var(--fs-eyebrow); text-transform: uppercase; letter-spacing: var(--track-label); }
@@ -370,7 +387,7 @@ h2 em, .hero__title em, .approach__title em{ font-style: italic; color: var(--co
   .hero__portrait-mobile { order: 3; }
   .ribbon--mobile { order: 3; }
   .approach { order: 4; margin-top: 8px; }
-  .approach__title { font-size: var(--fs-h2); margin-top: 10px; }
+  .approach__title { font-size: var(--fs-h2-stage); margin-top: 10px; }
   .approach__lead { font-size: var(--fs-lead); line-height: 1.45; margin-top: 12px; }
   .approach__lead br { display: none; }
   .cards--hero { order: 5; margin-top: 20px; margin-bottom: 24px; }
@@ -454,43 +471,43 @@ h2 em, .hero__title em, .approach__title em{ font-style: italic; color: var(--co
 .station { transition: opacity .6s ease, transform .7s cubic-bezier(.34, 1.4, .64, 1); }
 .has-ribbon .station:not(.is-in) { opacity: 0; transform: translate(var(--tx, 0), var(--ty, 0)) scale(.7); }
 
-/* 2. Social proof: the banner ribbon, the Google stars, the moving reviews */
+/* 2. Social proof: his credentials, the Google stars, the moving reviews */
 .proof { text-align: center; }
-.banner { position: relative; margin: 0 auto; }
-.banner__art { display: block; width: 100%; height: 100%; overflow: visible; }
-.banner__items { list-style: none; margin: 0; padding: 0; }
-.banner__items li { display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--cream); }
-.banner__items strong { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; line-height: 1; }
-.banner__items span { font-size: var(--fs-caption); line-height: 1.25; opacity: .9; }
-/* It unrolls from the centre, the tails slide out, then the words pop in */
-.banner__panel, .banner__tail { transform-box: view-box; transform-origin: 50% 50%; transition: transform 1s cubic-bezier(.2, .8, .2, 1), opacity .6s ease; }
-.banner__tail { transition-delay: .45s; }
-.banner__items li { transition: opacity .5s ease, transform .6s cubic-bezier(.34, 1.4, .64, 1); }
-.has-ribbon .banner:not(.is-in) .banner__panel { transform: scaleX(.18); }
-.has-ribbon .banner:not(.is-in) .banner__tail, .has-ribbon .banner:not(.is-in) .banner__shadow { opacity: 0; }
-.banner__shadow { transition: opacity .8s ease .5s; }
-.has-ribbon .banner:not(.is-in) .banner__tail--l { transform: translateX(28%); }
-.has-ribbon .banner:not(.is-in) .banner__tail--r { transform: translateX(-28%); }
-.has-ribbon .banner:not(.is-in) .banner__items li { opacity: 0; transform: translate(var(--tx, -50%), var(--ty, -50%)) scale(.7); }
-.banner.is-in .banner__items li:nth-child(1) { transition-delay: .7s; }
-.banner.is-in .banner__items li:nth-child(2) { transition-delay: .82s; }
-.banner.is-in .banner__items li:nth-child(3) { transition-delay: .94s; }
-
-/* The banner keeps the reference's proportions; phones stretch it taller */
-.banner { width: min(1120px, 86%); aspect-ratio: 1200 / 260; }
-.banner__items li { position: absolute; --tx: -50%; --ty: -50%; transform: translate(-50%, -50%); width: 18%; }
-.banner__items li:nth-child(1) { left: 33%; top: 42.5%; }
-.banner__items li:nth-child(2) { left: 50%; top: 37.7%; }
-.banner__items li:nth-child(3) { left: 67%; top: 42.5%; }
+/* The credentials: three big words and the ribbon that unrolls under them
+   (.is-in, set by the ribbon script), each word rising as the ribbon gets to
+   it. The box is drawn to scale, so the ribbon always passes between them. */
+.creds { position: relative; width: 100%; aspect-ratio: 1440 / 420; }
+.creds__band { position: absolute; left: 0; top: -14%; width: 100%; height: auto; overflow: visible; }
+.creds__band path { fill: none; stroke-width: 40; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 2.2s cubic-bezier(.45, .1, .2, 1); }
+.creds__band--tall { display: none; }
+.creds__list { position: absolute; inset: 0; list-style: none; margin: 0; padding: 0; }
+.creds__list li { position: absolute; display: flex; flex-direction: column; align-items: center; gap: .9vw; translate: -50% -50%; color: var(--plum-deep); }
+.creds__list li:nth-child(1) { left: 19%; top: 50%; }
+.creds__list li:nth-child(2) { left: 50%; top: 33%; }
+.creds__list li:nth-child(3) { left: 81%; top: 47%; }
+.creds__list strong { font: 400 9vw/.9 var(--serif); letter-spacing: -.035em; }
+.creds__list li:nth-child(2) strong { font-style: italic; color: var(--coral-ink); }
+.creds__list span { font-size: clamp(14px, 1.2vw, 20px); font-weight: 500; line-height: 1.3; color: var(--ink-soft); }
+.creds__list strong, .creds__list span { transition: opacity .6s ease var(--at, 0s), transform .9s cubic-bezier(.2, .8, .2, 1) var(--at, 0s); }
+.creds__list li:nth-child(3) { --at: .2s; }
+.creds__list li:nth-child(2) { --at: .6s; }
+.creds__list li:nth-child(1) { --at: 1s; }
+.has-ribbon .creds:not(.is-in) .creds__band path { stroke-dashoffset: 1.02; }
+.has-ribbon .creds:not(.is-in) .creds__list strong { opacity: 0; transform: translateY(.45em); }
+.has-ribbon .creds:not(.is-in) .creds__list span { opacity: 0; transform: translateY(1.2em); }
 @media (max-width: 759.98px) {
-  .banner { width: 100%; aspect-ratio: auto; height: 170px; }
-  .banner__items li { width: 23%; gap: 3px; }
-  .banner__items li:nth-child(1) { left: 30%; top: 45%; }
-  .banner__items li:nth-child(2) { left: 50%; top: 40%; }
-  .banner__items li:nth-child(3) { left: 70%; top: 45%; }
-  .banner__items strong { font-size: 17px; }
-  .banner__items span { font-size: var(--fs-label); }
+  .creds { width: auto; margin: 0 -16px; aspect-ratio: 390 / 540; }
+  .creds__band { top: 0; }
+  .creds__band--wide { display: none; }
+  .creds__band--tall { display: block; }
+  .creds__band path { stroke-width: 22; }
+  .creds__list li { gap: 1.8vw; translate: 0 0; }
+  .creds__list li:nth-child(1) { left: 6.5%; right: auto; top: 0; align-items: flex-start; --at: .15s; }
+  .creds__list li:nth-child(2) { left: auto; right: 6.5%; top: 33.5%; align-items: flex-end; --at: .7s; }
+  .creds__list li:nth-child(3) { left: 6.5%; right: auto; top: 69%; align-items: flex-start; --at: 1.2s; }
+  .creds__list strong { font-size: 21vw; }
 }
+@media (prefers-reduced-motion: reduce) { .creds__band path, .creds__list strong, .creds__list span { transition: none; } }
 
 .rating { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 34px; }
 .rating .stars { font-size: 30px; color: var(--star); letter-spacing: .1em; }
@@ -533,9 +550,26 @@ h2 em, .hero__title em, .approach__title em{ font-style: italic; color: var(--co
    beats in order. With it (.is-live) the section is several screens tall
    and its content holds still on one screen while the story plays with
    the scroll (--p, 0 to 1, set by js/05-ache.js). */
-.ache { padding: clamp(64px, 7vw, 104px) 8% clamp(80px, 9vw, 130px); }
+/* The chapter is the site's one dark one (Paolo's choice, 2026-12-24): a
+   sheet of deep plum, and from there back to the cream. Its own palette, so
+   everything inside simply uses the usual names; the day's palette is put
+   back once the light has filled the screen (.is-day) and on the layer that
+   brings it in (.ache__day). */
+.ache { --ground: #3f243b; --plum-deep: #fff8ee; --coral-ink: #f0937b; --coral-text: #f6b3a2; --ink-soft: #ead9dc; --muted: #d9c3ca; --ache-eyebrow: #ead9dc; --unlit: #7d6478;
+  padding: clamp(64px, 7vw, 104px) 8% clamp(80px, 9vw, 130px); background: var(--ground); }
+.ache.is-day, .ache__day { --plum-deep: #3f243b; --coral-ink: #c4614d; --coral-text: #ad4b39; --ink-soft: #5b4659; --muted: #595760; --ache-eyebrow: #51394f; }
+/* (Standing in plain order, it is a sheet with four round corners.) */
+.ache:not(.is-live) { border-radius: clamp(28px, 4vw, 56px); }
+@media (min-width: 1000px) { .ache:not(.is-live) .ache__beats { grid-template-columns: 1fr 1fr; gap: 60px; max-width: 1080px; } }
+.ache .ache__eyebrow { color: var(--ache-eyebrow); }
+.ache .sticker { background: var(--cream); color: #3f243b; }
+.ache .sticker--coral { background: var(--coral); }
+.ache .sticker--blush { background: var(--blush-pale); }
+.ache .btn { background: var(--cream); color: #3f243b; }
+.ache.is-day .btn, .ache__day .btn { background: var(--plum); color: var(--cream); }
+.ache__art stop:first-child { stop-color: #a97a92; }
 .ache__eyebrow { margin-bottom: 22px; }
-.ache__words { font: 400 calc(clamp(32px, 4.3vw, 66px) * var(--serif-k))/1.16 var(--serif); letter-spacing: -.02em; color: var(--plum-deep); max-width: 17em; text-wrap: balance; }
+.ache__words { font: 400 calc(clamp(32px, 5vw, 92px) * var(--serif-k))/1.14 var(--serif); letter-spacing: -.02em; color: var(--plum-deep); max-width: 17em; text-wrap: balance; }
 .ache__words em { color: var(--coral-ink); }
 .ache__phase--words { position: relative; }
 .ache__tag { position: absolute; left: 50%; bottom: 94%; translate: -50% 0; rotate: var(--r, 0deg); z-index: 2; font-family: var(--sans); font-size: clamp(12px, 1vw, 15px); letter-spacing: 0; line-height: 1.2; }
@@ -559,13 +593,27 @@ h2 em, .hero__title em, .approach__title em{ font-style: italic; color: var(--co
 
 /* The held screen. */
 .ache.is-live { height: var(--ache-run, 540vh); padding: 0; }
-.ache.is-live .ache__pin { position: sticky; top: var(--header-h); height: calc(100vh - var(--header-h)); overflow: hidden; display: grid; place-items: center; padding: 0 6%; background: var(--grain), var(--page-cream); }
-/* The knot drawn with the page's own ribbon (js/05-ache.js); the old
-   drawing stays for the plain chapter. */
-.ache__route { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.ache__route-line { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.ache.is-live { background: none; }
+.ache.is-live .ache__pin { position: sticky; top: var(--header-h); height: calc(100vh - var(--header-h)); overflow: hidden; display: grid; place-items: center; padding: 0 6%; background: var(--ground); border-radius: calc(var(--ache-r, 1) * clamp(28px, 4vw, 56px)) calc(var(--ache-r, 1) * clamp(28px, 4vw, 56px)) 0 0; }
+.ache.is-live.is-day .ache__pin { background: var(--grain), var(--page-cream); }
+/* The light: the cream copy of the chapter (its ground, its eyebrow, its
+   beats), clipped to a circle that grows from where the thread comes in.
+   Once it covers the screen the chapter itself is cream and the copy steps
+   back, a moment later, so nothing is seen changing colour. */
+.ache__day { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; padding: inherit; background: var(--grain), var(--page-cream); clip-path: circle(0px at 0 50%); visibility: hidden; pointer-events: none; }
+.ache.is-dawn .ache__day { visibility: visible; will-change: clip-path; }
+.ache.is-day .ache__day { visibility: hidden; transition: visibility 0s .4s; }
+/* The thread (js/05-ache.js), over the light, under the symptoms. */
+.ache__thread { position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; pointer-events: none; }
+/* Up and down stays the page's scroll; a finger moving sideways pulls. */
+.ache.is-live .ache__pin { touch-action: pan-y pinch-zoom; }
+.ache__pin.is-near { cursor: grab; }
+.ache__pin.is-held { cursor: grabbing; -webkit-user-select: none; user-select: none; }
+.ache__pull { position: absolute; left: 0; top: 0; z-index: 5; margin: 0; font: italic 400 var(--fs-note)/1 var(--serif); color: #f6b3a2; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .35s ease; }
+.ache__pull.is-on { opacity: 1; }
+.ache__pull svg { position: absolute; right: 60%; top: calc(100% + 6px); width: 46px; height: 34px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
 .ache.is-live .ache__tangle { display: none; }
-.ache.is-live .ache__phase--words, .ache.is-live .ache__beats, .ache.is-live .ache__eyebrow { position: relative; z-index: 1; }
+.ache.is-live .ache__phase--words, .ache.is-live .ache__beats, .ache.is-live .ache__eyebrow { position: relative; z-index: 2; }
 .ache__twirl { display: none; }
 .ache.is-live .ache__twirl { display: block; position: absolute; z-index: 0; width: clamp(210px, 21vw, 340px); height: auto; overflow: visible; pointer-events: none; }
 .ache__twirl path { fill: none; stroke-width: 20; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--twirl, 0) - var(--twirl-out, 0)); }
@@ -573,21 +621,20 @@ h2 em, .hero__title em, .approach__title em{ font-style: italic; color: var(--co
 .ache__twirl--l path { stroke: var(--coral); }
 .ache__twirl--r { right: 0; bottom: 0; transform: scaleX(-1); }
 .ache.is-live .ache__twirl--r { width: clamp(240px, 25vw, 400px); }
-.ache__twirl--r path { stroke: var(--plum); stroke-dashoffset: calc(1 - var(--twirl-r, 0) - var(--twirl-out, 0)); }
+.ache__twirl--r path { stroke: #9a5f70; stroke-dashoffset: calc(1 - var(--twirl-r, 0) - var(--twirl-out, 0)); }
 @media (max-width: 759px) {
   .ache.is-live .ache__twirl { width: 140px; }
   .ache__twirl path { stroke-width: 24; }
   .ache__twirl--l { top: 2%; }
   .ache.is-live .ache__twirl--r { width: 180px; }
 }
-/* «Il filo da seguire» (concept C, 2026-12-05): the symptoms as stickers the
-   ribbon threads into one line (placed by js/05-ache.js). */
-.ache__sym, .ache__scribble { display: none; }
-.ache.is-live .ache__sym { display: inline-flex; position: absolute; left: 0; top: 0; z-index: 2; rotate: 0deg; opacity: 0; scale: .6; background: var(--cream); color: var(--plum-deep); border: 1px solid rgba(81, 57, 79, .16); font-size: clamp(12px, 1vw, 15px); pointer-events: none; transition: opacity .3s ease, scale .5s cubic-bezier(.2, 1.7, .4, 1), background-color .45s ease; }
+/* The symptoms: stickers held by the thread (placed by js/05-ache.js). */
+.ache__sym { display: none; }
+.ache.is-live .ache__sym { display: inline-flex; position: absolute; left: 0; top: 0; z-index: 5; rotate: 0deg; opacity: 0; scale: .6; border: 1px solid rgba(81, 57, 79, .16); font-size: clamp(12px, 1vw, 15px); pointer-events: none; transition: opacity .3s ease, scale .5s cubic-bezier(.2, 1.7, .4, 1), background-color .45s ease; }
 .ache.is-live .ache__sym.is-on { opacity: 1; scale: 1; }
 .ache.is-live .ache__sym.is-threaded { background: var(--blush-pale); border-color: transparent; }
-.ache__sym em { margin-left: .3em; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1.12em; color: var(--coral-ink); }
-.ache.is-live .ache__scribble { display: inline; fill: none; stroke: rgba(81, 57, 79, .3); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--scribble, 0)); opacity: var(--scribble-o, 1); }
+.ache__sym em { margin-left: .3em; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1.12em; color: #ad4b39; transition: color .45s ease; }
+.ache__sym.is-threaded em { color: #953d2d; }
 /* Phones: the ribbon runs down the right edge, the words stop short of it. */
 @media (max-width: 759px) { .ache:not(.is-live) .ache__beat { padding-right: 16px; } }
 @media (max-width: 759px) { .ache.is-live .ache__sym { font-size: 11px; min-height: 24px; padding: 4px 9px; } }
@@ -595,7 +642,7 @@ h2 em, .hero__title em, .approach__title em{ font-style: italic; color: var(--co
 .ache.is-live .ache__eyebrow { position: absolute; top: clamp(20px, 4vh, 44px); left: 50%; translate: -50% 0; margin: 0; white-space: nowrap; }
 .ache.is-live .ache__phase--words { grid-area: 1 / 1; text-align: center; opacity: var(--words-o, 1); transform: translateY(var(--words-y, 0px)) scale(var(--words-s, 1)); will-change: transform, opacity; }
 .ache.is-live .ache__words { margin: 0 auto; }
-.ache.is-live .ache__w { color: #e2cdc6; transition: color .35s ease; }
+.ache.is-live .ache__w { color: var(--unlit); transition: color .35s ease; }
 .ache.is-live .ache__w.is-on { color: var(--plum-deep); }
 .ache.is-live em .ache__w.is-on { color: var(--coral-ink); }
 .ache.is-live .ache__w .ache__tag { display: inline-flex; opacity: 0; scale: .6; translate: -50% 10px; transition: opacity .25s ease, scale .5s cubic-bezier(.2, 1.7, .4, 1), translate .5s cubic-bezier(.2, 1.7, .4, 1); }
@@ -622,12 +669,35 @@ h2 em, .hero__title em, .approach__title em{ font-style: italic; color: var(--co
 @media (max-width: 759.98px) {
   .ache { padding-left: 24px; padding-right: 24px; }
   .ache.is-live { --ache-run: 500vh; }
-  .ache.is-live .ache__pin { padding: 0 60px 0 20px; }
+  .ache.is-live .ache__pin { padding: 0 24px; }
   /* The marquee's band dips below its box on narrow screens: room before the chapter. */
   .marquee { margin-bottom: 56px; }
   .ache.is-live .ache__tangle { width: min(100%, 52vh); margin-top: clamp(64px, 11vh, 96px); }
-  .ache.is-live .ache__beat > p { font-size: var(--fs-body); }
+  .ache.is-live .ache__beat > p:not(.ache__sign) { font-size: var(--fs-body); }
   .ache .ache__tag { font-size: 11px; min-height: 24px; padding: 4px 9px; }
+}
+@media (max-width: 359.98px) { .ache__words { font-size: 26px; } }
+/* A phone on its side: the words and the beats on the left, the thread on
+   the right (js/05-ache.js, `low`). */
+@media (min-width: 601px) and (max-width: 999.98px) and (max-height: 532px) {
+  .ache.is-live .ache__pin { padding: 0 28px; }
+  .ache.is-live .ache__beats { justify-self: start; align-self: center; margin: 24px 0 0; max-width: 46%; text-align: left; }
+  .ache.is-live .ache__eyebrow { top: 14px; left: 28px; translate: 0 0; }
+  .ache.is-live h3 { font-size: 24px; }
+  .ache.is-live .ache__beat > p:not(.ache__sign) { margin-top: 8px; font-size: 15px; line-height: 1.4; }
+  .ache.is-live .ache__sign { margin-top: 8px; }
+  .ache__talk { margin-top: 12px; }
+  .ache.is-live .ache__cue { bottom: -60px; }
+}
+/* Short phones: the beats give the thread more of the screen. */
+@media (max-width: 759.98px) and (max-height: 720px) {
+  .ache.is-live .ache__pin { padding: 0 18px; }
+  .ache.is-live .ache__eyebrow { top: 14px; }
+  .ache.is-live .ache__beats { margin-bottom: 18px; }
+  .ache.is-live h3 { font-size: 24px; }
+  .ache.is-live .ache__beat > p:not(.ache__sign) { margin-top: 8px; font-size: 15px; line-height: 1.4; }
+  .ache.is-live .ache__sign { margin-top: 8px; }
+  .ache__talk { margin-top: 12px; }
 }
 
 /* Solution and service share one composition. The ribbon accompanies the
@@ -675,7 +745,7 @@ h2 em, .hero__title em, .approach__title em{ font-style: italic; color: var(--co
 .pstep h3 { font-family: var(--serif); font-weight: 400; font-size: var(--fs-h3); line-height: 1.05; letter-spacing: -.02em; }
 .pstep p { margin-top: 10px; font-size: var(--fs-lead); line-height: 1.45; color: var(--muted); text-wrap: pretty; }
 .process__end { color: var(--plum-deep); }
-.process__end h2 { margin-top: 10px; font-size: var(--fs-h2); line-height: 1; text-wrap: balance; }
+.process__end h2 { margin-top: 10px; font-size: var(--fs-h2-stage); line-height: 1; text-wrap: balance; }
 .process__end h2 em { font-style: italic; color: var(--coral-ink); }
 .process__end .lead { margin-top: var(--gap-head-lead); max-width: 31ch; }
 
@@ -782,8 +852,8 @@ h2 em, .hero__title em, .approach__title em{ font-style: italic; color: var(--co
 .tale__text p:not(.tale__num) { margin-top: 9px; font-size: var(--fs-small); line-height: var(--lh-small); color: var(--muted); }
 .tale__node { display: none; }
 .tales__position, .tales__under, .tales__path { display: none; }
-.tales__skip { position: absolute; top: calc(var(--header-h) + 8px); left: 24px; z-index: 8; padding: 12px 16px; color: var(--cream); background: var(--plum); transform: translateY(-180vh); }
-.tales__skip:focus { transform: none; outline: 2px solid var(--coral); outline-offset: 4px; }
+.tales__skip { position: absolute; top: calc(var(--header-h) + 8px); left: 24px; z-index: 8; padding: 12px 16px; color: var(--cream); background: var(--plum); opacity: 0; pointer-events: none; }
+.tales__skip:focus { opacity: 1; pointer-events: auto; outline: 2px solid var(--coral); outline-offset: 4px; }
 
 /* Everything remains readable without script, on short screens and with
    reduced motion. No horizontal swiping is required in either mode. */
@@ -854,8 +924,9 @@ h2 em, .hero__title em, .approach__title em{ font-style: italic; color: var(--co
 .vid:hover .vid__play { transform: scale(1.1); }
 
 /* 7. Final CTA */
-.final h2 { margin-top: 12px; }
-.final .lead { margin-top: 18px; max-width: 36ch; }
+.final h2 { margin-top: 16px; font-size: var(--fs-display); line-height: .92; letter-spacing: -.035em; }
+.final h2 em, .pg-cta h2 em { display: block; }
+.final .lead { margin-top: clamp(24px, 2.6vw, 42px); max-width: 36ch; }
 .final .btn { margin-top: 30px; position: relative; z-index: 2; }
 .final__small { line-height: var(--lh-small); margin-top: 16px; font-size: var(--fs-small); color: var(--muted); }
 .final__small a { display: inline-block; padding: 12px 6px; margin: -12px -6px; color: var(--plum); font-weight: 600; }
@@ -938,7 +1009,7 @@ h2 em, .hero__title em, .approach__title em{ font-style: italic; color: var(--co
 
   /* Without the portrait the last step stands alone, in the middle. */
   .final { position: relative; padding: 0 8%; text-align: center; }
-  .final__text { max-width: 760px; margin: 0 auto; padding-bottom: clamp(120px, 12vw, 170px); }
+  .final__text { max-width: 1320px; margin: 0 auto; padding-bottom: clamp(120px, 12vw, 170px); }
   .final .eyebrow { justify-content: center; }
   .final .lead { margin-left: auto; margin-right: auto; }
   .final .btn { margin-top: 52px; }
@@ -1024,7 +1095,7 @@ h2 em, .hero__title em, .approach__title em{ font-style: italic; color: var(--co
 /* The route map: the five chapters as checkpoints. Desktops: a small
    vertical route at the left edge (the ribbon keeps the right); the label shows on hover or focus.
    Phones and tablets: a progress line under the header. */
-/* (On a small ground of its own, and with only the current number written:
+/* (On a small ground of its own, and with no numbers written:
    it runs over photographs, ribbons and the footer; awards pass, 2026-12-23.) */
 .route-map { position: fixed; left: 12px; top: 50%; z-index: 25; translate: 0 -50%; padding: 14px 9px; border-radius: 999px; background: var(--page-cream); box-shadow: inset 0 0 0 1px var(--line), 0 14px 30px -18px rgba(57, 34, 54, .4); opacity: 0; pointer-events: none; transition: opacity .5s ease; }
 .route-map.is-on { opacity: 1; pointer-events: auto; }
@@ -1039,6 +1110,13 @@ h2 em, .hero__title em, .approach__title em{ font-style: italic; color: var(--co
 .route-map a.is-past .route-map__dot { background: var(--plum); box-shadow: none; }
 .route-map a.is-here .route-map__dot { background: var(--coral); box-shadow: 0 0 0 4px rgba(232, 124, 97, .25); transform: scale(1.15); }
 .route-map a.is-here .route-map__num { color: var(--coral-text); }
+.is-rail-night .route-map { background: rgba(255, 248, 238, .1); box-shadow: inset 0 0 0 1px rgba(255, 248, 238, .16); }
+.is-rail-night .route-map__track { background: rgba(255, 248, 238, .22); }
+.is-rail-night .route-map__fill { background: linear-gradient(#f2d8ce, var(--coral)); }
+.is-rail-night .route-map__dot { background: #59405a; box-shadow: inset 0 0 0 2px rgba(255, 248, 238, .5); }
+.is-rail-night .route-map a.is-past .route-map__dot { background: var(--cream); }
+.is-rail-night .route-map a.is-here .route-map__dot { background: var(--coral); }
+.is-rail-night .route-map__label { background: var(--cream); color: #3f243b; }
 @media (max-width: 1179.98px) { .route-map { display: none; } }
 @media (prefers-reduced-motion: reduce) { .route-map, .route-map__label, .route-map__dot { transition: none; } }
 
@@ -1117,8 +1195,8 @@ html.is-covering::after { content: ""; position: fixed; inset: 0; z-index: 199; 
    Riccardo. The visitor's messages on the right, his answers on the left
    under his mark; each one comes in as it is reached (js/06-motion.js). */
 .faq { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 6%; align-items: start; padding: clamp(96px, 10vw, 150px) 14% clamp(72px, 8vw, 120px) 8%; }
-.faq h2 { margin-top: 12px; }
-.faq .lead { margin-top: var(--gap-head-lead); max-width: 26em; color: var(--ink-soft); }
+.faq h2 { margin-top: 16px; font-size: var(--fs-statement); line-height: .95; letter-spacing: -.03em; }
+.faq .lead { margin-top: clamp(22px, 2vw, 32px); max-width: 26em; color: var(--ink-soft); }
 .faq__head { position: sticky; top: calc(var(--header-h) + 48px); }
 .chat { display: grid; gap: 14px; }
 .chat li { display: flex; max-width: 88%; }
@@ -1324,7 +1402,7 @@ a.pg-card:hover .pg-card__go svg { transform: translateX(3px); }
 .pg-story > p { margin-top: 12px; }
 .pg-cta { position: relative; padding: clamp(80px, 10vw, 140px) 0 clamp(96px, 12vw, 160px); border-top: 1px solid var(--line); }
 .pg-cta h2 { margin-top: 12px; max-width: 14em; }
-.pg-cta .lead { margin-top: var(--gap-head-lead); max-width: 30em; color: var(--ink-soft); }
+.pg-cta .lead { margin-top: clamp(24px, 2.6vw, 42px); max-width: 30em; color: var(--ink-soft); }
 .pg-cta__btn { position: relative; z-index: 1; margin-top: 36px; }
 .pg-cta .final__small { margin-top: 26px; font-size: var(--fs-small); color: var(--muted); }
 @media (max-width: 999.98px) {
@@ -1357,8 +1435,8 @@ html.lenis, html.lenis body { height: auto; }
 @keyframes rv-label { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
 @keyframes rv-btn { from { clip-path: inset(0 100% 0 0 round 999px); } to { clip-path: inset(0 0 0 0 round 999px); } }
 
-/* 01 Storie reali: the reviews' heading, then the credentials banner. */
-.proof__head { position: relative; z-index: 1; max-width: 40em; margin: 0 auto clamp(40px, 5vw, 64px); text-align: center; padding: 0 24px; }
+/* 01 Storie reali: the reviews' heading, then his credentials. */
+.proof__head { position: relative; z-index: 1; max-width: 62em; margin: 0 auto clamp(40px, 5vw, 64px); text-align: center; padding: 0 24px; }
 .proof__head h2 { margin-top: 12px; }
 .proof__head .lead { margin: var(--gap-head-lead) auto 0; max-width: 30em; color: var(--ink-soft); }
 
@@ -1725,8 +1803,8 @@ html.lenis, html.lenis body { height: auto; }
    the moving world repainted the whole world on every frame of it.) */
 .lines--stage .lines__seg { transition: none; }
 
-/* The proof: the hero's lines carry on behind the banner, and on below the
-   reviews towards the knot. They draw in once the banner is in. */
+/* The proof: the hero's lines carry on behind the credentials, and on below the
+   reviews towards the knot. They draw in once the credentials are in. */
 .proof { position: relative; }
 .proof__lines { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: -1; overflow: visible; pointer-events: none; }
 .proof__lines path { fill: none; stroke: var(--plum); stroke-width: 1; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2.4s cubic-bezier(.3, .6, .2, 1); }
@@ -1734,7 +1812,7 @@ html.lenis, html.lenis body { height: auto; }
 .proof__lines path:nth-child(2), .proof__lines path:nth-child(5) { stroke-opacity: .14; transition-delay: .15s; }
 .proof__lines path:nth-child(3) { stroke-opacity: .09; transition-delay: .3s; }
 .proof__lines.is-in path { stroke-dashoffset: 0; }
-@media (max-width: 759.98px) { .proof__lines path:nth-child(3), .proof__lines path:nth-child(5) { display: none; } }
+@media (max-width: 759.98px) { .proof__lines path:nth-child(-n+3), .proof__lines path:nth-child(5) { display: none; } }
 
 @media (prefers-reduced-motion: reduce) {
   .note, .sprig, .proof__lines path { transition: none; }
@@ -1898,7 +1976,7 @@ html.lenis, html.lenis body { height: auto; }
 .sol__meta .eyebrow { margin: 0; }
 .sol__spread { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(32px, 5vw, 90px); align-items: center; margin-top: clamp(40px, 5vw, 80px); }
 .sol__spread .solution__intro { padding-bottom: clamp(32px, 4vw, 64px); }
-.solution h2 { font-size: calc(clamp(48px, 5.8vw, 100px) * var(--serif-k)); line-height: .94; letter-spacing: -.025em; text-wrap: balance; }
+.solution h2 { font-size: var(--fs-statement); line-height: .94; letter-spacing: -.03em; text-wrap: balance; }
 .solution h2 em { display: block; padding-left: .9em; }
 .solution .lead { margin-top: clamp(28px, 3vw, 44px); max-width: 33em; font-size: clamp(18px, 1.35vw, 21px); line-height: 1.55; color: var(--ink-soft); }
 .sol__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 30px; margin-top: clamp(28px, 3vw, 40px); }
@@ -1949,9 +2027,12 @@ html.lenis, html.lenis body { height: auto; }
 .start__track { fill: none; stroke: rgba(81, 57, 79, .11); stroke-linecap: round; stroke-linejoin: round; }
 .start__ribbon { fill: none; stroke: url(#start-grad); stroke-linecap: round; stroke-linejoin: round; }
 .start__head, .start__steps, .start__end { position: relative; z-index: 1; max-width: 1180px; margin-left: auto; margin-right: auto; }
-.start__head h2 { margin-top: 12px; }
+.start__head { max-width: none; }
+.start__head h2 { margin-top: 16px; font-size: var(--fs-display); line-height: .92; letter-spacing: -.035em; }
+.start__head h2 em { display: block; padding-left: 1.2em; }
+@media (max-width: 759.98px) { .start__head h2 em { padding-left: .5em; } }
 .start__head .lead { margin-top: 16px; color: var(--ink-soft); }
-.start__steps { list-style: none; padding: 0; margin-top: clamp(40px, 5vw, 72px); }
+.start__steps { list-style: none; padding: 0; margin-top: clamp(40px, 6vw, 170px); }
 .start__node { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: #74696f; color: var(--cream); font-family: var(--serif); font-size: calc(20px * var(--serif-s)); font-variant-numeric: tabular-nums; scale: .72; transition: background-color .45s ease, color .45s ease, scale .55s cubic-bezier(.2, 1.5, .4, 1); }
 .start__step.is-reached .start__node { background: var(--plum-deep); color: #f0a088; scale: 1; }
 .start__text h3 { font-family: var(--serif); font-weight: 400; font-size: calc(clamp(30px, 3vw, 46px) * var(--serif-k)); line-height: 1.02; letter-spacing: -.02em; color: var(--plum-deep); }
@@ -1962,9 +2043,12 @@ html.lenis, html.lenis body { height: auto; }
 .start__end { margin-top: 24px; }
 .start__note { margin-top: 14px; font-size: var(--fs-small); color: var(--ink-soft); }
 @media (min-width: 760px) {
-  .start__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 21em); column-gap: 8%; align-items: end; }
-  .start__head .eyebrow, .start__head h2 { grid-column: 1; }
-  .start__head .lead { grid-column: 2; grid-row: 1 / span 2; margin: 0; font-size: var(--fs-body); }
+  /* The headline takes the whole width; the lead stands beside its first
+     line, clear of the printed tape at the edge. */
+  .start__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, clamp(15em, 23vw, 26em)); align-items: end; }
+  .start__head .eyebrow { grid-column: 1 / -1; }
+  .start__head h2 { grid-column: 1 / -1; grid-row: 2; }
+  .start__head .lead { grid-column: 2; grid-row: 2; align-self: start; margin: 1.7em 0 0; font-size: clamp(16px, 1.25vw, 20px); }
   /* Far right, far left, right, left: the zig-zag of the reference. */
   .start__step { position: relative; height: clamp(300px, 25vw, 420px); --nx: 29%; }
   .start__step:nth-child(2) { --nx: 45%; height: clamp(400px, 34vw, 540px); }
@@ -2091,7 +2175,7 @@ html.lenis, html.lenis body { height: auto; }
 /* The close: centred, with a sprig. */
 .pg-cta { text-align: center; border-top: 0; display: grid; justify-items: center; }
 .pg-cta .eyebrow { justify-content: center; }
-.pg-cta h2 { max-width: 12em; font-size: calc(clamp(46px, 5vw, 76px) * var(--serif-k)); }
+.pg-cta h2 { margin-top: 16px; max-width: none; font-size: var(--fs-display); line-height: .92; letter-spacing: -.035em; }
 .pg-cta .lead { margin-left: auto; margin-right: auto; }
 .pg-cta__sprig { width: 64px; margin-bottom: 18px; stroke: var(--coral-ink); }
 .pg-hero h1 { max-width: 11em; }
@@ -2214,7 +2298,7 @@ html.lenis, html.lenis body { height: auto; }
 /* The head: big words to the left, a short lead far off to the right. */
 .pg-head--split { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); column-gap: clamp(32px, 6vw, 120px); align-items: end; }
 .pg-head--split .eyebrow { grid-column: 1 / -1; }
-.pg-head--split h2 { max-width: 9em; font-size: calc(clamp(44px, 5.6vw, 88px) * var(--serif-k)); line-height: 1; }
+.pg-head--split h2 { max-width: 9em; font-size: clamp(44px, 5.7vw, 108px); line-height: .96; letter-spacing: -.03em; }
 .pg-head--split .lead { justify-self: end; max-width: 22em; margin: 0 0 .5em; font-size: var(--fs-body); line-height: 1.5; color: var(--ink-soft); }
 .journey__steps { position: relative; z-index: 1; margin: clamp(120px, 15vw, 230px) 0 0; padding: 0; list-style: none; }
 .journey__step { position: relative; }
@@ -2246,7 +2330,7 @@ html.lenis, html.lenis body { height: auto; }
 .jtape--b { left: calc(50% - 50vw); top: 60%; }
 @media (max-width: 999px) {
   .pg-head--split { grid-template-columns: 1fr; }
-  .pg-head--split h2 { font-size: calc(clamp(40px, 11vw, 60px) * var(--serif-k)); }
+  .pg-head--split h2 { font-size: var(--fs-statement); }
   .pg-head--split .lead { justify-self: start; margin: 20px 0 0; }
   .journey__ribbon { left: -24px; width: calc(100% + 88px); }
   .journey__step { width: auto; margin-left: 0; padding-left: 82px; }
@@ -2255,6 +2339,8 @@ html.lenis, html.lenis body { height: auto; }
   .journey__node { position: absolute; left: 0; top: -8px; width: 60px; height: 60px; font-size: calc(21px * var(--serif-s)); }
   .journey .jtape { width: 110px; }
   .jtape--a { top: -30px; }
+  /* (The tape curls beside this title: it keeps clear of it.) */
+  .journey .pg-head--split h2 { font-size: calc(clamp(40px, 11vw, 60px) * var(--serif-k)); }
   .jtape--b { display: none !important; }
 }
 /* Mirrored (Intestino, Paolo, 2026-12-08): in from the top right, out at the

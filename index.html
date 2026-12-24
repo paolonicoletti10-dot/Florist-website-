@@ -225,9 +225,19 @@
           <h2 id="proof-title">Storie reali di chi <em>si è fatto coraggio.</em></h2>
           <p class="lead">Le parole di chi ha fatto il primo passo, prima di te.</p>
         </div>
-        <div class="banner" data-banner>
-          <svg class="banner__art" viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true" focusable="false"></svg>
-          <ul class="banner__items">
+        <!-- His credentials as big words (Paolo's choice, 2026-12-24), the page's
+             own ribbon unrolling under them from the right edge: across on wide
+             screens, winding between the three on phones. -->
+        <div class="creds" data-banner>
+          <svg class="creds__band creds__band--wide" viewBox="0 0 1440 540" aria-hidden="true" focusable="false">
+            <defs><linearGradient id="creds-band" gradientUnits="userSpaceOnUse" x1="1440" x2="0" y1="0" y2="0"><stop offset="0" stop-color="#51394f"/><stop offset=".55" stop-color="#a8606a"/><stop offset="1" stop-color="#e87c61"/></linearGradient></defs>
+            <path pathLength="1" stroke="url(#creds-band)" d="M1500 330C1400 330 1330 452 1160 456C980 460 900 344 720 344C540 344 450 478 280 470C150 464 90 372 -60 400"/>
+          </svg>
+          <svg class="creds__band creds__band--tall" viewBox="0 0 390 560" aria-hidden="true" focusable="false">
+            <defs><linearGradient id="creds-band-tall" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="560"><stop offset="0" stop-color="#51394f"/><stop offset=".55" stop-color="#a8606a"/><stop offset="1" stop-color="#e87c61"/></linearGradient></defs>
+            <path pathLength="1" stroke="url(#creds-band-tall)" d="M424 18C366 14 356 74 344 104C322 160 240 146 150 150C60 154 24 190 26 244C28 306 84 336 180 336C276 336 356 340 362 414C368 486 300 532 190 534C100 536 50 520 -34 540"/>
+          </svg>
+          <ul class="creds__list">
             <li><strong>UniSI</strong><span>Laurea in Dietistica</span></li>
             <li><strong>Monash</strong><span>Certificato per l’IBS</span></li>
             <li><strong>Siena</strong><span>e online in tutta Italia</span></li>
@@ -266,12 +276,14 @@
       </div>
 
       <!-- 1. Ti riconosci? (brand pass, 2026-12-02: replaces the knot video
-           and the flower). A scroll story on one held screen (js/05-ache.js):
-           the words fill in and the symptoms stick to them; then the symptoms
-           land scattered (with the evenings put off, «rimandata»), the page's
-           ribbon threads them one by one into a calm line («Il filo da seguire»,
-           2026-12-05) and carries on into the gallery. Without the script,
-           or with reduced motion, the same content simply stands in order. -->
+           and the flower). A scroll story on one held screen (js/05-ache.js),
+           on a sheet of deep plum: the words fill in and the symptoms stick to
+           them; then the symptoms land joined by one tangled thread (with the
+           evenings put off, «rimandata»). The scroll, or a hand pulling it,
+           loosens the thread into the page's ribbon, and the light opens
+           behind it (Paolo's choices, 2026-12-24); the gallery picks the ribbon
+           up. Without the script, or with reduced motion, the same content
+           simply stands in order. -->
       <section class="j-sec ache" id="problema" aria-labelledby="problem-title">
         <div class="ache__pin">
           <p class="eyebrow ache__eyebrow"><span class="chapter-num" aria-hidden="true">02</span>Ti riconosci?</p>

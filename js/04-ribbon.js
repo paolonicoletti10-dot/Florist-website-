@@ -891,7 +891,7 @@
       var a = ap.getBoundingClientRect(), c = cards.getBoundingClientRect();
       var frameY = Math.max(0, Math.max(a.top + window.scrollY - vh * .28, c.bottom + window.scrollY + 60 - vh));
       // The social proof must stay out of view until the stretch is over.
-      var banner = J.querySelector(".banner");
+      var banner = J.querySelector(".creds");
       if (banner) frameY = Math.max(0, Math.min(frameY, banner.getBoundingClientRect().top + window.scrollY - vh - 10));
       var len = vh * 1.2, dist = Math.min(len * .3, frameY);
       pin = { from: Math.round(frameY - dist), len: Math.round(len), shift: Math.round(len - dist) };
@@ -903,12 +903,12 @@
     J.classList.toggle("is-pinning", pin.shift > 0);
 
     // The same slow stretch on the social proof: the page slows down while
-    // the banner, the stars and the moving reviews are on screen.
+    // the credentials, the stars and the moving reviews are on screen.
     J.style.setProperty("--proof-space", "0px");
-    var proof = { from: 0, len: 0, shift: 0 }, bn = J.querySelector(".banner"), rv = J.querySelector(".reviews"), pr = J.querySelector("#problema");
+    var proof = { from: 0, len: 0, shift: 0 }, bn = J.querySelector(".creds"), rv = J.querySelector(".reviews"), pr = J.querySelector("#problema");
     if (pin.len && bn && rv && pr) {
       var top = bn.getBoundingClientRect().top + window.scrollY, bottom = rv.getBoundingClientRect().bottom + window.scrollY;
-      // Starts once the banner is up in the screen, ends once the moving
+      // Starts once the credentials are up in the screen, ends once the moving
       // reviews have scrolled past.
       var f2 = bottom - vh * .3;
       var from2 = Math.max(pin.from + pin.len, top - vh * .4), dist2 = f2 - from2;
@@ -1473,39 +1473,6 @@
     };
   }
 
-  /* ---------- Social proof: the flat banner ribbon ---------- */
-
-  // After Paolo's banner reference: a gently arched front panel whose ends
-  // fold back into darker tails with a soft, rounded notch.
-  function drawBanner(svg) {
-    var defs = el("defs", {}, svg);
-    var grad = el("linearGradient", { id: "banner-front", x1: 0, x2: 1, y1: 0, y2: 0 }, defs);
-    el("stop", { offset: 0, "stop-color": mix(.05) }, grad);
-    el("stop", { offset: 1, "stop-color": mix(.95) }, grad);
-    var sheen = el("linearGradient", { id: "banner-sheen", x1: 0, x2: 0, y1: 0, y2: 1 }, defs);
-    el("stop", { offset: 0, "stop-color": "#fff", "stop-opacity": .22 }, sheen);
-    el("stop", { offset: .45, "stop-color": "#fff", "stop-opacity": 0 }, sheen);
-    var blur = el("filter", { id: "banner-shadow", x: "-10%", y: "-30%", width: "120%", height: "160%" }, defs);
-    el("feGaussianBlur", { stdDeviation: 9 }, blur);
-
-    var tail = "M236 108C160 106 92 116 28 128Q70 156 80 184Q70 214 40 246C110 236 172 226 236 214Z";
-    var fold = "M200 188L236 214L236 168Z";
-    var panel = "M200 78Q600 8 1000 78L1000 188Q600 118 200 188Z";
-    function mirror(d) { return d.replace(/(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g, function (m, x, y) { return (1200 - x) + " " + y; }); }
-
-    var shadow = el("g", { "class": "banner__shadow", transform: "translate(0 14)", opacity: .3, filter: "url(#banner-shadow)", fill: "#392236" }, svg);
-    [tail, mirror(tail), panel].forEach(function (d) { el("path", { d: d }, shadow); });
-    var left = el("g", { "class": "banner__tail banner__tail--l" }, svg);
-    el("path", { d: tail, fill: mix(.05, .72) }, left);
-    el("path", { d: fold, fill: mix(.05, .5) }, left);
-    var right = el("g", { "class": "banner__tail banner__tail--r" }, svg);
-    el("path", { d: mirror(tail), fill: mix(.95, .72) }, right);
-    el("path", { d: mirror(fold), fill: mix(.95, .5) }, right);
-    var front = el("g", { "class": "banner__panel" }, svg);
-    el("path", { d: panel, fill: "url(#banner-front)" }, front);
-    el("path", { d: panel, fill: "url(#banner-sheen)" }, front);
-  }
-
   /* ---------- Reviews: two rows drifting in opposite directions ---------- */
 
   function initReviews() {
@@ -1549,7 +1516,7 @@
     }, { rootMargin: "100px 0px" }).observe(node);
   }
 
-  // Elements that rise in once they come on screen (banner, rating).
+  // Elements that rise in once they come on screen (credentials, rating).
   function initRise() {
     var nodes = [].slice.call(document.querySelectorAll(".rise, [data-banner]"));
     if (!("IntersectionObserver" in window) || reduceMotion) { nodes.forEach(function (n) { n.classList.add("is-in"); }); return; }
@@ -2673,8 +2640,6 @@
       }, { threshold: .3 });
       drawn.forEach(function (n) { dio.observe(n); });
     }
-    var banner = document.querySelector(".banner__art");
-    if (banner) drawBanner(banner);
     initReviews();
     initRise();
     initReel();

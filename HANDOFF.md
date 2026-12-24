@@ -1,4 +1,4 @@
-# Handoff: Riccardo Lucioli website (23 December 2026)
+# Handoff: Riccardo Lucioli website (24 December 2026)
 
 For a new Claude chat. Everything here was checked against the site on 23 December 2026, as of commit `a1217f8`.
 
@@ -104,7 +104,15 @@ Paolo wants to enter the site for Awwwards (Site of the Day, then the Developer 
 3. **Nearly empty screens:** 57 on desktop, now 5. Stacked rows have larger titles and less space; in «Ti riconosci?» the symptoms arrive as the words leave.
 4. **Accessibility:** names and small-text contrast corrected on every page, `brand.html` included. Small coral text uses `--coral-text`, never `--coral-ink`.
 5. **Release step:** `tools/release.mjs` (section 7). Lighthouse on it, phone: home 93, Intestino 100; desktop home 99; accessibility, best practices and SEO 100.
-6. **Five design moves** were mocked up for Paolo to choose from. None is on the site until he picks.
+6. **Five design moves** were mocked up for Paolo to choose from. He picked four (24 December); the fifth, before/after photos in pairs, was not picked: the gallery stays as it is.
+
+### The four design moves (24 December)
+1. **«Ti riconosci?» is a sheet of deep plum, and the light opens with the thread** (`js/05-ache.js`, `.ache` in the styles). The chapter has its own palette; `.ache__day` is a cream copy of it (hidden from screen readers) clipped to a growing circle, and once it covers the screen the chapter itself turns cream (`is-day`). The header, the chapter rail and the browser's own bar follow: `is-night` and `is-rail-night` on `<html>`.
+2. **A thread you can pull.** The symptoms hang on one string of 180 points (canvas) that gives way to the cursor. Pulling it, by mouse or with a finger moving sideways, scrolls the page on, so hand and scroll are never out of step; a finger moving up and down scrolls as usual. The string becomes the ribbon the gallery picks up. The drawing stops when the string is still. The hint «Tira il filo» is new copy: Riccardo has to approve it.
+3. **Credentials as big words** (`.creds`): UniSI, Monash, Siena over the ribbon; on phones the ribbon winds between them. It replaces the flat banner (`drawBanner` is gone).
+4. **Headlines at full size.** Three sizes: `--fs-display` («Quattro passi», «Il primo passo» on every page), `--fs-statement` (chapter headlines), `--fs-h2` (the rest, larger than before). The heroes keep their sizes.
+
+With reduced motion or without scripts the plum chapter simply stands in order, thread drawn, nothing moving.
 
 ## 6. Still open
 
@@ -150,7 +158,7 @@ for t in tests/*.cjs; do node $t >/dev/null 2>&1; echo "$t $?"; done
 
 **Update the preview** (keep the same link):
 1. Commit, then `bash stage.sh <empty folder>` (appendix). It copies the tracked files and spells out folder links, which the preview host needs.
-2. Get the live version with `get_artifact`, slug `3e9a503e-2957-4e0c-acde-7d6e8dd1f68b`. It was `1798061320-1370` at the time of writing.
+2. Get the live version with `get_artifact`, slug `3e9a503e-2957-4e0c-acde-7d6e8dd1f68b` (it changes with every update).
 3. Send only the changed files with `publish_files`, using that version as `base_version`. Files not listed are kept.
 
 The preview follows the site's own rule: opening once per visit. To see it again, open a new tab.
