@@ -162,12 +162,6 @@
           </ul>
         </div>
 
-        <ul class="tally" aria-label="In numeri">
-          <li><strong><span class="tally__plus">+</span><span class="count" data-to="300">300</span></strong><span>Pazienti</span></li>
-          <li><strong><span class="tally__plus">+</span><span class="count" data-to="100">100</span></strong><span>Recensioni</span></li>
-          <li><strong><span class="count" data-to="4">4</span></strong><span>Fasi verso<br> l’autonomia</span></li>
-        </ul>
-
         <img class="hero__portrait-mobile" src="assets/img/hero-portrait-01.webp" alt="Riccardo Lucioli, nutrizionista" width="456" height="640" fetchpriority="high" decoding="async">
         <svg class="ribbon ribbon--mobile" data-ribbon="mobile" viewBox="0 0 400 940" aria-hidden="true" focusable="false"></svg>
 
@@ -176,9 +170,15 @@
           <h2 class="approach__title">Dal sintomo <em>a un nuovo equilibrio.</em></h2>
           <p class="approach__lead">Capiamo insieme cosa scatena il problema e costruiamo<br> un percorso nutrizionale sostenibile, nel tempo.</p>
         </div>
+        <!-- Three stops on the ribbon (Paolo's choice, 2026-12-24): on wide screens
+             on the hero's own, below that on this one (initStops lays it). -->
+        <svg class="stops" aria-hidden="true" focusable="false">
+          <defs><linearGradient id="stops-band" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#51394f"/><stop offset="1" stop-color="#a8606a"/></linearGradient></defs>
+          <path pathLength="1" stroke="url(#stops-band)"/>
+        </svg>
         <ul class="cards cards--hero">
           <li class="card">
-            <span class="card__icon" aria-hidden="true">
+            <span class="card__icon stop" aria-hidden="true">
               <svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9z"/><path d="M8.5 10.5h1M12 10.5h3.5M8.5 14h1M12 14h3.5M8.5 17.5h1M12 17.5h3.5"/></svg>
             </span>
             <div>
@@ -187,7 +187,7 @@
             </div>
           </li>
           <li class="card">
-            <span class="card__icon" aria-hidden="true">
+            <span class="card__icon stop" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M5 19C4 11 9 5 20 4c.5 9-4.5 15-13 15H5z"/><path d="M5 19c3-5 6.5-8.5 11-11"/></svg>
             </span>
             <div>
@@ -196,7 +196,7 @@
             </div>
           </li>
           <li class="card">
-            <span class="card__icon" aria-hidden="true">
+            <span class="card__icon stop" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg>
             </span>
             <div>
@@ -225,6 +225,11 @@
           <h2 id="proof-title">Storie reali di chi <em>si è fatto coraggio.</em></h2>
           <p class="lead">Le parole di chi ha fatto il primo passo, prima di te.</p>
         </div>
+        <ul class="tally" aria-label="In numeri">
+          <li><strong><span class="tally__plus">+</span><span class="count" data-to="300">300</span></strong><span>Pazienti</span></li>
+          <li><strong><span class="tally__plus">+</span><span class="count" data-to="100">100</span></strong><span>Recensioni</span></li>
+          <li><strong><span class="count" data-to="4">4</span></strong><span>Fasi verso l’autonomia</span></li>
+        </ul>
         <!-- His credentials as big words (Paolo's choice, 2026-12-24), the page's
              own ribbon unrolling under them from the right edge: across on wide
              screens, winding between the three on phones. -->
@@ -243,17 +248,23 @@
             <li><strong>Siena</strong><span>e online in tutta Italia</span></li>
           </ul>
         </div>
-        <div class="rating rise">
-          <strong class="stars" role="img" aria-label="5 stelle"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></strong>
-          <span>Recensioni su Google</span>
-        </div>
-        <!-- Real Google reviews only. Maria V.'s review is one review (it used to be
-             split across six cards). DA COMPLETARE: the other cards are waiting for
-             real Google reviews from Riccardo's profile, copied with name as shown. -->
+        <!-- One patient first (Paolo's choice, 2026-12-24): Maria V.'s Google review,
+             whole and in her own words, the sentence about her pain set large. The
+             «[…]» stands where that sentence was. DA COMPLETARE: the address of
+             Riccardo's Google profile, to make the last line a link. -->
+        <figure class="praise">
+          <strong class="stars rise" role="img" aria-label="5 stelle"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></strong>
+          <blockquote>
+            <p class="praise__big rise">«Ho smesso di avere quei <em>forti crampi alla pancia</em> che avevo durante e post pasti.»</p>
+            <p class="praise__rest rise">«Scelta più giusta che avessi mai fatto! Già fin dalla prima settimana qualche problema intestinale si è risolto. […] Si prendono a cuore il loro paziente senza lasciarlo allo sbaraglio.»</p>
+          </blockquote>
+          <figcaption><b>Maria V.</b> Recensione su Google</figcaption>
+        </figure>
+        <p class="praise__all">Leggi tutte le recensioni su Google <mark class="ph">[DA COMPLETARE: link al profilo]</mark></p>
+        <!-- Real Google reviews only. DA COMPLETARE: the cards are waiting for real
+             reviews from Riccardo's profile, copied with the name as shown. -->
         <div class="reviews" data-reviews role="group" aria-label="Recensioni dei pazienti">
           <ul class="reviews__src">
-            <li><b>Maria V.</b><p>«Scelta più giusta che avessi mai fatto! Già fin dalla prima settimana qualche problema intestinale si è risolto.»</p></li>
-            <li><b>Maria V.</b><p>«Ho smesso di avere quei forti crampi alla pancia che avevo durante e post pasti. Si prendono a cuore il loro paziente senza lasciarlo allo sbaraglio.»</p></li>
             <li><b>Recensione</b><p><mark class="ph">[DA COMPLETARE: recensione Google reale]</mark></p></li>
             <li><b>Recensione</b><p><mark class="ph">[DA COMPLETARE: recensione Google reale]</mark></p></li>
             <li><b>Recensione</b><p><mark class="ph">[DA COMPLETARE: recensione Google reale]</mark></p></li>
@@ -474,51 +485,48 @@
       <section class="j-sec videos" id="recensioni" aria-labelledby="videos-title">
         <div class="videos__head">
           <p class="eyebrow">Video testimonianze</p>
-          <h2 id="videos-title" class="sr-only">Le loro parole. La loro voce.</h2>
-          <p class="lead">Tre persone che hanno fatto il percorso lo raccontano con parole loro.</p>
+          <h2 id="videos-title">Le loro parole, <em>la loro voce.</em></h2>
         </div>
         <div class="reel" data-reel>
-          <p class="reel__words" aria-hidden="true"><span>Le loro parole <i></i> La loro voce <i></i> Le loro parole <i></i> La loro voce <i></i> </span><span>Le loro parole <i></i> La loro voce <i></i> Le loro parole <i></i> La loro voce <i></i> </span></p>
           <div class="reel__stage">
-            <div class="reel__cube">
-          <article class="reel__face" data-face="0" aria-label="Video testimonianza 1">
+            <svg class="reel__band" aria-hidden="true" focusable="false">
+              <defs><linearGradient id="reel-band" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#51394f"/><stop offset=".55" stop-color="#a8606a"/><stop offset="1" stop-color="#e87c61"/></linearGradient></defs>
+              <path pathLength="1" stroke="url(#reel-band)"/>
+            </svg>
+            <article class="reel__face is-front" data-slot="front" aria-label="Video testimonianza 1">
               <noscript><a class="vid__nojs" href="assets/video/video-1.mp4">Guarda la video testimonianza 1 (video MP4, 1 minuto e 18 secondi)</a></noscript>
-              <button class="vid" type="button" data-src="assets/video/video-1.mp4" data-title="Video testimonianza 1" aria-label="Ascolta la sua storia: video testimonianza 1, durata 1 minuto e 18 secondi">
+              <button class="vid" type="button" data-src="assets/video/video-1.mp4" data-title="Video testimonianza 1">
               <video muted playsinline preload="none" poster="assets/img/video-poster-01.webp" data-src="assets/video/video-1.mp4"></video>
               <span class="vid__fallback" aria-hidden="true">Testimonianza 01</span>
               <span class="vid__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-              <span class="vid__label">Ascolta la sua storia</span>
+              <span class="sr-only">Video testimonianza 1.</span>
+              <span class="vid__label"><mark class="ph">[DA COMPLETARE: nome e una riga]</mark><b>Ascolta la sua storia</b><small>1 min 18 s</small></span>
               </button>
             </article>
-          <article class="reel__face" data-face="1" aria-label="Video testimonianza 2">
+            <article class="reel__face" data-slot="right" aria-label="Video testimonianza 2">
               <noscript><a class="vid__nojs" href="assets/video/video-2.mp4">Guarda la video testimonianza 2 (video MP4, 2 minuti e 11 secondi)</a></noscript>
-              <button class="vid" type="button" data-src="assets/video/video-2.mp4" data-title="Video testimonianza 2" aria-label="Ascolta la sua storia: video testimonianza 2, durata 2 minuti e 11 secondi">
+              <button class="vid" type="button" data-src="assets/video/video-2.mp4" data-title="Video testimonianza 2">
               <video muted playsinline preload="none" poster="assets/img/video-poster-02.webp" data-src="assets/video/video-2.mp4"></video>
               <span class="vid__fallback" aria-hidden="true">Testimonianza 02</span>
               <span class="vid__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-              <span class="vid__label">Ascolta la sua storia</span>
+              <span class="sr-only">Video testimonianza 2.</span>
+              <span class="vid__label"><mark class="ph">[DA COMPLETARE: nome e una riga]</mark><b>Ascolta la sua storia</b><small>2 min 11 s</small></span>
               </button>
             </article>
-          <article class="reel__face" data-face="2" aria-label="Video testimonianza 3">
+            <article class="reel__face" data-slot="left" aria-label="Video testimonianza 3">
               <noscript><a class="vid__nojs" href="assets/video/video-3.mp4">Guarda la video testimonianza 3 (video MP4, 1 minuto e 6 secondi)</a></noscript>
-              <button class="vid" type="button" data-src="assets/video/video-3.mp4" data-title="Video testimonianza 3" aria-label="Ascolta la sua storia: video testimonianza 3, durata 1 minuto e 6 secondi">
+              <button class="vid" type="button" data-src="assets/video/video-3.mp4" data-title="Video testimonianza 3">
               <video muted playsinline preload="none" poster="assets/img/video-poster-03.webp" data-src="assets/video/video-3.mp4"></video>
               <span class="vid__fallback" aria-hidden="true">Testimonianza 03</span>
               <span class="vid__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-              <span class="vid__label">Ascolta la sua storia</span>
+              <span class="sr-only">Video testimonianza 3.</span>
+              <span class="vid__label"><mark class="ph">[DA COMPLETARE: nome e una riga]</mark><b>Ascolta la sua storia</b><small>1 min 6 s</small></span>
               </button>
             </article>
-            <div class="reel__face reel__face--brand" data-face="3" aria-hidden="true">
-                <svg viewBox="9 5 54 56" focusable="false"><use href="#mark"/></svg>
-                <p>Storie vere, <em>raccontate da loro.</em></p>
-                <span>Riccardo Lucioli · Nutrizionista</span>
-              </div>
-            </div>
-            <span class="reel__cursor" aria-hidden="true">Guarda</span>
           </div>
           <div class="reel__nav">
             <button class="reel__arrow" type="button" data-reel-prev aria-label="Video precedente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M10 6l-6 6 6 6"/></svg></button>
-            <p class="reel__count" aria-live="polite"><b data-reel-now>01</b> / <span data-reel-total>03</span></p>
+            <p class="reel__count" aria-live="polite"><b data-reel-now>01</b> / <span>03</span></p>
             <button class="reel__arrow" type="button" data-reel-next aria-label="Video successivo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></button>
           </div>
         </div>

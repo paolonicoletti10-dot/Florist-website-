@@ -13,6 +13,10 @@
 
   var SVG_NS = "http://www.w3.org/2000/svg";
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // The same question the styles ask. (Not the page's own width: with a classic
+  // scrollbar that is some 15px less, and between the two the styles laid out
+  // the desktop while the script drew the tablet.)
+  function wideScreen() { return window.matchMedia("(min-width: 1180px)").matches; }
 
   // Line icons on a 24x24 grid. `glyph-anim` marks the part that moves:
   // once when the ribbon reaches the icon, and in a loop on hover.
@@ -79,7 +83,9 @@
         { at: 20.4, icon: "energia", label: ["Poca energia"] }
       ],
       bounds: [11.8, 14.1, 16.6, 19.2],
-      portrait: [80, 122, 390, 547], // x, y, width, height in the viewBox
+      // (A little lower and smaller on 24 Dec, so his hair stays clear of the
+      // band above it.)
+      portrait: [74, 146, 374, 525], // x, y, width, height in the viewBox
       // The portrait is clipped along this stretch of centreline, so it never
       // shows below the band that passes in front of it.
       portraitClip: [23, 29]
@@ -396,6 +402,18 @@
       while (i < list.length && list[i].k + (pad || 0) < limit) i++;
       return i;
     }
+    // The shadow's last pieces fade out towards the tip: it ended square.
+    var fadeAt = 0;
+    function fadeShadow(n) {
+      if (n === fadeAt) return;
+      for (var i = Math.max(0, Math.min(n, fadeAt) - 6); i < Math.min(shadows.length, Math.max(n, fadeAt)); i++) {
+        var o = Math.max(0, Math.min(1, (n - i - .5) / 6));
+        if (shadows[i].o === o) continue;
+        shadows[i].o = o;
+        if (o === 1) shadows[i].el.removeAttribute("opacity"); else shadows[i].el.setAttribute("opacity", o.toFixed(2));
+      }
+      fadeAt = n;
+    }
     var st = { slices: { n: 0 }, shadows: { n: 0 } }, shownEnd = -1;
 
     return {
@@ -409,6 +427,7 @@
         shownEnd = end;
         sync(slices, upTo(slices, end), st.slices);
         sync(shadows, upTo(shadows, end), st.shadows);
+        fadeShadow(end < g.count - 1 ? st.shadows.n : shadows.length + 6);
         folds.forEach(function (f) {
           var on = f.k <= end;
           if (on !== f.on) { f.on = on; f.el.setAttribute("visibility", on ? "visible" : "hidden"); }
@@ -912,7 +931,7 @@
       // reviews have scrolled past.
       var f2 = bottom - vh * .3;
       var from2 = Math.max(pin.from + pin.len, top - vh * .4), dist2 = f2 - from2;
-      if (dist2 > 0) { var len2 = dist2 / .62; proof = { from: Math.round(from2), len: Math.round(len2), shift: Math.round(len2 - dist2) }; }
+      if (dist2 > 0) { var len2 = dist2 / .78; proof = { from: Math.round(from2), len: Math.round(len2), shift: Math.round(len2 - dist2) }; }
     }
     J.style.setProperty("--proof-space", proof.shift + "px");
     J.style.setProperty("--proof-shift", proof.shift + "px");
@@ -928,12 +947,11 @@
     // for the three landmarks, even when fonts or viewport dimensions change.
     var svg = J.querySelector(".journey__ribbon");
     while (svg.firstChild) svg.removeChild(svg.firstChild);
-    var pin = slowStretch(J, J.clientWidth >= 1180);
+    var wide = wideScreen(), pin = slowStretch(J, wide);
     var W = J.clientWidth, H = J.scrollHeight;
     svg.setAttribute("width", W); svg.setAttribute("height", H);
     svg.setAttribute("viewBox", "0 0 " + W + " " + H);
     J.o = J.getBoundingClientRect();
-    var wide = W >= 1180;
     var cfg = heroSvg && HERO[heroSvg.getAttribute("data-ribbon")];
     var map = cfg && heroMap(heroSvg, J);
 
@@ -1041,6 +1059,12 @@
     var autoEnd = heroEnd;
     if (wide) for (var a = 0; a < heroEnd; a++) if (g.frames[a].y - g.frames[a].w / 2 > fold) { autoEnd = a; break; }
 
+    // The hero's three benefits are stops on its own band (measured before the
+    // stretch moves the stage).
+    if (wide) J.querySelectorAll(".stop").forEach(function (node) {
+      var r = rel(node, J.o);
+      marks.push({ k: g.nearest(r.cx, r.cy), el: node, station: true });
+    });
     J.classList.remove("no-pin");
     J.querySelectorAll(".station").forEach(function (node) {
       var r = rel(node, J.o);
@@ -1164,7 +1188,7 @@
     svg.setAttribute("viewBox", (-dx).toFixed(1) + " 0 " + W + " " + J.scrollHeight);
     var hero = el("g", { "class": "lines lines--hero" }, svg);
     warp.reset(hero);
-    var gap = W >= 1180 ? 15 : 10, n = W >= 1180 ? 5 : 3, chunk = 45, marks = [];
+    var wide = wideScreen(), gap = wide ? 15 : 10, n = wide ? 5 : 3, chunk = 45, marks = [];
     // Drawn in short pieces that fade in as the ribbon reaches them.
     for (var c0 = 0; c0 < heroEnd; c0 += chunk) {
       var piece = el("g", { "class": "lines__seg" }, hero);
@@ -1182,13 +1206,13 @@
             open = ok; prev = [x, y, f.x, f.y];
           }
           var line = el("path", { d: d, opacity: (.2 - i * .035).toFixed(3) }, piece);
-          if (W >= 1180) warp.add(line, pts, d);
+          if (wide) warp.add(line, pts, d);
         }
       });
     }
     // Along the solution's broad curve (wide screens): one line each side,
     // clear of the service labels in the curve's pockets.
-    if (passage && W >= 1180) {
+    if (passage && wide) {
       // (Shifted with the ribbon by the slow stretch, as the hero's lines.)
       var pass = el("g", { "class": "lines lines--hero lines--passage" }, svg);
       sideLines(pass, function (k) { return g.frames[k]; }, passage[0], passage[1], { n: 1, first: 16, gap: 0, opacity: [.2], chunk: 45 })
@@ -1324,19 +1348,13 @@
         }
       });
     }
-    // After the opening the icons and the hero's numbers come in one by one,
-    // STEP apart, in the order the ribbon meets them: each number joins where
-    // the band passes it (on phones they stand under the band: they follow
-    // it). A divider comes with the icon after it. The flow lines are all there
+    // After the opening the icons come in one by one, STEP apart, in the order
+    // the ribbon meets them. A divider comes with the icon after it. The flow
+    // lines are all there
     // at once and fade in as one layer (css): piece by piece they repainted
     // the whole drawing at every frame and the cascade stuttered.
     function cascade() {
-      var stats = [].slice.call(document.querySelectorAll(".tally li")), origin = J.getBoundingClientRect();
-      var m = J.querySelector(".journey__ribbon").getScreenCTM(), dx = m ? m.e - origin.left : 0;
-      var seq = state.marks.filter(function (k) { return k.seg && k.k <= state.heroEnd; }).concat(stats.map(function (li, i) {
-        var r = rel(li, origin);
-        return { k: state.wide ? state.g.nearest(r.cx - dx, r.cy) : state.heroEnd + 1 + i, li: li };
-      })).sort(function (a, b) { return a.k - b.k; });
+      var seq = state.marks.filter(function (k) { return k.seg && k.k <= state.heroEnd; }).sort(function (a, b) { return a.k - b.k; });
       seq.forEach(function (s, i) { s.at = i * STEP; });
       var span = seq.length * STEP;
       state.marks.forEach(function (k) {
@@ -1344,7 +1362,6 @@
         var next = seq.filter(function (s) { return s.k >= k.k; })[0];
         k.at = k.divider && next ? next.at : k.divider ? span : -1;
       });
-      landing.stats = seq.filter(function (s) { return s.li; });
       landing.end = span;
     }
     var covered = false;
@@ -1353,11 +1370,6 @@
       if (landing) {
         if (!landing.t0) landing.t0 = now;
         landing.t = now - landing.t0;
-        landing.stats.forEach(function (s) {
-          if (landing.t < s.at || !s.li.classList.contains("is-out")) return;
-          s.li.classList.remove("is-out");
-          s.li.dispatchEvent(new CustomEvent("ribbon:in"));
-        });
         if (landing.t > landing.end) landing = null;
       }
       // Under the pinned stages (from where the first pins to where the last
@@ -1461,7 +1473,6 @@
       hold: function () {
         if (heroDone || heroStart !== null) return;
         holding = true; heroStart = performance.now();
-        document.querySelectorAll(".tally li").forEach(function (li) { li.classList.add("is-out"); });
       },
       land: function () {
         if (!holding) return;
@@ -1516,7 +1527,7 @@
     }, { rootMargin: "100px 0px" }).observe(node);
   }
 
-  // Elements that rise in once they come on screen (credentials, rating).
+  // Elements that rise in once they come on screen (credentials, the large review).
   function initRise() {
     var nodes = [].slice.call(document.querySelectorAll(".rise, [data-banner]"));
     if (!("IntersectionObserver" in window) || reduceMotion) { nodes.forEach(function (n) { n.classList.add("is-in"); }); return; }
@@ -1524,6 +1535,73 @@
       entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } });
     }, { threshold: .35 });
     nodes.forEach(function (n) { io.observe(n); });
+  }
+
+  /* ---------- The three benefits below wide screens ---------- */
+
+  // On wide screens they are stops on the hero's own ribbon (see build).
+  // Below that the hero's ribbon has already left the page, so a short one of
+  // theirs comes in from the left edge, runs through the three rings (down on
+  // phones, across on tablets) and leaves on the right, drawn by the scroll.
+  function initStops() {
+    var svg = document.querySelector(".stops"), list = document.querySelector(".cards--hero");
+    if (!svg || !list) return;
+    var stage = svg.parentNode, path = svg.querySelector("path"), fill = svg.querySelector("linearGradient");
+    var stops = [].slice.call(list.querySelectorAll(".stop")), marks = null, top = 0, raf = 0;
+    function lay() {
+      marks = null;
+      if (getComputedStyle(svg).display === "none") return;
+      var o = stage.getBoundingClientRect(), W = document.documentElement.clientWidth;
+      top = o.top + window.scrollY;
+      var c = stops.map(function (n) { var r = rel(n, o); return [r.cx + o.left, r.cy]; });
+      var across = c[2][1] - c[0][1] < 20, y = c[0][1], x = c[0][0], end = c[2][1], k;
+      // Knots with their tangents: x, y, tx, ty.
+      if (across) {
+        var t = (c[1][0] - x) * .4;
+        k = [[-60, y - 34, 40, 0], [x, y, 60, 20], [c[1][0], y, t, -26], [c[2][0], y, t, 26], [W + 60, y + 4, 70, -20]];
+      } else {
+        k = [[-40, y - 58, 34, 0], [x, y, 0, 30], [x, c[1][1], 12, 40], [x, end, -10, 48], [x + 130, end + 134, 74, 2], [W + 50, end + 104, 50, -10]];
+      }
+      var d = "M" + k[0][0] + " " + k[0][1], len = [0], total = 0;
+      for (var i = 1; i < k.length; i++) {
+        var a = k[i - 1], b = k[i], x1 = a[0] + a[2], y1 = a[1] + a[3], x2 = b[0] - b[2], y2 = b[1] - b[3], px = a[0], py = a[1];
+        d += "C" + [x1, y1, x2, y2, b[0], b[1]].map(function (v) { return v.toFixed(1); }).join(" ");
+        for (var s = 1; s <= 24; s++) {
+          var u = s / 24, v = 1 - u;
+          var qx = v * v * v * a[0] + 3 * v * v * u * x1 + 3 * v * u * u * x2 + u * u * u * b[0];
+          var qy = v * v * v * a[1] + 3 * v * v * u * y1 + 3 * v * u * u * y2 + u * u * u * b[1];
+          total += Math.hypot(qx - px, qy - py); px = qx; py = qy;
+        }
+        len.push(total);
+      }
+      svg.style.left = -o.left + "px"; svg.setAttribute("width", W); svg.setAttribute("height", Math.ceil(o.height));
+      path.setAttribute("d", d);
+      fill.setAttribute("y1", (y - 60).toFixed(0)); fill.setAttribute("y2", (end + 90).toFixed(0));
+      if (across) { fill.setAttribute("x2", W); fill.setAttribute("y2", (y - 60).toFixed(0)); } else fill.setAttribute("x2", 0);
+      // Where the page's reading line has to be for the tip to reach each knot.
+      marks = len.map(function (l, i) {
+        var f = l / total;
+        return { f: f, y: across ? y - 60 + 300 * f : i === 0 ? k[0][1] : i <= 3 ? c[i - 1][1] : end + 60 + (i - 3) * 60 };
+      });
+      draw();
+    }
+    function draw() {
+      raf = 0;
+      if (!marks) return;
+      var y = window.scrollY + window.innerHeight * .72 - top, f = 1;
+      if (!reduceMotion) {
+        if (y <= marks[0].y) f = 0;
+        else for (var i = 1; i < marks.length; i++) if (y < marks[i].y) {
+          f = marks[i - 1].f + (marks[i].f - marks[i - 1].f) * (y - marks[i - 1].y) / (marks[i].y - marks[i - 1].y);
+          break;
+        }
+      }
+      path.style.strokeDashoffset = (1 - f).toFixed(4);
+      stops.forEach(function (n, i) { n.classList.toggle("is-in", f >= marks[i + 1].f - .012); });
+    }
+    onPageResize(lay);
+    lay();
+    window.addEventListener("scroll", function () { if (marks && !raf) raf = requestAnimationFrame(draw); }, { passive: true });
   }
 
   /* ---------- Pinned stages: the method's steps, the client stories ---------- */
@@ -2281,117 +2359,118 @@
 
   /* ---------- Testimonial videos ---------- */
 
-  // The video cards (2026-12-05, after Paolo's reference): three at a time,
-  // like a folding screen. The front one faces you; the one before and the
-  // one after are hinged to its edges and folded back; the fourth waits
-  // behind. A turn swings the next card round to the front and folds the
-  // others on, always the same way: by itself while it is on screen and
-  // nobody is pointing at it or in it (not with reduced motion), with the
-  // arrows (video to video), a swipe, or a click on a side card. Only the
-  // front card can be played or reached with the keyboard (data-visible,
-  // which initGallery honours). A round «Guarda» follows the pointer on it.
+  // Three portraits riding a stretch of ribbon (Paolo's choice, 2026-12-24;
+  // a turning cube before). `pos` says which one is in the middle and may lie
+  // between two while they move: each card's place, size and shade follow from
+  // its distance to it, along the ribbon's slope. The arrows, a click on a side
+  // card, or a drag (finger or mouse) move them, never by themselves. Only the
+  // middle one plays and can be reached with the keyboard (data-visible, which
+  // initGallery honours).
   function initReel() {
     var reel = document.querySelector("[data-reel]");
     if (!reel) return;
-    var stage = reel.querySelector(".reel__stage");
+    var stage = reel.querySelector(".reel__stage"), path = reel.querySelector(".reel__band path");
     var faces = [].slice.call(reel.querySelectorAll(".reel__face")), n = faces.length;
-    var now = reel.querySelector("[data-reel-now]"), total = reel.querySelector("[data-reel-total]");
-    var cursor = reel.querySelector(".reel__cursor");
-    var videoCount = faces.filter(function (f) { return f.querySelector(".vid"); }).length;
-    if (total) total.textContent = ("0" + videoCount).slice(-2);
-    var active = 0, inView = false, held = false, timer = 0, FOLD = 74;
-    var slots = faces.map(function () { return null; });
+    var now = reel.querySelector("[data-reel-now]");
+    var pos = 0, goal = 0, raf = 0, last = 0, front = -1, m = null, drag = null;
     function mod(k) { return ((k % n) + n) % n; }
-    function isVideo(k) { return !!faces[mod(k)].querySelector(".vid"); }
-    // A card hinged at the front card's edge (side -1 left, 1 right),
-    // folded back by `deg`; 0 is the front itself.
-    function pose(side, deg) {
-      var half = "calc(var(--cw) / 2 * " + side + ")";
-      return "translateX(" + half + ") rotateY(" + (side * deg) + "deg) translateX(" + half + ")";
+    function lay() {
+      var W = stage.clientWidth, cw = faces[0].offsetWidth, ch = faces[0].offsetHeight, phone = window.matchMedia("(max-width: 759.98px)").matches;
+      if (!W || !cw || m && m.W === W && m.cw === cw) return;
+      var side = phone ? .69 : .667;
+      m = { W: W, cw: cw, ch: ch, side: side, dx: phone ? W / 2 + cw * side / 2 - 46 : Math.min(W * .314, cw * 1.9) };
+      // The band, from the middle card's centre: x in shares of the width, y
+      // in shares of the card's height.
+      var c = phone ? [[-.6, .26], [-.38, .26, -.32, .5, -.1, .54], [.24, -.02, .38, -.03], [.52, -.06, .6, -.05]]
+        : [[-.54, .13], [-.417, .13, -.361, .336, -.208, .336], [-.014, .438, .097, .2], [.278, -.19, .361, -.14], [.486, .05, .56, -.02]];
+      path.setAttribute("d", c.map(function (p, i) {
+        return (i === 0 ? "M" : p.length > 4 ? "C" : "S") + p.map(function (v, j) { return (j % 2 ? ch * (.5 + v) : W * (.5 + v)).toFixed(1); }).join(" ");
+      }).join(""));
+      draw();
     }
-    function place(face, slot, from) {
-      if (reduceMotion) return;
-      // Out of sight behind, a card folds on past the side it leaves by,
-      // and comes in folded past the side it arrives at.
-      if (slot === "back") { face.style.transform = pose(from === "left" ? -1 : 1, 170); return; }
-      var side = slot === "left" ? -1 : slot === "right" ? 1 : 0;
-      if (from === "back") {
-        face.style.transition = "none";
-        face.style.transform = pose(side, 170);
-        void face.offsetWidth;
-        face.style.transition = "";
-      }
-      face.style.transform = pose(side, side ? FOLD : 0);
-    }
-    function apply() {
+    function draw() {
       faces.forEach(function (face, i) {
-        var d = mod(i - active), slot = d === 0 ? "front" : d === 1 ? "right" : d === n - 1 ? "left" : "back";
-        var was = slots[i];
-        place(face, slot, was === "back" ? "back" : slot === "back" ? was : null);
-        slots[i] = slot;
-        var on = slot === "front", btn = face.querySelector(".vid");
-        face.dataset.slot = slot;
+        var u = mod(i - pos + n / 2) - n / 2, a = Math.min(1, Math.abs(u)), s = (1 - Math.cos(Math.PI * a)) / 2;
+        // Past its resting place a card goes on outwards and fades: there it
+        // changes over to the other end.
+        face.style.transform = "translate3d(" + (u * m.dx).toFixed(2) + "px," + (m.ch * (.012 * u * u - .077 * u)).toFixed(2) + "px,0) scale(" + (1 - (1 - m.side) * s).toFixed(4) + ")";
+        face.style.opacity = Math.max(0, Math.min(1, (1.5 - Math.abs(u)) * 2.6)).toFixed(3);
+        face.style.setProperty("--shade", s.toFixed(3));
+      });
+      var f = mod(Math.round(pos));
+      if (f === front) return;
+      front = f;
+      faces.forEach(function (face, i) {
+        var on = i === f, btn = face.querySelector(".vid");
         face.classList.toggle("is-front", on);
-        face.inert = !on;
-        if (!btn) return;
+        btn.inert = !on;
         btn.dataset.visible = on ? "true" : "false";
-        if (!on) { var v = btn.querySelector("video"); if (v) v.pause(); }
+        if (!on) btn.querySelector("video").pause();
       });
-      if (now && isVideo(active)) now.textContent = ("0" + (faces.slice(0, mod(active) + 1).filter(function (f) { return f.querySelector(".vid"); }).length)).slice(-2);
+      if (now) now.textContent = ("0" + (f + 1)).slice(-2);
     }
-    // (Past the brand card the arrows take two turns, one after the other,
-    // so no card ever jumps two places through the others.)
-    var chain = 0;
-    function step(dir, skipBrand) {
-      clearTimeout(chain);
-      active += dir;
-      apply(); schedule();
-      if (skipBrand && !isVideo(active)) chain = setTimeout(function () { step(dir, true); }, 420);
+    function tick(t) {
+      raf = 0;
+      var dt = Math.min(.05, (t - last) / 1000); last = t;
+      pos += (goal - pos) * (1 - Math.exp(-dt * 6.5));
+      if (Math.abs(goal - pos) < .0008) pos = goal;
+      draw();
+      if (pos !== goal) raf = requestAnimationFrame(tick);
     }
-    function schedule() {
-      clearTimeout(timer);
-      if (reduceMotion || !inView || held || document.hidden || document.querySelector("dialog[open]")) return;
-      timer = setTimeout(function () { step(1, false); }, 3600);
+    function go(to) {
+      goal = to;
+      if (reduceMotion) { pos = goal; draw(); return; }
+      if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
     }
-    function hold(on) { held = on; schedule(); }
-    reel.querySelector("[data-reel-next]").addEventListener("click", function () { step(1, true); });
-    reel.querySelector("[data-reel-prev]").addEventListener("click", function () { step(-1, true); });
-    // A side card comes to the front when clicked (it is inert, so the
-    // click lands on the stage: find whose place it was).
-    stage.addEventListener("click", function (e) {
-      faces.forEach(function (face) {
-        var slot = face.dataset.slot, r = face.getBoundingClientRect();
-        if ((slot === "left" || slot === "right") && e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom) step(slot === "left" ? -1 : 1, false);
+    reel.querySelector("[data-reel-next]").addEventListener("click", function () { go(Math.round(goal) + 1); });
+    reel.querySelector("[data-reel-prev]").addEventListener("click", function () { go(Math.round(goal) - 1); });
+    // (A side card's button is inert: the click lands on the card.)
+    faces.forEach(function (face, i) {
+      face.addEventListener("click", function () {
+        var u = Math.round(mod(i - Math.round(goal) + 1) - 1);
+        if (u) go(Math.round(goal) + u);
       });
     });
-    stage.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") hold(true); });
-    stage.addEventListener("pointerleave", function () { reel.classList.remove("is-aiming"); hold(reel.contains(document.activeElement)); });
-    reel.addEventListener("focusin", function () { hold(true); });
-    reel.addEventListener("focusout", function () { setTimeout(function () { hold(reel.contains(document.activeElement)); }, 0); });
-    // The round «Guarda» on the front card.
+    // Drag: the cards follow the hand and settle on the nearest, one at a time.
+    stage.addEventListener("dragstart", function (e) { e.preventDefault(); });
+    stage.addEventListener("pointerdown", function (e) {
+      if (e.button || !e.isPrimary) return;
+      drag = { id: e.pointerId, x: e.clientX, from: pos, at: Math.round(goal), moved: false, v: 0, lx: e.clientX, lt: e.timeStamp };
+    });
     stage.addEventListener("pointermove", function (e) {
-      if (e.pointerType !== "mouse" || !cursor) return;
-      var r = reel.getBoundingClientRect(), front = faces[mod(active)].getBoundingClientRect();
-      cursor.style.setProperty("--cx", (e.clientX - r.left).toFixed(1) + "px");
-      cursor.style.setProperty("--cy", (e.clientY - r.top).toFixed(1) + "px");
-      var over = isVideo(active) && e.clientX > front.left && e.clientX < front.right && e.clientY > front.top && e.clientY < front.bottom;
-      reel.classList.toggle("is-aiming", over);
+      if (!drag || e.pointerId !== drag.id) return;
+      var dx = e.clientX - drag.x;
+      if (!drag.moved) {
+        if (Math.abs(dx) < 8) return;
+        drag.moved = true; drag.x = e.clientX; drag.from = pos; dx = 0;
+        cancelAnimationFrame(raf); raf = 0;
+        stage.setPointerCapture(drag.id); reel.classList.add("is-dragging");
+      }
+      drag.v = .7 * drag.v + .3 * (e.clientX - drag.lx) / Math.max(1, e.timeStamp - drag.lt); drag.lx = e.clientX; drag.lt = e.timeStamp;
+      pos = goal = Math.max(drag.at - 1, Math.min(drag.at + 1, drag.from - dx / m.dx));
+      draw();
     });
-    // A swipe turns it on touch screens.
-    var x0 = null;
-    stage.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse") x0 = e.clientX; });
-    stage.addEventListener("pointerup", function (e) {
-      if (x0 === null) return;
-      var dx = e.clientX - x0; x0 = null;
-      if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1, true);
-    });
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (entries) { inView = entries[0].isIntersecting; schedule(); }, { threshold: .45 }).observe(stage);
+    function drop(e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var d = drag; drag = null;
+      if (!d.moved) return;
+      reel.classList.remove("is-dragging");
+      if (e.type === "pointerup") {
+        // The click that ends a drag is not a choice.
+        stage.addEventListener("click", stop, { capture: true, once: true });
+        setTimeout(function () { stage.removeEventListener("click", stop, true); }, 60);
+      }
+      go(Math.max(d.at - 1, Math.min(d.at + 1, Math.round(pos - d.v * 160 / m.dx))));
     }
-    document.addEventListener("visibilitychange", schedule);
-    // (A dialog closing starts the turns again.)
-    new MutationObserver(schedule).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["open"] });
-    apply();
+    function stop(e) { e.stopPropagation(); e.preventDefault(); }
+    stage.addEventListener("pointerup", drop);
+    stage.addEventListener("pointercancel", drop);
+    if (!("IntersectionObserver" in window) || reduceMotion) reel.classList.add("is-in");
+    else new IntersectionObserver(function (entries, io) {
+      if (entries[0].isIntersecting) { io.disconnect(); reel.classList.add("is-in"); }
+    }, { threshold: .3 }).observe(stage);
+    lay();
+    onPageResize(lay);
   }
 
   function initGallery() {
@@ -2539,7 +2618,7 @@
     var proc = initProcess({ fixed: sec.getAttribute("data-programme-fixed") });
     if (!proc) return;
     function lay() {
-      var W = sec.clientWidth, wide = W >= 1180;
+      var W = sec.clientWidth, wide = wideScreen();
       if (!W) return;
       var plan = proc.layout({ o: sec.getBoundingClientRect() }, W, wide);
       var lane = W >= 1000 ? W * .92 : W - 26;
@@ -2592,30 +2671,20 @@
         past();
       }
     }
-    // The numbers on the right of the hero count up once they are on screen.
+    // His numbers, beside the credentials, count up as they come on screen.
+    // (Until then they hold their real values, for whoever does not see them.)
     var tally = document.querySelector(".tally");
-    if (tally && !finished) {
-      var counts = [].slice.call(tally.querySelectorAll(".count"));
-      // (Each one counts from the moment it is there: after the opening they
-      // come in along the ribbon.)
-      var go = function () { counts.forEach(function (c, i) {
-        var li = c.closest("li");
-        if (li.classList.contains("is-out")) li.addEventListener("ribbon:in", function () { countUp(c); }, { once: true });
-        else setTimeout(function () { countUp(c); }, 500 + i * 220);
-      }); };
-      // Behind the opening they wait at 0 and count once the page is there.
-      if (window.rlOpening && !reduceMotion) {
-        var count = go;
-        counts.forEach(function (c) { c.textContent = "0"; });
-        go = function () { window.rlOpening.then(count); };
-      }
-      if (!("IntersectionObserver" in window)) go();
-      else {
-        var tio = new IntersectionObserver(function (entries) {
-          if (entries[0].isIntersecting) { tio.disconnect(); go(); }
-        }, { threshold: .4 });
-        tio.observe(tally);
-      }
+    if (tally && !reduceMotion && "IntersectionObserver" in window) {
+      tally.classList.add("is-waiting");
+      new IntersectionObserver(function (entries, io) {
+        if (!entries[0].isIntersecting) return;
+        io.disconnect();
+        tally.querySelectorAll(".count").forEach(function (c) {
+          c.style.minWidth = c.offsetWidth + "px"; // the labels keep still
+          countUp(c);
+        });
+        tally.classList.remove("is-waiting");
+      }, { threshold: .6 }).observe(tally);
     }
     if (finished) document.documentElement.classList.add("is-finished");
     // One primary "Parliamone" in view: the header's fills in only once the
@@ -2642,6 +2711,7 @@
     }
     initReviews();
     initRise();
+    initStops();
     initReel();
     initGallery();
     initQuiz();
