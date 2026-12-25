@@ -14,7 +14,7 @@ For a new Claude chat. Everything here was checked against the site on 23 Decemb
 - **Repo:** `paolonicoletti10-dot/Florist-website-`. The name is historical; it holds this site only. Default branch `claude/egida-studio-redesign-yi72e5`; the work since 23 December is on `claude/quirky-clarke-nrbejg`, in a draft pull request.
 - **The repo is public.** Anything committed can be read by anyone. Never commit private details about Paolo, Riccardo or patients.
 - **Preview (private to Paolo):** https://claude.ai/artifact/8jNGKYqmWPkZo5jFwMANjk
-- **Client delivery:** `riccardo-lucioli-sito-2026-12-25-v5.zip`, sent to Paolo in the chat.
+- **Client delivery:** `riccardo-lucioli-sito-2026-12-25-v6.zip`, sent to Paolo in the chat.
 
 This file replaces the handoff of 9 November. `README.md` is the detailed history and is worth searching for a specific part. Keep this file up to date when something here changes.
 
@@ -48,6 +48,7 @@ This file replaces the handoff of 9 November. `README.md` is the detailed histor
 | Benefits, main review, videos | On the ribbon, without boxes; Maria V. as one large quotation; three portraits on a ribbon, never moving by themselves (24 December). The turning cube is gone |
 | Credentials | Before the headline of the reviews (Paolo, 25 December) |
 | One scene per pathway | Intestino: the ribbon draws the gut, in place of the four coloured cards. Ormoni: a nervous wave that settles, in place of the winding method ribbon. Online: Italy in one line, above the four steps (Paolo, 25 December) |
+| Openings of the condition pages | The gut as Intestino draws it, in the same place, with only that condition's stretch lit; the other three are links beside theirs. In place of the four small drawings, which stay on the cards at the foot (Paolo, 25 December) |
 | Not chosen | The ribbon ending in the R and patient stories along the ribbon (each passed over twice); the ribbon between before and after |
 | Opening | About 700 ms, once per visit, the logo's ribbon becomes the hero's |
 | Repeat visits | Finished hero straight away; scrolling is never locked after the opening |
@@ -159,6 +160,7 @@ It scored the site 7.50/10 (6.98 before): design 8.1, usability 7.4, creativity 
 Paolo's choice of four from the seven mock-ups. The other three stay unbuilt.
 - **Credentials before the reviews:** order only. The hero's slow stretch is as long as before (855px at 1440) and starts about 110px sooner.
 - **Intestino, the gut:** one line in three stretches, held on screen for 150vh (110 on phones). A lit window travels down it and rests on each condition; pointing at a row or at a stretch, or reaching a row by keyboard, sends it there. **The conditions now follow the tract:** gastritis, SIBO, IBS, IBD (before: IBS, SIBO, gastritis, IBD). Which part each one lights is `LIT` in `tools/scenes.mjs`.
+- **The four condition pages open on it** (`tract` in `tools/scenes.mjs`, `.tract` in the CSS): same drawing, same place and size as on Intestino (checked at 1280, 1440 and 1920). On load, or as the page's sweep lifts, the light runs down from the mouth in 1.9 s and rests on the page's own stretch, then its name appears. On phones it waits until the drawing is in view. The labels are real links; pointing at one or reaching it by keyboard sends the light there. Measured: 60 frames a second at a 4x slowdown, Lighthouse 100 in every category on SIBO and Gastrite (phone) and SIBO (desktop).
 - **Ormoni, the wave:** drawn on a canvas from one formula, written twice: `still` in `tools/scenes.mjs` (the picture without script) and `at` in `js/08-scenes.js`. Change both. It trembles only while the page moves. On phones it runs down the page and draws only what is on screen.
 - **Online, Italy:** outline from Natural Earth (public domain), smoothed. The dots are decoration, not cities. A thread follows the pointer over the land with the word «Tu», the only new word on the site. The plum twirl beside «In breve» is gone: it crossed Italy's line.
 - **Without script, with reduced motion or in very low windows** all three stand finished and nothing is held.
@@ -179,7 +181,7 @@ Page length now: last call to action at 16,322px on desktop, 15,549 on phones.
 - **Ormoni:** who the pathway is for and when a doctor is needed.
 - **Online:** one question with its answer (which call app, what the patient needs).
 - **Privacy:** studio address and email, how long data is kept, who else can read it, hosting provider. The privacy page needs the address even though the site doesn't show it elsewhere: check with Paolo.
-- **The gut drawing on Intestino:** where each condition sits. As drawn, gastritis and reflux light the stomach, SIBO the small bowel, IBS the large bowel, IBD the end of the small bowel and the large one, in patches.
+- **The gut drawing, on Intestino and at the top of the four condition pages:** where each condition sits. As drawn, gastritis and reflux light the stomach, SIBO the small bowel, IBS the large bowel, IBD the end of the small bowel and the large one, in patches.
 - **Online:** the word «Tu» on the map.
 - **Domain name.**
 
