@@ -484,7 +484,7 @@ ${p.ctaTwirl ? "        " + twirl(...p.ctaTwirl) + "\n" : ""}        <svg class=
         <p class="eyebrow"><span class="chapter-num" aria-hidden="true">${String(p.sections.filter((s) => s.type !== "cross").length + 1).padStart(2, "0")}</span>Il primo passo</p>
         <h2 id="pg-cta-title" data-lines>Capiamo insieme <em>da dove partire.</em></h2>
         <p class="lead">Compila il questionario, bastano pochi minuti. Poi ci sentiamo in una prima call gratuita e senza impegno, per capire la tua situazione e decidere insieme come procedere.</p>
-        <a class="btn btn--large pg-cta__btn" href="${root}#questionario">Compila il questionario ${ARROW}</a>
+        <a class="btn btn--large pg-cta__btn" href="${root}#questionario">Inizia il questionario ${ARROW}</a>
         <p class="final__small">Preferisci scrivere? WhatsApp: ${WA}</p>
       </section>${p.back ? `\n    <a class="back-pill" href="${root}${p.back.href}" data-back><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M10 6l-6 6 6 6"/></svg><span><small>Torna al</small> ${p.back.label}</span></a>` : ""}
   </main>

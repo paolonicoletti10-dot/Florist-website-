@@ -48,7 +48,7 @@
       // logo's bowl and knot turn into as the R unfurls into the ribbon.
       mark: [15, 30],
       speed: 700, // viewBox units per second, constant (was 400; faster, Paolo 2026-12-05)
-      ring: 36,
+      ring: 31,
       lineHeight: 22,
       points: [
         // (The arm over the copy runs a little higher and slimmer than traced,
@@ -2139,12 +2139,11 @@
     var counter = sec.querySelector("[data-story-position]"), shown = -2, shownEnter = "";
 
     function layout(J, W, wide, w) {
-      // The first photograph already peeks into the right edge as the
-      // process title hands the ribbon to the gallery; on phones, where a
-      // peek is a sliver, it stands whole beside the opening note (the first
-      // screen was otherwise mostly empty). The rest of the editorial field
+      // The first patient's photographs stand beside the opening note from the
+      // start (they used to peek in at the right edge, on a screen that was
+      // otherwise empty; Paolo's shorter home, 26 Dec). The rest of the editorial field
       // keeps its varied spacing and diagonal rail.
-      var V = pin.clientHeight, x = W * (wide ? .89 : W < 760 ? .62 : .90), cams = [], stories = [];
+      var V = pin.clientHeight, x = W * (wide ? .40 : W < 760 ? .62 : .50), cams = [], stories = [];
       var gap = wide ? Math.min(44,W*.028) : Math.max(14,W*.04);
       var header = parseFloat(getComputedStyle(sec).getPropertyValue("--header-h")) || 72;
       var slope = wide ? TALES.slope : .055;
@@ -2540,68 +2539,79 @@
   }
 
   /* ---------- Questionnaire ---------- */
-
+  // Two steps and the message they write. The site sends and keeps nothing:
+  // the message opens in the person's own WhatsApp, and what they said of
+  // their symptoms goes into it only if they add it themselves.
+  function quizMessage(a) {
+    var where = { "In studio a Siena": " Preferisco in studio a Siena.", "Online": " Preferisco online.", "Non lo so ancora": " Non so ancora se in studio o online." }[a.where] || "";
+    var text = "Ciao Riccardo, sono " + a.name.trim() + ". Ho compilato il questionario sul sito e vorrei fissare la prima call." + where;
+    if (!a.withAnswers) return text;
+    var said = [];
+    if (a.what.length) said.push("Cosa mi porta qui: " + a.what.join(", ").toLowerCase() + ".");
+    if (a.time) said.push("Da quanto tempo: " + a.time.toLowerCase() + ".");
+    return said.length ? text + "\n\n" + said.join("\n") : text;
+  }
   function initQuiz() {
     var dlg = document.getElementById("questionario");
     if (!dlg || !dlg.showModal) return;
-    var form = dlg.querySelector("form"), steps = [].slice.call(dlg.querySelectorAll(".quiz__step"));
-    var back = dlg.querySelector("[data-back]"), next = dlg.querySelector("[data-next]");
-    var bar = dlg.querySelector(".quiz__progress span"), err = dlg.querySelector(".quiz__error");
-    var at = 0;
+    var form = dlg.querySelector("form"), steps = [].slice.call(dlg.querySelectorAll(".quiz__step")), last = steps.length - 1;
+    var back = dlg.querySelector("[data-back]"), next = dlg.querySelector("[data-next]"), wa = dlg.querySelector("#quiz-wa");
+    var title = dlg.querySelector("#quiz-title"), bar = dlg.querySelector(".quiz__progress span"), err = dlg.querySelector(".quiz__error");
+    var bubble = dlg.querySelector("#quiz-text"), add = dlg.querySelector("#q-add");
+    var at = 0, sent = false;
 
     function show(i) {
       at = i;
       steps.forEach(function (s, j) { s.hidden = j !== i; });
-      var done = i === steps.length - 1;
-      back.hidden = i === 0 || done;
-      next.hidden = done;
-      next.textContent = i === steps.length - 2 ? "Continua →" : "Avanti →";
-      bar.style.width = ((i + 1) / steps.length * 100) + "%";
+      title.textContent = steps[i].getAttribute("data-title");
+      back.hidden = i === 0; next.hidden = i === last; wa.hidden = i !== last;
+      bar.style.width = Math.min(1, (i + 1) / last) * 100 + "%";
       err.hidden = true;
-      var first = steps[i].querySelector("input, select, textarea, a");
-      if (first) first.focus({ preventScroll: true });
+      if (i === last) write();
+      // (The title, so a screen reader says where we are and no phone opens
+      // its keyboard over the questions.)
+      title.focus({ preventScroll: true });
+      form.scrollTop = 0;
+    }
+    function picked(name) { return [].map.call(form.querySelectorAll('[name="' + name + '"]:checked'), function (f) { return f.value; }); }
+    function write() {
+      var what = picked("Cosa"), time = picked("Tempo")[0];
+      add.closest("label").hidden = !what.length && !time;
+      var text = quizMessage({ name: form.elements.Nome.value, where: picked("Dove")[0], what: what, time: time, withAnswers: add.checked });
+      bubble.textContent = text;
+      wa.href = "https://wa.me/393513123512?text=" + encodeURIComponent(text);
+    }
+    function mark(f, bad) {
+      f.classList.toggle("is-invalid", bad);
+      if (bad) f.setAttribute("aria-invalid", "true"); else f.removeAttribute("aria-invalid");
     }
     function valid(step) {
-      var ok = true;
-      step.querySelectorAll("input:not([type=radio]), select, textarea").forEach(function (f) {
-        var bad = !f.checkValidity();
-        f.classList.toggle("is-invalid", bad);
-        if (bad) f.setAttribute("aria-invalid", "true"); else f.removeAttribute("aria-invalid");
-        if (bad) ok = false;
+      var wrong = [].filter.call(step.querySelectorAll("[required]"), function (f) {
+        var bad = !f.checkValidity() || f.type !== "checkbox" && !f.value.trim();
+        mark(f, bad);
+        return bad;
       });
-      step.querySelectorAll(".choice").forEach(function (c) {
-        var bad = !!c.querySelector("input[required]") && !c.querySelector("input:checked");
-        c.classList.toggle("is-invalid", bad);
-        if (bad) ok = false;
-      });
-      if (!ok) { var firstBad = step.querySelector(".is-invalid"); if (firstBad) { var tgt = firstBad.matches("input, select, textarea") ? firstBad : firstBad.querySelector("input"); if (tgt) tgt.focus(); } }
-      return ok;
+      if (wrong[0]) wrong[0].focus();
+      return !wrong.length;
     }
-    next.addEventListener("click", function () {
-      if (!valid(steps[at])) { err.hidden = false; return; }
-      if (at === steps.length - 2) {
-        var lines = ["Ciao Riccardo, ho compilato il questionario sul sito."];
-        new FormData(form).forEach(function (v, k) { if (k !== "Consenso" && String(v).trim()) lines.push(k + ": " + v); });
-        dlg.querySelector("#quiz-wa").href = "https://wa.me/393513123512?text=" + encodeURIComponent(lines.join("\n"));
-      }
-      show(at + 1);
-    });
+    next.addEventListener("click", function () { if (valid(steps[at])) show(at + 1); else err.hidden = false; });
     back.addEventListener("click", function () { show(at - 1); });
-    form.addEventListener("input", function (e) {
-      err.hidden = true;
-      var t = e.target; if (t.removeAttribute) t.removeAttribute("aria-invalid");
-      t.classList.remove("is-invalid"); var c = t.closest && t.closest(".choice"); if (c) c.classList.remove("is-invalid");
-    });
+    add.addEventListener("change", write);
+    wa.addEventListener("click", function () { sent = true; });
+    form.addEventListener("input", function (e) { err.hidden = true; mark(e.target, false); });
+    // (Enter in the name goes on, as the button does.)
+    form.addEventListener("submit", function (e) { e.preventDefault(); });
+    form.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.id === "q-nome") { e.preventDefault(); next.click(); } });
     dlg.querySelector("[data-close]").addEventListener("click", function () { dlg.close(); });
     dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
-    form.addEventListener("submit", function (e) { e.preventDefault(); });
 
     document.querySelectorAll("[data-open-quiz]").forEach(function (a) {
       a.addEventListener("click", function (e) {
         e.preventDefault();
-        if (at === steps.length - 1) { form.reset(); }
-        show(at === steps.length - 1 ? 0 : at);
+        // Closed halfway it is found as it was left; once sent, it starts again.
+        if (sent) { sent = false; form.reset(); at = 0; }
         dlg.showModal();
+        show(at);
       });
     });
   }

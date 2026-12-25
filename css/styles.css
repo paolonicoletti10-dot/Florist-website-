@@ -336,16 +336,18 @@ h2 em, .hero__title em, .approach__title em{ font-style: italic; color: var(--co
      narrows to the right, so the lines are centred too: the short ones
      (the label, the button) stay clear of the arms where they close in.
      (Moved right on 23 Dec: as far from Riccardo's shoulder as from the
-     band. Larger on 24 Dec, Paolo's choice of the calmer opening.) */
-  .hero { position: absolute; left: 48.6%; top: 30.6%; width: 43cqi; transform: translate(-50%, -50%); text-align: center; }
+     band. Larger on 24 Dec, Paolo's choice of the calmer opening, and by
+     almost a third more on 26 Dec, his opening A: the words lead, the
+     symptoms' rings are a little smaller.) */
+  .hero { position: absolute; left: 48.6%; top: 30.2%; width: 50cqi; transform: translate(-50%, -50%); text-align: center; }
   .hero__lead { margin-inline: auto; }
   .hero__cta { justify-content: center; }
   .hero .eyebrow { font-size: max(var(--fs-label), .97cqi); }
   /* The serif headline is taller: the spacing under it is tighter, so the
      button keeps its place inside the ribbon's loop. */
-  .hero__title { font-size: calc(5.75cqi * var(--serif-k)); margin-top: .6cqi; }
-  .hero__lead { font-size: 1.45cqi; line-height: 1.4; margin-top: 1.2cqi; max-width: 27cqi; }
-  .hero__cta { margin-top: 1.3cqi; gap: 1.2cqi; }
+  .hero__title { font-size: calc(7.2cqi * var(--serif-k)); line-height: .94; margin-top: .5cqi; }
+  .hero__lead { font-size: 1.45cqi; line-height: 1.4; margin-top: 1cqi; max-width: 27cqi; }
+  .hero__cta { margin-top: 1.1cqi; gap: 1.2cqi; }
   .hero__cta .btn { font-size: 1.15cqi; }
 
   .approach { position: absolute; left: 49%; top: 61.9%; }
@@ -363,15 +365,6 @@ h2 em, .hero__title em, .approach__title em{ font-style: italic; color: var(--co
   .cards--hero .card:nth-child(2) .card__icon { top: 11.95cqi; }
   .cards--hero .card:nth-child(3) .card__icon { top: 13cqi; }
 }
-/* On the smaller desktops the label and the button keep their minimum sizes
-   while the loop shrinks: the copy's spacing tightens a touch so it keeps
-   its clearance from the band. */
-@media (min-width: 1180px) and (max-width: 1439.98px) {
-  .hero__title { font-size: calc(5.5cqi * var(--serif-k)); margin-top: .45cqi; }
-  .hero__lead { margin-top: 1cqi; }
-  .hero__cta { margin-top: 1.05cqi; }
-}
-
 @media (max-width: 1179.98px) {
   .ribbon--desktop { display: none; }
   .stage { max-width: 760px; margin: 0 auto; padding: clamp(28px, 7vw, 56px) 20px 0; display: grid; grid-template-columns: 1fr; }
@@ -559,7 +552,7 @@ h2 em, .hero__title em, .approach__title em{ font-style: italic; color: var(--co
 .praise__all { margin: 16px 24px 0; font-size: var(--fs-small); font-weight: 600; color: var(--plum-deep); }
 .praise__all a { color: inherit; text-underline-offset: 4px; }
 /* (No other reviews yet: room under this one, so the ribbon swells after it is read.) */
-.praise:has(+ .turn) { padding-bottom: clamp(96px, 8vw, 140px); }
+.praise:has(+ .turn) { padding-bottom: clamp(60px, 5vw, 90px); }
 .stars i { font-style: normal; display: inline-block; opacity: 1; }
 .has-ribbon .stars i { opacity: 0; transform: scale(.4); transition: opacity .3s, transform .45s cubic-bezier(.34, 1.56, .64, 1); }
 .has-ribbon .stars.is-in i { opacity: 1; transform: none; }
@@ -640,7 +633,7 @@ h2 em, .hero__title em, .approach__title em{ font-style: italic; color: var(--co
 .ache__bridge:hover svg { transform: translateY(3px); }
 
 /* The held screen. */
-.ache.is-live { height: var(--ache-run, 410vh); padding: 0; }
+.ache.is-live { height: var(--ache-run, 275vh); padding: 0; }
 .ache.is-live { background: none; }
 .ache.is-live .ache__pin { position: sticky; top: var(--header-h); height: calc(100vh - var(--header-h)); overflow: hidden; display: grid; place-items: center; padding: 0 6%; background: var(--ground); border-radius: calc(var(--ache-r, 1) * clamp(28px, 4vw, 56px)) calc(var(--ache-r, 1) * clamp(28px, 4vw, 56px)) 0 0; }
 .ache.is-live.is-day .ache__pin { background: var(--grain), var(--page-cream); }
@@ -722,7 +715,7 @@ h2 em, .hero__title em, .approach__title em{ font-style: italic; color: var(--co
 .ache.is-live .ache__beat > p { margin-left: auto; margin-right: auto; max-width: 32em; }
 @media (max-width: 759.98px) {
   .ache { padding-left: 24px; padding-right: 24px; }
-  .ache.is-live { --ache-run: 390vh; }
+  .ache.is-live { --ache-run: 275vh; }
   .ache.is-live .ache__pin { padding: 0 24px; }
   /* The marquee's band dips below its box on narrow screens. */
   .marquee { margin-bottom: 56px; }
@@ -909,7 +902,7 @@ h2 em, .hero__title em, .approach__title em{ font-style: italic; color: var(--co
 .tales:not(.is-pinned) .tale__shot { max-width: 48%; }
 .tales:not(.is-pinned) .tale__shot img { max-width: 100%; }
 
-.tales.is-pinned { --run: 180vh; height: calc(100vh + var(--run)); padding: 0; }
+.tales.is-pinned { --run: 110vh; height: calc(100vh + var(--run)); padding: 0; }
 /* (2026-12-05) The gallery holds one more screen once it is done, while
    «La soluzione» lifts up over it on a panel (later in the page, on the
    same layer, so it covers it). */
@@ -943,7 +936,7 @@ h2 em, .hero__title em, .approach__title em{ font-style: italic; color: var(--co
 .is-pinned .tales__position { position: absolute; bottom: 22px; right: 5vw; display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: var(--fs-label); letter-spacing: .14em; opacity: var(--story-enter, 0); }
 .tales__position-rule { width: 38px; height: 1px; background: var(--line); }
 @supports (height: 100svh) {
-  .tales.is-pinned { --run: 180svh; height: calc(100svh + var(--run)); }
+  .tales.is-pinned { --run: 110svh; height: calc(100svh + var(--run)); }
   .tales.is-pinned[data-cover] { --cover: 100svh; height: calc(100svh + var(--run) + var(--cover)); }
   .tales.is-pinned[data-cover] + .solution { --lift: 100svh; }
   .is-pinned .tales__pin { height: 100svh; }
@@ -970,13 +963,9 @@ h2 em, .hero__title em, .approach__title em{ font-style: italic; color: var(--co
 .vid__play svg { width: 24px; height: 24px; fill: var(--plum); margin-left: 3px; }
 .vid:hover .vid__play { transform: scale(1.1); }
 
-/* 7. Final CTA */
-/* (Links to the last step leave its eyebrow some air under the header.) */
-.final { scroll-margin-top: calc(var(--header-h, 72px) + 36px); }
-.final h2 { margin-top: 16px; font-size: var(--fs-display); line-height: .92; letter-spacing: -.035em; }
-.final h2 em, .pg-cta h2 em { display: block; }
-.final .lead { margin-top: clamp(24px, 2.6vw, 42px); max-width: 36ch; }
-.final .btn { margin-top: 30px; position: relative; z-index: 2; }
+/* The first step: the home's own is at the end of this file (.ending), the
+   inner pages' further down (.pg-cta). */
+.pg-cta h2 em { display: block; }
 .final__small { line-height: var(--lh-small); margin-top: 16px; font-size: var(--fs-small); color: var(--muted); }
 .final__small a { display: inline-block; padding: 12px 6px; margin: -12px -6px; color: var(--plum); font-weight: 600; }
 
@@ -1060,12 +1049,6 @@ h2 em, .hero__title em, .approach__title em{ font-style: italic; color: var(--co
   .stories { padding: 0 16% 200px 8%; }
   .stories__head { max-width: 640px; }
 
-  /* Without the portrait the last step stands alone, in the middle. */
-  .final { position: relative; padding: 0 8%; text-align: center; }
-  .final__text { max-width: 1320px; margin: 0 auto; padding-bottom: clamp(120px, 12vw, 170px); }
-  .final .eyebrow { justify-content: center; }
-  .final .lead { margin-left: auto; margin-right: auto; }
-  .final .btn { margin-top: 52px; }
   .final__small { margin-top: 34px; }
 }
 
@@ -1100,7 +1083,6 @@ h2 em, .hero__title em, .approach__title em{ font-style: italic; color: var(--co
 
   .stories { padding-bottom: 88px; }
   .vid { width: 160px; }
-  .final { padding-bottom: 64px; }
 }
 @media (max-width: 560px) {
   .brand__name { font-size: 23px; }
@@ -1248,7 +1230,7 @@ html.is-covering::after { content: ""; position: fixed; inset: 0; z-index: 199; 
 /* Domande: the questions people search before booking, as a chat with
    Riccardo. The visitor's messages on the right, his answers on the left
    under his mark; each one comes in as it is reached (js/06-motion.js). */
-.faq { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 6%; align-items: start; padding: clamp(80px, 8vw, 126px) 14% clamp(60px, 6vw, 96px) 8%; }
+.faq { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 6%; align-items: start; padding: clamp(56px, 5vw, 84px) 14% clamp(40px, 4vw, 64px) 8%; }
 .faq h2 { margin-top: 16px; font-size: var(--fs-statement); line-height: .95; letter-spacing: -.03em; }
 .faq .lead { margin-top: clamp(22px, 2vw, 32px); max-width: 26em; color: var(--ink-soft); }
 .faq__head { position: sticky; top: calc(var(--header-h) + 48px); }
@@ -1259,6 +1241,16 @@ html.is-covering::after { content: ""; position: fixed; inset: 0; z-index: 199; 
 .chat__q p { background: var(--plum); color: var(--cream); border-bottom-right-radius: 6px; font: 400 clamp(20px, 1.6vw, 25px)/1.2 var(--serif); letter-spacing: -.01em; }
 .chat__a { justify-self: start; align-items: flex-end; gap: 10px; margin-bottom: 14px; }
 .chat__a::before { content: ""; flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--surface) url("../assets/brand/mark.svg") center / 18px no-repeat; box-shadow: inset 0 0 0 1px var(--line); }
+/* Two questions keep their answer folded: a native disclosure, so it opens
+   without the script too. */
+.chat .chat__fold { max-width: none; display: block; }
+.chat__fold summary { display: flex; align-items: center; gap: 14px; width: fit-content; max-width: 88%; margin-left: auto; padding: 12.5px 18px; border: 1.5px solid var(--plum); border-radius: 22px 22px 6px 22px; color: var(--plum-deep); font: 400 clamp(20px, 1.6vw, 25px)/1.2 var(--serif); letter-spacing: -.01em; cursor: pointer; list-style: none; transition: background .25s, color .25s; }
+.chat__fold summary::-webkit-details-marker { display: none; }
+.chat__fold summary::after { content: ""; flex: none; width: 13px; height: 13px; background: linear-gradient(currentColor, currentColor) center / 100% 1.8px no-repeat, linear-gradient(currentColor, currentColor) center / 1.8px 100% no-repeat; }
+.chat__fold [open] summary { background: var(--plum); color: var(--cream); }
+.chat__fold [open] summary::after { background: linear-gradient(currentColor, currentColor) center / 100% 1.8px no-repeat; }
+@media (hover: hover) { .chat__fold summary:hover { background: var(--plum); color: var(--cream); } }
+.chat__fold .chat__a { display: flex; max-width: 88%; margin-top: 10px; }
 .chat__a p { background: #fff; color: var(--plum-deep); border-bottom-left-radius: 6px; box-shadow: 0 10px 26px -18px rgba(57, 34, 54, .45); }
 @media (prefers-reduced-motion: no-preference) {
   .has-chat .chat li { opacity: 0; translate: 0 14px; scale: .96; transition: opacity .45s ease, translate .6s cubic-bezier(.2, 1.3, .4, 1), scale .6s cubic-bezier(.2, 1.3, .4, 1); }
@@ -1511,38 +1503,42 @@ html.lenis, html.lenis body { height: auto; }
 .quiz__top h2 { font-size: calc(clamp(32px, 4vw, 42px) * var(--serif-k)); margin-top: 8px; }
 .quiz__close { width: 40px; height: 40px; flex: none; border: 0; border-radius: 50%; background: var(--surface); color: var(--plum); font-size: 24px; line-height: 1; cursor: pointer; }
 .lightbox .quiz__close { position: absolute; top: -52px; right: 0; }
+.quiz__top h2:focus { outline: none; }
 .quiz__progress { height: 6px; border-radius: 6px; background: var(--surface); margin-top: 20px; overflow: hidden; }
 .quiz__progress span { display: block; height: 100%; width: 33%; border-radius: inherit; background: linear-gradient(90deg, var(--plum), var(--coral)); transition: width .6s cubic-bezier(.2, .7, .2, 1); }
 .quiz__intro { line-height: var(--lh-small); margin-top: 14px; color: var(--muted); font-size: var(--fs-body); }
-.quiz__step { border: 0; padding: 0; margin: 22px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.quiz__step { margin: 0; }
 .quiz__step[hidden] { display: none; }
-.quiz__step label, .choice > p { font-size: 14px; font-weight: 600; color: var(--plum-deep); display: grid; gap: 6px; }
-.quiz__step .wide { grid-column: 1 / -1; }
-.quiz input:not([type="radio"]):not([type="checkbox"]):not([type="range"]), .quiz select, .quiz textarea {
+.quiz__ask { margin-top: 22px; }
+.quiz__q { color: var(--plum-deep); font: 400 calc(22px * var(--serif-s))/1.15 var(--serif); letter-spacing: -.01em; }
+.quiz__step > .quiz__q { margin-top: 20px; }
+.quiz__q small { display: block; margin-top: 5px; color: var(--muted); font: 400 15px/1.4 var(--sans); letter-spacing: 0; }
+.quiz__name { display: grid; gap: 6px; margin-top: 24px; color: var(--plum-deep); font-size: 15px; font-weight: 600; }
+/* The answers as buttons: real checkboxes and radios under them. */
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.chips label { position: relative; cursor: pointer; }
+.chips input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.chips span { display: block; padding: 12px 18px; border-radius: 99px; border: 1.5px solid rgba(81, 57, 79, .42); background: #fffdf9; color: var(--plum-deep); font-size: 16px; font-weight: 600; line-height: 1.25; transition: background .2s, color .2s, border-color .2s; }
+@media (hover: hover) { .chips label:hover span { border-color: var(--plum); } }
+.chips input:checked + span { background: var(--plum); border-color: var(--plum); color: var(--cream); }
+.chips input:focus-visible + span { outline: 2px solid var(--coral-text); outline-offset: 3px; }
+/* The message as it will go. */
+.quiz__bubble { width: fit-content; max-width: 34ch; margin: 16px 0 0 auto; padding: 16px 18px; border-radius: 16px 16px 4px 16px; background: #e7f6dc; color: #23331d; font-size: 17px; line-height: 1.45; white-space: pre-line; overflow-wrap: anywhere; box-shadow: 0 10px 26px -18px rgba(57, 34, 54, .6); }
+.quiz__add { display: flex; gap: 12px; align-items: flex-start; margin-top: 20px; color: var(--muted); font-size: 16px; line-height: 1.45; cursor: pointer; }
+.quiz__add[hidden] { display: none; }
+.quiz__add input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--plum); }
+.quiz__add strong { color: var(--plum-deep); }
+.quiz__else { margin-top: 16px; color: var(--muted); font-size: 15px; }
+.quiz__else a { display: inline-block; padding: 4px 0; color: var(--plum-deep); }
+.quiz__name input {
   font: inherit; font-weight: 400; font-size: 16px; color: var(--plum-deep);
-  background: var(--page-cream); border: 1.5px solid var(--line); border-radius: 12px; padding: 11px 13px; width: 100%;
+  background: #fffdf9; border: 1.5px solid rgba(81, 57, 79, .6); border-radius: 12px; padding: 13px 15px; width: 100%;
 }
-.quiz textarea { resize: vertical; }
 .quiz .is-invalid { border-color: var(--coral) !important; }
-.choice { display: flex; flex-wrap: wrap; gap: 8px; }
-.choice > p { flex-basis: 100%; }
-.choice label { font-weight: 500; display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--page-cream); cursor: pointer; }
-.choice label:has(input:checked) { border-color: var(--plum); background: rgba(232, 183, 168, .35); }
-.choice input { accent-color: var(--plum); }
-.choice.is-invalid label { border-color: var(--coral); }
-.quiz input[type="range"] { accent-color: var(--plum); width: 100%; }
-.range-labels { display: flex; justify-content: space-between; font-weight: 400; font-size: var(--fs-caption); color: var(--muted); }
-.range-labels output { font-weight: 700; color: var(--plum-deep); }
-.consent { display: flex !important; align-items: flex-start; gap: 10px; font-weight: 400 !important; color: var(--muted) !important; }
-.consent input { margin-top: 3px; accent-color: var(--plum); }
-.quiz__done { margin-top: 22px; }
-.quiz__done h3 { font-size: calc(26px * var(--serif-s)); }
-.quiz__done p { color: var(--muted); margin: 10px 0 22px; line-height: 1.5; }
 .quiz__error { margin-top: 16px; color: var(--coral-text); font-size: 14px; font-weight: 600; }
 .quiz__nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 26px; }
 .quiz__nav [data-next] { margin-left: auto; }
 .lightbox video { display: block; width: min(420px, calc(100vw - 32px)); max-height: calc(100vh - 120px); border-radius: 16px; background: #000; }
-@media (max-width: 560px) { .quiz__step { grid-template-columns: 1fr; } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -1701,7 +1697,6 @@ html.lenis, html.lenis body { height: auto; }
 }
 @media (max-width: 1179.98px) {
   /* The continuation now arrives on the right; preserve a clear copy lane. */
-  .final { padding-left: 24px; padding-right: 64px; }
 }
 
 /* The approved palette (now the page's own tokens). The method's step
@@ -1833,9 +1828,7 @@ html.lenis, html.lenis body { height: auto; }
 .sprig--gap-2 { opacity: .8; transform: rotate(-18deg) scaleX(-1); }
 .sprig--card { width: 26%; margin: auto; stroke: var(--blush); opacity: .55; }
 .tales:not(.is-pinned) .sprig--card { display: none; }
-.sprig--final { display: none; }
 @media (min-width: 1180px) {
-  .sprig--final { display: block; position: absolute; top: 40px; right: 12%; width: 104px; transform: rotate(10deg); }
 }
 @media (max-width: 1179.98px) { .tales__marks .note--gap, .tales__marks .sprig--gap { display: none; } }
 @media (max-width: 759.98px) {
@@ -1917,9 +1910,11 @@ html.lenis, html.lenis body { height: auto; }
 .lightbox video::cue { font: 500 16px var(--sans); }
 
 /* Questionnaire consent: the legal note sits right under the checkbox. */
-.quiz .consent { display: flex; gap: 10px; align-items: flex-start; font-weight: 500; line-height: 1.4; }
-.quiz .consent input { margin-top: 3px; flex: none; }
-.consent__note { margin: 8px 0 0 28px; font-size: var(--fs-caption); line-height: 1.45; color: var(--muted); }
+.quiz .consent { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; font-weight: 500; line-height: 1.4; color: var(--muted); cursor: pointer; }
+.consent-box { margin-top: 20px; }
+.quiz .consent input { flex: none; width: 22px; height: 22px; margin: 0; border-radius: 5px; accent-color: var(--plum); }
+.quiz .consent input.is-invalid { outline: 2px solid var(--coral-text); outline-offset: 1px; }
+.consent__note { margin: 8px 0 0 32px; font-size: var(--fs-caption); line-height: 1.45; color: var(--muted); }
 .consent__note a { color: var(--plum-deep); text-decoration: underline; text-underline-offset: 2px; }
 .quiz [aria-invalid="true"] { border-color: var(--coral); }
 
@@ -2010,7 +2005,7 @@ html.lenis, html.lenis body { height: auto; }
    headline set large beside Riccardo in an arch, with a thin offset arch
    behind it and a slowly turning badge on its shoulder; the four promises
    in a numbered row along a hairline. */
-.solution { position: relative; padding: clamp(72px, 9vw, 132px) clamp(20px, 6vw, 96px) clamp(40px, 4vw, 64px); }
+.solution { position: relative; padding: clamp(56px, 6vw, 96px) clamp(20px, 6vw, 96px) clamp(40px, 4vw, 64px); }
 .sol__meta, .sol__spread, .sol__rules { position: relative; z-index: 1; max-width: 1280px; margin-left: auto; margin-right: auto; }
 .sol__meta { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
 .sol__meta .eyebrow { margin: 0; }
@@ -2062,7 +2057,7 @@ html.lenis, html.lenis body { height: auto; }
    left and a short line right; four steps along a ribbon of its own over a
    pale track (js/05-ache.js draws both from the nodes' places), the nodes
    grey until the ribbon reaches them; two printed ribbon tapes at the edges. */
-.start { position: relative; overflow: hidden; padding: clamp(84px, 8vw, 130px) 8% clamp(130px, 11vw, 180px); }
+.start { position: relative; overflow: hidden; padding: clamp(56px, 5.5vw, 96px) 8% clamp(70px, 7vw, 120px); }
 .start__path { position: absolute; left: 0; top: 0; z-index: 0; overflow: visible; pointer-events: none; }
 .start__track { fill: none; stroke: rgba(81, 57, 79, .11); stroke-linecap: round; stroke-linejoin: round; }
 .start__ribbon { fill: none; stroke: url(#start-grad); stroke-linecap: round; stroke-linejoin: round; }
@@ -2092,8 +2087,8 @@ html.lenis, html.lenis body { height: auto; }
   .start__head h2 { grid-column: 1 / -1; grid-row: 2; }
   .start__head .lead { grid-column: 2; grid-row: 2; align-self: start; margin: 1.7em 0 0; font-size: clamp(16px, 1.25vw, 20px); }
   /* Far right, far left, right, left: the zig-zag of the reference. */
-  .start__step { position: relative; height: clamp(250px, 20vw, 340px); --nx: 29%; }
-  .start__step:nth-child(2) { --nx: 45%; height: clamp(350px, 28.5vw, 460px); }
+  .start__step { position: relative; height: clamp(200px, 16.5vw, 290px); --nx: 29%; }
+  .start__step:nth-child(2) { --nx: 45%; height: clamp(290px, 24vw, 390px); }
   .start__step:nth-child(3) { --nx: 68%; }
   .start__step:nth-child(4) { --nx: 60%; }
   .start__node { position: absolute; left: var(--nx); top: 30%; translate: -50% -50%; width: clamp(60px, 5.6vw, 82px); height: clamp(60px, 5.6vw, 82px); font-size: calc(clamp(22px, 2vw, 30px) * var(--serif-s)); }
@@ -2111,13 +2106,13 @@ html.lenis, html.lenis body { height: auto; }
   .start { padding: 180px 20px 160px; }
   .start__steps { margin-top: 84px; }
   .start__step { position: relative; min-height: 52px; padding: 2px 0 0 70px; }
-  .start__step + .start__step { margin-top: 112px; }
-  .start__step:nth-child(3) { margin-top: clamp(220px, 60vw, 262px); }
+  .start__step + .start__step { margin-top: 88px; }
+  .start__step:nth-child(3) { margin-top: clamp(190px, 52vw, 230px); }
   .start__step:nth-child(even) { padding: 2px 70px 0 0; text-align: right; }
   .start__node { position: absolute; left: 0; top: 0; width: 52px; height: 52px; }
   .start__step:nth-child(even) .start__node { left: auto; right: 0; }
   .start__text h3 { font-size: calc(clamp(28px, 8vw, 34px) * var(--serif-s)); }
-  .start__end { margin-top: 84px; padding-right: 70px; }
+  .start__end { margin-top: 60px; padding-right: 70px; }
 }
 .tape { display: none; }
 .start .tape { display: block; position: absolute; z-index: 3; width: clamp(170px, 19vw, 290px); height: auto; overflow: visible; pointer-events: none; }
@@ -2305,7 +2300,8 @@ html.lenis, html.lenis body { height: auto; }
    track you can see ahead, one ribbon filling it with the scroll, and two
    printed tapes curling in from the page's edges. */
 .pg-sec--journey { padding-bottom: clamp(48px, 6vw, 80px); }
-.journey { position: relative; padding-bottom: clamp(260px, 26vw, 380px); }
+/* (Its own: the home's page has the same name, and a hole at its foot.) */
+.pg-sec--journey .journey { position: relative; padding-bottom: clamp(260px, 26vw, 380px); }
 /* (Lets the ribbon and tapes leave by the page's edge; .pg clips sideways.) */
 .pg-sec--journey .journey { overflow: visible; }
 /* (The home's own ribbon takes this box too, and its sections are laid out
@@ -2952,7 +2948,7 @@ a.tract__name:focus-visible { outline: 2px solid var(--coral); outline-offset: 4
 .siena__here circle { fill: var(--cream); }
 .siena.is-live:not(.is-lit) .siena__here { opacity: 0; transform: translateY(-90px); transition: opacity .3s, transform .3s .3s; }
 @media (min-width: 1000px) {
-  .siena { --run: 90vh; }
+  .siena { --run: 50vh; }
   .siena::after { content: ""; display: block; height: var(--run); }
   .siena__pin { --h: max(560px, calc(100svh - var(--header-h))); position: sticky; top: var(--header-h); height: var(--h); padding: 0 8%; display: grid; align-content: center; }
   .siena__art { inset: 0; --u: min(calc(100vw / 1440), calc((100vh - var(--header-h)) / 828)); --u: min(calc(100vw / 1440), calc(var(--h) / 828)); }
@@ -2987,3 +2983,67 @@ a.tract__name:focus-visible { outline: 2px solid var(--coral); outline-offset: 4
 @media (prefers-reduced-motion: reduce) {
   .pg-hero--ring, .siena { --run: 0px; }
 }
+
+/* ---------- The first step (Paolo, 2026-12-26) ----------
+   The opening in reverse: the ribbon before it is the edge where the page
+   turns plum, then a ribbon comes up from below and writes the R, whose last
+   stroke points at the button. The plum runs straight into the footer. One
+   unit of the drawing is --s; the R is 48.5 by 51.5 of them. */
+.marquee--end { margin-bottom: 0; }
+.marquee__ground { fill: #3f243b; }
+.ending { --run: 0px; position: relative; z-index: 1; padding: 0; background: #3f243b; color: #ead9dc; scroll-margin-top: calc(var(--header-h) - var(--run)); }
+.ending.is-live { --run: 60vh; }
+.ending::after { content: ""; display: block; height: var(--run); }
+.ending__pin { position: sticky; top: var(--header-h); overflow: hidden; }
+.ending__r { overflow: visible; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.ending__shade { stroke: #2a1728; stroke-opacity: .05; }
+.ending__text { position: relative; z-index: 1; }
+.ending .eyebrow { color: var(--cream); }
+.ending .chapter-num { color: #f0a088; }
+.ending h2 { margin-top: 18px; color: var(--cream); line-height: .92; letter-spacing: -.035em; }
+.ending h2 em { display: block; color: #f0a088; white-space: nowrap; }
+.ending .lead { max-width: 32ch; color: #ead9dc; }
+.ending__go { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; }
+.ending .btn { background: var(--coral); color: #3f243b; box-shadow: none; --fill: var(--cream); --fill-ink: #3f243b; }
+.ending__wa { padding: 12px 0; color: var(--cream); font-weight: 600; text-underline-offset: 4px; }
+/* The words the last stroke leads to wait for it. */
+.ending.is-live .ending__late { opacity: 0; translate: 0 14px; transition: opacity .5s ease, translate .8s cubic-bezier(.2, .8, .2, 1); }
+.ending.is-live.is-on .ending__late, .ending.is-live .ending__late:focus-within { opacity: 1; translate: none; }
+@media (min-width: 1000px) {
+  .ending__pin { --h: max(560px, calc(100svh - var(--header-h))); --s: min(calc(var(--h) * .014), .85vw); height: var(--h); }
+  .ending__r { position: absolute; left: 8.5vw; top: calc(50% - 25.75 * var(--s)); width: calc(48.5 * var(--s)); height: calc(51.5 * var(--s)); }
+  /* (Its foot is the button, level with the end of the stroke.) */
+  .ending__text { position: absolute; left: calc(13.5vw + 48.5 * var(--s)); right: 1vw; bottom: calc(50% - 18 * var(--s) - 29px); }
+  .ending h2 { font-size: min(6.2vw, calc(var(--h) * .12)); }
+  .ending .lead { margin-top: clamp(16px, 3.2vh, 34px); }
+  .ending__go { margin-top: clamp(20px, 3.8vh, 40px); min-height: 58px; }
+}
+@media (min-width: 1000px) and (max-height: 599px) { .ending.is-live { --run: 0px; } .ending__pin { position: relative; top: 0; } }
+/* Phones and tablets: the R above, the words under it; they come in once the
+   ribbon's tail has gone up out of their way. */
+@media (max-width: 999.98px) {
+  .ending.is-live { --run: 50vh; }
+  .ending__pin { display: flex; flex-direction: column; min-height: calc(100svh - var(--header-h)); padding: clamp(18px, 3.4svh, 40px) 24px clamp(28px, 5svh, 56px) clamp(24px, 8vw, 90px); }
+  .ending__r { flex: 1 1 0; min-height: 170px; max-height: min(64vw, 440px); width: 100%; margin-left: clamp(0px, 5vw, 40px); }
+  .ending__text { margin-top: clamp(22px, 4svh, 44px); }
+  .ending h2 { margin-top: 12px; font-size: clamp(36px, 12vw, 84px); }
+  .ending .lead { margin-top: 18px; }
+  .ending__go { margin-top: clamp(20px, 3.2svh, 32px); flex-direction: column; align-items: flex-start; }
+  .ending.is-live .ending__text { opacity: 0; translate: 0 14px; transition: opacity .5s ease, translate .8s cubic-bezier(.2, .8, .2, 1); }
+  .ending.is-live .ending__text .ending__late { opacity: 1; translate: none; transition: none; }
+  .ending.is-live.is-on .ending__text, .ending.is-live .ending__text:focus-within { opacity: 1; translate: none; }
+}
+/* A phone on its side: the two next to each other again. */
+@media (max-width: 999.98px) and (max-height: 480px) and (orientation: landscape) {
+  .ending__pin { flex-direction: row; align-items: center; gap: 5vw; padding-block: 16px; }
+  .ending__r { flex: 0 0 auto; width: min(32vw, 72svh); height: 76svh; min-height: 0; max-height: none; margin-left: 0; }
+  .ending__text { margin-top: 0; }
+  .ending h2 { font-size: 6vw; }
+  .ending .lead { margin-top: 10px; font-size: 16px; line-height: 1.4; }
+  .ending__go { flex-direction: row; align-items: center; margin-top: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .ending { --run: 0px; } }
+/* On the home the footer goes on from it: no wave, and no second headline and
+   button right under the first. */
+main:has(.ending) + .site-footer .site-footer__wave, main:has(.ending) + .site-footer .site-footer__top { display: none; }
+main:has(.ending) + .site-footer .site-footer__cols { border-top: 1px solid rgba(255, 248, 243, .12); }

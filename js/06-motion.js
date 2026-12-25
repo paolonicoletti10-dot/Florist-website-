@@ -27,7 +27,9 @@
     var main = document.querySelector("main"), foot = document.querySelector(".site-footer");
     if (reduce || !main || !foot) return;
     var root = document.documentElement, inner = foot.querySelector(".site-footer__inner"), raf = 0;
-    function fit() { root.classList.toggle("has-reveal", foot.offsetHeight <= window.innerHeight - 40); }
+    // (The home ends on the footer's own plum and runs on into it.)
+    var runsOn = !!main.querySelector(".ending");
+    function fit() { root.classList.toggle("has-reveal", !runsOn && foot.offsetHeight <= window.innerHeight - 40); }
     function frame() {
       raf = 0;
       var vh = window.innerHeight, mb = main.getBoundingClientRect().bottom;
@@ -84,9 +86,10 @@
       var id = a.getAttribute("href"), target = id.length > 1 && document.querySelector(id);
       if (!target) return;
       e.preventDefault();
-      // (Below the header, or lower where the section asks for more air.)
+      // (Below the header, or where the section itself asks: with more air,
+      // or, below zero, that far into it.)
       var under = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) || 72, air = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
-      lenis.scrollTo(target, { offset: -Math.max(under, air), duration: 1.4 });
+      lenis.scrollTo(target, { offset: air < 0 ? -air : -Math.max(under, air), duration: 1.4 });
     });
     // Modal dialogs keep the page still behind them.
     var hold = function () {
@@ -686,7 +689,7 @@
   // reveal as one»). Left to their own choreography: the heroes (played on
   // load), the drawn stage, «Ti riconosci?», the stories, the four steps,
   // the sticky rules and cards, the chat and the dialogs.
-  var KEEP = ".pg-hero, .stage, .ache, .tales, .start__steps, .rule, .stack__card, .chat, .cross, dialog, .site-menu";
+  var KEEP = ".pg-hero, .stage, .ache, .tales, .start__steps, .rule, .stack__card, .chat, .cross, .ending, dialog, .site-menu";
   // (On a repeat visit the hero is there finished, js/04-ribbon.js: what
   // stands on its first screen does not play again either.)
   var approach = document.querySelector(".approach");
@@ -756,7 +759,7 @@
   // «La soluzione» goes to the title that says it.
   var stops = [
     ["#fiducia", "01", "Recensioni"], ["#problema", "02", "Ti riconosci?"], ["#casi", "03", "La soluzione", "#metodo"],
-    ["#come-iniziare", "04", "Come iniziare"], ["#studio", "05", "In studio"], ["#domande", "06", "Domande"], ["#parliamone", "07", "Il primo passo"]
+    ["#come-iniziare", "04", "Come iniziare"], ["#studio", "05", "In studio"], ["#domande", "06", "Domande"], ["#parliamone", "07", "Parliamone"]
   ].filter(function (s) { return document.querySelector(s[0]); });
   if (stops.length < 2) return;
   var nav = document.createElement("nav");
@@ -768,9 +771,10 @@
   nav.innerHTML = html + "</ol>";
   document.body.appendChild(nav);
   var links = [].slice.call(nav.querySelectorAll("a")), fill = nav.querySelector(".route-map__fill");
-  var tops = [], raf = 0;
+  var tops = [], end = 0, raf = 0;
   function measure() {
     tops = stops.map(function (s) { return document.querySelector(s[0]).getBoundingClientRect().top + window.scrollY; });
+    end = document.querySelector(stops[stops.length - 1][0]).getBoundingClientRect().bottom + window.scrollY;
   }
   function frame() {
     raf = 0;
@@ -784,10 +788,9 @@
       a.classList.toggle("is-here", j === at);
       if (j === at) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current");
     });
-    // The map shows from the first chapter coming into view until the last
-    // one has been reached (the hero and the final step have ribbons of their
-    // own at the left edge).
-    var vh = window.innerHeight, mapOn = window.scrollY + vh > tops[0] && y < tops[n - 1] + vh * .15;
+    // The map shows from the first chapter coming into view until the footer
+    // (the hero has a ribbon of its own at the left edge).
+    var vh = window.innerHeight, mapOn = window.scrollY + vh > tops[0] && y < end - vh * .1;
     nav.classList.toggle("is-on", mapOn);
   }
   function ask() { if (!raf) raf = requestAnimationFrame(frame); }

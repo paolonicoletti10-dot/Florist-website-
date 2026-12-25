@@ -54,7 +54,7 @@ This file replaces the handoff of 9 November. `README.md` is the detailed histor
 | Credentials | Before the headline of the reviews (Paolo, 25 December) |
 | One scene per pathway | Intestino: the ribbon draws the gut, in place of the four coloured cards. Ormoni: a nervous wave that settles, in place of the winding method ribbon. Online: Italy in one line, above the four steps (Paolo, 25 December) |
 | Openings of the condition pages | The gut as Intestino draws it, in the same place, with only that condition's stretch lit; the other three are links beside theirs. In place of the four small drawings, which stay on the cards at the foot (Paolo, 25 December) |
-| Not chosen | The ribbon ending in the R and patient stories along the ribbon (each passed over twice); the ribbon between before and after; Siena as the hero's background, the ring as the home's hero, Piazza del Campo in place of the skyline |
+| Not chosen | The ribbon ending as a thin line in the footer (passed over twice; the R that fills the last screen was chosen on 26 December); patient stories along the ribbon (passed over twice); the ribbon between before and after; Siena as the hero's background, the ring as the home's hero, Piazza del Campo in place of the skyline |
 | Opening | About 700 ms, once per visit, the logo's ribbon becomes the hero's |
 | Repeat visits | Finished hero straight away; scrolling is never locked after the opening |
 
@@ -75,21 +75,21 @@ Static HTML, CSS and JavaScript. Visitors need no build step, but the inner page
 | `js/02…`, `js/03…`, `js/07-page.js` | Testimonials, the four-step programme, inner pages |
 | `tools/scenes.mjs`, `js/08-scenes.js` | The scenes (ring, gut, wave, Italy, and Siena on the home): the first draws them into the page, the second moves them and loads only there. The builder writes the skyline into `index.html` between `skyline:start` and `skyline:end`. Styles at the foot of `css/styles.css` |
 | `privacy.html`, `brand.html` | Privacy notice; brand guide (hidden from Google) |
-| `tests/*.cjs` | Five test files |
+| `tests/*.cjs` | Six test files |
 | `tools/check-placeholders.sh` | Lists everything that still blocks launch |
 | `set-domain.sh` | Puts the real domain in every file |
 
 **Pages:** home, `ovaio-policistico/`, `intestino/` (with `colon-irritabile`, `gastrite`, `mici`, `sibo`), `ormoni-dimagrimento/`, `come-funziona/`, `online/`, `chi-sono/`, privacy, brand, 404.
 
-**Home sections, in order:** hero → `#fiducia` (reviews) → `#problema` (Ti riconosci?) → `#casi` (before/after) → `#metodo` → `#come-iniziare` → `#studio` (In studio) → `#recensioni` (videos) → `#domande` → `#parliamone`.
+**Home sections, in order:** hero → `#fiducia` (reviews) → `#problema` (Ti riconosci?) → `#casi` (before/after) → `#metodo` → `#come-iniziare` → `#studio` (In studio) → `#recensioni` (videos) → `#domande` → `#parliamone` (the ribbon writes the R).
 
-**Questionnaire:** two steps; the answers open as a WhatsApp message that the visitor sends. Nothing is stored. A comment in `index.html` marks where a real form service would connect.
+**Questionnaire** (`initQuiz` and `quizMessage` in `js/04-ribbon.js`): what brings the person here and for how long; then studio or online, the name and the consent; then the WhatsApp message, shown before it goes. No phone or email: the message comes from the person's own number. **The answers about symptoms are left out of the message** unless the person ticks «Aggiungi anche le mie risposte», which is also their consent for health data. Nothing is stored or sent by the site. `privacy.html` describes exactly this: change the two together. `tests/questionnaire.test.cjs` guards the promise.
 
 ### The hero, where to adjust it
 
 - **Ribbon shape, symptoms, portrait:** the `HERO` object near the top of `js/04-ribbon.js`, with `desktop` and `mobile` versions (ring size, label height, points, widths).
 - **Copy:** `.hero` and `.hero__title` in `css/styles.css`. Wide layout starts at 1180px and scales with the hero's width (`cqi` units).
-- **Values now (wide):** copy at left 48.6%, top 30.6%, width 43cqi; headline 5.75cqi (5.5cqi from 1180 to 1439px); portrait `[74, 146, 374, 525]`; icon rings 36.
+- **Values now (wide):** copy at left 48.6%, top 30.2%, width 50cqi; headline 7.2cqi at every width; portrait `[74, 146, 374, 525]`; icon rings 31.
 - **Three ways the ribbon starts** (`window.heroRibbon`):
   - `hold()` then `land()`: first visit, the logo unfurls into it (`unfurl` in `js/06-motion.js`, on a canvas).
   - `show()`: repeat visit or return from an inner page, everything finished at once.
@@ -176,7 +176,7 @@ Paolo's choice of four from the seven mock-ups. The other three stay unbuilt.
 ### Ovaio policistico and Siena in front (25 December)
 Paolo's choice from the mock-ups: the ribbon with new words, the skyline, the page with the ring, new words for «Ti riconosci?».
 - **Home, words:** hero, its four icons (`ICONS` in `js/04-ribbon.js`), «Ti riconosci?» with its tags and the seven words on the thread (`SYMS` in `js/05-ache.js`), title and description, the questionnaire's first choices. The credentials now read UniSI, Siena, Monash. Words that spoke only to men («da solo») are now neutral.
-- **«In studio»** (`#studio`, chapter 05; «Il primo passo» is 06): one line, `SIENA` in `tools/scenes.mjs`, drawn left to right while the screen is held for 90vh. It runs at the pen's own pace, so the tower takes its time. The hills go on past both edges for wide screens. On phones the drawing stands above the text and nothing is held.
+- **«In studio»** (`#studio`, chapter 05): one line, `SIENA` in `tools/scenes.mjs`, drawn left to right while the screen is held for 50vh (90 until 26 December). It runs at the pen's own pace, so the tower takes its time. The hills go on past both edges for wide screens. On phones the drawing stands above the text and nothing is held.
 - **`ovaio-policistico/`:** the ribbon comes in from the right, uneven, goes round once in 2.1 s and shows the four symptoms as it passes them. Scrolling (held for 70vh on wide screens) it calms down, takes in its own tail and is left as a circle. One formula written twice: `stillRing` in `tools/scenes.mjs` (without script) and `ring` in `js/08-scenes.js`. Change both. The page's phases are the ones of Ormoni; everything about the condition itself waits for Riccardo.
 - **In front everywhere:** first link in the header (in place of «Percorsi»; the menu still lists every path), first in the menu, the footer, the lost page and the list on Online.
 - **The share picture** says «Nutrizionista» in place of the gut, and lost a cream strip at its right edge.
@@ -211,9 +211,17 @@ Scored 7.37. Done at once, because Paolo asked for it: under 1000px the inner pa
 - The rail's label is smaller under 1520px, and the outer credentials sit at 20.5% and 79.5%, so the two never touch.
 - In-page links honour a section's own `scroll-margin-top` when it asks for more than the header.
 
-**With Paolo, as mock-ups on the plan page (nothing built):** the opening (A larger headline in the same scene, B headline on the left), the ending where the ribbon writes the R (on plum or on cream), a home about 15% shorter with nothing removed, and a questionnaire that starts from the problem and keeps the health answers out of the WhatsApp message unless the visitor adds them.
+**Then, as mock-ups on the plan page:** two openings, the ending in two colours, a shorter home and a new questionnaire. Paolo's choice is the next section.
 
 **Not so:** the number of patients is confirmed; the placeholder domain only waits for the real one.
+
+### Paolo's four choices (26 December)
+- **Opening A:** the same scene with the headline almost a third larger (68px on a 1280px laptop) and smaller symptom rings. Phones are unchanged.
+- **The ending on plum** (`.ending` in `index.html` and at the end of the CSS, `ending` in `js/08-scenes.js`): the last marquee ribbon is the edge where cream turns plum (`.marquee__ground`, drawn in `js/05-ache.js` from the same curve); a ribbon then climbs from the foot of the window, half as fast again as the page, and while the screen is held it writes the R. Its last stroke points at the button; the lead and the button wait for it. On phones the words come in once the ribbon's tail has gone up out of their way. A link to `#parliamone` lands where the R is finished (a negative `scroll-margin-top`, which `js/06-motion.js` honours).
+  - The plum runs into the footer, so on the home the page does not lift off the footer (`has-reveal` stays off) and the footer's own headline and button are hidden, since they would repeat the ones just above.
+  - The header and the chapter rail change colour through `window.rlGround(what, who, on)` in `js/05-ache.js`: each chapter that brings plum says when it is under them.
+- **The shorter home:** «Ti riconosci?» is held for 175vh instead of 310, the gallery for 110 instead of 180, In studio for 50 instead of 90; tighter gaps; the gallery opens with the first patient already in view; the answers on length and cost are folded behind their question (`<details>`). With the new ending included the home is 20.6 screens on a 1280×720 laptop (it was 24.1) and 19.2 on a 390px phone (21.5). A 330px hole above the footer is gone too: a rule meant for Intestino's `.journey` was reaching the home's.
+- **The new questionnaire:** see "Questionnaire" in section 4. The privacy page was rewritten to match, and now also says that WhatsApp gets the text as soon as it is opened, and that the site keeps two technical notes for the animations until the tab is closed.
 
 ## 6. Still open
 
@@ -223,7 +231,7 @@ Scored 7.37. Done at once, because Paolo asked for it: under 1000px the inner pa
 - **Home:** four real Google reviews (Maria V.'s is real; the row of cards under it comes back with the first one); the address of his Google profile; a name and one line for each video; length of the first visit; his approval of the "Domande" answers, which are drafts based on what the site already says; the same goes for the two about ovaio policistico, used on that page too.
 - **In studio (home):** the **address** (Paolo has decided to show it), days and hours, how to get there; a photo of the studio and of the way in, when there are some.
 - **Ovaio policistico:** 3–5 lines in his words, how he works with the gynaecologist or the family doctor; any training on it, for the credentials; reviews from people he followed for it.
-- **His approval** of the new words on the home (hero, «Ti riconosci?»), of the line that opens Chi sono, and of the four phases on the ovaio policistico page.
+- **His approval** of the new words on the home (hero, «Ti riconosci?», the last screen's «Il primo passo lo facciamo insieme.», the questionnaire), of the line that opens Chi sono, and of the four phases on the ovaio policistico page.
 - **Chi sono:** new photos, his story in 4–6 lines, professional register and number if it applies.
 - **Come funziona:** new photos.
 - **IBS, gastritis, IBD and SIBO pages, each** (first ask whether the gut stays as a second path): 3–5 lines in his words, how he works with the doctor, two questions with answers.
@@ -239,7 +247,7 @@ Scored 7.37. Done at once, because Paolo asked for it: under 1000px the inner pa
 - [ ] `sh tools/check-placeholders.sh` must report nothing
 - [ ] In `privacy.html`, change `noindex` to `index,follow`
 - [ ] Written consent from the patients in the videos and before/after photos
-- [ ] Have someone qualified check the privacy text and the advertising rules for health professionals (before/after photos, claims)
+- [ ] Have someone qualified check the privacy text **with the questionnaire beside it** (rewritten on 26 December) and the advertising rules for health professionals (before/after photos, claims)
 - [ ] Captions for the three videos: none yet. `tools/make-captions.py` makes drafts that a person must correct
 - [ ] Decide whether the form should confirm the visitor is over 18: it doesn't ask
 - [ ] Try the site on a **real iPhone, a real Android phone and Safari**. The old chat could only test in Chromium

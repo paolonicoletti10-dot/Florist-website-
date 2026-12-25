@@ -443,7 +443,7 @@
         <ol class="start__steps">
           <li class="start__step">
             <span class="start__node" aria-hidden="true">01</span>
-            <div class="start__text"><h3>Compili il questionario</h3><p>Poche domande sulla tua situazione, in pochi minuti. Da qui capisco da dove partire.</p></div>
+            <div class="start__text"><h3>Compili il questionario</h3><p>Poche domande sulla tua situazione, in pochi minuti. È da qui che partiamo.</p></div>
           </li>
           <li class="start__step">
             <span class="start__node" aria-hidden="true">02</span>
@@ -562,7 +562,7 @@
         <div class="faq__head">
           <p class="eyebrow"><span class="chapter-num" aria-hidden="true">06</span>Domande frequenti</p>
           <h2 id="faq-title">Prima di scrivermi, <em>le domande di tutti.</em></h2>
-          <p class="lead">Se la tua non c’è, scrivimela nel questionario: rispondo a tutte.</p>
+          <p class="lead">Se la tua non c’è, <a href="https://wa.me/393513123512" target="_blank" rel="noopener">scrivimela su WhatsApp</a>: rispondo a tutte.</p>
         </div>
         <ol class="chat">
           <li class="chat__q"><p>Ho l’ovaio policistico: da dove partiamo?</p></li>
@@ -573,31 +573,44 @@
           <li class="chat__a"><p>Sì. Seguo persone in studio a Siena e <a href="online/">online in tutta Italia</a>: si parte allo stesso modo, dal questionario e da una prima call.</p></li>
           <li class="chat__q"><p>Cosa succede dopo il questionario?</p></li>
           <li class="chat__a"><p>Mi arriva su WhatsApp quando premi invia: prima non parte nulla. Poi ci sentiamo in una prima call, gratuita e senza impegno, per capire la tua situazione. Dopo decidi tu.</p></li>
-          <li class="chat__q"><p>Quanto dura un percorso?</p></li>
-          <li class="chat__a"><p>Dipende da te. Il percorso ha quattro fasi, dai primi passi fino a gestire tutto in autonomia: ogni cambiamento ha il suo ritmo.</p></li>
-          <li class="chat__q"><p>Quanto costa?</p></li>
-          <li class="chat__a"><p>Dipende dal percorso che ti serve: te lo dico chiaramente nella prima call, che è gratuita, prima di iniziare.</p></li>
+          <!-- The last two open on a tap; all six are named at a glance. -->
+          <li class="chat__fold"><details><summary>Quanto dura un percorso?</summary><div class="chat__a"><p>Dipende da te. Il percorso ha quattro fasi, dai primi passi fino a gestire tutto in autonomia: ogni cambiamento ha il suo ritmo.</p></div></details></li>
+          <li class="chat__fold"><details><summary>Quanto costa?</summary><div class="chat__a"><p>Dipende dal percorso che ti serve: te lo dico chiaramente nella prima call, che è gratuita, prima di iniziare.</p></div></details></li>
         </ol>
       </section>
 
       <div class="marquee marquee--end" aria-hidden="true">
         <svg class="marquee__art" focusable="false">
           <defs><linearGradient id="marquee-ribbon" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#51394f"/><stop offset=".6" stop-color="#8d5a68"/><stop offset="1" stop-color="#e87c61"/></linearGradient></defs>
+          <path class="marquee__ground" d="M0 0"/>
           <path class="marquee__band" id="marquee-path-end" d="M0 0" style="stroke: url(#marquee-ribbon)"/>
-          <text class="marquee__text"><textPath href="#marquee-path-end">Il primo passo • Bastano pochi minuti • Poi ne parliamo insieme • Il primo passo • Bastano pochi minuti • Poi ne parliamo insieme • Il primo passo • Bastano pochi minuti • Poi ne parliamo insieme •</textPath></text>
+          <text class="marquee__text" data-times="6"><textPath href="#marquee-path-end">Bastano pochi minuti • Poi ne parliamo insieme • Siena e online • Bastano pochi minuti • Poi ne parliamo insieme • Siena e online • Bastano pochi minuti • Poi ne parliamo insieme • Siena e online • Bastano pochi minuti • Poi ne parliamo insieme • Siena e online • Bastano pochi minuti • Poi ne parliamo insieme • Siena e online • Bastano pochi minuti • Poi ne parliamo insieme • Siena e online •</textPath></text>
         </svg>
       </div>
 
-      <!-- 8. Final CTA: the ribbon calms down and ends here -->
-      <section class="j-sec final" id="parliamone" aria-labelledby="final-title">
-        <div class="final__text">
-          <p class="eyebrow"><span class="chapter-num" aria-hidden="true">07</span>Il primo passo</p>
-          <h2 id="final-title">Capiamo insieme <em>da dove partire.</em></h2>
-          <p class="lead">Compila il questionario, bastano pochi minuti. Poi ci sentiamo in una prima call gratuita e senza impegno, per capire la tua situazione e decidere insieme come procedere.</p>
-          <a class="btn btn--large" data-anchor="end" href="#questionario" data-open-quiz>Compila il questionario <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></a>
-          <p class="final__small">Preferisci scrivere? WhatsApp: <a href="https://wa.me/393513123512" target="_blank" rel="noopener" class="nowrap">+39 351 312 3512</a></p>
+      <!-- 8. The first step, the opening in reverse (Paolo, 26 Dec): on plum,
+           the ribbon comes up from below and writes the R; its last stroke
+           points at the button (js/08-scenes.js, `ending`). As written here
+           the R stands finished. -->
+      <section class="j-sec ending" id="parliamone" aria-labelledby="final-title" data-ending>
+        <div class="ending__pin">
+          <svg class="ending__r" viewBox="11.25 7.25 48.5 51.5" preserveAspectRatio="xMinYMid meet" data-foot=".5286" aria-hidden="true" focusable="false">
+            <defs><linearGradient id="ending-ribbon" gradientUnits="userSpaceOnUse" x1="14" x2="56" y1="54" y2="50"><stop offset="0" stop-color="#fff8ee"/><stop offset=".55" stop-color="#f2d8ce"/><stop offset="1" stop-color="#e87c61"/></linearGradient>
+            <path id="ending-path" pathLength="1" d="M6 200C10 150 18.5 91 15 55C13 34 21 11 35 11C49 11 50 32 33 33C27 33 26 37 30 41C36 47 46 51 56 51"/></defs>
+            <g class="ending__line" stroke-dasharray=".4714 3" stroke-dashoffset="-.5286">
+              <g class="ending__shade"><use href="#ending-path" stroke-width="8.4" x=".5" y=".9"/><use href="#ending-path" stroke-width="9.9" x=".8" y="1.4"/><use href="#ending-path" stroke-width="11.4" x="1.1" y="1.9"/></g>
+              <use href="#ending-path" stroke="url(#ending-ribbon)" stroke-width="7.5"/>
+            </g>
+          </svg>
+          <div class="ending__text">
+            <p class="eyebrow"><span class="chapter-num" aria-hidden="true">07</span>Parliamone</p>
+            <h2 id="final-title">Il primo passo <em>lo facciamo insieme.</em></h2>
+            <div class="ending__late">
+              <p class="lead">Una prima call gratuita e senza impegno, per capire la tua situazione e da dove partire.</p>
+              <div class="ending__go"><a class="btn btn--large" data-anchor="end" href="#questionario" data-open-quiz>Inizia il questionario <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></a><a class="ending__wa" href="https://wa.me/393513123512" target="_blank" rel="noopener">Scrivimi su WhatsApp</a></div>
+            </div>
+          </div>
         </div>
-        <span class="sprig-box sprig--final" aria-hidden="true"><svg class="sprig" focusable="false"><use href="#sprig"/></svg></span>
       </section>
     </div>
   </main>
@@ -637,66 +650,76 @@
   </footer>
   <!-- footer:end -->
 
+  <!-- The questionnaire (Paolo, 26 Dec): what brings the person here first, the
+       name last. Nothing is sent or kept by the site: it writes a WhatsApp
+       message, shown before it goes, and the answers about symptoms are left
+       out of it unless the person adds them (js/04-ribbon.js, initQuiz). What
+       it asks and does is described in privacy.html: change them together. -->
   <dialog class="quiz" id="questionario" aria-labelledby="quiz-title">
     <form class="quiz__form" method="dialog" novalidate>
       <div class="quiz__top">
         <div>
           <p class="eyebrow">Questionario</p>
-          <h2 id="quiz-title">Raccontami la tua situazione</h2>
+          <h2 id="quiz-title" tabindex="-1">Partiamo da te</h2>
         </div>
         <button class="quiz__close" type="button" data-close aria-label="Chiudi">×</button>
       </div>
       <div class="quiz__progress" aria-hidden="true"><span></span></div>
-      <p class="quiz__intro">Due passaggi, circa un minuto. Mi servono per capire da dove partire e ricontattarti. I campi con * sono obbligatori.</p>
 
-      <fieldset class="quiz__step" data-step="1">
-        <legend class="sr-only">Passo 1 di 2: i tuoi contatti</legend>
-        <label>Nome e cognome *<input id="q-nome" name="Nome" required autocomplete="name"></label>
-        <label>Telefono / WhatsApp *<input id="q-tel" name="Telefono" type="tel" required autocomplete="tel" inputmode="tel"></label>
-        <label class="wide">Email (facoltativa)<input id="q-email" name="Email" type="email" autocomplete="email"></label>
-        <label class="wide">Qual è il disturbo principale? *
-          <select id="q-prob" name="Disturbo principale" required>
-            <option value="">Seleziona…</option>
-            <option>Ovaio policistico (PCOS)</option><option>Ciclo irregolare</option><option>Peso e ormoni</option>
-            <option>Gonfiore / pancia gonfia</option><option>Dolore o crampi addominali</option><option>Stitichezza / diarrea</option>
-            <option>Reflusso / digestione lenta</option><option>Stanchezza e gonfiore</option><option>Altro</option>
-          </select>
-        </label>
-      </fieldset>
-
-      <fieldset class="quiz__step" data-step="2" hidden>
-        <legend class="sr-only">Passo 2 di 2: la tua situazione</legend>
-        <div class="wide choice" role="radiogroup" aria-label="Da quanto tempo hai questo disturbo?">
-          <p>Da quanto tempo hai questo disturbo? *</p>
-          <label><input type="radio" name="Da quanto tempo" value="Meno di 1 anno" required> Meno di 1 anno</label>
-          <label><input type="radio" name="Da quanto tempo" value="1-5 anni"> 1-5 anni</label>
-          <label><input type="radio" name="Da quanto tempo" value="5-10 anni"> 5-10 anni</label>
-          <label><input type="radio" name="Da quanto tempo" value="Più di 10 anni"> Più di 10 anni</label>
+      <div class="quiz__step" data-title="Partiamo da te">
+        <p class="quiz__intro">Due passaggi, circa un minuto.</p>
+        <div class="quiz__ask" role="group" aria-labelledby="q-cosa">
+          <p class="quiz__q" id="q-cosa">Cosa ti porta qui? <small>Puoi sceglierne più di una.</small></p>
+          <div class="chips">
+            <label><input type="checkbox" name="Cosa" value="Ovaio policistico"><span>Ovaio policistico</span></label>
+            <label><input type="checkbox" name="Cosa" value="Ciclo irregolare"><span>Ciclo irregolare</span></label>
+            <label><input type="checkbox" name="Cosa" value="Acne"><span>Acne</span></label>
+            <label><input type="checkbox" name="Cosa" value="Peso"><span>Peso</span></label>
+            <label><input type="checkbox" name="Cosa" value="Poca energia"><span>Poca energia</span></label>
+            <label><input type="checkbox" name="Cosa" value="Intestino e digestione"><span>Intestino e digestione</span></label>
+            <label><input type="checkbox" name="Cosa" value="Altro"><span>Altro</span></label>
+          </div>
         </div>
-        <div class="wide choice" role="radiogroup" aria-label="Quanto incide sulla tua vita quotidiana e sul lavoro?">
-          <p>Quanto incide sulla tua vita quotidiana e sul lavoro?</p>
-          <label><input type="radio" name="Incidenza sulla vita quotidiana" value="Molto"> Molto</label>
-          <label><input type="radio" name="Incidenza sulla vita quotidiana" value="Abbastanza"> Abbastanza</label>
-          <label><input type="radio" name="Incidenza sulla vita quotidiana" value="Poco"> Poco</label>
+        <div class="quiz__ask" role="radiogroup" aria-labelledby="q-quanto">
+          <p class="quiz__q" id="q-quanto">Da quanto tempo?</p>
+          <div class="chips">
+            <label><input type="radio" name="Tempo" value="Meno di 1 anno"><span>Meno di 1 anno</span></label>
+            <label><input type="radio" name="Tempo" value="1-5 anni"><span>1-5 anni</span></label>
+            <label><input type="radio" name="Tempo" value="5-10 anni"><span>5-10 anni</span></label>
+            <label><input type="radio" name="Tempo" value="Più di 10 anni"><span>Più di 10 anni</span></label>
+          </div>
         </div>
-        <label class="wide">Vuoi raccontarmi qualcosa in più? (facoltativo)<textarea id="q-storia" name="Note" rows="3" placeholder="Per esempio: da quando succede, cosa hai già provato."></textarea></label>
-        <div class="wide consent-box">
-          <label class="consent"><input id="q-gdpr" type="checkbox" name="Consenso" required> Acconsento al trattamento dei dati che inserisco, compresi quelli sulla mia salute, per essere ricontattato/a riguardo a questa richiesta. *</label>
-          <p class="consent__note">Titolare: Riccardo Lucioli. Uso i dati solo per risponderti. Puoi chiederne la cancellazione in qualsiasi momento. <a href="privacy.html" target="_blank" rel="noopener">Leggi l’informativa privacy</a>.</p>
-        </div>
-      </fieldset>
-
-      <div class="quiz__step quiz__done" data-step="3" hidden>
-        <h3>Ultimo passo: invia su WhatsApp</h3>
-        <p>Le tue risposte sono pronte. Toccando il pulsante si apre WhatsApp con il messaggio già scritto: premi invio per mandarmelo. Lo leggo di persona e ti ricontatto per fissare la call.</p>
-        <!-- TODO: connect the form to Riccardo's real endpoint; until then the answers go out as a WhatsApp message -->
-        <a class="btn" id="quiz-wa" href="https://wa.me/393513123512" target="_blank" rel="noopener">Apri WhatsApp</a>
       </div>
 
-      <p class="quiz__error" role="alert" hidden>Controlla i campi evidenziati per continuare.</p>
+      <div class="quiz__step" data-title="Come ci sentiamo?" hidden>
+        <p class="quiz__intro">Passo 2 di 2. Servono solo il nome e il consenso (*).</p>
+        <div class="quiz__ask" role="radiogroup" aria-labelledby="q-dove">
+          <p class="quiz__q" id="q-dove">Dove preferisci?</p>
+          <div class="chips">
+            <label><input type="radio" name="Dove" value="In studio a Siena"><span>In studio a Siena</span></label>
+            <label><input type="radio" name="Dove" value="Online"><span>Online</span></label>
+            <label><input type="radio" name="Dove" value="Non lo so ancora"><span>Non lo so ancora</span></label>
+          </div>
+        </div>
+        <label class="quiz__name">Come ti chiami? *<input id="q-nome" name="Nome" required autocomplete="given-name"></label>
+        <div class="consent-box">
+          <label class="consent"><input id="q-gdpr" type="checkbox" name="Consenso" required> Acconsento al trattamento dei dati che inserisco per essere ricontattato/a riguardo a questa richiesta. *</label>
+          <p class="consent__note">Titolare: Riccardo Lucioli. Uso i dati solo per risponderti. Puoi chiederne la cancellazione in qualsiasi momento. <a href="privacy.html" target="_blank" rel="noopener">Leggi l’informativa privacy</a>.</p>
+        </div>
+      </div>
+
+      <div class="quiz__step" data-title="Un ultimo tocco" hidden>
+        <p class="quiz__q">Il messaggio è pronto <small>Lo invii tu da WhatsApp. Lo leggo e rispondo di persona.</small></p>
+        <p class="quiz__bubble" id="quiz-text" aria-live="polite"></p>
+        <label class="quiz__add"><input id="q-add" type="checkbox"> <span><strong>Aggiungi anche le mie risposte</strong> sui sintomi. Spuntando acconsenti che io usi questi dati sulla tua salute per risponderti. Se non le aggiungi restano qui, e ne parliamo nella call.</span></label>
+        <p class="quiz__else">Non usi WhatsApp? Chiamami: <a href="tel:+393513123512" class="nowrap">+39 351 312 3512</a></p>
+      </div>
+
+      <p class="quiz__error" role="alert" hidden>Per continuare mi servono il tuo nome e il consenso.</p>
       <div class="quiz__nav">
         <button class="btn btn--ghost" type="button" data-back hidden>← Indietro</button>
         <button class="btn" type="button" data-next>Avanti →</button>
+        <a class="btn" id="quiz-wa" href="https://wa.me/393513123512" target="_blank" rel="noopener" hidden>Apri WhatsApp</a>
       </div>
     </form>
   </dialog>

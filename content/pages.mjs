@@ -148,7 +148,7 @@ export const pages = [
       band: "Bastano pochi minuti • Il questionario • La prima call gratuita • Il tuo piano in 24–48 ore • Siena e online • " },
     sections: [
       { type: "rules", label: "Il primo passo", eyebrow: "Il primo passo", title: "Dal questionario <em>alla prima call.</em>", steps: [
-        { title: "Compili il questionario", body: "Bastano pochi minuti: il disturbo principale, da quanto tempo, quanto incide sulla tua giornata." },
+        { title: "Compili il questionario", body: "Bastano pochi minuti: cosa ti porta qui, da quanto tempo, e se preferisci lo studio o online." },
         { title: "Me lo mandi su WhatsApp", body: "Le risposte partono solo quando premi invia su WhatsApp. Le leggo di persona." },
         { title: "Una call gratuita", body: "Senza impegno: capiamo la tua situazione e poi decidi tu se iniziare." },
         { title: "Inizia il percorso", body: "La prima dieta entro 24–48 ore, poi una call per spiegarti tutto." } ] },

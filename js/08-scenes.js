@@ -11,6 +11,7 @@
  *              it trembles only while the page is moving
  *   Online     Italy in one line, then the threads leaving Siena; a thread
  *              follows the pointer over the land
+ *   The first step (the home) a ribbon comes up from below and writes the R
  * Each works out where it is from the page's place alone, so scrolling back
  * plays it backwards. Without this script, or with reduced motion, they
  * all stand finished.
@@ -397,7 +398,63 @@
     };
   }
 
-  [["[data-gut]", gut], ["[data-wave]", wave], ["[data-italy]", italy], ["[data-ring]", ring], ["[data-siena]", siena]].forEach(function (s) {
+  /* — The first step — */
+  function ending(box) {
+    var pin = box.querySelector(".ending__pin"), svg = box.querySelector("svg"), line = box.querySelector(".ending__line"), path = box.querySelector("#ending-path");
+    // `foot`: where the R itself begins along the line; before it, the tail
+    // that comes up from below. `rise`: the tail and the stem, bottom to top,
+    // as [part of the length, height in the held screen].
+    var foot = +svg.getAttribute("data-foot"), band = box.previousElementSibling, rise = null, held = 0, low = 0;
+    var cur = null, was = -9, plum = null, side = null;
+    if (!reduce) box.classList.add("is-live");
+    function lay() {
+      var m = line.getScreenCTM(), y0 = pin.getBoundingClientRect().top;
+      if (!m) return;
+      var whole = path.getTotalLength(), end = foot + (1 - foot) * .3;
+      rise = []; held = pin.offsetHeight; was = -9;
+      for (var i = 0; i <= 24; i++) { var p = path.getPointAtLength(whole * end * i / 24); rise.push([end * i / 24, p.y * m.d + m.f - y0]); }
+      low = upTo(held + 5 * m.d);
+    }
+    // How long the line is when its end stands at this height.
+    function upTo(y) {
+      for (var i = 1; i < rise.length; i++) if (rise[i][1] <= y) { var a = rise[i - 1], b = rise[i]; return a[0] + (b[0] - a[0]) * clamp((a[1] - y) / (a[1] - b[1] || 1)); }
+      return rise[rise.length - 1][0];
+    }
+    window.addEventListener("resize", function () { rise = null; });
+    return function (dt) {
+      var pl = place(box, pin), r = box.getBoundingClientRect(), vh = window.innerHeight, top = parseFloat(getComputedStyle(pin).top) || 72;
+      // Under the header from halfway up the ribbon that brings the plum.
+      var edge = r.top - (band ? band.offsetHeight * .45 : 0), on = edge <= top, by = edge < vh / 2 && r.bottom > vh / 2;
+      if (on !== plum) window.rlGround("night", "ending", plum = on);
+      if (by !== side) window.rlGround("rail-night", "ending", side = by);
+      if (reduce || !pl.seen && cur !== null) return false;
+      if (!rise) lay();
+      if (!rise) return false;
+      // -1 to 0 as the screen comes up, 0 to 1 while it is held.
+      var start = vh * .97, to = box.offsetHeight - held > 40
+        ? (pl.run > 0 ? clamp(pl.run / .85) : clamp((start - r.top) / (start - top)) - 1)
+        : 2 * clamp((start - r.top) / (start - top)) - 1;
+      if (cur === null) cur = to;
+      var off = to - cur;
+      cur = Math.abs(off) < .001 ? to : cur + off * (1 - Math.exp(-dt / 120));
+      if (cur !== was) {
+        was = cur;
+        // Coming up, its end climbs from the foot of the window, half as fast
+        // again as the page; held, it goes round to the end of the last
+        // stroke, then the tail follows and the letter stands on its own.
+        var u = Math.max(0, cur), up = (1 + Math.min(0, cur)) * (start - top), l0 = upTo(vh - top - (start - top) * .5);
+        var head = cur < 0 ? upTo(vh - (start - up) - up * .5) : l0 + (1 - l0) * clamp(u / .72);
+        var tail = u > .62 ? low + (foot - low) * ease(clamp((u - .62) / .28)) : 0;
+        line.style.visibility = head > .004 ? "" : "hidden";
+        line.style.strokeDasharray = Math.max(0, head - tail).toFixed(4) + " 3";
+        line.style.strokeDashoffset = (-tail).toFixed(4);
+        box.classList.toggle("is-on", cur >= (window.innerWidth >= 1000 ? .6 : .8));
+      }
+      return Math.abs(off) >= .001;
+    };
+  }
+
+  [["[data-gut]", gut], ["[data-wave]", wave], ["[data-italy]", italy], ["[data-ring]", ring], ["[data-siena]", siena], ["[data-ending]", ending]].forEach(function (s) {
     [].forEach.call(document.querySelectorAll(s[0]), function (el) { var f = s[1](el); if (f) scenes.push(f); });
   });
   if (!scenes.length) return;

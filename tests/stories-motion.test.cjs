@@ -51,6 +51,9 @@ function fixture(W,H,config={}) {
   let plan;
   if(api) {
     plan=api.layout({o:{}},W,W>=1180);
+    // As on the page (wideRoute in js/04-ribbon.js): the ribbon joins from
+    // past the left edge, the first photographs stand well inside.
+    if(W>=760){plan.entry=-3*plan.seamW;plan.fromLeft=true;}
     const route=[];
     for(let i=3;i>=1;i--)route.push([plan.entry,plan.top-i*plan.s,40]);
     // A following process at the matching seam exercises real seamRun.
@@ -121,12 +124,15 @@ function verifyIndependentTravel(f,W,H,voices=false) {
   function speed(p,e=.0002){const a=pose(f,p-e),b=pose(f,p+e);return {camera:(a.cam[0]-b.cam[0])/(2*e),ribbon:(b.tip-a.tip)/(2*e)};}
   const slow=visits.map(v=>speed(v.p));
   const fast=visits.slice(1).map((v,i)=>speed((v.p+visits[i].p)/2));
+  // From the left it runs through the first photograph in one even stretch
+  // (a pause there followed a burst), so the slow passages start at the second.
+  const paced=f.plan.fromLeft?1:0;
   slow.forEach((v,i)=>{
     assert.ok(v.ribbon>0,'ribbon creeps through each photo rather than freezing');
     // Fallback intentionally finishes the final edge after its camera exit.
-    if(visits[i].p<end-.01)assert.ok(v.camera>Math.abs(f.plan.camEnd[0])*.2,'camera keeps moving while ribbon slows');
+    if(i>=paced&&visits[i].p<end-.01)assert.ok(v.camera>Math.abs(f.plan.camEnd[0])*.2,'camera keeps moving while ribbon slows');
   });
-  fast.forEach((v,i)=>assert.ok(v.ribbon>Math.max(slow[i].ribbon,slow[i+1].ribbon)*3,'ribbon accelerates clearly between neighbouring slow passages'));
+  fast.forEach((v,i)=>i<paced||assert.ok(v.ribbon>Math.max(slow[i].ribbon,slow[i+1].ribbon)*3,'ribbon accelerates clearly between neighbouring slow passages'));
   assert.ok(Math.max(...slow.map(x=>x.ribbon))/Math.min(...slow.map(x=>x.ribbon))>1.25,'slow passages have varied pacing');
 
   // Every production timing join has continuous position and velocity.

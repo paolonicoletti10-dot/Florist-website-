@@ -23,9 +23,23 @@
   function ramp(p, a, b) { return clamp((p - a) / (b - a)); }
   function ease(t) { return t * t * (3 - 2 * t); }
 
+  /* ---------- On plum ---------- */
+  // The header (and the phone's own bar) and the chapter rail take their
+  // light colours while they lie on plum. The chapters that bring the plum,
+  // this one and the last step (js/08-scenes.js), each say when they are
+  // under them.
+  var root = document.documentElement, theme = document.querySelector('meta[name="theme-color"]'), themeDay = theme ? theme.content : "", grounds = { night: {}, "rail-night": {} };
+  window.rlGround = function (what, who, on) {
+    grounds[what][who] = on;
+    var any = Object.keys(grounds[what]).some(function (k) { return grounds[what][k]; });
+    root.classList.toggle("is-" + what, any);
+    if (what === "night" && theme) theme.content = any ? "#3f243b" : themeDay;
+  };
+
   /* ---------- The marquees ---------- */
   [].forEach.call(document.querySelectorAll(".marquee"), function (mq) {
     var svg = mq.querySelector("svg"), band = mq.querySelector(".marquee__band"), tp = mq.querySelector("textPath");
+    var ground = mq.querySelector(".marquee__ground");
     var text = mq.querySelector(".marquee__text"), period = 0, shown = false, last = 0, drift = 0, raf = 0;
     var lay = function () {
       var W = svg.clientWidth, H = svg.clientHeight;
@@ -34,7 +48,10 @@
         " C" + W * .2 + " " + H * 1.02 + " " + W * .42 + " " + H * .02 + " " + W * .66 + " " + H * .34 +
         " S" + W * .98 + " " + H * .62 + " " + W * 1.1 + " " + H * .28;
       band.setAttribute("d", d);
-      period = text.getComputedTextLength() / 3;
+      // (The last one is the edge of the plum: the ground starts under it.)
+      if (ground) ground.setAttribute("d", d + " V" + (H + 2) + " H" + (-W * .08) + " Z");
+      // (The same words, enough times to fill the widest screen.)
+      period = text.getComputedTextLength() / (+text.getAttribute("data-times") || 3);
       mq.classList.add("is-laid");
       place();
     };
@@ -331,7 +348,6 @@
      scroll on, so hand and scroll always tell the same story. On wide screens
      the line runs across; on narrow ones it runs down, so the stickers keep
      their room. It leaves by the right edge; the gallery picks it up. */
-  var root = document.documentElement;
   var cv = document.createElement("canvas"), cx = cv.getContext("2d");
   if (!cx) { sec.classList.remove("is-live"); return; }
   cv.className = "ache__thread"; cv.setAttribute("aria-hidden", "true");
@@ -509,7 +525,6 @@
 
   var top = 72, run = 1, raf = 0, lastP = -1, fresh = true, lastT = 0, moving = false;
   var inked = false, calm = 0, hand = null, grab = -1, pulled = false, goal = 0, wasNight = null, wasRail = null, wasTurning = false, light = 0, reveal = 0;
-  var theme = document.querySelector('meta[name="theme-color"]'), themeDay = theme ? theme.content : "";
   function measure() {
     top = parseFloat(getComputedStyle(pin).top) || 0;
     run = Math.max(1, sec.offsetHeight - pin.offsetHeight);
@@ -613,12 +628,10 @@
     if ("ResizeObserver" in window) new ResizeObserver(function () { lay(); ask(); }).observe(proof);
     return { lay: lay, move: move };
   })();
-  // The header, the chapter rail and the phone's own bar follow the ground.
   function night(on) {
     if (on === wasNight) return;
     wasNight = on;
-    root.classList.toggle("is-night", on);
-    if (theme) theme.content = on ? "#3f243b" : themeDay;
+    window.rlGround("night", "ache", on);
   }
 
   // Everything the scroll decides.
@@ -738,7 +751,7 @@
     // sheet) gets there until the light reaches it.
     night(!!lead && lead.bar || r.top <= top + 2 && r.bottom > top && light < geo.sun[1] + 20);
     var half = window.innerHeight / 2, rail = !!lead && lead.rail || r.top < half - 60 && r.bottom > half && light < 120;
-    if (rail !== wasRail) { wasRail = rail; root.classList.toggle("is-rail-night", rail); }
+    if (rail !== wasRail) { wasRail = rail; window.rlGround("rail-night", "ache", rail); }
     if (fresh) { px.set(gx); py.set(gy); vx.fill(0); vy.fill(0); }
     var dt = lastT ? Math.min(.032, (now - lastT) / 1000) : .016;
     if (!away && p > .27 && (moved || moving || fresh || hand)) {
