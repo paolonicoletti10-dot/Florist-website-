@@ -236,7 +236,7 @@
           <ul class="creds__list">
             <li><strong>UniSI</strong><span>Laurea in Dietistica</span></li>
             <li><strong>Siena</strong><span>e online in tutta Italia</span></li>
-            <li><strong>Monash</strong><span>Per l’intestino: certificato IBS</span></li>
+            <li><strong>+300</strong><span>Pazienti</span></li>
           </ul>
         </div>
         <div class="proof__head">
@@ -245,14 +245,12 @@
           <p class="lead">Le parole di chi ha fatto il primo passo, prima di te.</p>
         </div>
         <ul class="tally" aria-label="In numeri">
-          <li><strong><span class="tally__plus">+</span><span class="count" data-to="300">300</span></strong><span>Pazienti</span></li>
           <li><strong><span class="tally__plus">+</span><span class="count" data-to="100">100</span></strong><span>Recensioni</span></li>
           <li><strong><span class="count" data-to="4">4</span></strong><span>Fasi verso l’autonomia</span></li>
         </ul>
         <!-- One patient first (Paolo's choice, 2026-12-24): Maria V.'s Google review,
              whole and in her own words, the sentence about being looked after set
-             large. The «[…]» stands where that sentence was. DA COMPLETARE: the address of
-             Riccardo's Google profile, to make the last line a link. -->
+             large. The «[…]» stands where that sentence was. -->
         <figure class="praise">
           <strong class="stars rise" role="img" aria-label="5 stelle"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></strong>
           <blockquote>
@@ -261,17 +259,10 @@
           </blockquote>
           <figcaption><b>Maria V.</b> Recensione su Google</figcaption>
         </figure>
-        <p class="praise__all">Leggi tutte le recensioni su Google <mark class="ph">[DA COMPLETARE: link al profilo]</mark></p>
-        <!-- Real Google reviews only. DA COMPLETARE: the cards are waiting for real
-             reviews from Riccardo's profile, copied with the name as shown. -->
-        <div class="reviews" data-reviews role="group" aria-label="Recensioni dei pazienti">
-          <ul class="reviews__src">
-            <li><b>Recensione</b><p><mark class="ph">[DA COMPLETARE: recensione Google reale]</mark></p></li>
-            <li><b>Recensione</b><p><mark class="ph">[DA COMPLETARE: recensione Google reale]</mark></p></li>
-            <li><b>Recensione</b><p><mark class="ph">[DA COMPLETARE: recensione Google reale]</mark></p></li>
-            <li><b>Recensione</b><p><mark class="ph">[DA COMPLETARE: recensione Google reale]</mark></p></li>
-          </ul>
-        </div>
+        <!-- The link to his profile and the other reviews, once there are some:
+             written by tools/build-pages.mjs from content/riccardo.mjs. -->
+        <!-- google:start -->
+        <!-- google:end -->
         <!-- The way into «Ti riconosci?» (Paolo, 2026-12-25, after two26): the ribbon
              comes back in on the left, where the credentials' one went out, runs down
              beside the review, loops over itself under the cards and swells until it is
@@ -460,7 +451,7 @@
           </li>
           <li class="start__step">
             <span class="start__node" aria-hidden="true">03</span>
-            <div class="start__text"><h3>La prima visita</h3><p>Ricostruiamo insieme sintomi, abitudini e storia, in studio a Siena o online. [DA COMPLETARE: durata della prima visita]</p></div>
+            <div class="start__text"><h3>La prima visita</h3><p>Ricostruiamo insieme sintomi, abitudini e storia, in studio a Siena o online.<!-- visit:start --><!-- visit:end --></p></div>
           </li>
           <li class="start__step">
             <span class="start__node" aria-hidden="true">04</span>
@@ -503,12 +494,9 @@
             <p class="eyebrow"><span class="chapter-num" aria-hidden="true">05</span>In studio</p>
             <h2 id="studio-title">Ci vediamo <em>a Siena.</em></h2>
             <p class="lead">In studio a Siena, oppure <a href="online/">online in tutta Italia</a>.</p>
-            <dl class="siena__facts">
-              <div><dt>Dove</dt><dd><mark class="ph">[DA COMPLETARE: indirizzo dello studio]</mark></dd></div>
-              <div><dt>Quando</dt><dd><mark class="ph">[DA COMPLETARE: giorni e orari]</mark></dd></div>
-              <div><dt>Come arrivare</dt><dd><mark class="ph">[DA COMPLETARE: a piedi, parcheggio]</mark></dd></div>
-            </dl>
-            <a class="btn" href="#questionario" data-open-quiz>Parliamone <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></a>
+            <!-- studio:start -->
+            <p class="siena__go"><a class="btn" href="#questionario" data-open-quiz>Parliamone <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></a></p>
+            <!-- studio:end -->
           </div>
         </div>
       </section>
@@ -531,7 +519,7 @@
               <span class="vid__fallback" aria-hidden="true">Testimonianza 01</span>
               <span class="vid__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
               <span class="sr-only">Video testimonianza 1.</span>
-              <span class="vid__label"><mark class="ph">[DA COMPLETARE: nome e una riga]</mark><b>Ascolta la sua storia</b><small>1 min 6 s</small></span>
+              <span class="vid__label"><!-- video-3:start --><!-- video-3:end --><b><!-- video-3-line:start -->Ascolta la sua storia<!-- video-3-line:end --></b><small>1 min 6 s</small></span>
               </button>
             </article>
             <article class="reel__face" data-slot="right" aria-label="Video testimonianza 2">
@@ -541,7 +529,7 @@
               <span class="vid__fallback" aria-hidden="true">Testimonianza 02</span>
               <span class="vid__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
               <span class="sr-only">Video testimonianza 2.</span>
-              <span class="vid__label"><mark class="ph">[DA COMPLETARE: nome e una riga]</mark><b>Ascolta la sua storia</b><small>2 min 11 s</small></span>
+              <span class="vid__label"><!-- video-2:start --><!-- video-2:end --><b><!-- video-2-line:start -->Ascolta la sua storia<!-- video-2-line:end --></b><small>2 min 11 s</small></span>
               </button>
             </article>
             <article class="reel__face" data-slot="left" aria-label="Video testimonianza 3">
@@ -551,7 +539,7 @@
               <span class="vid__fallback" aria-hidden="true">Testimonianza 03</span>
               <span class="vid__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
               <span class="sr-only">Video testimonianza 3.</span>
-              <span class="vid__label"><mark class="ph">[DA COMPLETARE: nome e una riga]</mark><b>Ascolta la sua storia</b><small>1 min 18 s</small></span>
+              <span class="vid__label"><!-- video-1:start --><!-- video-1:end --><b><!-- video-1-line:start -->Ascolta la sua storia<!-- video-1-line:end --></b><small>1 min 18 s</small></span>
               </button>
             </article>
           </div>
@@ -564,7 +552,7 @@
       </section>
 
       <!-- Domande (site plan, step 3): the questions people search before
-           booking, as a chat with Riccardo. DA COMPLETARE: the answers are
+           booking, as a chat with Riccardo. TO APPROVE: the answers are
            drafts written from what the site already says; Riccardo approves
            or rewrites them (and the price answer, once his prices are known).
            (FAQPage is marked up on /online/ only: the same answers recur

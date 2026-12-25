@@ -525,9 +525,10 @@
      of this chapter, which scrolls in over it with no edge to see. It lives in
      the page, inside the proof, so it never slips against it; the scroll only
      sets how much is drawn and how wide. Everything is timed by where the foot
-     of the cards stands on the screen (`foot`, in screens). */
+     of the cards stands on the screen (`foot`, in screens); while there are no
+     cards yet, the foot of the review. */
   var turn = (function () {
-    var svg = document.querySelector(".turn"), proof = svg && svg.closest(".proof"), cards = proof && proof.querySelector(".reviews");
+    var svg = document.querySelector(".turn"), proof = svg && svg.closest(".proof"), cards = proof && (proof.querySelector(".reviews") || proof.querySelector(".praise__all") || proof.querySelector(".praise"));
     if (!cards) return null;
     var path = svg.querySelector("path"), band = svg.querySelector("linearGradient"), stops = band.querySelectorAll("stop"), t = null, drawn = -1, wide = -1;
     root.classList.add("has-turn");

@@ -65,7 +65,7 @@
   --coral-text: #ad4b39;                  /* coral for SMALL text on light (4.5:1+) */
   --coral-on-dark: #f6b3a2;               /* coral for small text on the plum sections (4.5:1+) */
   --star: #b07f0a;                        /* review stars only (one gold, 3:1+ on cream) */
-  --flag: #fde9a8;                        /* [DA COMPLETARE] highlighter, never shipped */
+  --flag: #fde9a8;                        /* [DA COMPLETARE] highlighter, on the privacy page only */
   /* The mark (the ribbon R): its stroke follows the surface it sits on. */
   --mark-paint: url(#brand-ribbon);
   --grain: url("../assets/img/grain-soft.webp"); /* a slight grain (Paolo, 8 Dec): grain.webp at 40% strength, 10 KB */
@@ -542,7 +542,7 @@ h2 em, .hero__title em, .approach__title em{ font-style: italic; color: var(--co
 .tally .tally__plus { color: var(--coral-ink); }
 .tally li > span { font-size: var(--fs-label); font-weight: 600; line-height: 1.4; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 @media (max-width: 759.98px) {
-  .tally { display: grid; grid-template-columns: auto auto auto; justify-content: space-between; gap: 12px; padding: 0 8px; margin-bottom: 44px; }
+  .tally { gap: 56px; margin-bottom: 44px; }
   .tally li { flex-direction: column; align-items: flex-start; gap: 6px; text-align: left; }
   .tally li:last-child > span { max-width: 9em; }
 }
@@ -557,7 +557,9 @@ h2 em, .hero__title em, .approach__title em{ font-style: italic; color: var(--co
 .praise figcaption { margin-top: 22px; font-size: var(--fs-label); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .praise figcaption b { color: var(--plum-deep); margin-right: .5em; }
 .praise__all { margin: 16px 24px 0; font-size: var(--fs-small); font-weight: 600; color: var(--plum-deep); }
-.praise__all mark { display: inline-block; }
+.praise__all a { color: inherit; text-underline-offset: 4px; }
+/* (No other reviews yet: room under this one, so the ribbon swells after it is read.) */
+.praise:has(+ .turn) { padding-bottom: clamp(96px, 8vw, 140px); }
 .stars i { font-style: normal; display: inline-block; opacity: 1; }
 .has-ribbon .stars i { opacity: 0; transform: scale(.4); transition: opacity .3s, transform .45s cubic-bezier(.34, 1.56, .64, 1); }
 .has-ribbon .stars.is-in i { opacity: 1; transform: none; }
@@ -1395,9 +1397,6 @@ html.is-covering::after { content: ""; position: fixed; inset: 0; z-index: 199; 
    while the menu is open; the root still holds the page still. */
 .is-menu-open body { overflow: visible; }
 
-/* Placeholders for what only Riccardo can write: visible, and caught by
-   tools/check-placeholders.sh before launch. */
-mark.ph { background: var(--flag); color: var(--plum-deep); padding: 2px 6px; border-radius: 4px; font-size: .92em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 
 /* The inner pages (tools/build-pages.mjs). One column of reading on the
    left; the ribbon keeps a lane on the right (js/07-page.js): it loops once
@@ -1978,7 +1977,7 @@ html.lenis, html.lenis body { height: auto; }
 .reel .vid__play { z-index: 1; width: 76px; height: 76px; margin: -38px 0 0 -38px; background: var(--cream); }
 .reel .vid__play svg { width: 30px; height: 30px; }
 .reel .vid__label { position: absolute; left: 18px; right: 18px; bottom: 18px; z-index: 1; display: grid; justify-items: start; gap: 8px; color: var(--cream); text-align: left; transition: opacity .35s ease; }
-.reel .vid__label mark { font-size: 13px; line-height: 1.35; }
+.reel .vid__name { font: 600 15px/1.35 var(--sans); }
 .reel .vid__label b { font: 400 calc(26px * var(--serif-s))/1.05 var(--serif); }
 .reel .vid__label small { font-size: 14px; font-weight: 500; }
 .reel__face:not(.is-front) .vid__label,
@@ -2940,7 +2939,14 @@ a.tract__name:focus-visible { outline: 2px solid var(--coral); outline-offset: 4
 .siena__facts div { display: grid; grid-template-columns: 9.4em minmax(0, 1fr); align-items: baseline; padding: 13px 0; border-top: 1px solid rgba(74, 40, 62, .18); }
 .siena__facts dt { font: italic 400 calc(24px * var(--serif-k))/1.2 var(--serif); color: var(--plum-deep); }
 .siena__facts dd { margin: 0; font-size: 16px; line-height: 1.5; }
-.siena__copy .btn { margin-top: 26px; }
+.siena__go { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 26px; margin: 26px 0 0; }
+.siena__map { font-weight: 600; color: var(--plum-deep); text-decoration-thickness: 1.5px; text-underline-offset: 6px; padding: 10px 0; transition: color .3s; }
+.siena__map:hover { color: var(--coral-ink); }
+/* The pin: it drops on the little house once the line has gone by. */
+.siena__here { transition: transform .7s cubic-bezier(.3, 1.6, .5, 1) .45s, opacity .25s .45s; }
+.siena__here path { fill: var(--plum-deep); stroke: var(--cream); stroke-width: 7; paint-order: stroke; }
+.siena__here circle { fill: var(--cream); }
+.siena.is-live:not(.is-lit) .siena__here { opacity: 0; transform: translateY(-90px); transition: opacity .3s, transform .3s .3s; }
 @media (min-width: 1000px) {
   .siena { --run: 90vh; }
   .siena::after { content: ""; display: block; height: var(--run); }
@@ -2964,7 +2970,7 @@ a.tract__name:focus-visible { outline: 2px solid var(--coral); outline-offset: 4
   .siena__facts div { grid-template-columns: 7em minmax(0, 1fr); padding: 6px 0; }
   .siena__facts dt { font-size: calc(20px * var(--serif-k)); }
   .siena__facts dd { font-size: 14.5px; line-height: 1.4; }
-  .siena__copy .btn { margin-top: 14px; }
+  .siena__go { margin-top: 14px; }
 }
 @media (max-width: 999.98px) {
   .siena__pin { display: flex; flex-direction: column; padding: 0 0 clamp(56px, 9vw, 96px); }

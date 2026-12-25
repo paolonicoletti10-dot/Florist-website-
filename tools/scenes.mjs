@@ -209,7 +209,8 @@ const SIENA = [
   [1030, 600], [1030, 556], [1150, 556], [1150, 600], [1226, 600], [1226, 682], [1290, 682], [1290, 650], [1330, 624], [1370, 650], [1370, 700],
   [1420, 712, 30], [1560, 690, 80], [1800, 722, 120], [2140, 668, 160], [2500, 716, 160], [2900, 680],
 ];
-export function skyline() {
+// (`here`: the pin on the little house between the two towers, once the site shows the address.)
+export function skyline(here = false) {
   const P = SIENA, n1 = (v) => +v.toFixed(1);
   let d = `M${P[0][0]} ${P[0][1]}`, at = P[0], len = 0;
   const stops = [[0, P[0][0]]], go = (q) => { len += Math.hypot(q[0] - at[0], q[1] - at[1]); at = q; };
@@ -234,7 +235,8 @@ export function skyline() {
               <path class="siena__bits" data-x="756" d="${bells}"/>
               <path class="siena__bits" data-x="970" d="M927.5 192V171.5a6.5 6.5 0 0 1 13 0V192M934 300v16M934 380v16M934 460v16"/>
               ${[1056, 1083, 1110].map((x, i) => `<path class="siena__lamp" style="--i:${i}" d="M${x} 594V584a7 7 0 0 1 14 0V594Z"/>`).join("")}
-              <path class="siena__line" pathLength="1" d="${d}"/>
+              <path class="siena__line" pathLength="1" d="${d}"/>${here ? `
+              <g transform="translate(836 636)"><g class="siena__here"><path d="M0 0C-7 -15 -27 -28 -27 -48a27 27 0 1 1 54 0C27 -28 7 -15 0 0Z"/><circle cy="-48" r="9.5"/></g></g>` : ""}
             </svg>
           </div>`;
 }

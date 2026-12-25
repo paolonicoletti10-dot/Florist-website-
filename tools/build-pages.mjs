@@ -7,6 +7,7 @@ import { writeFileSync, readFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { pages } from "../content/pages.mjs";
+import { STUDIO, GOOGLE, FIRST_VISIT, VIDEOS, isGap } from "../content/riccardo.mjs";
 import { illus, ILLUS_DEFS } from "./illus.mjs";
 import { gut, tract, wave, italy, ring, skyline } from "./scenes.mjs";
 
@@ -127,6 +128,17 @@ export function footer(root, home = false) {
     </div>
   </footer>
   <!-- footer:end -->`;
+}
+
+// What is still missing is not drawn (Paolo's choice, 2026-12-25): the gap goes,
+// and its section too when nothing else is left in it.
+function filled(sections) {
+  return sections.map((s) => {
+    if (s.type === "text") { const body = s.body.filter((p) => !isGap(p)); return { ...s, body: body.length ? body : s.until || [] }; }
+    if (s.type === "chat") return { ...s, items: s.items.filter((qa) => !qa.some(isGap)) };
+    if (s.type === "list") return { ...s, columns: s.columns.map((c) => ({ ...c, items: c.items.filter((x) => !isGap(x)) })).filter((c) => c.items.length) };
+    return s;
+  }).filter((s) => s.type === "text" ? s.body.length || s.quote : s.type === "chat" ? s.items.length : s.type === "list" ? s.columns.length : true);
 }
 
 const esc = (s) => s.replace(/<[^>]+>/g, "").replace(/&/g, "&amp;").replace(/"/g, "&quot;");
@@ -365,7 +377,7 @@ function tractHero(p, root, crumbHtml) {
         <h1 data-lines>${p.h1}</h1>
       </div>
       <p class="lead tract__lead">${p.lead}</p>
-      <div class="pg-hero__actions"><a class="btn pg-hero__cta" href="${root}#questionario">Parliamone ${ARROW}</a><a class="pg__more" href="#${a.next}">${a.nextLabel} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a></div>
+      <div class="pg-hero__actions"><a class="btn pg-hero__cta" href="${root}#questionario">Parliamone ${ARROW}</a><a class="pg__more" href="#s1">${p.sections[0].eyebrow} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a></div>
       ${tract(a.cards, a.slug, root)}
     </header>`;
 }
@@ -381,7 +393,7 @@ function ringHero(p, root, crumbHtml) {
           <p class="eyebrow">${p.eyebrow}</p>
           <h1 data-lines>${p.h1}</h1>
           <p class="lead">${p.lead}</p>
-          <div class="pg-hero__actions"><a class="btn pg-hero__cta" href="${root}#questionario">Parliamone ${ARROW}</a><a class="pg__more" href="#${p.ring.next}">${p.ring.nextLabel} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a></div>
+          <div class="pg-hero__actions"><a class="btn pg-hero__cta" href="${root}#questionario">Parliamone ${ARROW}</a><a class="pg__more" href="#s1">${p.sections[0].eyebrow} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a></div>
         </div>
         ${ring(p.ring.word)}
       </div>
@@ -389,15 +401,14 @@ function ringHero(p, root, crumbHtml) {
 }
 
 // The page's structured data: its breadcrumbs, plus what the page is about
-// (a condition, a service, a person) and its questions, once every answer is written
-// (a [DA COMPLETARE] answer stays out of FAQPage).
+// (a condition, a service, a person) and its questions.
 function structured(p, ld, url) {
   const out = [ld];
   const riccardo = { "@type": "Person", "@id": SITE + "#riccardo", name: "Riccardo Lucioli", jobTitle: "Nutrizionista" }; // (the home's Person)
   if (p.condition) out.push({ "@context": "https://schema.org", "@type": "MedicalWebPage", name: p.title, description: p.description, url, inLanguage: "it-IT", about: { "@type": "MedicalCondition", ...p.condition }, author: riccardo });
   if (p.service) out.push({ "@context": "https://schema.org", "@type": "Service", name: p.service.name, serviceType: p.service.serviceType, description: p.description, url, provider: { ...riccardo, url: SITE }, areaServed: { "@type": "Country", name: p.service.areaServed }, availableChannel: { "@type": "ServiceChannel", serviceUrl: url } });
   const strip = (h) => h.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
-  const qa = p.sections.filter((s) => s.type === "chat").flatMap((s) => s.items).filter(([q, a]) => !/DA COMPLETARE/.test(q + a));
+  const qa = p.sections.filter((s) => s.type === "chat").flatMap((s) => s.items);
   if (p.person) out.push({ "@context": "https://schema.org", "@type": "ProfilePage", url, mainEntity: { ...riccardo, url: SITE, alumniOf: { "@type": "CollegeOrUniversity", name: p.person.alumniOf } } });
   // (FAQ rich results go only to well-known government and health sites
   // since 2023, and the same answers recur across pages: marked up once.)
@@ -498,7 +509,8 @@ function patch(file, root, home) {
   writeFileSync(path, html);
 }
 
-for (const p of pages) {
+for (const raw of pages) {
+  const p = { ...raw, sections: filled(raw.sections) };
   const out = join(ROOT, p.slug, "index.html");
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, page(p));
@@ -571,9 +583,50 @@ patch("index.html", "", true);
 // The home's skyline (tools/scenes.mjs), between its own markers.
 const HOME = join(ROOT, "index.html");
 writeFileSync(HOME, readFileSync(HOME, "utf8").replace(/<!-- skyline:start[\s\S]*?<!-- skyline:end -->/, () => `<!-- skyline:start (written by tools/build-pages.mjs) -->
-          ${skyline()}
+          ${skyline(!isGap(STUDIO.street))}
           <!-- skyline:end -->`));
+// What Riccardo has told us so far (content/riccardo.mjs), between its markers.
+const slot = (html, key, inner) => {
+  const at = new RegExp(`<!-- ${key}:start -->[\\s\\S]*?<!-- ${key}:end -->`);
+  if (!at.test(html)) throw new Error(`no ${key} marker`);
+  return html.replace(at, () => `<!-- ${key}:start -->${inner}<!-- ${key}:end -->`);
+};
+const has = (v) => !isGap(v), AWAY = 'target="_blank" rel="noopener"';
+const town = (STUDIO.postcode ? STUDIO.postcode + " " : "") + "Siena", address = has(STUDIO.street) ? `${STUDIO.street}, ${town}` : "";
+const facts = [["Dove", address && `${STUDIO.street}, <span class="nowrap">${town}</span>`], ["Quando", STUDIO.when], ["Come arrivare", STUDIO.how]].filter(([, v]) => has(v));
+const map = address && (STUDIO.map || "https://www.google.com/maps/search/?api=1&amp;query=" + encodeURIComponent(address));
+const reviews = GOOGLE.reviews.filter((r) => has(r.name) && has(r.text));
+let home = readFileSync(HOME, "utf8");
+home = slot(home, "google", (has(GOOGLE.profile) ? `
+        <p class="praise__all"><a href="${GOOGLE.profile}" ${AWAY}>Leggi tutte le recensioni su Google</a></p>` : "") + (reviews.length ? `
+        <div class="reviews" data-reviews role="group" aria-label="Recensioni dei pazienti">
+          <ul class="reviews__src">
+${reviews.map((r) => `            <li><b>${r.name}</b><p>${r.text}</p></li>`).join("\n")}
+          </ul>
+        </div>` : "") + "\n        ");
+home = slot(home, "studio", (facts.length ? `
+            <dl class="siena__facts">
+${facts.map(([k, v]) => `              <div><dt>${k}</dt><dd>${v}</dd></div>`).join("\n")}
+            </dl>` : "") + `
+            <p class="siena__go"><a class="btn" href="#questionario" data-open-quiz>Parliamone ${ARROW}</a>${map ? `<a class="siena__map" href="${map}" ${AWAY}>Apri in Google Maps</a>` : ""}</p>
+            `);
+home = slot(home, "visit", has(FIRST_VISIT) ? " " + FIRST_VISIT : "");
+for (const [file, v] of Object.entries(VIDEOS)) {
+  home = slot(home, file, has(v.name) ? `<i class="vid__name">${v.name}</i>` : "");
+  home = slot(home, file + "-line", has(v.name) && has(v.line) ? v.line : "Ascolta la sua storia");
+}
+// (The structured data: where he works, once it is known.)
+home = home.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/, (m, a, json, z) => {
+  const ld = JSON.parse(json), him = ld.find((x) => x["@type"] === "Person");
+  delete him.workLocation;
+  if (address) him.workLocation = { "@type": "Place", name: "Studio di Riccardo Lucioli", address: { "@type": "PostalAddress", streetAddress: STUDIO.street, ...(STUDIO.postcode ? { postalCode: STUDIO.postcode } : {}), addressLocality: "Siena", addressCountry: "IT" } };
+  return a + JSON.stringify(ld) + z;
+});
+writeFileSync(HOME, home);
 patch("privacy.html", "./", false);
+// (A legal text: its gaps stay marked until they are filled.)
+const PRIVACY = join(ROOT, "privacy.html");
+writeFileSync(PRIVACY, slot(readFileSync(PRIVACY, "utf8"), "address", address || "<mark>[DA COMPLETARE: indirizzo]</mark>"));
 // The sitemap lists every page (privacy stays out while it is noindex).
 const urls = [""].concat(pages.map((p) => p.slug + "/"));
 writeFileSync(join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>

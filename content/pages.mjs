@@ -1,13 +1,15 @@
 // The inner pages' content (site plan, steps 4 and 5; 2026-12-02).
 // `node tools/build-pages.mjs` turns this file into <slug>/index.html.
 // Copy comes from what the site already says; everything only Riccardo can
-// say is ph("…"): a highlighted [DA COMPLETARE: …] that tools/check-placeholders.sh
-// blocks launch on. Prices and the studio address are not shown, by choice.
+// say is ph("…"): a gap, which is not drawn (its question, its list item, or the
+// whole section when nothing else is in it), and which tools/check-placeholders.sh
+// blocks launch on. `until`: the site's own words, standing in for a gap that
+// would take its section with it.
+// Prices are not shown, by choice.
+import { ph } from "./riccardo.mjs";
 
 // A page title held to ~60 characters (what Google shows): the name only where it fits.
 const fit = (t) => (t + " · Riccardo Lucioli").length <= 60 ? t + " · Riccardo Lucioli" : t;
-
-export const ph = (what) => `<mark class="ph">[DA COMPLETARE: ${what}]</mark>`;
 
 // The method's four steps, in full (the condition pages' stacking rows).
 const INTESTINO_STEPS = [
@@ -54,6 +56,9 @@ const FAQ_PCOS = [
 ];
 const PERCORSI = { href: "intestino/", label: "Percorso Intestino" };
 
+// (Drafts from the site's own words, until Riccardo says how he works with the doctor.)
+const MEDICO = ["Io costruisco il piano alimentare sulla tua situazione, e lo adattiamo passo dopo passo."];
+
 // The four conditions under Intestino: their cards (on /intestino and, as
 // "the others", at the foot of each condition's page).
 // (In the order of the tract, from the stomach down.)
@@ -68,7 +73,7 @@ const CONDITIONS = [
 // with a way back to Intestino always at hand). It opens on the
 // gut as Intestino draws it, with its own stretch lit; then what to know, the method's
 // ribbon, the doctor, the questions, and the other three conditions.
-function condition(slug, name, full, kw, about) {
+function condition(slug, name, full, kw, about, credit = "") {
   const Name = name.charAt(0).toUpperCase() + name.slice(1);
   const me = CONDITIONS.find((c) => c.href === `intestino/${slug}/`);
   return {
@@ -85,15 +90,15 @@ function condition(slug, name, full, kw, about) {
     ctaMarquee: true, back: PERCORSI,
     // (Structured data: the page is about this condition; schema.org MedicalCondition.)
     condition: { name: full.replace(/ \(.*\)$/, ""), ...(full.match(/\((.*)\)$/) ? { alternateName: full.match(/\((.*)\)$/)[1] } : {}) },
-    tract: { cards: CONDITIONS, slug, next: "s1", nextLabel: "In breve" },
+    tract: { cards: CONDITIONS, slug },
     sections: [
       { type: "text", twirl: ["l", "blush"], eyebrow: "In breve", title: `${Name}: <em>cosa sapere.</em>`, body: [ph(`3–5 righe con parole tue su ${full.toLowerCase()}: cos’è, i sintomi più comuni, per chi è questa pagina`)], link: { href: "online/", label: "Il percorso anche online" } },
       // (Paolo, 2026-12-08: not the ribbon path again on every page; the four
       // steps as rows stacking over each other.)
       { type: "rules", eyebrow: "Il mio metodo", title: "Quattro passi, <em>al tuo ritmo.</em>", label: "Il mio metodo",
-        lead: "Lo stesso metodo del percorso Intestino, costruito sui tuoi sintomi e sui tuoi tempi.", link: { href: "intestino/#s1", label: "Il percorso intero" },
+        lead: `Lo stesso metodo del percorso Intestino, costruito sui tuoi sintomi e sui tuoi tempi.${credit}`, link: { href: "intestino/#s1", label: "Il percorso intero" },
         steps: INTESTINO_STEPS },
-      { type: "text", twirl: ["r", "plum"], eyebrow: "Insieme al medico", title: "La diagnosi <em>la fa il medico.</em>", body: [ph("come lavori con il medico o il gastroenterologo, e quando mandi qualcuno da loro")] },
+      { type: "text", twirl: ["r", "plum"], eyebrow: "Insieme al medico", title: "La diagnosi <em>la fa il medico.</em>", body: [ph("come lavori con il medico o il gastroenterologo, e quando mandi qualcuno da loro")], until: MEDICO },
       { type: "chat", layout: "stack", twirl: ["l", "blush"], eyebrow: "Domande", title: `Le domande ${about}.`, items: [[ph(`una domanda frequente su ${full.toLowerCase()}`), ph("la tua risposta")], [ph("una seconda domanda"), ph("la tua risposta")]] },
       { type: "tiles", eyebrow: "Gli altri disturbi", title: "Non è il tuo? <em>Guarda gli altri.</em>", lead: "Oppure torna al percorso Intestino, con il metodo e tutti i disturbi.",
         cards: CONDITIONS.filter((c) => c !== me).concat([{ href: "intestino/", short: "Tutti", title: "Percorso Intestino", body: "Il metodo e tutti i disturbi" }]) },
@@ -165,14 +170,14 @@ export const pages = [
     h1: "Nutrizionista per l’ovaio policistico, <em>a Siena e online.</em>",
     lead: "Ti aiuto a capire cosa scatena i sintomi e a costruire un’alimentazione su misura, passo dopo passo.",
     ctaMarquee: true,
-    ring: { word: "PCOS", next: "s1", nextLabel: "In breve" },
+    ring: { word: "PCOS" },
     sections: [
       { type: "text", twirl: ["l", "blush"], eyebrow: "In breve", title: "Ovaio policistico: <em>cosa sapere.</em>", body: [ph("3–5 righe con parole tue sull’ovaio policistico: cos’è, i sintomi più comuni, per chi è questa pagina")], link: { href: "online/", label: "Il percorso anche online" } },
       { type: "rules", eyebrow: "Il mio metodo", title: "Quattro fasi, <em>al tuo ritmo.</em>", label: "Il mio metodo",
         lead: "Non una dieta lampo: un percorso in quattro fasi, costruito sulla tua situazione e adattato nel tempo.", link: { href: "come-funziona/", label: "Come funziona il percorso" },
         steps: ORMONI_STEPS },
       { type: "stack", eyebrow: "In pratica", title: "Cosa ricevi, <em>in pratica.</em>", lead: `Cosa succede, concretamente, quando inizi: dalla prima dieta al supporto di ogni settimana, in studio a Siena o <a href="online/">online</a>.`, cards: RICEVI_STACK },
-      { type: "text", twirl: ["r", "plum"], eyebrow: "Insieme al medico", title: "La diagnosi <em>la fa il medico.</em>", body: [ph("come lavori con il ginecologo o il medico di base, e quando mandi qualcuno da loro")] },
+      { type: "text", twirl: ["r", "plum"], eyebrow: "Insieme al medico", title: "La diagnosi <em>la fa il medico.</em>", body: [ph("come lavori con il ginecologo o il medico di base, e quando mandi qualcuno da loro")], until: MEDICO },
       { type: "chat", layout: "stack", twirl: ["l", "blush"], eyebrow: "Domande", title: "Prima di scrivermi, <em>le domande di tutti.</em>", items: [...FAQ_PCOS, ...FAQ_BASE.slice(0, 2)] },
       { type: "cross", href: "intestino/", title: "Intestino e <em>digestione?</em>", body: "Gonfiore, stipsi, digestione lenta, reflusso: un percorso per intestino e digestione.", photo: "riccardo-intestino.webp", w: 680, h: 961 },
     ],
@@ -188,7 +193,7 @@ export const pages = [
     ctaMarquee: true,
     // (Paolo, 2026-12-08: the hero as in his sketch; tools/build-pages.mjs bigHero.)
     big: { words: ["Intestino e", "digestione."], sub: "Un passo alla volta.", photo: "riccardo-intestino.webp", w: 680, h: 961, alt: "Riccardo Lucioli, nutrizionista, in camice",
-      band: "Gonfiore • Stipsi • Digestione lenta • Reflusso • Siena e online • " },
+      band: "Gonfiore • Stipsi • Digestione lenta • Reflusso • Certificato Monash per l’IBS • Siena e online • " },
     sections: [
       { type: "journey", mirror: true, eyebrow: "Il mio metodo", title: "Quattro passi, <em>al tuo ritmo.</em>",
         lead: "Non una lista di cibi vietati: un percorso in quattro fasi, costruito sui tuoi sintomi e sui tuoi tempi.",
@@ -201,7 +206,7 @@ export const pages = [
       { type: "cross", href: "ormoni-dimagrimento/", title: "Ormoni e <em>dimagrimento?</em>", body: "Un percorso di dimagrimento costruito sulla tua situazione, con un ritmo sostenibile.", photo: "riccardo-ormoni.webp", w: 417, h: 590 },
     ],
   },
-  condition("colon-irritabile", "il colon irritabile", "Sindrome dell’intestino irritabile (IBS)", "nutrizionista colon irritabile", "sul colon irritabile"),
+  condition("colon-irritabile", "il colon irritabile", "Sindrome dell’intestino irritabile (IBS)", "nutrizionista colon irritabile", "sul colon irritabile", " Per l’IBS ho il certificato Monash."),
   condition("sibo", "la SIBO", "Sovracrescita batterica dell’intestino tenue (SIBO)", "nutrizionista sibo", "sulla SIBO"),
   condition("gastrite", "gastrite e reflusso", "Gastrite e reflusso", "nutrizionista gastrite", "su gastrite e reflusso"),
   condition("mici", "le MICI", "Malattie infiammatorie croniche intestinali (MICI)", "nutrizionista mici", "sulle MICI"),
@@ -225,7 +230,7 @@ export const pages = [
         lead: "Non una dieta lampo: un percorso in quattro fasi, costruito sulla tua situazione e adattato nel tempo.",
         steps: ORMONI_STEPS },
       { type: "stack", eyebrow: "In pratica", title: "Cosa ricevi, <em>in pratica.</em>", lead: `Cosa succede, concretamente, quando inizi: dalla prima dieta al supporto di ogni settimana, in studio a Siena o <a href="online/">online</a>.`, cards: RICEVI_STACK },
-      { type: "text", twirl: ["l", "blush"], eyebrow: "Per chi è", title: "Quando il peso <em>non cambia.</em>", body: [ph("per chi è questo percorso: quali situazioni ormonali segui e quando serve il medico")], link: { href: "ovaio-policistico/", label: "Hai l’ovaio policistico? La sua pagina" } },
+      { type: "text", twirl: ["l", "blush"], eyebrow: "Per chi è", title: "Quando il peso <em>non cambia.</em>", body: [ph("per chi è questo percorso: quali situazioni ormonali segui e quando serve il medico")], link: { href: "ovaio-policistico/", label: "Hai l’ovaio policistico? La sua pagina" }, until: ["Un ciclo che salta, la pelle che cambia, un peso che non si muove. E nessuno che ti spieghi perché."] },
       { type: "chat", layout: "stack", twirl: ["r", "plum"], eyebrow: "Domande", title: "Prima di scrivermi, <em>le domande di tutti.</em>", items: FAQ_BASE.slice(0, 3) },
       { type: "cross", href: "intestino/", title: "Intestino e <em>digestione?</em>", body: "Gonfiore, stipsi, digestione lenta, reflusso: un percorso per intestino e digestione.", photo: "riccardo-intestino.webp", w: 680, h: 961 },
     ],

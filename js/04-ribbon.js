@@ -919,7 +919,7 @@
     // The same slow stretch on the social proof: the page slows down while
     // the credentials, the stars and the moving reviews are on screen.
     J.style.setProperty("--proof-space", "0px");
-    var proof = { from: 0, len: 0, shift: 0 }, bn = J.querySelector(".creds"), rv = J.querySelector(".reviews"), pr = J.querySelector("#problema");
+    var proof = { from: 0, len: 0, shift: 0 }, bn = J.querySelector(".creds"), rv = J.querySelector(".reviews") || J.querySelector(".praise__all, .praise"), pr = J.querySelector("#problema");
     if (pin.len && bn && rv && pr) {
       var top = bn.getBoundingClientRect().top + window.scrollY, bottom = rv.getBoundingClientRect().bottom + window.scrollY;
       // Starts once the credentials are up in the screen, ends as the ribbon

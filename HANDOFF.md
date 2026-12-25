@@ -14,15 +14,15 @@ For a new Claude chat. Everything here was checked against the site on 23 Decemb
 - **Repo:** `paolonicoletti10-dot/Florist-website-`. The name is historical; it holds this site only. Default branch `claude/egida-studio-redesign-yi72e5`; the work since 23 December is on `claude/quirky-clarke-nrbejg`, in a draft pull request.
 - **The repo is public.** Anything committed can be read by anyone. Never commit private details about Paolo, Riccardo or patients.
 - **Preview (private to Paolo):** https://claude.ai/artifact/8jNGKYqmWPkZo5jFwMANjk
-- **Client delivery:** `riccardo-lucioli-sito-2026-12-25-v8.zip`, sent to Paolo in the chat.
+- **Client delivery:** `riccardo-lucioli-sito-2026-12-25-v9.zip`, sent to Paolo in the chat.
 
 This file replaces the handoff of 9 November. `README.md` is the detailed history and is worth searching for a specific part. Keep this file up to date when something here changes.
 
 ## 2. Paolo's rules
 
 - Talk to Paolo **in English**. The site's text is **Italian**.
-- **No prices** and **no studio address** on the site, by choice. (The home's «In studio» has a «Dove» line, marked `[DA COMPLETARE]`: ask Paolo whether the address goes in or the line comes out.)
-- **Never invent** reviews, numbers, credentials or medical claims. Missing text is written `[DA COMPLETARE: …]` and highlighted.
+- **No prices** on the site. The studio's **address is shown** once it is known (Paolo, 25 December; before that it was kept off).
+- **Never invent** reviews, numbers, credentials or medical claims. What is missing is **not drawn** on the site (Paolo, 25 December): it stays as a `ph("…")` in `content/`, and `tools/check-placeholders.sh` lists it. Only the privacy page still shows its `[DA COMPLETARE: …]` marks, because a legal text with parts missing must not look finished.
 - Everything is **self-hosted**: fonts, images, scripts. No third-party requests, no cookies.
 - After each piece of work: run the tests, commit, push, **update the preview**, and send a **fresh client zip** if the site changed.
 - When reporting on the preview say "created" or "updated", not "published": it is private.
@@ -38,6 +38,9 @@ This file replaces the handoff of 9 November. `README.md` is the detailed histor
 | Fonts | Headlines Fraunces Soft, text Figtree (chosen from mockups, "warmer, thicker, softer") |
 | Logo name | Stays in thin Instrument Serif |
 | Numbers | Beside the credentials, no longer in the hero (Paolo, 24 December). +300 patients and +100 reviews **confirmed**; 4 = "Fasi verso l'autonomia" (phases) |
+| Credentials | UniSI, Siena, **+300 pazienti** (Paolo, 25 December: in place of Monash, which is about irritable bowel and now sits on Intestino, on the IBS page and on Chi sono). The row of numbers under them keeps +100 and 4. A training on ovaio policistico would take this place |
+| Patient stories | The before/after gallery and the videos stay as they are (Paolo, 25 December, over two mock-ups) |
+| Missing answers | Hidden until they are written; the list stays with the checker |
 | Hero on phones | Option B: Riccardo wrapped in the ribbon, all the symptoms on it |
 | Hero | «Ovaio policistico, senza diete impossibili.» with four symptoms: Ciclo irregolare, Acne, Peso, Poca energia (Paolo, 25 December; the gut's four stood there before) |
 | Studio in Siena | Chapter 05 of the home: Siena's skyline in one line (Paolo, 25 December) |
@@ -63,6 +66,7 @@ Static HTML, CSS and JavaScript. Visitors need no build step, but the inner page
 |---|---|
 | `index.html` | The home page, **edited by hand** (except header, menu and footer) |
 | `content/pages.mjs` | Text of all inner pages. **Edit here**, never in the generated files |
+| `content/riccardo.mjs` | What only Riccardo can say, for the home: the studio, his Google profile and reviews, the first visit, the videos' names. Fill a line, run the builder, and it appears |
 | `tools/build-pages.mjs` | Writes the inner pages, `404.html` and `sitemap.xml`, and puts the shared header, menu and footer into every page, home and privacy included |
 | `css/styles.css` | All styles; colours, fonts and sizes are variables at the top |
 | `js/04-ribbon.js` | The home page's ribbon, hero, reviews, gallery and questionnaire |
@@ -189,15 +193,22 @@ A pasted review asked for the whole site, not only the opening, to speak of ovai
 - **Faults found on tablets and big phones, fixed:** between 421 and 479px the name in the header went onto two lines and Menu ran off the edge; the ribbon crossed the text of «In breve» below 1000px; the drawings ran through the captions of the condition cards below 1100px; the first benefit sat on the ribbon between 960 and 1180px; headlines on tablets were smaller than on phones. The ring's names are larger on phones; nothing is set under 12px.
 - **Checked:** five tests, axe on 14 pages at two sizes, 828 links, sideways scrolling at six widths, the header at 23 widths, the home before and after with motion on.
 - **Measured** on the release build: `ovaio-policistico/` and `chi-sono/` 100 in every Lighthouse category on a phone; home 99 on desktop. Home on a phone: 81 to 91 in five runs, taken in turn with the previous version (74 to 84). The test machine varies a lot from hour to hour, so only compare versions run in turn.
-- **Waiting for Paolo's choice** (mock-ups on the plan page): how the patient stories are told, the studio's address, «+300» in place of Monash, hiding the empty boxes until they are filled.
+
+### Paolo's choice on the four mock-ups (25 December)
+- **Patient stories:** nothing changes.
+- **+300 pazienti** is the third credential on the home. The gut pages say Monash instead (the band on Intestino, the method's line on the IBS page).
+- **The studio's address:** built and switched off until the street is in `STUDIO` (`content/riccardo.mjs`). It then writes the «Dove» line, the «Apri in Google Maps» link (an ordinary link, nothing loads from Google), a pin that drops on the skyline's little house, the address on the privacy page and the one in the structured data. `map` takes his own Google Maps link if there is one.
+- **Nothing empty on the site.** The builder leaves out a question, a list item or a whole section when all it has is a gap (`filled()` in `tools/build-pages.mjs`). Two sections keep going with the site's own words (`until`): «La diagnosi la fa il medico» and Ormoni's «Quando il peso non cambia». The link under a page's title now follows whichever section comes first.
+- **The ribbon's turn into «Ti riconosci?»** used the review cards as its clock. With none it uses Maria V.'s review, which has more room under it for that (`.praise:has(+ .turn)`). Cards that come back take over again by themselves.
+- **Checked:** five tests, axe on 14 pages at two sizes, 823 links, sideways scrolling at five widths, the home before and after with motion on, the turn down and up on desktop and phone, and a copy of the site with stand-in answers in every home gap (kept out of the repo).
 
 ## 6. Still open
 
 ### Waiting for Riccardo
-`tools/check-placeholders.sh` lists these. Paolo has already asked him for new material.
+`tools/check-placeholders.sh` lists these. None of them shows on the site until it is written: the home's go in `content/riccardo.mjs`, the inner pages' in `content/pages.mjs`, the privacy page's in `privacy.html`.
 
-- **Home:** four real Google reviews (Maria V.'s is real, the four cards under it are empty); the address of his Google profile; a name and one line for each video; length of the first visit; his approval of the "Domande" answers, which are drafts based on what the site already says; the same goes for the two about ovaio policistico, used on that page too.
-- **In studio (home):** whether the address is shown, days and hours, how to get there; a photo of the studio and of the way in, when there are some.
+- **Home:** four real Google reviews (Maria V.'s is real; the row of cards under it comes back with the first one); the address of his Google profile; a name and one line for each video; length of the first visit; his approval of the "Domande" answers, which are drafts based on what the site already says; the same goes for the two about ovaio policistico, used on that page too.
+- **In studio (home):** the **address** (Paolo has decided to show it), days and hours, how to get there; a photo of the studio and of the way in, when there are some.
 - **Ovaio policistico:** 3–5 lines in his words, how he works with the gynaecologist or the family doctor; any training on it, for the credentials; reviews from people he followed for it.
 - **His approval** of the new words on the home (hero, «Ti riconosci?»), of the line that opens Chi sono, and of the four phases on the ovaio policistico page.
 - **Chi sono:** new photos, his story in 4–6 lines, professional register and number if it applies.
@@ -205,13 +216,13 @@ A pasted review asked for the whole site, not only the opening, to speak of ovai
 - **IBS, gastritis, IBD and SIBO pages, each** (first ask whether the gut stays as a second path): 3–5 lines in his words, how he works with the doctor, two questions with answers.
 - **Ormoni:** who the pathway is for and when a doctor is needed.
 - **Online:** one question with its answer (which call app, what the patient needs).
-- **Privacy:** studio address and email, how long data is kept, who else can read it, hosting provider. The privacy page needs the address even though the site doesn't show it elsewhere: check with Paolo.
+- **Privacy:** studio address and email, how long data is kept, who else can read it, hosting provider. (The address comes from `STUDIO` by itself.)
 - **The gut drawing, on Intestino and at the top of the four condition pages:** where each condition sits. As drawn, gastritis and reflux light the stomach, SIBO the small bowel, IBS the large bowel, IBD the end of the small bowel and the large one, in patches.
 - **Online:** the word «Tu» on the map.
 - **Domain name.**
 
 ### Before going online
-- [ ] Fill the placeholders, run the builder, then `./set-domain.sh https://…`
+- [ ] Write the missing answers, run the builder, then `./set-domain.sh https://…`
 - [ ] `sh tools/check-placeholders.sh` must report nothing
 - [ ] In `privacy.html`, change `noindex` to `index,follow`
 - [ ] Written consent from the patients in the videos and before/after photos
@@ -222,6 +233,7 @@ A pasted review asked for the whole site, not only the opening, to speak of ovai
 - [ ] Egida's delivery promises (from Paolo's notes): domain in the client's name, client admin login, Google profile and Search Console connected, full backup, short how-to video, real-phone test, list of running costs
 
 ### Small known points
+- On phones the inner pages keep 64px on the right against 24px on the left: the lane of an earlier ribbon (`--pr` in `css/styles.css`), empty now. Offered to Paolo, not changed.
 - In the test browser, which has no graphics card, the desktop icon sequence ran at about 40 frames per second and phones at 60. Paolo was asked to watch it once on a real computer.
 - At 320px the overflow script names `intestino/`: a false alarm, the card title looks right.
 
@@ -231,7 +243,7 @@ A pasted review asked for the whole site, not only the opening, to speak of ovai
 # view it (from the repo folder)
 python3 -m http.server 8766            # then http://localhost:8766/
 
-# after changing content/pages.mjs, or the shared header, menu or footer
+# after changing content/riccardo.mjs, content/pages.mjs, or the shared header, menu or footer
 node tools/build-pages.mjs
 
 # tests: each must exit 0
