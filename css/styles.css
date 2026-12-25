@@ -498,7 +498,7 @@ h2 em, .hero__title em, .approach__title em{ font-style: italic; color: var(--co
 /* The credentials: three big words and the ribbon that unrolls under them
    (.is-in, set by the ribbon script), each word rising as the ribbon gets to
    it. The box is drawn to scale, so the ribbon always passes between them. */
-.creds { position: relative; width: 100%; aspect-ratio: 1440 / 420; }
+.creds { position: relative; width: 100%; margin-bottom: clamp(40px, 5vw, 84px); aspect-ratio: 1440 / 420; }
 .creds__band { position: absolute; left: 0; top: -14%; width: 100%; height: auto; overflow: visible; }
 .creds__band path { fill: none; stroke-width: 40; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 2.2s cubic-bezier(.45, .1, .2, 1); }
 .creds__band--tall { display: none; }
@@ -518,7 +518,7 @@ h2 em, .hero__title em, .approach__title em{ font-style: italic; color: var(--co
 .has-ribbon .creds:not(.is-in) .creds__list strong { opacity: 0; transform: translateY(.45em); }
 .has-ribbon .creds:not(.is-in) .creds__list span { opacity: 0; transform: translateY(1.2em); }
 @media (max-width: 759.98px) {
-  .creds { width: auto; margin: 0 -16px; aspect-ratio: 390 / 478; }
+  .creds { width: auto; margin: 0 -16px 44px; aspect-ratio: 390 / 478; }
   .creds__band { top: 0; }
   .creds__band--wide { display: none; }
   .creds__band--tall { display: block; }
@@ -1475,7 +1475,7 @@ html.lenis, html.lenis body { height: auto; }
 @keyframes rv-label { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
 @keyframes rv-btn { from { clip-path: inset(0 100% 0 0 round 999px); } to { clip-path: inset(0 0 0 0 round 999px); } }
 
-/* 01 Storie reali: the reviews' heading, then his credentials. */
+/* 01 Storie reali: his credentials, then the reviews' heading. */
 .proof__head { position: relative; z-index: 1; max-width: 62em; margin: 0 auto clamp(40px, 5vw, 64px); text-align: center; padding: 0 24px; }
 .proof__head h2 { margin-top: 12px; }
 .proof__head .lead { margin: var(--gap-head-lead) auto 0; max-width: 30em; color: var(--ink-soft); }
