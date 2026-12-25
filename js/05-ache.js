@@ -370,13 +370,13 @@
   // across, and down between the eyebrow and the beats. `wide` places on wide
   // screens, `tall` on narrow ones (null: not shown there).
   var SYMS = [
-    { t: "Gonfiore", wide: [.04, .34], tall: [.16, .12] },
-    { t: "Crampi", wide: [.22, .88], tall: [.7, .24] },
+    { t: "Ciclo irregolare", wide: [.04, .34], tall: [.16, .12] },
+    { t: "Acne", wide: [.22, .88], tall: [.7, .24] },
     { t: "Cena fuori", late: "rimandata", wide: [.3, .06], tall: [.24, .4] },
     { t: "Stanchezza", wide: [.5, .6], tall: [.74, .58] },
-    { t: "Pancia gonfia la sera", wide: [.62, .14], tall: null },
+    { t: "La bilancia ferma", wide: [.62, .14], tall: null },
     { t: "Aperitivo", late: "rimandato", wide: [.82, .92], tall: [.26, .78] },
-    { t: "Paura di mangiare fuori", wide: [.96, .42], tall: [.66, .98] }
+    { t: "Un’altra dieta da capo", wide: [.96, .42], tall: [.66, .98] }
   ];
   // How the tangle runs: numbers are stickers (in the order shown), pairs are
   // stray turns between them, as fractions of the free space.

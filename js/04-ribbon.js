@@ -21,16 +21,16 @@
   // Line icons on a 24x24 grid. `glyph-anim` marks the part that moves:
   // once when the ribbon reaches the icon, and in a loop on hover.
   var ICONS = {
-    gonfiore:
-      '<g class="glyph-anim"><path d="M9.5 2.5v3C6 6 3.6 8.6 3.6 12.6c0 4.6 3.6 8 8.2 8 3.2 0 5.4-1.6 6.6-3.8h2.6"/>' +
-      '<path d="M12.6 2.5v3.6c0 2.6 1.6 4.4 3.6 5.6 1.1.7 1.9 1.6 2.2 2.6h2"/></g>' +
-      '<g class="glyph-anim glyph-anim--rays"><path d="M19.6 6.6l1.3-1.2M20.8 10.2l1.6-.4M1.6 7.6l1 .8"/></g>',
-    digestione:
-      '<path d="M4.6 4.4C3.5 6 3.2 8.6 3.2 12s.4 6.2 1.6 7.8M19.4 4.4c1.1 1.6 1.4 4.2 1.4 7.6"/>' +
-      '<path class="glyph-anim" d="M7 6.2h10a1.9 1.9 0 0 1 0 3.8H8.6a1.9 1.9 0 0 0 0 3.8h7.8a1.9 1.9 0 0 1 0 3.8H9.4A2 2 0 0 0 7.4 19.6v1"/>',
-    confusione:
-      '<path d="M8 21.2v-3.4c-2-1.4-3.6-3.8-3.6-6.7A7.6 7.6 0 0 1 12 3.6a7.6 7.6 0 0 1 7.5 6.4l1.5 3.3h-1.9v2.8a2 2 0 0 1-2 2h-2v3.1"/>' +
-      '<g class="glyph-anim"><path d="M9.9 9.4a2.3 2.3 0 1 1 3.2 2.1c-.7.3-1.1.8-1.1 1.6v.4"/><path d="M12 15.8v.1"/></g>',
+    ciclo:
+      '<path d="M19.8 12.4a7.9 7.9 0 1 1-2.5-6.2"/><path d="M19.9 3.4l-.3 3.9-3.9-.3"/>' +
+      '<path class="glyph-anim" d="M12 8.3c1.6 2 2.4 3.2 2.4 4.4a2.4 2.4 0 0 1-4.8 0c0-1.2.8-2.4 2.4-4.4z"/>',
+    pelle:
+      '<path d="M12 3.2c4.6 0 7.6 3.2 7.6 7.6 0 5.2-3.6 10-7.6 10s-7.6-4.8-7.6-10c0-4.4 3-7.6 7.6-7.6z"/>' +
+      '<path d="M4.7 9.3c3.9 0 6.7-1.5 8.2-4.3 1.3 2.3 3.5 3.7 6.5 4.1"/>' +
+      '<g class="glyph-anim"><circle cx="9" cy="13.6" r=".7"/><circle cx="14.9" cy="13" r=".7"/><circle cx="12.9" cy="16.7" r=".7"/></g>',
+    peso:
+      '<rect x="3.8" y="3.8" width="16.4" height="16.4" rx="4"/><path d="M7.6 10a6.5 6.5 0 0 1 8.8 0l-1.9 2.5h-5z"/>' +
+      '<path class="glyph-anim" d="M12 12.3l1.2-2.7"/>',
     energia:
       '<rect x="2.2" y="7" width="17" height="10" rx="2"/><path d="M21.6 10.4v3.2M8 3.4l.6 1.6M12 3v1.7M16 3.4l-.6 1.6"/>' +
       '<rect class="glyph-anim" x="4.2" y="9" width="3" height="6" rx=".6"/>'
@@ -38,7 +38,7 @@
   // Optical centring inside the ring (grid units): each glyph moved so its
   // weight, not its bounding box, sits in the middle (the battery's rays
   // make it read high, the head's open chin pulls it right).
-  var OPTICAL = { gonfiore: [.25, .2], digestione: [.25, .1], confusione: [-.55, .35], energia: [1.2, 1.25] };
+  var OPTICAL = { ciclo: [0, 0], pelle: [0, 0], peso: [0, 0], energia: [1.2, 1.25] };
 
   // Hero centrelines (viewBox units). The desktop one is traced from the
   // reference image; widths are smoothed along the ribbon afterwards.
@@ -70,12 +70,12 @@
         94, 88, 82, 74, 64, 56, 50, 46,
         44, 46, 50, 56, 62, 70, 76
       ],
-      // Four, evenly spaced along the band (Paolo, 25 Dec: «Diete che non
-      // durano» is gone), with the dividers midway.
+      // Four, evenly spaced along the band, with the dividers midway (Paolo,
+      // 25 Dec: ovaio policistico first; the gut's four stood here before).
       segments: [
-        { at: 10, icon: "gonfiore", label: ["Gonfiore"] },
-        { at: 13.3, icon: "digestione", label: ["Digestione"] },
-        { at: 17, icon: "confusione", label: ["Confusione", "alimentare"] },
+        { at: 10.5, icon: "ciclo", label: ["Ciclo irregolare"] },
+        { at: 13.3, icon: "pelle", label: ["Acne"] },
+        { at: 17, icon: "peso", label: ["Peso"] },
         // Further along than it was, clear of the hero's button (Paolo, 9 Nov).
         { at: 20.4, icon: "energia", label: ["Poca energia"] }
       ],
@@ -97,9 +97,9 @@
       ],
       widths: [8, 96, 126, 128, 128, 128, 128, 128, 128, 128, 126, 104, 60, 34],
       segments: [
-        { at: 2, icon: "gonfiore", label: ["Gonfiore"] },
-        { at: 4.7, icon: "digestione", label: ["Digestione"] },
-        { at: 7.3, icon: "confusione", label: ["Confusione", "alimentare"] },
+        { at: 2, icon: "ciclo", label: ["Ciclo", "irregolare"] },
+        { at: 4.7, icon: "pelle", label: ["Acne"] },
+        { at: 7.3, icon: "peso", label: ["Peso"] },
         { at: 10, icon: "energia", label: ["Poca energia"] }
       ]
     },
@@ -123,9 +123,9 @@
       portraitOver: true,
       portraitClip: [6, 12],
       segments: [
-        { at: 1.9, icon: "gonfiore", label: ["Gonfiore"] },
-        { at: 5.22, icon: "digestione", label: ["Digestione"] },
-        { at: 8.2, icon: "confusione", label: ["Confusione", "alimentare"] },
+        { at: 2.1, icon: "ciclo", label: ["Ciclo irregolare"] },
+        { at: 5.22, icon: "pelle", label: ["Acne"] },
+        { at: 8.2, icon: "peso", label: ["Peso"] },
         { at: 10.6, icon: "energia", label: ["Poca energia"] }
       ]
     }

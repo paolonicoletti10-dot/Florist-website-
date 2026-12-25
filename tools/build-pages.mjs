@@ -8,7 +8,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { pages } from "../content/pages.mjs";
 import { illus, ILLUS_DEFS } from "./illus.mjs";
-import { gut, tract, wave, italy } from "./scenes.mjs";
+import { gut, tract, wave, italy, ring, skyline } from "./scenes.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://YOUR-DOMAIN.it/";
@@ -17,7 +17,7 @@ const ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 
 const WA = '<a href="https://wa.me/393513123512" target="_blank" rel="noopener" class="nowrap">+39 351 312 3512</a>';
 
 export const NAV = [
-  ["intestino/", "Percorsi"], ["come-funziona/", "Come funziona"], ["chi-sono/", "Chi sono"], ["#domande", "Domande"],
+  ["ovaio-policistico/", "Ovaio policistico"], ["come-funziona/", "Come funziona"], ["chi-sono/", "Chi sono"], ["#domande", "Domande"],
 ];
 // The menu (Paolo, 2026-12-07: a proper one on every screen): the pages in
 // large type, the paths beside them, then how to reach Riccardo.
@@ -71,6 +71,7 @@ ${MENU_MAIN.map(([h, l], i) => `          <li><a href="${h === "" && home ? "#to
         <div class="site-menu__group">
           <p class="site-menu__label">Percorsi</p>
           <ul class="site-menu__paths">
+            <li><a href="${root}ovaio-policistico/">Ovaio policistico</a></li>
             <li><a href="${root}intestino/">Intestino e digestione</a>
               <ul class="site-menu__sub">${SUB.map(([h, l]) => `<li><a href="${root}intestino/${h}">${l}</a></li>`).join("")}</ul></li>
             <li><a href="${root}ormoni-dimagrimento/">Ormoni e dimagrimento</a></li>
@@ -103,7 +104,7 @@ export function footer(root, home = false) {
       <div class="site-footer__cols">
         <div class="site-footer__col">
           <p class="site-footer__label">Percorsi</p>
-          <ul><li><a href="${root}intestino/">Intestino e digestione</a></li><li><a href="${root}ormoni-dimagrimento/">Ormoni e dimagrimento</a></li></ul>
+          <ul><li><a href="${root}ovaio-policistico/">Ovaio policistico</a></li><li><a href="${root}intestino/">Intestino e digestione</a></li><li><a href="${root}ormoni-dimagrimento/">Ormoni e dimagrimento</a></li></ul>
         </div>
         <div class="site-footer__col">
           <p class="site-footer__label">Il sito</p>
@@ -369,6 +370,24 @@ function tractHero(p, root, crumbHtml) {
     </header>`;
 }
 
+function ringHero(p, root, crumbHtml) {
+  // Ovaio policistico (Paolo's choice, 2026-12-25): the words on the left; an
+  // uneven ribbon comes in from the right, goes round once and settles into a
+  // circle as the page scrolls (tools/scenes.mjs, js/08-scenes.js).
+  return `    <header class="pg-hero pg-hero--ring" data-ring>
+      <div class="ring__pin">
+        <nav class="crumbs" aria-label="Sei qui">${crumbHtml}</nav>
+        <div class="ring__copy">
+          <p class="eyebrow">${p.eyebrow}</p>
+          <h1 data-lines>${p.h1}</h1>
+          <p class="lead">${p.lead}</p>
+          <div class="pg-hero__actions"><a class="btn pg-hero__cta" href="${root}#questionario">Parliamone ${ARROW}</a><a class="pg__more" href="#${p.ring.next}">${p.ring.nextLabel} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a></div>
+        </div>
+        ${ring(p.ring.word)}
+      </div>
+    </header>`;
+}
+
 // The page's structured data: its breadcrumbs, plus what the page is about
 // (a condition, a service, a person) and its questions, once every answer is written
 // (a [DA COMPLETARE] answer stays out of FAQPage).
@@ -387,7 +406,7 @@ function structured(p, ld, url) {
 }
 
 function page(p) {
-  if (!p.big && !p.tract) throw new Error(`${p.slug}: no hero (big or tract)`);
+  if (!p.big && !p.tract && !p.ring) throw new Error(`${p.slug}: no hero (big, tract or ring)`);
   const depth = p.slug.split("/").length, root = "../".repeat(depth);
   const url = `${SITE}${p.slug}/`;
   const crumbs = [{ href: "", label: "Home" }].concat(p.crumbs);
@@ -437,7 +456,7 @@ ${sprite(true)}
   ${header(root)}
 
   <main class="pg" id="main">
-${p.big ? bigHero(p, root, crumbHtml) : tractHero(p, root, crumbHtml)}
+${(p.big ? bigHero : p.ring ? ringHero : tractHero)(p, root, crumbHtml)}
 
 ${p.sections.map((s, i) => section(s, root, i + 1)).join("\n\n")}
 
@@ -466,7 +485,7 @@ ${p.sections.some((s) => s.programme) ? `  <script src="${root}js/03-programme-g
 ` : ""}  <script src="${root}assets/vendor/lenis.min.js"></script>
   <script src="${root}js/06-motion.js"></script>
   <script src="${root}js/07-page.js"></script>
-${p.sections.some((s) => s.scene || s.type === "gut" || s.type === "wave") || p.tract ? `  <script src="${root}js/08-scenes.js"></script>\n` : ""}</body>
+${p.sections.some((s) => s.scene || s.type === "gut" || s.type === "wave") || p.tract || p.ring ? `  <script src="${root}js/08-scenes.js"></script>\n` : ""}</body>
 </html>
 `;
 }
@@ -531,6 +550,7 @@ ${sprite(false)}
       <p class="lead">La pagina che cercavi non c’è, o ha cambiato indirizzo. Riprendiamo il percorso da uno di questi punti.</p>
       <a class="btn btn--large" href="/">Torna alla home ${ARROW}</a>
       <ul class="nf__links">
+        <li><a href="/ovaio-policistico/">Ovaio policistico</a></li>
         <li><a href="/intestino/">Intestino e digestione</a></li>
         <li><a href="/ormoni-dimagrimento/">Ormoni e dimagrimento</a></li>
         <li><a href="/come-funziona/">Come funziona</a></li>
@@ -548,6 +568,11 @@ ${sprite(false)}
 `);
 console.log("wrote 404.html");
 patch("index.html", "", true);
+// The home's skyline (tools/scenes.mjs), between its own markers.
+const HOME = join(ROOT, "index.html");
+writeFileSync(HOME, readFileSync(HOME, "utf8").replace(/<!-- skyline:start[\s\S]*?<!-- skyline:end -->/, () => `<!-- skyline:start (written by tools/build-pages.mjs) -->
+          ${skyline()}
+          <!-- skyline:end -->`));
 patch("privacy.html", "./", false);
 // The sitemap lists every page (privacy stays out while it is noindex).
 const urls = [""].concat(pages.map((p) => p.slug + "/"));

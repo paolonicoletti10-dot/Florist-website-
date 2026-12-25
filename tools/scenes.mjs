@@ -1,6 +1,8 @@
-// The three scenes of the inner pages (Paolo's choice, 2026-12-25), one for
-// each path, all drawn with the site's ribbon. js/08-scenes.js moves them;
+// The scenes (Paolo's choices, 2026-12-25), one for each path and one for the
+// studio, all drawn with the site's ribbon. js/08-scenes.js moves them;
 // without it, or with reduced motion, each stands finished.
+//   ring  Ovaio policistico: an uneven ribbon that settles into a circle
+//   siena the home's «In studio»: Siena's skyline in one line
 //   gut   Intestino: the ribbon draws the gut, a stretch for each condition
 //   tract the four condition pages open on it, each with its own stretch lit
 //   wave  Ormoni: a nervous wave that settles over the four phases
@@ -185,6 +187,106 @@ export function italy(head) {
                 <g class="italy__siena" transform="translate(${x} ${y})"><circle r="24"/><circle r="11"/><text x="-78" y="26">Siena</text></g>
               </svg>
             </div>
+          </div>
+        </div>`;
+}
+
+/* — In studio — Siena in one line, in a 1440 x 828 box: roofs, the Duomo with
+   its dome and its striped bell tower, roofs, the Torre del Mangia and the
+   Palazzo Pubblico. The hills run far past both edges, for wide screens.
+   Points are [x, y, radius of the corner]. `data-line`: how far along the line
+   each x is, for the script (only the tower's crown leans back over itself). */
+const dome = (cx, cy, rx, ry, from, to) => Array.from({ length: 7 }, (_, i) => {
+  const t = (from + (to - from) * i / 6) * Math.PI / 180;
+  return [cx + rx * Math.cos(t), cy + ry * Math.sin(t), 30];
+});
+const SIENA = [
+  [-1500, 690], [-1180, 640, 160], [-820, 712, 160], [-520, 676, 160], [-260, 716, 120], [-60, 712, 60], [60, 690, 60], [190, 722, 40],
+  [262, 722], [262, 676], [300, 648], [338, 676], [338, 700], [392, 700], [392, 662], [456, 662], [456, 690], [500, 690], [500, 618], [540, 618], [540, 592], [574, 570],
+  [574, 560], [582, 560], ...dome(628, 560, 46, 64, 192, 258), [620, 496], [620, 470], [628, 452, 3], [636, 470], [636, 496], ...dome(628, 560, 46, 64, 282, 348), [674, 560], [682, 560], [682, 592],
+  [712, 592], [712, 396], [720, 396], [734, 340, 3], [748, 396], [756, 396], [756, 618], [790, 618], [790, 668], [836, 640], [882, 668], [882, 690],
+  [912, 690], [912, 262], [898, 244], [898, 196], [914, 196], [914, 146], [922, 146], [934, 118, 8], [946, 146], [954, 146], [954, 196], [970, 196], [970, 244], [956, 262], [956, 600],
+  [1030, 600], [1030, 556], [1150, 556], [1150, 600], [1226, 600], [1226, 682], [1290, 682], [1290, 650], [1330, 624], [1370, 650], [1370, 700],
+  [1420, 712, 30], [1560, 690, 80], [1800, 722, 120], [2140, 668, 160], [2500, 716, 160], [2900, 680],
+];
+export function skyline() {
+  const P = SIENA, n1 = (v) => +v.toFixed(1);
+  let d = `M${P[0][0]} ${P[0][1]}`, at = P[0], len = 0;
+  const stops = [[0, P[0][0]]], go = (q) => { len += Math.hypot(q[0] - at[0], q[1] - at[1]); at = q; };
+  for (let i = 1; i < P.length - 1; i++) {
+    const [a, b, c] = [P[i - 1], P[i], P[i + 1]];
+    const u = Math.hypot(a[0] - b[0], a[1] - b[1]), v = Math.hypot(c[0] - b[0], c[1] - b[1]), k = Math.min(b[2] ?? 7, u / 2, v / 2);
+    const p = [b[0] + (a[0] - b[0]) * k / u, b[1] + (a[1] - b[1]) * k / u], q = [b[0] + (c[0] - b[0]) * k / v, b[1] + (c[1] - b[1]) * k / v];
+    d += `L${n1(p[0])} ${n1(p[1])}Q${n1(b[0])} ${n1(b[1])} ${n1(q[0])} ${n1(q[1])}`;
+    go(p); stops.push([len, p[0]]);
+    for (let s = 1; s <= 6; s++) { const f = s / 6, g = 1 - f; go([g * g * p[0] + 2 * g * f * b[0] + f * f * q[0], g * g * p[1] + 2 * g * f * b[1] + f * f * q[1]]); }
+    stops.push([len, q[0]]);
+  }
+  const z = P.at(-1);
+  d += `L${z[0]} ${z[1]}`; go(z); stops.push([len, z[0]]);
+  const bells = [420, 436, 452, 468, 484, 500, 516, 532, 548, 564, 580, 596].map((y) => `M724 ${y}H744`).join("");
+  return `<div class="siena__art" aria-hidden="true">
+            <svg viewBox="0 0 1440 828" preserveAspectRatio="xMaxYMax meet" focusable="false" data-line="${stops.map(([l, x]) => (l / len).toFixed(4).slice(1) + " " + Math.round(x)).join(",").replace(".0000 -1500", "0 -1500").replace(/\.0000 2900$/, "1 2900")}">
+              <defs><linearGradient id="siena-ribbon" gradientUnits="userSpaceOnUse" x1="250" x2="960" y1="0" y2="0"><stop offset="0" stop-color="#51394f"/><stop offset=".5" stop-color="#a8606a"/><stop offset="1" stop-color="#e87c61"/></linearGradient>
+              <linearGradient id="siena-ground" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="120" y2="828"><stop offset="0" stop-color="#f3cfc3" stop-opacity=".62"/><stop offset="1" stop-color="#f3cfc3" stop-opacity="0"/></linearGradient>
+              <clipPath id="siena-past"><rect class="siena__past" x="-1500" y="0" width="4400" height="900"/></clipPath></defs>
+              <path class="siena__ground" clip-path="url(#siena-past)" d="${d}L2900 900L-1500 900Z"/>
+              <path class="siena__bits" data-x="756" d="${bells}"/>
+              <path class="siena__bits" data-x="970" d="M927.5 192V171.5a6.5 6.5 0 0 1 13 0V192M934 300v16M934 380v16M934 460v16"/>
+              ${[1056, 1083, 1110].map((x, i) => `<path class="siena__lamp" style="--i:${i}" d="M${x} 594V584a7 7 0 0 1 14 0V594Z"/>`).join("")}
+              <path class="siena__line" pathLength="1" d="${d}"/>
+            </svg>
+          </div>`;
+}
+
+/* — Ovaio policistico — the ring, in units of its own radius. The ribbon comes
+   in from the right, nervous and thin, runs left over the top and once round;
+   the further along, the calmer and the thicker. s is the distance along it
+   from the top of the ring (before it, on the way in, s is negative). The same
+   sums as `ring` in js/08-scenes.js: change both. */
+const TURN = 2 * Math.PI, IN = 2;
+export const RING = [
+  { name: "Ciclo irregolare", y: -.57 }, { name: "Acne", y: -.19 }, { name: "Peso", y: .19 }, { name: "Poca energia", y: .57 },
+];
+const mix = (u) => {
+  const C = [[0x51, 0x39, 0x4f], [0xa8, 0x60, 0x6a], [0xe8, 0x7c, 0x61]], k = u < .5 ? 0 : 1, f = u < .5 ? u * 2 : u * 2 - 1;
+  return "#" + C[k].map((v, j) => Math.round(v + (C[k + 1][j] - v) * f).toString(16).padStart(2, "0")).join("");
+};
+function stillRing() {
+  const from = -4.2, runs = [], S = [];
+  const u = (s) => Math.min(1, Math.max(0, (s + IN) / (IN + TURN)));
+  const long = (s) => .186 + Math.pow(u(s), 1.2) * 2.14;
+  const at = (s, p) => {
+    const k = u(s), a = .15 * Math.pow(1 - k, 1.8) * Math.min(1, k * 9 + .3) * Math.sin(p), t = -Math.PI / 2 - s;
+    return s < 0 ? [-s, -1 - a] : [(1 + a) * Math.cos(t), (1 + a) * Math.sin(t)];
+  };
+  // (The phase counts from where it starts to calm down, whatever came before.)
+  let ph = 0; for (let s = -IN; s > from; s -= .02) ph -= .02 / long(s) * TURN;
+  for (let s = from; s < TURN;) { S.push([s, at(s, ph)]); const d = Math.min(long(s) / 12, .09, TURN - s) || TURN; ph += d / long(s) * TURN; s += d; }
+  S.push([TURN, at(TURN, ph)]);
+  const xy = (q) => q.map((v) => Math.round(v * 1000)).join(" "), mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  // (Through the middles, with the points as handles: no corners.)
+  for (let i = 0, last = S[0][1]; i < S.length - 1;) {
+    const s0 = S[i][0]; let d = "M" + xy(last);
+    for (let j = 0; j < 4 && i < S.length - 1; j++, i++) { last = i === S.length - 2 ? S[i + 1][1] : mid(S[i][1], S[i + 1][1]); d += "Q" + xy(S[i][1]) + " " + xy(last); }
+    const k = u((s0 + S[i][0]) / 2);
+    runs.push(`<path stroke="${mix(k)}" stroke-width="${Math.round(24 + 135 * Math.pow(k, 1.1))}" d="${d}"/>`);
+  }
+  return runs.join("");
+}
+export function ring(word) {
+  const days = Array.from({ length: 28 }, (_, i) => { const t = -Math.PI / 2 - i / 28 * TURN; return `<circle cx="${Math.round(830 * Math.cos(t))}" cy="${Math.round(830 * Math.sin(t))}" r="12"/>`; }).join("");
+  const pins = RING.map(({ y }) => { const x = Math.sqrt(1 - y * y) * 1000; return `<g><path d="M${Math.round(x) + 60} ${y * 1000}H1125"/><circle cx="${Math.round(x)}" cy="${y * 1000}" r="33"/></g>`; }).join("");
+  return `<div class="ring__stage">
+          <canvas class="ring__live" aria-hidden="true"></canvas>
+          <div class="ring__hub">
+            <div class="ring__art" role="img" aria-label="Un nastro che arriva irregolare e si chiude in un cerchio, con ventotto punti all’interno.">
+              <svg class="ring__still" viewBox="-1000 -1000 2000 2000" aria-hidden="true" focusable="false"><g class="ring__days">${days}</g><g class="ring__band">${stillRing()}</g><g class="ring__pins">${pins}</g></svg>
+              <span class="ring__word" aria-hidden="true">${word}</span>
+            </div>
+            <ul class="ring__names" aria-label="Sintomi">
+${RING.map(({ name, y }) => `              <li style="--y:${y}"><span>${name}</span></li>`).join("\n")}
+            </ul>
           </div>
         </div>`;
 }

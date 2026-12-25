@@ -1,5 +1,8 @@
-/* The scenes of the inner pages (Paolo's choice, 2026-12-25), one for each
- * path, drawn by tools/scenes.mjs:
+/* The scenes (Paolo's choices, 2026-12-25), one for each path and one for the
+ * studio, drawn by tools/scenes.mjs:
+ *   Ovaio policistico  an uneven ribbon comes in from the right and goes round
+ *              once as the page opens; scrolling, it settles into a circle
+ *   In studio  (the home) Siena's skyline in one line, from left to right
  *   Intestino  a lit stretch of ribbon travels down the gut with the scroll
  *              and rests on each condition; pointing at one calls it there
  *              Each condition's page opens on the same drawing: the light runs
@@ -9,8 +12,8 @@
  *   Online     Italy in one line, then the threads leaving Siena; a thread
  *              follows the pointer over the land
  * Each works out where it is from the page's place alone, so scrolling back
- * plays it backwards. Without this script, or with reduced motion, all three
- * stand finished.
+ * plays it backwards. Without this script, or with reduced motion, they
+ * all stand finished.
  */
 (function () {
   "use strict";
@@ -273,7 +276,128 @@
     };
   }
 
-  [["[data-gut]", gut], ["[data-wave]", wave], ["[data-italy]", italy]].forEach(function (s) {
+  /* — Ovaio policistico — */
+  function ring(box) {
+    var pin = box.querySelector(".ring__pin"), canvas = box.querySelector(".ring__live"), art = box.querySelector(".ring__art"), g = canvas.getContext("2d");
+    if (!g || reduce) return null;
+    var days = [].slice.call(box.querySelectorAll(".ring__days circle"));
+    // (The names, from the first the ribbon passes, at the foot, to the last.)
+    var names = [].slice.call(box.querySelectorAll(".ring__names li")), pins = [].slice.call(box.querySelectorAll(".ring__pins g"));
+    var marks = names.map(function (li, i) { return { el: li, pin: pins[i], s: Math.PI + Math.acos(parseFloat(li.style.getPropertyValue("--y"))) }; });
+    // (As `stillRing` in tools/scenes.mjs: change both. All in units of the
+    // ring's radius; s is the way along the ribbon, 0 at the top of the ring.)
+    var TURN = Math.PI * 2, IN = 2, W = 0, H = 0, R = 0, cx = 0, cy = 0, S = [], open = 0, calm = null, was = "", held = !!window.rlOpening;
+    if (held) window.rlOpening.then(function () { held = false; ask(); });
+    function along(s) { return clamp((s + IN) / (IN + TURN)); }
+    function long(s) { return .186 + Math.pow(along(s), 1.2) * 2.14; }
+    var C = [[81, 57, 79], [168, 96, 106], [232, 124, 97]], tints = [];
+    for (var n = 0; n <= 100; n++) {
+      var c = n < 50 ? 0 : 1, f = n / 50 - c;
+      tints.push("rgb(" + C[c].map(function (v, j) { return Math.round(v + (C[c + 1][j] - v) * f); }).join(",") + ")");
+    }
+    function size() {
+      var r = canvas.getBoundingClientRect(), a = art.getBoundingClientRect(), dpr = Math.min(window.innerWidth >= 1000 ? 2 : 1.5, window.devicePixelRatio || 1);
+      if (!r.width) return;
+      W = r.width; H = r.height; R = a.width / 2; cx = a.left - r.left + R; cy = a.top - r.top + R;
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.lineCap = g.lineJoin = "round";
+      // Close together where it bends hard, further apart where it is calm.
+      S = []; var from = -(W - cx) / R - .3, ph = 0, s;
+      for (s = -IN; s > from; s -= .02) ph -= .02 / long(s) * TURN;
+      for (s = from; s < TURN; ) { S.push([s, ph]); var d = Math.min(long(s) / 26, .035); d = Math.min(d, TURN - s) || d; ph += d / long(s) * TURN; s += d; }
+      S.push([TURN, ph]);
+    }
+    // Where it is at s, with q of the calm come.
+    function at(s, ph, q) {
+      var k = along(s), a = .15 * Math.pow(1 - k, 1.8) * Math.min(1, k * 9 + .3) * (1 - q) * Math.sin(ph + q * 2.6), t = -Math.PI / 2 - s;
+      return s < 0 ? [cx - s * R, cy - (1 + a) * R] : [cx + (1 + a) * Math.cos(t) * R, cy + (1 + a) * Math.sin(t) * R];
+    }
+    function draw(head, q) {
+      g.clearRect(0, 0, W, H);
+      var i = 0, knot = null, last = null, end = S.length - 1, tail = S[0][0] * (1 - q);
+      // (As it settles, what is still on the way in is drawn round too: at
+      // the end only the circle is left.)
+      while (i < end && S[i][0] < tail) i++;
+      while (i < end && S[i][0] < head) {
+        var k = along(S[i][0]);
+        g.beginPath(); g.strokeStyle = tints[Math.round(k * 100)];
+        // (Settled, it is nearly as thick all the way round.)
+        g.lineWidth = R * (.024 + .135 * Math.pow(k, 1.1 - .72 * q));
+        if (!last) last = knot = at(S[i][0], S[i][1], q);
+        g.moveTo(last[0], last[1]);
+        for (var j = 0; j < 4 && i < end && S[i][0] < head; j++, i++) {
+          // (Through the middles, with the points as handles: no corners.)
+          var b = S[i + 1], a = S[i], u = Math.min(b[0], head), p = at(u, a[1] + (b[1] - a[1]) * (u - a[0]) / (b[0] - a[0] || 1), q);
+          var e = u === head || i + 1 === end ? p : [(knot[0] + p[0]) / 2, (knot[1] + p[1]) / 2];
+          g.quadraticCurveTo(knot[0], knot[1], e[0], e[1]); knot = p; last = e;
+        }
+        g.stroke();
+      }
+      days.forEach(function (d, n) { d.style.opacity = clamp((head - n / 28 * TURN) * 3 + .1); });
+      marks.forEach(function (m) { var on = head > m.s + .12; m.el.classList.toggle("is-on", on); m.pin.classList.toggle("is-on", on); });
+      box.classList.toggle("is-open", head > .9);
+    }
+    box.classList.add("is-live");
+    size();
+    var again = function () { size(); was = ""; ask(); };
+    if ("ResizeObserver" in window) new ResizeObserver(again).observe(canvas); else window.addEventListener("resize", again);
+    return function (dt) {
+      if (held || !W) return false;
+      var r = art.getBoundingClientRect(), vh = window.innerHeight, opening = open < 1;
+      if (opening) {
+        // (On phones the ring stands under the words: it waits to be seen.)
+        if (!open && r.top > vh * .8) return false;
+        open = r.bottom < 0 ? 1 : Math.min(1, open + dt / 2100);
+      } else if (r.bottom < -200 && calm !== null) return false;
+      var room = box.offsetHeight - pin.offsetHeight, top = box.getBoundingClientRect().top;
+      var to = room > 40 ? clamp((parseFloat(getComputedStyle(pin).top) - top) / (room * .85)) : clamp((Math.min(vh * .46, r.top + window.scrollY) - r.top) / (vh * .4));
+      if (calm === null) calm = to;
+      var off = to - calm;
+      calm = Math.abs(off) < .0008 ? to : calm + off * (1 - Math.exp(-dt / 120));
+      var e = open < .5 ? 2 * open * open : 1 - Math.pow(2 - 2 * open, 2) / 2;
+      var head = S[0][0] + (TURN - S[0][0]) * e, now = head.toFixed(4) + " " + calm.toFixed(4);
+      if (now !== was) { was = now; draw(head, ease(calm)); }
+      return opening || Math.abs(off) >= .0008;
+    };
+  }
+
+  /* — In studio — */
+  function siena(box) {
+    var pin = box.querySelector(".siena__pin"), svg = box.querySelector("svg"), line = box.querySelector(".siena__line"), past = box.querySelector(".siena__past");
+    var bits = [].slice.call(box.querySelectorAll(".siena__bits")).map(function (el) { return { el: el, x: +el.dataset.x }; });
+    // How far along the line each x is: [part of its length, x].
+    var L = svg.getAttribute("data-line").split(",").map(function (p) { p = p.split(" "); return [+p[0], +p[1]]; });
+    if (reduce) return null;
+    var cur = null, was = -1;
+    function lengthAt(x) { for (var i = 1; i < L.length; i++) if (L[i][1] >= x) { var a = L[i - 1], b = L[i]; return a[0] + (b[0] - a[0]) * (x - a[1]) / (b[1] - a[1] || 1); } return 1; }
+    // (The furthest it has reached: the tower's crown leans back a little.)
+    function xAt(l) { var x = L[0][1]; for (var i = 1; i < L.length; i++) { var a = L[i - 1], b = L[i]; if (b[0] >= l) return Math.max(x, a[1] + (b[1] - a[1]) * (l - a[0]) / (b[0] - a[0] || 1)); x = Math.max(x, b[1]); } return x; }
+    box.classList.add("is-live");
+    window.addEventListener("resize", function () { was = -1; });
+    return function (dt) {
+      var pl = place(box, pin), r = pin.getBoundingClientRect();
+      if (!pl.seen && cur !== null) return false;
+      var to = pl.run;
+      if (box.offsetHeight - pin.offsetHeight > 40) to = pl.run > 0 ? .3 + .7 * clamp(pl.run / .88) : .3 * pl.enter;
+      else { var a = svg.getBoundingClientRect(); to = clamp((window.innerHeight * .92 - a.top - a.height * .4) / (window.innerHeight * .6)); }
+      if (cur === null) cur = to;
+      var off = to - cur;
+      cur = Math.abs(off) < .0008 ? to : cur + off * (1 - Math.exp(-dt / 120));
+      if (cur !== was) {
+        was = cur;
+        // From the screen's left edge to its right one, whatever its width.
+        var m = svg.getScreenCTM(), from = lengthAt((r.left - m.e) / m.a - 20), end = lengthAt((r.right - m.e) / m.a + 20);
+        var l = from + (end - from) * cur, x = xAt(l);
+        line.style.strokeDasharray = l.toFixed(4) + " 3";
+        past.setAttribute("width", (x + 1500).toFixed(1));
+        bits.forEach(function (b) { b.el.classList.toggle("is-on", x >= b.x); });
+        box.classList.toggle("is-lit", x >= 1226);
+      }
+      return Math.abs(off) >= .0008;
+    };
+  }
+
+  [["[data-gut]", gut], ["[data-wave]", wave], ["[data-italy]", italy], ["[data-ring]", ring], ["[data-siena]", siena]].forEach(function (s) {
     [].forEach.call(document.querySelectorAll(s[0]), function (el) { var f = s[1](el); if (f) scenes.push(f); });
   });
   if (!scenes.length) return;

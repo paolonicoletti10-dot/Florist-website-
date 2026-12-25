@@ -749,7 +749,7 @@
   /* ---------- The route map ---------- */
   var stops = [
     ["#fiducia", "01", "Recensioni"], ["#problema", "02", "Ti riconosci?"], ["#casi", "03", "La soluzione"],
-    ["#come-iniziare", "04", "Come iniziare"], ["#parliamone", "05", "Il primo passo"]
+    ["#come-iniziare", "04", "Come iniziare"], ["#studio", "05", "In studio"], ["#parliamone", "06", "Il primo passo"]
   ].filter(function (s) { return document.querySelector(s[0]); });
   if (stops.length < 2) return;
   var nav = document.createElement("nav");

@@ -16,6 +16,13 @@ const INTESTINO_STEPS = [
   { title: "Ampliare e consolidare", body: "Combinazioni alimentari e aumento graduale delle fibre, adattati alla risposta individuale." },
   { title: "Stabilizzare e gestire", body: "Consolidamento del percorso e indicazioni per gestire l’alimentazione nella quotidianità con maggiore autonomia." },
 ];
+// The four phases of Ormoni and Ovaio policistico.
+const ORMONI_STEPS = [
+  { title: "Avviare il percorso", body: "Una prima fase mirata, sulla tua situazione." },
+  { title: "Stabilizzare e adattare", body: "Il piano si adatta a come rispondi." },
+  { title: "Proseguire con gradualità", body: "Un ritmo più sostenibile, indicazioni aggiornate." },
+  { title: "Consolidare nel tempo", body: "L’alimentazione, gestita nel tempo." },
+];
 // The method's four steps, short (the ribbon pages).
 const INTESTINO_SHORT = [
   { title: "Individuare i trigger", body: "Capiamo quali alimenti scatenano i sintomi." },
@@ -32,12 +39,12 @@ const RICEVI_STACK = [
   { tone: "cream", when: "All’inizio", title: "Il tuo piano, <em>in 24–⁠48 ore.</em>", items: ["La prima dieta entro 24–⁠48 ore", "Note e protocollo di integrazione", "Una call per spiegarti tutto, dopo la consegna"] },
   { tone: "plum", when: "Durante il percorso", title: "Riccardo, <em>ogni settimana.</em>", items: ["Almeno un contatto a settimana con Riccardo", "Una visita o call al mese", "Call e revisioni quando servono"] },
   { tone: "coral", when: "Durante il percorso", title: "Sempre <em>raggiungibile.</em>", items: ["WhatsApp 24/6, con risposta entro 24 ore", "Un’app dedicata al monitoraggio", "Assistenza continua"] },
-  { tone: "blush", when: "Durante il percorso", title: "Non sei <em>da solo.</em>", items: ["Il supporto del team: Lisa, con 2 messaggi e 1 call a settimana", "In studio a Siena o online: lo stesso percorso"] } ];
+  { tone: "blush", when: "Durante il percorso", title: "Mai <em>da soli.</em>", items: ["Il supporto del team: Lisa, con 2 messaggi e 1 call a settimana", "In studio a Siena o online: lo stesso percorso"] } ];
 const FAQ_BASE = [
   ["Posso fare il percorso online?", "Sì. Seguo persone in studio a Siena e online in tutta Italia: si parte allo stesso modo, dal questionario e da una prima call."],
   ["Cosa succede dopo il questionario?", "Mi arriva su WhatsApp quando premi invia: prima non parte nulla. Ti ricontatto e ci sentiamo in una prima call, gratuita, per capire la tua situazione e decidere insieme come procedere."],
   ["La prima call è gratuita?", "Sì, gratuita e senza impegno. Capiamo la tua situazione e poi decidi tu se iniziare."],
-  ["Quanto dura un percorso?", "Dipende da te. Il percorso ha quattro fasi, dall’individuare i trigger fino a stabilizzare e gestire da solo: ogni cambiamento ha il suo ritmo."],
+  ["Quanto dura un percorso?", "Dipende da te. Il percorso ha quattro fasi, dai primi passi fino a gestire tutto in autonomia: ogni cambiamento ha il suo ritmo."],
   ["Quanto costa?", "Dipende dal percorso che ti serve: te lo dico chiaramente nella prima call, che è gratuita, prima di iniziare."],
 ];
 const PERCORSI = { href: "intestino/", label: "Percorso Intestino" };
@@ -110,10 +117,10 @@ export const pages = [
       { type: "list", eyebrow: "Formazione", title: "Cosa ho studiato, <em>dove ricevo.</em>", columns: [
         { h: "Formazione", items: ["Laurea in Dietistica, Università di Siena", "Certificato Monash per l’IBS", ph("iscrizione all’albo e numero, se previsto")] },
         { h: "Dove ricevo", items: ["In studio a Siena", `<a href="online/">Online in tutta Italia</a>`] } ] },
-      { type: "rules", label: "Come lavoro", eyebrow: "Come lavoro", title: "Dal sintomo <em>a un nuovo equilibrio.</em>", lead: `Capiamo insieme cosa scatena il problema e costruiamo un percorso nutrizionale sostenibile, nel tempo. Due percorsi: <a href="intestino/">intestino e digestione</a> e <a href="ormoni-dimagrimento/">ormoni e dimagrimento</a>.`, steps: [
+      { type: "rules", label: "Come lavoro", eyebrow: "Come lavoro", title: "Dal sintomo <em>a un nuovo equilibrio.</em>", lead: `Capiamo insieme cosa scatena il problema e costruiamo un percorso nutrizionale sostenibile, nel tempo. Tre percorsi: <a href="ovaio-policistico/">ovaio policistico</a>, <a href="intestino/">intestino e digestione</a> e <a href="ormoni-dimagrimento/">ormoni e dimagrimento</a>.`, steps: [
         { title: "Analisi personalizzata", body: "Ascolto la tua storia e analizzo le tue abitudini." },
         { title: "Piano su misura", body: "Un percorso nutrizionale adatto ai tuoi obiettivi e al tuo stile di vita." },
-        { title: "Più serenità", body: "Sollievo, meno disagio per gonfiore e peso, una quotidianità più tranquilla." } ] },
+        { title: "Più serenità", body: "Sollievo, meno disagio, una quotidianità più tranquilla." } ] },
     ],
   },
   {
@@ -138,6 +145,31 @@ export const pages = [
       { type: "list", eyebrow: "In pratica", title: "Cosa ricevi, <em>in pratica.</em>", columns: RICEVI },
       { type: "text", eyebrow: "Costi", title: "E i costi? <em>Te li dico prima di iniziare.</em>", body: ["Il costo dipende dal percorso che ti serve. Nella prima call, che è gratuita e senza impegno, ti spiego tutto chiaramente, prima di iniziare."] },
       { type: "text", eyebrow: "In studio o online", title: "A Siena o da casa: <em>lo stesso percorso.</em>", body: ["Seguo persone in studio a Siena e online in tutta Italia: si parte allo stesso modo, dal questionario e da una prima call."], link: { href: "online/", label: "Come funziona online" } },
+    ],
+  },
+  // (Paolo's choice, 2026-12-25: the first path. The ring that settles is
+  // tools/scenes.mjs `ring`; the four phases are the ones of Ormoni.)
+  {
+    slug: "ovaio-policistico",
+    title: "Nutrizionista per ovaio policistico (PCOS) a Siena e online",
+    description: "Riccardo Lucioli, nutrizionista a Siena e online: un percorso alimentare su misura per la sindrome dell’ovaio policistico (PCOS), passo dopo passo.",
+    condition: { name: "Sindrome dell’ovaio policistico", alternateName: "PCOS" },
+    service: { name: "Percorso nutrizionale per l’ovaio policistico", serviceType: "Consulenza nutrizionale", areaServed: "Italia" },
+    crumbs: [{ label: "Ovaio policistico" }],
+    eyebrow: "Sindrome dell’ovaio policistico (PCOS)",
+    h1: "Nutrizionista per l’ovaio policistico, <em>a Siena e online.</em>",
+    lead: "Ti aiuto a capire cosa scatena i sintomi e a costruire un’alimentazione su misura, passo dopo passo.",
+    ctaMarquee: true,
+    ring: { word: "PCOS", next: "s1", nextLabel: "In breve" },
+    sections: [
+      { type: "text", twirl: ["l", "blush"], eyebrow: "In breve", title: "Ovaio policistico: <em>cosa sapere.</em>", body: [ph("3–5 righe con parole tue sull’ovaio policistico: cos’è, i sintomi più comuni, per chi è questa pagina")], link: { href: "online/", label: "Il percorso anche online" } },
+      { type: "rules", eyebrow: "Il mio metodo", title: "Quattro fasi, <em>al tuo ritmo.</em>", label: "Il mio metodo",
+        lead: "Non una dieta lampo: un percorso in quattro fasi, costruito sulla tua situazione e adattato nel tempo.", link: { href: "come-funziona/", label: "Come funziona il percorso" },
+        steps: ORMONI_STEPS },
+      { type: "stack", eyebrow: "In pratica", title: "Cosa ricevi, <em>in pratica.</em>", lead: `Cosa succede, concretamente, quando inizi: dalla prima dieta al supporto di ogni settimana, in studio a Siena o <a href="online/">online</a>.`, cards: RICEVI_STACK },
+      { type: "text", twirl: ["r", "plum"], eyebrow: "Insieme al medico", title: "La diagnosi <em>la fa il medico.</em>", body: [ph("come lavori con il ginecologo o il medico di base, e quando mandi qualcuno da loro")] },
+      { type: "chat", layout: "stack", twirl: ["l", "blush"], eyebrow: "Domande", title: "Prima di scrivermi, <em>le domande di tutti.</em>", items: [[ph("una domanda frequente sull’ovaio policistico"), ph("la tua risposta")], ...FAQ_BASE.slice(0, 3)] },
+      { type: "cross", href: "intestino/", title: "Intestino e <em>digestione?</em>", body: "Gonfiore, stipsi, digestione lenta, reflusso: un percorso per intestino e digestione.", photo: "riccardo-intestino.webp", w: 680, h: 961 },
     ],
   },
   {
@@ -186,13 +218,9 @@ export const pages = [
       // (Paolo's choice, 2026-12-25: a nervous wave that settles.)
       { type: "wave", eyebrow: "Il mio metodo", title: "Quattro fasi, <em>un ritmo sostenibile.</em>",
         lead: "Non una dieta lampo: un percorso in quattro fasi, costruito sulla tua situazione e adattato nel tempo.",
-        steps: [
-          { title: "Avviare il percorso", body: "Una prima fase mirata, sulla tua situazione." },
-          { title: "Stabilizzare e adattare", body: "Il piano si adatta a come rispondi." },
-          { title: "Proseguire con gradualità", body: "Un ritmo più sostenibile, indicazioni aggiornate." },
-          { title: "Consolidare nel tempo", body: "L’alimentazione, gestita nel tempo." } ] },
+        steps: ORMONI_STEPS },
       { type: "stack", eyebrow: "In pratica", title: "Cosa ricevi, <em>in pratica.</em>", lead: `Cosa succede, concretamente, quando inizi: dalla prima dieta al supporto di ogni settimana, in studio a Siena o <a href="online/">online</a>.`, cards: RICEVI_STACK },
-      { type: "text", twirl: ["l", "blush"], eyebrow: "Per chi è", title: "Quando il peso <em>non cambia.</em>", body: [ph("per chi è questo percorso: quali situazioni ormonali segui e quando serve il medico")] },
+      { type: "text", twirl: ["l", "blush"], eyebrow: "Per chi è", title: "Quando il peso <em>non cambia.</em>", body: [ph("per chi è questo percorso: quali situazioni ormonali segui e quando serve il medico")], link: { href: "ovaio-policistico/", label: "Hai l’ovaio policistico? La sua pagina" } },
       { type: "chat", layout: "stack", twirl: ["r", "plum"], eyebrow: "Domande", title: "Prima di scrivermi, <em>le domande di tutti.</em>", items: FAQ_BASE.slice(0, 3) },
       { type: "cross", href: "intestino/", title: "Intestino e <em>digestione?</em>", body: "Gonfiore, stipsi, digestione lenta, reflusso: un percorso per intestino e digestione.", photo: "riccardo-intestino.webp", w: 680, h: 961 },
     ],
@@ -227,6 +255,7 @@ export const pages = [
         { title: "Il contatto nel tempo", body: "Almeno un contatto a settimana, WhatsApp e un’app dedicata al monitoraggio." } ] },
       { type: "stack", eyebrow: "Cosa ricevi", title: "Anche online, <em>tutto il percorso.</em>", lead: "Cosa succede, concretamente, quando inizi da casa: dalla prima dieta al supporto di ogni settimana.", cards: RICEVI_STACK },
       { type: "cards", eyebrow: "I percorsi online", title: "Cosa seguo, <em>anche a distanza.</em>", lead: "Ogni percorso si può fare in studio a Siena oppure online.", cards: [
+        { href: "ovaio-policistico/", title: "Ovaio policistico (PCOS)", body: "Ciclo irregolare, acne, peso, poca energia" },
         { href: "intestino/", title: "Intestino e digestione", body: "Gonfiore, stipsi, digestione lenta, reflusso" },
         { href: "intestino/colon-irritabile/", title: "Colon irritabile (IBS)", body: "Sindrome dell’intestino irritabile" },
         { href: "intestino/sibo/", title: "SIBO", body: "Sovracrescita batterica dell’intestino tenue" },
