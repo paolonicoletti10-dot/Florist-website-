@@ -188,6 +188,8 @@ A pasted review asked for the whole site, not only the opening, to speak of ovai
 - **`ovaio-policistico/`:** its two empty questions are now the home's two drafts (`FAQ_PCOS` in `content/pages.mjs`): two marked gaps left.
 - **Faults found on tablets and big phones, fixed:** between 421 and 479px the name in the header went onto two lines and Menu ran off the edge; the ribbon crossed the text of «In breve» below 1000px; the drawings ran through the captions of the condition cards below 1100px; the first benefit sat on the ribbon between 960 and 1180px; headlines on tablets were smaller than on phones. The ring's names are larger on phones; nothing is set under 12px.
 - **Checked:** five tests, axe on 14 pages at two sizes, 828 links, sideways scrolling at six widths, the header at 23 widths, the home before and after with motion on.
+- **Measured** on the release build: `ovaio-policistico/` and `chi-sono/` 100 in every Lighthouse category on a phone; home 99 on desktop. Home on a phone: 81 to 91 in five runs, taken in turn with the previous version (74 to 84). The test machine varies a lot from hour to hour, so only compare versions run in turn.
+- **Waiting for Paolo's choice** (mock-ups on the plan page): how the patient stories are told, the studio's address, «+300» in place of Monash, hiding the empty boxes until they are filled.
 
 ## 6. Still open
 
