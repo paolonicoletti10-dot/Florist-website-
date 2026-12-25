@@ -506,9 +506,9 @@ h2 em, .hero__title em, .approach__title em{ font-style: italic; color: var(--co
 .creds__band--tall { display: none; }
 .creds__list { position: absolute; inset: 0; list-style: none; margin: 0; padding: 0; }
 .creds__list li { position: absolute; display: flex; flex-direction: column; align-items: center; gap: .9vw; translate: -50% -50%; color: var(--plum-deep); }
-.creds__list li:nth-child(1) { left: 19%; top: 50%; }
+.creds__list li:nth-child(1) { left: 20.5%; top: 50%; }
 .creds__list li:nth-child(2) { left: 50%; top: 33%; }
-.creds__list li:nth-child(3) { left: 81%; top: 47%; }
+.creds__list li:nth-child(3) { left: 79.5%; top: 47%; }
 .creds__list strong { font: 400 9vw/.9 var(--serif); letter-spacing: -.035em; }
 .creds__list li:nth-child(2) strong { font-style: italic; color: var(--coral-ink); }
 .creds__list span { font-size: clamp(14px, 1.2vw, 20px); font-weight: 500; line-height: 1.3; color: var(--ink-soft); }
@@ -971,6 +971,8 @@ h2 em, .hero__title em, .approach__title em{ font-style: italic; color: var(--co
 .vid:hover .vid__play { transform: scale(1.1); }
 
 /* 7. Final CTA */
+/* (Links to the last step leave its eyebrow some air under the header.) */
+.final { scroll-margin-top: calc(var(--header-h, 72px) + 36px); }
 .final h2 { margin-top: 16px; font-size: var(--fs-display); line-height: .92; letter-spacing: -.035em; }
 .final h2 em, .pg-cta h2 em { display: block; }
 .final .lead { margin-top: clamp(24px, 2.6vw, 42px); max-width: 36ch; }
@@ -1167,6 +1169,10 @@ h2 em, .hero__title em, .approach__title em{ font-style: italic; color: var(--co
 .is-rail-night .route-map a.is-past .route-map__dot { background: var(--cream); }
 .is-rail-night .route-map a.is-here .route-map__dot { background: var(--coral); }
 .is-rail-night .route-map__label { background: var(--cream); color: #3f243b; }
+/* (Smaller laptops: the label keeps to the empty margin, clear of the big
+   words beside it.) */
+@media (max-width: 1519.98px) { .route-map__label { left: 22px; padding: 6px 10px; font-size: 12.5px; } }
+@media (max-width: 1279.98px) { .route-map__label { left: 18px; padding: 5px 8px; font-size: 12px; } }
 @media (max-width: 1179.98px) { .route-map { display: none; } }
 @media (prefers-reduced-motion: reduce) { .route-map, .route-map__label, .route-map__dot { transition: none; } }
 

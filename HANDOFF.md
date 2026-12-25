@@ -14,7 +14,7 @@ For a new Claude chat. Everything here was checked against the site on 23 Decemb
 - **Repo:** `paolonicoletti10-dot/Florist-website-`. The name is historical; it holds this site only. Default branch `claude/egida-studio-redesign-yi72e5`; the work since 23 December is on `claude/quirky-clarke-nrbejg`, in a draft pull request.
 - **The repo is public.** Anything committed can be read by anyone. Never commit private details about Paolo, Riccardo or patients.
 - **Preview (private to Paolo):** https://claude.ai/artifact/8jNGKYqmWPkZo5jFwMANjk
-- **Client delivery:** `riccardo-lucioli-sito-2026-12-25-v10.zip`, sent to Paolo in the chat.
+- **Client delivery:** `riccardo-lucioli-sito-2026-12-25-v11.zip`, sent to Paolo in the chat.
 
 This file replaces the handoff of 9 November. `README.md` is the detailed history and is worth searching for a specific part. Keep this file up to date when something here changes.
 
@@ -205,13 +205,13 @@ A pasted review asked for the whole site, not only the opening, to speak of ovai
 ### After the fifth review (25 December)
 Scored 7.37. Done at once, because Paolo asked for it: under 1000px the inner pages have the same margin on both sides (24px; the right one was 64px, the lane of an earlier ribbon). On tablets the plum loop beside the questions is gone, since it would have crossed the bubbles.
 
-**Checked and true, not fixed yet** (the order of work is Paolo's to choose):
-- Phone hero: Riccardo's left shoulder ends in a flat cut over the ribbon.
-- «Domande» in the header lands on the questions while the chapter rail still lights «In studio»: the rail has no chapter for them.
-- The rail's label touches the big «UniSI» at 1280px.
-- The rail's «La soluzione» lands on the gallery's first frame, which is almost empty.
-- At 1280 x 720 the hero's headline is 52px, «Quattro passi» 110px. The home is 24 screens long, of which «Ti riconosci?» 4.1 and the gallery 3.8.
-- The questionnaire asks for name and phone before the problem, and puts the health answers into the WhatsApp link.
+**Fixed the same day:**
+- Phone hero: the shoulder now passes behind the ribbon. The clip follows the band's inner edge the whole way (`heroDecor` in `js/04-ribbon.js`, and `rise` in `js/06-motion.js` for the opening); picking the upper edge point by point had jumped sides where the band turns.
+- The chapter rail has a stop for the questions (06, the first step is 07), and its «La soluzione» goes to `#metodo`, the title that says it, not to the gallery's first frame.
+- The rail's label is smaller under 1520px, and the outer credentials sit at 20.5% and 79.5%, so the two never touch.
+- In-page links honour a section's own `scroll-margin-top` when it asks for more than the header.
+
+**With Paolo, as mock-ups on the plan page (nothing built):** the opening (A larger headline in the same scene, B headline on the left), the ending where the ribbon writes the R (on plum or on cream), a home about 15% shorter with nothing removed, and a questionnaire that starts from the problem and keeps the health answers out of the WhatsApp message unless the visitor adds them.
 
 **Not so:** the number of patients is confirmed; the placeholder domain only waits for the real one.
 

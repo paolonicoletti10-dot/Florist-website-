@@ -84,7 +84,9 @@
       var id = a.getAttribute("href"), target = id.length > 1 && document.querySelector(id);
       if (!target) return;
       e.preventDefault();
-      lenis.scrollTo(target, { offset: -(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) || 72), duration: 1.4 });
+      // (Below the header, or lower where the section asks for more air.)
+      var under = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) || 72, air = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+      lenis.scrollTo(target, { offset: -Math.max(under, air), duration: 1.4 });
     });
     // Modal dialogs keep the page still behind them.
     var hold = function () {
@@ -519,12 +521,14 @@
       var rise = function (man, P, Q, from, t, at, k) {
         var e = Math.max(0, (t - .3) / .7); if (!e) return;
         e = 1 - Math.pow(1 - e, 3);
-        var edge = [], i;
-        for (i = 1; i < N; i++) {
+        // (One side of the band all the way, the upper one where it ends: as
+        // in heroDecor, so his shoulder is never cut flat where it turns.)
+        var edge = [], side = 0, i;
+        for (i = N - 1; i > 0; i--) {
           var on = aim(along(i, from)); if (on < P.from || on > P.to) continue;
-          var dx = Q[i][0] - Q[i - 1][0], dy = Q[i][1] - Q[i - 1][1], l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l;
-          if (ny > 0) { nx = -nx; ny = -ny; }
-          edge.push([Q[i][0] + nx * Q[i][2] / 2, Q[i][1] + ny * Q[i][2] / 2]);
+          var dx = Q[i][0] - Q[i - 1][0], dy = Q[i][1] - Q[i - 1][1], l = Math.hypot(dx, dy) || 1, r = Q[i][2] / 2;
+          if (!side) side = dx > 0 ? -1 : 1;
+          edge.unshift([Q[i][0] - dy / l * r * side, Q[i][1] + dx / l * r * side]);
         }
         if (edge.length < 2) return;
         var a = edge[0], b = edge[edge.length - 1], o = at(P.x, P.y);
@@ -747,16 +751,19 @@
   }
 
   /* ---------- The route map ---------- */
+  // Where a chapter begins, its number and name, and where its link lands when
+  // that is not its beginning: the gallery opens on a nearly empty frame, so
+  // «La soluzione» goes to the title that says it.
   var stops = [
-    ["#fiducia", "01", "Recensioni"], ["#problema", "02", "Ti riconosci?"], ["#casi", "03", "La soluzione"],
-    ["#come-iniziare", "04", "Come iniziare"], ["#studio", "05", "In studio"], ["#parliamone", "06", "Il primo passo"]
+    ["#fiducia", "01", "Recensioni"], ["#problema", "02", "Ti riconosci?"], ["#casi", "03", "La soluzione", "#metodo"],
+    ["#come-iniziare", "04", "Come iniziare"], ["#studio", "05", "In studio"], ["#domande", "06", "Domande"], ["#parliamone", "07", "Il primo passo"]
   ].filter(function (s) { return document.querySelector(s[0]); });
   if (stops.length < 2) return;
   var nav = document.createElement("nav");
   nav.className = "route-map"; nav.setAttribute("aria-label", "Il percorso della pagina");
   var html = '<span class="route-map__track" aria-hidden="true"><span class="route-map__fill"></span></span><ol>';
   stops.forEach(function (s) {
-    html += '<li><a href="' + s[0] + '"><span class="route-map__dot" aria-hidden="true"></span><span class="route-map__num">' + s[1] + '</span><span class="route-map__label">' + s[2] + "</span></a></li>";
+    html += '<li><a href="' + (s[3] || s[0]) + '"><span class="route-map__dot" aria-hidden="true"></span><span class="route-map__num">' + s[1] + '</span><span class="route-map__label">' + s[2] + "</span></a></li>";
   });
   nav.innerHTML = html + "</ol>";
   document.body.appendChild(nav);

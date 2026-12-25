@@ -119,9 +119,10 @@
       widths: [44, 66, 70, 72, 76, 84, 88, 90, 92, 94, 96, 96, 92, 86, 80],
       portrait: [66, 12, 272, 382],
       // Riccardo sits in front of the ribbon's far side and is cut along the
-      // upper edge of the stretch that crosses in front of him.
+      // inner edge of the stretch that crosses in front of him; it starts
+      // above his shoulder, so the shoulder passes behind the band.
       portraitOver: true,
-      portraitClip: [6, 12],
+      portraitClip: [5, 12],
       segments: [
         { at: 2.1, icon: "ciclo", label: ["Ciclo irregolare"] },
         { at: 5.22, icon: "pelle", label: ["Acne"] },
@@ -482,10 +483,13 @@
         // that passes in front of him.
         var ca = g.indexAt(cfg.portraitClip[0]), cb = g.indexAt(cfg.portraitClip[1]), pts = [];
         if (cfg.portraitOver) {
-          // Along the band's upper edge, left to right, then round the top.
-          var A, B;
+          // Along the band's inner edge, from where it passes over his
+          // shoulder to the right, then round the top. (The same side all
+          // the way: picking the upper edge point by point jumped to the
+          // outer one where the band turns, and cut the shoulder flat.)
+          var A, B, sg = g.frames[cb].ny < 0 ? 1 : -1;
           for (var k = ca; k <= cb; k++) {
-            var f = g.frames[k], h = f.w / 2, sg = f.ny * h < 0 ? 1 : -1;
+            var f = g.frames[k], h = f.w / 2;
             var q = [f.x + f.nx * h * sg, f.y + f.ny * h * sg];
             if (k === ca) A = q; B = q;
             pts.push(q[0].toFixed(1) + "," + q[1].toFixed(1));
