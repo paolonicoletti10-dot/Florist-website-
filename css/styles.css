@@ -481,6 +481,20 @@ h2 em, .hero__title em, .approach__title em{ font-style: italic; color: var(--co
 
 /* 2. Social proof: his credentials, the Google stars, the moving reviews */
 .proof { text-align: center; }
+/* The turn into «Ti riconosci?» (js/05-ache.js): the room it needs under the
+   cards, and the ribbon itself, over them. The next chapter lies on top of it,
+   square-edged, on the very same plum. */
+.turn { display: none; position: absolute; left: 0; top: 0; z-index: 3; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.has-turn .turn { display: block; }
+.turn path { fill: none; stroke: #3f243b; stroke-linecap: round; stroke-linejoin: round; }
+.has-turn .proof { padding-bottom: 66vh; }
+@media (max-width: 999.98px) { .has-turn .proof { padding-bottom: 58vh; padding-bottom: 58svh; } }
+.has-turn .ache.is-live .ache__pin { border-radius: 0; }
+/* Until the ribbon fills the screen the chapter is not there; then its ground
+   is, at once (the same plum: nothing to see), and its words come up. */
+.has-turn .ache.is-turning .ache__pin { opacity: 0; transition: opacity .2s ease; }
+.has-turn .ache.is-live .ache__pin::after { content: ""; position: absolute; inset: 0; z-index: 9; background: #3f243b; opacity: 0; transition: opacity .5s ease; pointer-events: none; }
+.has-turn .ache.is-turning .ache__pin::after { opacity: 1; transition: opacity 0s .2s; }
 /* The credentials: three big words and the ribbon that unrolls under them
    (.is-in, set by the ribbon script), each word rising as the ribbon gets to
    it. The box is drawn to scale, so the ribbon always passes between them. */
@@ -706,7 +720,7 @@ h2 em, .hero__title em, .approach__title em{ font-style: italic; color: var(--co
   .ache { padding-left: 24px; padding-right: 24px; }
   .ache.is-live { --ache-run: 390vh; }
   .ache.is-live .ache__pin { padding: 0 24px; }
-  /* The marquee's band dips below its box on narrow screens: room before the chapter. */
+  /* The marquee's band dips below its box on narrow screens. */
   .marquee { margin-bottom: 56px; }
   .ache.is-live .ache__tangle { width: min(100%, 52vh); margin-top: clamp(64px, 11vh, 96px); }
   .ache.is-live .ache__beat > p:not(.ache__sign) { font-size: var(--fs-body); }

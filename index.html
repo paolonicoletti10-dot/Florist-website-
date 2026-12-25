@@ -270,20 +270,13 @@
             <li><b>Recensione</b><p><mark class="ph">[DA COMPLETARE: recensione Google reale]</mark></p></li>
           </ul>
         </div>
+        <!-- The way into «Ti riconosci?» (Paolo, 2026-12-25, after two26): the ribbon
+             comes down beside the review, turns back up under the cards and swells
+             until it is the next chapter's ground. Drawn by js/05-ache.js. -->
+        <svg class="turn" aria-hidden="true" focusable="false"><path pathLength="1"/></svg>
       </section>
 
       <div class="pin-space pin-space--proof" aria-hidden="true"></div>
-
-      <!-- The way in: two26's curved marquee in the brand's own terms, words
-           running along a ribbon (js/05-ache.js lays the path to the screen
-           width and moves the words with the scroll). -->
-      <div class="marquee" aria-hidden="true">
-        <svg class="marquee__art" focusable="false">
-          <defs><linearGradient id="marquee-ribbon" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#51394f"/><stop offset=".6" stop-color="#8d5a68"/><stop offset="1" stop-color="#e87c61"/></linearGradient></defs>
-          <path class="marquee__band" id="marquee-path" d="M0 0"/>
-          <text class="marquee__text"><textPath href="#marquee-path">Intestino e digestione • Ormoni e dimagrimento • Siena e online • Un passo alla volta • Intestino e digestione • Ormoni e dimagrimento • Siena e online • Un passo alla volta • Intestino e digestione • Ormoni e dimagrimento • Siena e online • Un passo alla volta •</textPath></text>
-        </svg>
-      </div>
 
       <!-- 1. Ti riconosci? (brand pass, 2026-12-02: replaces the knot video
            and the flower). A scroll story on one held screen (js/05-ache.js),
@@ -560,6 +553,7 @@
 
       <div class="marquee marquee--end" aria-hidden="true">
         <svg class="marquee__art" focusable="false">
+          <defs><linearGradient id="marquee-ribbon" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#51394f"/><stop offset=".6" stop-color="#8d5a68"/><stop offset="1" stop-color="#e87c61"/></linearGradient></defs>
           <path class="marquee__band" id="marquee-path-end" d="M0 0" style="stroke: url(#marquee-ribbon)"/>
           <text class="marquee__text"><textPath href="#marquee-path-end">Il primo passo • Bastano pochi minuti • Poi ne parliamo insieme • Il primo passo • Bastano pochi minuti • Poi ne parliamo insieme • Il primo passo • Bastano pochi minuti • Poi ne parliamo insieme •</textPath></text>
         </svg>

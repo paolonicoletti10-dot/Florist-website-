@@ -706,20 +706,19 @@
     // js/05-ache.js) and on into the solution, so it never leaves you.
     // The cut (Paolo, 2026-12-05): after the hero's cards the ribbon leaves
     // the screen and stays away past the reviews. It comes back in from the
-    // right under the marquee and runs down a lane into «Ti riconosci?»
-    // (whose held screen covers it and draws the knot with the same lane:
-    // js/05-ache.js). The knot lets go of it exactly where the before/after
+    // right behind «Ti riconosci?», whose ground covers it (the ribbon that
+    // turns into that ground is the chapter's own: js/05-ache.js). The knot lets go of it exactly where the before/after
     // gallery takes it (the lane is the gallery's entry), and out of the
     // gallery it carries on beside the solution.
-    var acheEl = J.querySelector("#problema"), mqEl = J.querySelector(".marquee"), lane = null, pts, from2 = null;
+    var acheEl = J.querySelector("#problema"), lane = null, pts, from2 = null;
     if (!lap && acheEl) {
       var ar = rel(acheEl, J.o), L = Math.round(W * .93), wl = 44, e0 = early[0];
       var knotIn = !!e0 && Math.abs(e0.top - ar.bottom) < 60;
       if (knotIn) { L = Math.round(e0.entry); wl = Math.round(e0.seamW || wl); e0.fromLane = true; }
       lane = { x: L, w: wl };
       if (knotIn) {
-        // (Paolo, 2026-12-05: no ribbon beside the marquee or the words.)
-        // Out of sight on the right past the marquee and into «Ti riconosci?»,
+        // (Paolo, 2026-12-05: no ribbon beside the words.)
+        // Out of sight on the right past the reviews and into «Ti riconosci?»,
         // whose held screen draws its own ribbon (in from the left, out to
         // the right); behind that screen it crosses over (zero width) and
         // comes down out of sight on the left, where the gallery takes it:
@@ -732,7 +731,8 @@
         var ey = seamRun(pts, early, w);
         from2 = { x: pts[pts.length - 1][0], y: ey, w: w };
       } else {
-        var back = mqEl ? rel(mqEl, J.o).bottom - 60 : ar.top - 320, y1 = Math.max(from.y + 260, back - 300);
+        // (Nothing beside the reviews: it comes back in behind the chapter.)
+        var y1 = Math.max(from.y + 260, ar.top + 40);
         pts = offRun(off, from.y + 160, y1, w).map(function (p) { return p.concat(1); });
         pts.push([W + wl * 2, y1 + 100, wl, 1], [L, y1 + 300, wl, 1]);
         meander(pts, L, y1 + 300, startY, wl, W * .03, { hold: [ar.top, ar.bottom], seed: 1.1 });
@@ -817,10 +817,10 @@
     // back in from the right, then runs down its right-hand lane, the one it
     // keeps through the solution, so it never leaves you.
     // The cut (2026-12-05): out of the hero on the left, the ribbon stays out
-    // of sight past the reviews, crosses over (zero width) above the marquee
-    // and comes back in from the right, down its lane into the knot, which
+    // of sight past the reviews, crosses over (zero width) behind «Ti
+    // riconosci?» and comes back in from the right, down its lane into the knot, which
     // lets go of it at the gallery's entry.
-    var acheEl = J.querySelector("#problema"), mqEl = J.querySelector(".marquee"), handover = null, pts, from2 = null;
+    var acheEl = J.querySelector("#problema"), handover = null, pts, from2 = null;
     // (Phones: the hero's ribbon leaves through the right edge. It crosses
     // over out of sight, at zero width, to the left, where the route goes on.)
     var lead = start.x - start.w / 2 > W
@@ -828,7 +828,7 @@
       : [[20, start.y + 90, w]];
     if (!lap && acheEl) {
       var ar = rel(acheEl, J.o), e0 = early[0], knotIn = !!e0 && Math.abs(e0.top - ar.bottom) < 60;
-      var back = mqEl ? rel(mqEl, J.o).top - 40 : ar.top - 300, y1 = Math.max(start.y + 300, back - 240);
+      var y1 = Math.max(start.y + 300, ar.top + 40);
       var L = knotIn ? e0.entry : entry, slim = knotIn ? Math.round(e0.seamW || w * .7) : Math.round(w * .7);
       if (knotIn) {
         // (2026-12-05: out of sight on the left all the way down to the
@@ -922,11 +922,11 @@
     var proof = { from: 0, len: 0, shift: 0 }, bn = J.querySelector(".creds"), rv = J.querySelector(".reviews"), pr = J.querySelector("#problema");
     if (pin.len && bn && rv && pr) {
       var top = bn.getBoundingClientRect().top + window.scrollY, bottom = rv.getBoundingClientRect().bottom + window.scrollY;
-      // Starts once the credentials are up in the screen, ends once the moving
-      // reviews have scrolled past.
-      var f2 = bottom - vh * .3;
+      // Starts once the credentials are up in the screen, ends as the ribbon
+      // turns under the reviews (js/05-ache.js), which then moves with the page.
+      var f2 = bottom - vh * .72;
       var from2 = Math.max(pin.from + pin.len, top - vh * .4), dist2 = f2 - from2;
-      if (dist2 > 0) { var len2 = dist2 / .78; proof = { from: Math.round(from2), len: Math.round(len2), shift: Math.round(len2 - dist2) }; }
+      if (dist2 > 0) { var len2 = dist2 / .82; proof = { from: Math.round(from2), len: Math.round(len2), shift: Math.round(len2 - dist2) }; }
     }
     J.style.setProperty("--proof-space", proof.shift + "px");
     J.style.setProperty("--proof-shift", proof.shift + "px");

@@ -1,4 +1,4 @@
-# Handoff: Riccardo Lucioli website (24 December 2026)
+# Handoff: Riccardo Lucioli website (25 December 2026)
 
 For a new Claude chat. Everything here was checked against the site on 23 December 2026, as of commit `a1217f8`.
 
@@ -10,11 +10,11 @@ For a new Claude chat. Everything here was checked against the site on 23 Decemb
 
 - **What it is:** the website of Riccardo Lucioli, nutritionist in Siena and online (gut problems: IBS, SIBO, gastritis, IBD; plus hormones and weight). Made by Paolo, who is Egida Studio.
 - **State:** design and build are finished to the current requests. The site is **not online**. It is waiting for Riccardo's material (section 6).
-- **No request is open.** Paolo's last one (four design moves out of six mock-ups) is built: see «The next four moves» in section 5.
+- **No request is open.** Paolo's last one (the ribbon that turns into «Ti riconosci?») is built: see the end of section 5.
 - **Repo:** `paolonicoletti10-dot/Florist-website-`. The name is historical; it holds this site only. Default branch `claude/egida-studio-redesign-yi72e5`; the work since 23 December is on `claude/quirky-clarke-nrbejg`, in a draft pull request.
 - **The repo is public.** Anything committed can be read by anyone. Never commit private details about Paolo, Riccardo or patients.
 - **Preview (private to Paolo):** https://claude.ai/artifact/8jNGKYqmWPkZo5jFwMANjk
-- **Client delivery:** `riccardo-lucioli-sito-2026-12-25.zip`, sent to Paolo in the chat.
+- **Client delivery:** `riccardo-lucioli-sito-2026-12-25-v2.zip`, sent to Paolo in the chat.
 
 This file replaces the handoff of 9 November. `README.md` is the detailed history and is worth searching for a specific part. Keep this file up to date when something here changes.
 
@@ -40,6 +40,7 @@ This file replaces the handoff of 9 November. `README.md` is the detailed histor
 | Numbers | Beside the credentials, no longer in the hero (Paolo, 24 December). +300 patients and +100 reviews **confirmed**; 4 = "Fasi verso l'autonomia" (phases) |
 | Hero on phones | Option B: Riccardo wrapped in the ribbon, all the symptoms on it |
 | Symptoms in the hero | Four: Gonfiore, Digestione, Confusione alimentare, Poca energia. «Diete che non durano» removed (Paolo, 25 December) |
+| Way into «Ti riconosci?» | The ribbon turns and swells into the chapter's plum, after the two26 site; the wave of words that stood there is gone (Paolo, 25 December). The one before the last section stays |
 | Icons in circles | Centred for the eye, not by the box |
 | Pages cut | Contatti, Storie reali, Domande frequenti and Guide: their links go to home sections |
 | Online page | Shares the cream design; its own plum identity was dropped |
@@ -60,7 +61,7 @@ Static HTML, CSS and JavaScript. Visitors need no build step, but the inner page
 | `tools/build-pages.mjs` | Writes the inner pages, `404.html` and `sitemap.xml`, and puts the shared header, menu and footer into every page, home and privacy included |
 | `css/styles.css` | All styles; colours, fonts and sizes are variables at the top |
 | `js/04-ribbon.js` | The home page's ribbon, hero, reviews, gallery and questionnaire |
-| `js/05-ache.js` | "Ti riconosci?" scroll story and the marquees |
+| `js/05-ache.js` | "Ti riconosci?" scroll story, the ribbon that turns into its ground, and the closing marquee |
 | `js/06-motion.js` | The opening, page transitions, menu, smooth scroll, reveals, route map |
 | `js/02…`, `js/03…`, `js/07-page.js` | Testimonials, the four-step programme, inner pages |
 | `privacy.html`, `brand.html` | Privacy notice; brand guide (hidden from Google) |
@@ -134,6 +135,16 @@ Paolo chose four of six mock-ups. Built, all in `index.html`, `css/styles.css` a
 Also fixed: between 1180 and about 1195px, with a classic scrollbar, the styles drew the desktop and the script the tablet; both now ask `wideScreen()`. The hero's headline shows without scripts. The ribbon's shadow fades at the tip instead of ending square.
 
 Page length now: last call to action at 16,135 px on desktop, 15,392 on phones (about 420 more than before these moves). Phone speed unchanged: 94 to 95 in three runs each of the build before and after, run in turn.
+
+### The turn into «Ti riconosci?» (25 December)
+Paolo sent a film of the two26 site: a ribbon makes a turn and swells until it is the next section. Built in place of the wave of words (`turn` in `js/05-ache.js`, `.turn` in the styles, one empty `<svg class="turn">` at the end of `#fiducia`):
+- One line, in deep plum: in from the right beside the review, down the margin, round, up into an arch below the cards, out through the bottom. The scroll decides how much is drawn and how wide it is, so it runs backwards too. It lives inside `#fiducia`, so it never slips against the page.
+- All its timings hang on one number, `foot`: where the bottom of the cards stands on the screen. `when` says which point is reached when, `from` and `to` when it swells. Two sets: from 1000px up, and below.
+- Until it fills the screen the chapter is invisible (`is-turning`); then its ground is there at once, on the same `#3f243b`, and its words fade in. If the chapter's plum ever changes, change the `.turn` stroke and the `::after` cover with it.
+- Without scripts or with reduced motion there is no turn: the chapter comes up as a sheet with rounded corners, as before.
+- The shared gradient `#marquee-ribbon` now lives in the closing marquee.
+
+The page is 93px longer on desktop and 220 on phones. Frames cost the same as with the wave.
 
 ## 6. Still open
 

@@ -1,5 +1,5 @@
-/* «01 Ti riconosci?» as a scroll story, and the ribbon marquee that leads
- * into it (brand pass, 2026-12-02).
+/* «02 Ti riconosci?» as a scroll story, and the ribbon that turns into its
+ * ground (the turn: Paolo, 2026-12-25); the closing marquee.
  *
  * The section holds one screen still (CSS: .ache.is-live) while the scroll
  * runs through it, as progress p from 0 to 1. The chapter is a sheet of deep
@@ -508,15 +508,99 @@
   }
 
   var top = 72, run = 1, raf = 0, lastP = -1, fresh = true, lastT = 0, moving = false;
-  var inked = false, calm = 0, hand = null, grab = -1, pulled = false, goal = 0, wasNight = null, wasRail = null, light = 0, reveal = 0;
+  var inked = false, calm = 0, hand = null, grab = -1, pulled = false, goal = 0, wasNight = null, wasRail = null, wasTurning = false, light = 0, reveal = 0;
   var theme = document.querySelector('meta[name="theme-color"]'), themeDay = theme ? theme.content : "";
   function measure() {
     top = parseFloat(getComputedStyle(pin).top) || 0;
     run = Math.max(1, sec.offsetHeight - pin.offsetHeight);
+    if (turn) turn.lay();
     layout();
   }
   var said = {};
   function set(name, v) { if (said[name] !== v) { said[name] = v; sec.style.setProperty(name, v); } }
+  /* The turn (Paolo, 2026-12-25, after two26). The ribbon comes in from the
+     right beside the review, runs down the margin (phones have none: there it
+     comes in under the cards), dips, comes back up in an arch below the cards
+     and swells until it is the ground of this chapter, which scrolls in over
+     it with no edge to see. It lives in the page, inside the proof, so it
+     never slips against it; the scroll only sets how much is drawn and how
+     wide. Everything is timed by where the foot of the cards stands on the
+     screen (`foot`, in screens). */
+  var turn = (function () {
+    var svg = document.querySelector(".turn"), proof = svg && svg.closest(".proof"), cards = proof && proof.querySelector(".reviews");
+    if (!cards) return null;
+    var path = svg.querySelector("path"), t = null, drawn = -1, wide = -1;
+    root.classList.add("has-turn");
+    function far(x, y) {
+      var best = 1e9;
+      for (var i = 0; i < t.pts.length; i++) best = Math.min(best, Math.hypot(t.pts[i][0] - x, t.pts[i][1] - y));
+      return best;
+    }
+    function lay() {
+      var box = proof.getBoundingClientRect(), W = box.width, V = window.innerHeight, big = W >= 1000;
+      if (!W) return;
+      var foot = cards.getBoundingClientRect().bottom - box.top, end = box.height, key = [W, Math.round(foot), Math.round(end), big ? V : 0].join();
+      if (t && t.key === key) return;
+      var first = proof.querySelector(".praise").getBoundingClientRect().top - box.top - foot;
+      // (Phones resize as their address bar comes and goes: their room is in svh.)
+      if (!big) V = (end - foot) / .58;
+      // One long sweep down and to the left, a tight turn at its foot, an
+      // arch below the cards, and out through the bottom.
+      var w = big ? Math.min(150, W * .078) : Math.max(42, W * .115), P = [], mark = {};
+      var ra = W * (big ? .1 : .155), rv = W * (big ? .068 : .115), xa = W * (big ? .37 : .335);
+      var peak = w / 2 + V * (big ? .07 : .05), ya = peak + ra, xv = xa + ra + rv, yv = ya + V * .015;
+      var x0 = big ? W * .935 : W * 1.0, y0 = big ? first * .34 : V * .03, i;
+      // Short straight steps joined round: a plain polyline still swells
+      // cleanly when it is far wider than its own turns.
+      function add(x, y) { var q = P[P.length - 1]; P.push([x, y + foot, q ? q[2] + Math.hypot(x - q[0], y + foot - q[1]) : 0]); }
+      function here(name) { mark[name] = P[P.length - 1][2]; }
+      function arc(x, y, rx, ry, from, to, name) {
+        for (var k = 1; k <= 24; k++) { var a = (from + (to - from) * k / 24) * Math.PI / 180; add(x + rx * Math.cos(a), y + ry * Math.sin(a)); }
+        here(name);
+      }
+      var fall = big ? y0 - first + V * .05 : V * .07, lean = big ? W - x0 + w * .8 : w * .9;
+      for (i = 12; i >= 0; i--) { add(x0 + lean * i * i / 144, y0 - fall * i / 12); if (i === 12) here("in"); }
+      here("mid");
+      arc(xv, y0, x0 - xv, yv + rv - y0, 0, 90, "foot");
+      arc(xv, yv, rv, rv, 90, 180, "up");
+      arc(xa, ya, ra, ra, 0, -90, "top");
+      arc(xa, ya, ra, ra, -90, -180, "down");
+      add(xa - ra, V * 1.15); here("out");
+      // Which point of the line is reached when.
+      var when = big ? [[.88 - first / V, "in"], [.8 - y0 / V, "mid"], [.64, "foot"], [.6, "up"], [.55, "top"], [.51, "down"], [.42, "out"]]
+        : [[.98, "in"], [.8, "foot"], [.76, "up"], [.69, "top"], [.63, "down"], [.54, "out"]];
+      t = { pts: P };
+      t.key = key; t.W = W; t.foot = foot; t.w = w; t.when = when.map(function (k) { return [k[0], mark[k[1]] / mark.out]; });
+      t.from = big ? .56 : .66; t.to = big ? .04 : .14;
+      // How wide it has to get: to the farthest corner of the screen it fills,
+      // and on down to where the chapter's own ground begins.
+      var most = 0, from = -t.to * V, to = Math.max(from + V, end - foot);
+      for (i = 0; i <= 8; i++) for (var j = 0; j <= 8; j++) most = Math.max(most, far(W * i / 8, foot + from + (to - from) * j / 8));
+      t.full = most * 2 + 12; t.V = V;
+      path.setAttribute("d", "M" + t.pts.map(function (p) { return p[0].toFixed(1) + " " + p[1].toFixed(1); }).join("L"));
+      drawn = wide = -1;
+    }
+    // How many of five spots across the screen, at height y, are on the ribbon?
+    function across(y) { var n = 0; for (var i = 0; i <= 4; i++) if (far(t.W * i / 4, y) < wide / 2) n++; return n; }
+    function move() {
+      if (!t) return { bar: false, rail: false, full: false };
+      var V = window.innerHeight, top = proof.getBoundingClientRect().top, foot = (top + t.foot) / t.V, w = t.when, n = w.length, d = 1, i;
+      if (foot >= w[0][0]) d = 0;
+      else for (i = 1; i < n; i++) if (foot > w[i][0]) { d = w[i - 1][1] + (w[i][1] - w[i - 1][1]) * (w[i - 1][0] - foot) / (w[i - 1][0] - w[i][0]); break; }
+      d = Math.round(d * 2000) / 2000;
+      if (d !== drawn) {
+        drawn = d;
+        path.style.visibility = d ? "" : "hidden";
+        path.style.strokeDasharray = d < 1 ? d + " 2" : "none";
+      }
+      var size = Math.round(t.w * Math.pow(t.full / t.w, Math.pow(clamp((t.from - foot) / (t.from - t.to)), 1.1)) * 2) / 2;
+      if (size !== wide) { wide = size; path.style.strokeWidth = size + "px"; }
+      if (foot > t.from) return { bar: false, rail: false, full: false };
+      return { bar: across(60 - top) >= 4, rail: far(18, V / 2 - top) < wide / 2, full: foot <= t.to };
+    }
+    if ("ResizeObserver" in window) new ResizeObserver(function () { lay(); ask(); }).observe(proof);
+    return { lay: lay, move: move };
+  })();
   // The header, the chapter rail and the phone's own bar follow the ground.
   function night(on) {
     if (on === wasNight) return;
@@ -629,15 +713,19 @@
     raf = 0;
     if (!geo) return;
     var r = sec.getBoundingClientRect(), p = clamp((top - r.top) / run), away = r.top > window.innerHeight || r.bottom < 0;
+    var lead = turn && r.top > top ? turn.move() : null, turning = !!lead && !lead.full;
+    // Until the ribbon fills the screen the chapter has no ground of its own:
+    // it comes up on the ribbon's, and shows once that is all there is.
+    if (turning !== wasTurning) { wasTurning = turning; sec.classList.toggle("is-turning", turning); }
     // The sheet comes up with rounded corners and squares off as it arrives.
-    if (p === 0 && !away) pin.style.setProperty("--ache-r", Math.max(0, Math.min(1, (r.top - top) / 160)).toFixed(3));
+    if (!turn && p === 0 && !away) pin.style.setProperty("--ache-r", Math.max(0, Math.min(1, (r.top - top) / 160)).toFixed(3));
     else if (p > 0 && lastP <= 0) pin.style.setProperty("--ache-r", "0");
     var moved = p !== lastP;
     if (moved) { lastP = p; calm = 0; story(p); }
-    // The ground under the header: plum from the moment the sheet gets there
-    // until the light reaches it.
-    night(r.top <= top + 2 && r.bottom > top && light < geo.sun[1] + 20);
-    var half = window.innerHeight / 2, rail = r.top < half - 60 && r.bottom > half && light < 120;
+    // The ground under the header: plum from the moment the ribbon (or the
+    // sheet) gets there until the light reaches it.
+    night(!!lead && lead.bar || r.top <= top + 2 && r.bottom > top && light < geo.sun[1] + 20);
+    var half = window.innerHeight / 2, rail = !!lead && lead.rail || r.top < half - 60 && r.bottom > half && light < 120;
     if (rail !== wasRail) { wasRail = rail; root.classList.toggle("is-rail-night", rail); }
     if (fresh) { px.set(gx); py.set(gy); vx.fill(0); vy.fill(0); }
     var dt = lastT ? Math.min(.032, (now - lastT) / 1000) : .016;
