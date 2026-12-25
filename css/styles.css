@@ -486,7 +486,7 @@ h2 em, .hero__title em, .approach__title em{ font-style: italic; color: var(--co
    square-edged, on the very same plum. */
 .turn { display: none; position: absolute; left: 0; top: 0; z-index: 3; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .has-turn .turn { display: block; }
-.turn path { fill: none; stroke: #3f243b; stroke-linecap: round; stroke-linejoin: round; }
+.turn path { fill: none; stroke: url(#turn-ribbon); stroke-linecap: round; stroke-linejoin: round; }
 .has-turn .proof { padding-bottom: 66vh; }
 @media (max-width: 999.98px) { .has-turn .proof { padding-bottom: 58vh; padding-bottom: 58svh; } }
 .has-turn .ache.is-live .ache__pin { border-radius: 0; }

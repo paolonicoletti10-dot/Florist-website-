@@ -431,7 +431,7 @@
   function css(c) { return "rgb(" + (c[0] | 0) + "," + (c[1] | 0) + "," + (c[2] | 0) + ")"; }
   // The thread is drawn in solid colours: see-through ones would show a dot
   // wherever two of its pieces meet.
-  var THIN_NIGHT = rgb("#bfa9b3"), THIN_DAY = rgb("#a9949d"), DUSK = rgb("#91607c"), MID = rgb("#a8606a"), CORAL = rgb("#e87c61"), first = rgb("#51394f");
+  var THIN_NIGHT = rgb("#bfa9b3"), THIN_DAY = rgb("#a9949d"), DUSK = rgb("#91607c"), MID = rgb("#a8606a"), CORAL = rgb("#e87c61"), NIGHT = rgb("#3f243b"), first = rgb("#51394f");
 
   var geo = null;
   function layout() {
@@ -518,18 +518,18 @@
   }
   var said = {};
   function set(name, v) { if (said[name] !== v) { said[name] = v; sec.style.setProperty(name, v); } }
-  /* The turn (Paolo, 2026-12-25, after two26). The ribbon comes in from the
-     right beside the review, runs down the margin (phones have none: there it
-     comes in under the cards), dips, comes back up in an arch below the cards
-     and swells until it is the ground of this chapter, which scrolls in over
-     it with no edge to see. It lives in the page, inside the proof, so it
-     never slips against it; the scroll only sets how much is drawn and how
-     wide. Everything is timed by where the foot of the cards stands on the
-     screen (`foot`, in screens). */
+  /* The turn (Paolo, 2026-12-25, after two26). The ribbon comes back in from
+     the left, where the credentials' own went out, runs down the margin beside
+     the review (phones have none: there it comes in under the cards), sweeps
+     across to the right, loops over itself and swells until it is the ground
+     of this chapter, which scrolls in over it with no edge to see. It lives in
+     the page, inside the proof, so it never slips against it; the scroll only
+     sets how much is drawn and how wide. Everything is timed by where the foot
+     of the cards stands on the screen (`foot`, in screens). */
   var turn = (function () {
     var svg = document.querySelector(".turn"), proof = svg && svg.closest(".proof"), cards = proof && proof.querySelector(".reviews");
     if (!cards) return null;
-    var path = svg.querySelector("path"), t = null, drawn = -1, wide = -1;
+    var path = svg.querySelector("path"), band = svg.querySelector("linearGradient"), stops = band.querySelectorAll("stop"), t = null, drawn = -1, wide = -1;
     root.classList.add("has-turn");
     function far(x, y) {
       var best = 1e9;
@@ -544,34 +544,38 @@
       var first = proof.querySelector(".praise").getBoundingClientRect().top - box.top - foot;
       // (Phones resize as their address bar comes and goes: their room is in svh.)
       if (!big) V = (end - foot) / .58;
-      // One long sweep down and to the left, a tight turn at its foot, an
-      // arch below the cards, and out through the bottom.
-      var w = big ? Math.min(150, W * .078) : Math.max(42, W * .115), P = [], mark = {};
-      var ra = W * (big ? .1 : .155), rv = W * (big ? .068 : .115), xa = W * (big ? .37 : .335);
-      var peak = w / 2 + V * (big ? .07 : .05), ya = peak + ra, xv = xa + ra + rv, yv = ya + V * .015;
-      var x0 = big ? W * .935 : W * 1.0, y0 = big ? first * .34 : V * .03, i;
+      // Set out as if it came from the right (`add` mirrors it): one long sweep
+      // down and to the left that runs into the foot of a round loop, up its
+      // far side, over the top, down across itself and away to the side.
+      var w = big ? Math.min(150, W * .078) : Math.max(42, W * .115), P = [], mark = {}, i;
+      var r = big ? Math.min(W * .13, V * .2) : W * .19, xa = W * (big ? .36 : .34), ya = w / 2 + V * (big ? .07 : .115) + r;
+      var x0 = big ? W * .935 : W, y0 = big ? first * .34 : V * .03;
       // Short straight steps joined round: a plain polyline still swells
       // cleanly when it is far wider than its own turns.
-      function add(x, y) { var q = P[P.length - 1]; P.push([x, y + foot, q ? q[2] + Math.hypot(x - q[0], y + foot - q[1]) : 0]); }
+      function add(x, y) { x = W - x; y += foot; var q = P[P.length - 1]; P.push([x, y, q ? q[2] + Math.hypot(x - q[0], y - q[1]) : 0]); }
       function here(name) { mark[name] = P[P.length - 1][2]; }
-      function arc(x, y, rx, ry, from, to, name) {
-        for (var k = 1; k <= 24; k++) { var a = (from + (to - from) * k / 24) * Math.PI / 180; add(x + rx * Math.cos(a), y + ry * Math.sin(a)); }
-        here(name);
+      function curve(a, b, c, d) {
+        for (var k = 1; k <= 28; k++) { var u = k / 28, v = 1 - u, n = [v * v * v, 3 * v * v * u, 3 * v * u * u, u * u * u];
+          add(n[0] * a[0] + n[1] * b[0] + n[2] * c[0] + n[3] * d[0], n[0] * a[1] + n[1] * b[1] + n[2] * c[1] + n[3] * d[1]); }
       }
+      function arc(from, to, name) { for (var k = 1; k <= 20; k++) { var a = (from + (to - from) * k / 20) * Math.PI / 180; add(xa + r * Math.cos(a), ya + r * Math.sin(a)); } here(name); }
       var fall = big ? y0 - first + V * .05 : V * .07, lean = big ? W - x0 + w * .8 : w * .9;
       for (i = 12; i >= 0; i--) { add(x0 + lean * i * i / 144, y0 - fall * i / 12); if (i === 12) here("in"); }
       here("mid");
-      arc(xv, y0, x0 - xv, yv + rv - y0, 0, 90, "foot");
-      arc(xv, yv, rv, rv, 90, 180, "up");
-      arc(xa, ya, ra, ra, 0, -90, "top");
-      arc(xa, ya, ra, ra, -90, -180, "down");
-      add(xa - ra, V * 1.15); here("out");
+      var A = 58 * Math.PI / 180, jx = xa + r * Math.cos(A), jy = ya + r * Math.sin(A), pull = (x0 - jx) * .46;
+      curve([x0, y0], [x0, y0 + (jy - y0) * .56], [jx + pull, jy - pull / Math.tan(A)], [jx, jy]);
+      here("join");
+      arc(58, 180, "side"); arc(180, 270, "top"); arc(270, 360, "down");
+      // (Past itself it carries on the way it was going, like a coaster's loop.)
+      curve([xa + r, ya], [xa + r, ya + r * 1.5], [xa + r * .1, ya + r * 2.5], [xa - r * 3.3, ya + r * 3.2]); here("out");
       // Which point of the line is reached when.
-      var when = big ? [[.88 - first / V, "in"], [.8 - y0 / V, "mid"], [.64, "foot"], [.6, "up"], [.55, "top"], [.51, "down"], [.42, "out"]]
-        : [[.98, "in"], [.8, "foot"], [.76, "up"], [.69, "top"], [.63, "down"], [.54, "out"]];
+      var when = big ? [[.88 - first / V, "in"], [.8 - y0 / V, "mid"], [.64, "join"], [.585, "side"], [.54, "top"], [.49, "down"], [.4, "out"]]
+        : [[.98, "in"], [.83, "join"], [.77, "side"], [.71, "top"], [.65, "down"], [.55, "out"]];
+      // Coral where it comes in, the chapter's plum by the time it loops.
+      [["x1", P[0][0]], ["y1", P[0][1]], ["x2", W - jx], ["y2", jy + foot]].forEach(function (k) { band.setAttribute(k[0], k[1].toFixed(1)); });
       t = { pts: P };
       t.key = key; t.W = W; t.foot = foot; t.w = w; t.when = when.map(function (k) { return [k[0], mark[k[1]] / mark.out]; });
-      t.from = big ? .56 : .66; t.to = big ? .04 : .14;
+      t.from = big ? .5 : .66; t.to = big ? .04 : .14;
       // How wide it has to get: to the farthest corner of the screen it fills,
       // and on down to where the chapter's own ground begins.
       var most = 0, from = -t.to * V, to = Math.max(from + V, end - foot);
@@ -593,10 +597,17 @@
         path.style.visibility = d ? "" : "hidden";
         path.style.strokeDasharray = d < 1 ? d + " 2" : "none";
       }
-      var size = Math.round(t.w * Math.pow(t.full / t.w, Math.pow(clamp((t.from - foot) / (t.from - t.to)), 1.1)) * 2) / 2;
-      if (size !== wide) { wide = size; path.style.strokeWidth = size + "px"; }
+      var size = Math.round(t.w * Math.pow(t.full / t.w, Math.pow(clamp((t.from - foot) / (t.from - t.to)), 1.25)) * 2) / 2;
+      if (size !== wide) {
+        wide = size;
+        path.style.strokeWidth = size + "px";
+        // As it swells the coral goes: one plain plum well before it is full.
+        var k = clamp((size / t.w - 1) / 1.4);
+        path.style.stroke = k < 1 ? "" : "#3f243b";
+        stops[0].style.stopColor = css(blend(CORAL, NIGHT, k)); stops[1].style.stopColor = css(blend(MID, NIGHT, k));
+      }
       if (foot > t.from) return { bar: false, rail: false, full: false };
-      return { bar: across(60 - top) >= 4, rail: far(18, V / 2 - top) < wide / 2, full: foot <= t.to };
+      return { bar: across(60 - top) >= 4, rail: Math.max(far(18, V / 2 - 80 - top), far(18, V / 2 + 80 - top)) < wide / 2, full: foot <= t.to };
     }
     if ("ResizeObserver" in window) new ResizeObserver(function () { lay(); ask(); }).observe(proof);
     return { lay: lay, move: move };

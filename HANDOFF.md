@@ -14,7 +14,7 @@ For a new Claude chat. Everything here was checked against the site on 23 Decemb
 - **Repo:** `paolonicoletti10-dot/Florist-website-`. The name is historical; it holds this site only. Default branch `claude/egida-studio-redesign-yi72e5`; the work since 23 December is on `claude/quirky-clarke-nrbejg`, in a draft pull request.
 - **The repo is public.** Anything committed can be read by anyone. Never commit private details about Paolo, Riccardo or patients.
 - **Preview (private to Paolo):** https://claude.ai/artifact/8jNGKYqmWPkZo5jFwMANjk
-- **Client delivery:** `riccardo-lucioli-sito-2026-12-25-v2.zip`, sent to Paolo in the chat.
+- **Client delivery:** `riccardo-lucioli-sito-2026-12-25-v3.zip`, sent to Paolo in the chat.
 
 This file replaces the handoff of 9 November. `README.md` is the detailed history and is worth searching for a specific part. Keep this file up to date when something here changes.
 
@@ -40,7 +40,7 @@ This file replaces the handoff of 9 November. `README.md` is the detailed histor
 | Numbers | Beside the credentials, no longer in the hero (Paolo, 24 December). +300 patients and +100 reviews **confirmed**; 4 = "Fasi verso l'autonomia" (phases) |
 | Hero on phones | Option B: Riccardo wrapped in the ribbon, all the symptoms on it |
 | Symptoms in the hero | Four: Gonfiore, Digestione, Confusione alimentare, Poca energia. «Diete che non durano» removed (Paolo, 25 December) |
-| Way into «Ti riconosci?» | The ribbon turns and swells into the chapter's plum, after the two26 site; the wave of words that stood there is gone (Paolo, 25 December). The one before the last section stays |
+| Way into «Ti riconosci?» | The ribbon comes in from the left, loops over itself on the right and swells into the chapter's plum, after the two26 site; the wave of words that stood there is gone (Paolo, 25 December). The one before the last section stays |
 | Icons in circles | Centred for the eye, not by the box |
 | Pages cut | Contatti, Storie reali, Domande frequenti and Guide: their links go to home sections |
 | Online page | Shares the cream design; its own plum identity was dropped |
@@ -137,14 +137,14 @@ Also fixed: between 1180 and about 1195px, with a classic scrollbar, the styles 
 Page length now: last call to action at 16,135 px on desktop, 15,392 on phones (about 420 more than before these moves). Phone speed unchanged: 94 to 95 in three runs each of the build before and after, run in turn.
 
 ### The turn into «Ti riconosci?» (25 December)
-Paolo sent a film of the two26 site: a ribbon makes a turn and swells until it is the next section. Built in place of the wave of words (`turn` in `js/05-ache.js`, `.turn` in the styles, one empty `<svg class="turn">` at the end of `#fiducia`):
-- One line, in deep plum: in from the right beside the review, down the margin, round, up into an arch below the cards, out through the bottom. The scroll decides how much is drawn and how wide it is, so it runs backwards too. It lives inside `#fiducia`, so it never slips against the page.
+Paolo sent two films of the two26 site: a ribbon loops over itself and swells until it is the next section. He asked for it mirrored (in from the left) and with a full loop, not a turn. Built in place of the wave of words (`turn` in `js/05-ache.js`, `.turn` in the styles, one empty `<svg class="turn">` at the end of `#fiducia`):
+- One line: in from the left beside the review, where the credentials' ribbon went out (so coral at first, plum by the loop), down the margin, across to the right, round a full loop below the cards and away to the side. It is set out in the code as if from the right; `add()` mirrors it. The scroll decides how much is drawn and how wide it is, so it runs backwards too. It lives inside `#fiducia`, so it never slips against the page.
 - All its timings hang on one number, `foot`: where the bottom of the cards stands on the screen. `when` says which point is reached when, `from` and `to` when it swells. Two sets: from 1000px up, and below.
 - Until it fills the screen the chapter is invisible (`is-turning`); then its ground is there at once, on the same `#3f243b`, and its words fade in. If the chapter's plum ever changes, change the `.turn` stroke and the `::after` cover with it.
 - Without scripts or with reduced motion there is no turn: the chapter comes up as a sheet with rounded corners, as before.
 - The shared gradient `#marquee-ribbon` now lives in the closing marquee.
 
-The page is 93px longer on desktop and 220 on phones. Frames cost the same as with the wave.
+The page is 93px longer on desktop and 220 on phones. The ribbon adds about 4 ms to a frame of 45 (desktop, software rendering).
 
 ## 6. Still open
 
