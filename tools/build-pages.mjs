@@ -8,6 +8,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { pages } from "../content/pages.mjs";
 import { illus, ILLUS_DEFS } from "./illus.mjs";
+import { gut, wave, italy } from "./scenes.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://YOUR-DOMAIN.it/";
@@ -229,15 +230,26 @@ function section(s, root, i) {
           <figure class="cross__pic"><img src="assets/img/${s.photo}" alt="" width="${s.w}" height="${s.h}" loading="lazy"></figure>
         </div>
       </section>`).replace(/src="assets\//g, `src="${root}assets/`);
+  } else if (s.type === "gut") {
+    // «Il tuo disturbo, la tua pagina.» (Intestino): the ribbon draws the gut.
+    inner = gut(s.cards, head(s, i, false), ARROW);
+  } else if (s.type === "wave") {
+    // «Quattro fasi» (Ormoni): the wave that settles.
+    inner = wave(s.steps, `<div class="pg-head pg-head--split">
+              <p class="eyebrow"><span class="chapter-num" aria-hidden="true">${num(i)}</span>${s.eyebrow}</p>
+              <h2 id="s${i}" data-lines>${s.title}</h2>
+              <p class="lead">${s.lead}</p>
+            </div>`);
   } else if (s.type === "rules") {
     // The method's four steps as stacking rows (a condition's page, Paolo
     // 2026-12-08, after the "office rules" reference): each row sticks a
     // little lower than the last, so the next slides up over it and the
     // titles pile up into a list. No ribbon here: Intestino has it.
-    inner = `<div class="pg-head pg-head--split">
+    // (`scene`: Italy opens the section, with the head beside it: Online.)
+    inner = `${s.scene ? italy(head(s, i, false)) : `<div class="pg-head pg-head--split">
             <p class="eyebrow"><span class="chapter-num" aria-hidden="true">${num(i)}</span>${s.eyebrow}</p>
             <h2 id="s${i}" data-lines>${s.title}</h2>${s.lead ? `\n            <p class="lead">${s.lead}${s.link ? ` <a class="pg__more" href="${s.link.href}">${s.link.label} ${ARROW}</a>` : ""}</p>` : ""}
-          </div>
+          </div>`}
         <ol class="rules" style="--n:${s.steps.length}">
 ${s.steps.map((st, j) => `          <li class="rule" style="--i:${j}"><p class="rule__label">${s.label || "Passo"} <span>${num(j + 1)}</span></p><h3>${st.title}</h3><p class="rule__body">${st.body}</p></li>`).join("\n")}
         </ol>`;
@@ -306,7 +318,7 @@ ${s.steps.map((st, j) => `            <li class="journey__step"><span class="jou
 ${s.stories.map((n) => `          <li class="pg-story"><figure class="pg-story__pair"><span class="pg-story__shot"><img src="assets/img/story-${n}-before.webp" alt="Prima, fotografia fornita della sequenza ${n}" loading="lazy" decoding="async" data-pic><small>Prima</small></span><span class="pg-story__shot"><img src="assets/img/story-${n}-after.webp" alt="Dopo, fotografia fornita della sequenza ${n}" loading="lazy" decoding="async" data-pic><small>Dopo</small></span></figure><p class="pg-story__num">${num(n)}</p><p>${"<mark class=\"ph\">[DA COMPLETARE: la storia in breve, con il consenso scritto]</mark>"}</p></li>`).join("\n")}
         </ul>`;
   }
-  return fix(`      <section class="pg-sec pg-sec--${s.type}" aria-labelledby="s${i}">${s.twirl ? "\n        " + twirl(...s.twirl) : ""}
+  return fix(`      <section class="pg-sec pg-sec--${s.type}${s.scene ? " pg-sec--scene" : ""}" aria-labelledby="s${i}">${s.twirl ? "\n        " + twirl(...s.twirl) : ""}
         ${inner}
       </section>`).replace(/src="assets\//g, `src="${root}assets/`).replace(/href="#questionario"/g, `href="${root}#questionario"`);
 }
@@ -457,7 +469,7 @@ ${p.sections.some((s) => s.programme) ? `  <script src="${root}js/03-programme-g
 ` : ""}  <script src="${root}assets/vendor/lenis.min.js"></script>
   <script src="${root}js/06-motion.js"></script>
   <script src="${root}js/07-page.js"></script>
-</body>
+${p.sections.some((s) => s.scene || s.type === "gut" || s.type === "wave") ? `  <script src="${root}js/08-scenes.js"></script>\n` : ""}</body>
 </html>
 `;
 }

@@ -156,7 +156,9 @@ export const pages = [
         lead: "Non una lista di cibi vietati: un percorso in quattro fasi, costruito sui tuoi sintomi e sui tuoi tempi.",
         tapes: ["Un passo alla volta • Intestino e digestione • Al tuo ritmo", "Il mio metodo • Siena e online • Quattro passi"],
         steps: INTESTINO_SHORT },
-      { type: "tiles", twirl: ["r", "plum"], eyebrow: "Per chi è", title: "Il tuo disturbo, <em>la tua pagina.</em>", lead: `Quattro disturbi, quattro pagine: cosa sapere e come lavoriamo, per ognuno. Tutti anche <a href="online/">online, in tutta Italia</a>.`, cards: CONDITIONS },
+      // (Paolo's choice, 2026-12-25: the ribbon draws the gut. The conditions
+      // follow it down, from the stomach on.)
+      { type: "gut", eyebrow: "Per chi è", title: "Il tuo disturbo, <em>la tua pagina.</em>", lead: `Quattro disturbi, quattro pagine: cosa sapere e come lavoriamo, per ognuno. Tutti anche <a href="online/">online, in tutta Italia</a>.`, cards: [CONDITIONS[2], CONDITIONS[1], CONDITIONS[0], CONDITIONS[3]] },
       { type: "chat", layout: "stack", twirl: ["l", "blush"], eyebrow: "Domande", title: "Prima di scrivermi, <em>le domande di tutti.</em>", items: FAQ_BASE.slice(0, 3) },
       { type: "cross", href: "ormoni-dimagrimento/", title: "Ormoni e <em>dimagrimento?</em>", body: "Un percorso di dimagrimento costruito sulla tua situazione, con un ritmo sostenibile.", photo: "riccardo-ormoni.webp", w: 417, h: 590 },
     ],
@@ -180,9 +182,9 @@ export const pages = [
     big: { words: ["Ormoni e", "dimagrimento."], sub: "Con gradualità.", photo: "riccardo-ormoni.webp", w: 417, h: 590, alt: "Riccardo Lucioli, nutrizionista, in camice, indica in alto",
       band: "Ritmo sostenibile • Su misura • Gradualità • Siena e online • Un’app dedicata • " },
     sections: [
-      { type: "journey", eyebrow: "Il mio metodo", title: "Quattro fasi, <em>un ritmo sostenibile.</em>",
+      // (Paolo's choice, 2026-12-25: a nervous wave that settles.)
+      { type: "wave", eyebrow: "Il mio metodo", title: "Quattro fasi, <em>un ritmo sostenibile.</em>",
         lead: "Non una dieta lampo: un percorso in quattro fasi, costruito sulla tua situazione e adattato nel tempo.",
-        tapes: ["Con gradualità • Ormoni e dimagrimento • Un ritmo sostenibile", "Il mio metodo • Siena e online • Quattro fasi"],
         steps: [
           { title: "Avviare il percorso", body: "Una prima fase mirata, sulla tua situazione." },
           { title: "Stabilizzare e adattare", body: "Il piano si adatta a come rispondi." },
@@ -213,10 +215,11 @@ export const pages = [
     faqSchema: true,
     service: { name: "Consulenza nutrizionale online", serviceType: "Consulenza nutrizionale", areaServed: "Italia" },
     sections: [
-      { type: "text", twirl: ["r", "plum"], eyebrow: "In breve", title: "Una consulenza nutrizionale online, <em>come in studio.</em>", body: [
+      { type: "text", eyebrow: "In breve", title: "Una consulenza nutrizionale online, <em>come in studio.</em>", body: [
         "Seguo persone in studio a Siena e online in tutta Italia. Se abiti lontano, hai poco tempo per spostarti o sei spesso in viaggio, puoi fare il percorso da casa tua: cambia solo il luogo, non il percorso.",
         "Il questionario, la prima call gratuita, il piano alimentare su misura e il contatto di ogni settimana sono gli stessi. Il percorso si costruisce sulla tua situazione e sui tuoi tempi, non su una dieta uguale per tutti." ] },
-      { type: "rules", eyebrow: "Come funziona online", title: "Lo stesso percorso, <em>a distanza.</em>", label: "Online", steps: [
+      // (Paolo's choice, 2026-12-25: Italy in one line before the steps.)
+      { type: "rules", scene: "italy", eyebrow: "Come funziona online", title: "Lo stesso percorso, <em>a distanza.</em>", lead: "In studio a Siena e online in tutta Italia: cambia solo il luogo.", label: "Online", steps: [
         { title: "Il questionario", body: "Bastano pochi minuti; me lo mandi su WhatsApp." },
         { title: "La prima call, gratuita", body: "Capiamo la tua situazione e decidiamo insieme come procedere, senza impegno." },
         { title: "Il tuo piano", body: "La prima dieta entro 24–48 ore, poi una call per spiegarti tutto." },

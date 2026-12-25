@@ -1,0 +1,253 @@
+/* The scenes of the inner pages (Paolo's choice, 2026-12-25), one for each
+ * path, drawn by tools/scenes.mjs:
+ *   Intestino  a lit stretch of ribbon travels down the gut with the scroll
+ *              and rests on each condition; pointing at one calls it there
+ *   Ormoni     the wave draws itself across, nervous at first, then level;
+ *              it trembles only while the page is moving
+ *   Online     Italy in one line, then the threads leaving Siena; a thread
+ *              follows the pointer over the land
+ * Each works out where it is from the page's place alone, so scrolling back
+ * plays it backwards. Without this script, or with reduced motion, all three
+ * stand finished.
+ */
+(function () {
+  "use strict";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
+  var ease = function (v) { return v * v * (3 - 2 * v); };
+  var scenes = [], raf = 0, last = 0;
+
+  // How far a scene has come: `enter` from its top showing low on the screen
+  // to its top under the header, then `run` for as long as it is held there.
+  function place(box, pin) {
+    var vh = window.innerHeight, r = box.getBoundingClientRect();
+    if (r.bottom < -100 || r.top > vh + 100) return { seen: false, enter: +(r.top < 0), run: +(r.top < 0) };
+    var top = parseFloat(getComputedStyle(pin).top) || 72;
+    var room = r.height - pin.offsetHeight;
+    return {
+      seen: true,
+      enter: clamp((vh * .72 - r.top) / (vh * .72 - top)),
+      // (Where nothing holds it, it runs as it passes by.)
+      run: room > 40 ? clamp((top - r.top) / room) : clamp((vh * .3 - r.top) / (r.height * .55)),
+    };
+  }
+  function frame(now) {
+    raf = 0;
+    var dt = Math.min(64, now - (last || now)) || 16, again = false;
+    scenes.forEach(function (s) { if (s(dt)) again = true; });
+    last = again ? now : 0;
+    if (again) ask();
+  }
+  function ask() { if (!raf) raf = requestAnimationFrame(frame); }
+
+  /* — Intestino — */
+  function gut(box) {
+    // (Wide screens hold the whole scene, phones the drawing and its list.)
+    var pin = box.querySelector(".gut__pin"), stage = box.querySelector(".gut__stage");
+    var rows = [].slice.call(box.querySelectorAll(".gut__row")), nodes = [].slice.call(box.querySelectorAll(".gut__node"));
+    var tubes = [].slice.call(box.querySelectorAll(".gut__tube")).map(function (g) {
+      return { line: g.querySelector(".gut__line"), from: +g.dataset.from, to: +g.dataset.to, el: g };
+    });
+    var lit = rows.map(function (r) { return [+r.dataset.from, +r.dataset.to]; });
+    var mici = lit.length - 1, a = 0, b = reduce ? 1 : 0, called = -1, shown = -2, drawn = "";
+    // The scroll's own story: [how far, from, to, which condition].
+    var story = [[0, lit[0], 0], [.1, lit[0], 0], [.24, lit[1], 1], [.36, lit[1], 1], [.5, lit[2], 2], [.62, lit[2], 2], [.72, lit[3], 3], [.86, lit[3], 3], [1, [0, 1], -1]];
+    function told(at) {
+      if (reduce) return [0, 1, -1];
+      if (at.enter < 1) { var e = ease(at.enter); return [lit[0][0] * clamp(e * 2 - 1), lit[0][1] * e, at.enter > .8 ? 0 : -1]; }
+      for (var i = 1; i < story.length; i++) if (at.run <= story[i][0]) {
+        var p = story[i - 1], q = story[i], k = ease((at.run - p[0]) / (q[0] - p[0]));
+        return [p[1][0] + (q[1][0] - p[1][0]) * k, p[1][1] + (q[1][1] - p[1][1]) * k, k > .5 ? q[2] : p[2]];
+      }
+      return [0, 1, -1];
+    }
+    function draw() {
+      var key = a.toFixed(4) + " " + b.toFixed(4);
+      if (key === drawn) return;
+      drawn = key;
+      tubes.forEach(function (t) {
+        var len = t.to - t.from, f = clamp((a - t.from) / len), n = clamp((b - t.from) / len) - f;
+        // (A dash of no length would still leave its round ends behind.)
+        t.line.style.visibility = n > .001 ? "" : "hidden";
+        t.line.style.strokeDasharray = n.toFixed(4) + " 3";
+        t.line.style.strokeDashoffset = (-f).toFixed(4);
+      });
+    }
+    function mark(i) {
+      if (i === shown) return;
+      shown = i;
+      rows.forEach(function (r, j) { r.classList.toggle("is-lit", j === i); });
+      nodes.forEach(function (n, j) { n.classList.toggle("is-lit", j === i); });
+      box.classList.toggle("is-patched", i === mici);
+    }
+    function call(i) { called = i; ask(); }
+    rows.forEach(function (r, i) {
+      r.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") call(i); });
+      r.addEventListener("pointerleave", function () { call(-1); });
+      r.addEventListener("focus", function () { if (r.matches(":focus-visible")) call(i); });
+      r.addEventListener("blur", function () { call(-1); });
+    });
+    // The drawing answers too: a stretch, or its number, calls its condition.
+    var own = [0, 2, 1];
+    nodes.concat(tubes.map(function (t) { return t.el; })).forEach(function (el, i) {
+      var c = i < nodes.length ? i : own[i - nodes.length];
+      el.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") call(c); });
+      el.addEventListener("pointerleave", function () { call(-1); });
+      el.addEventListener("click", function () { rows[c].click(); });
+    });
+    box.classList.add("is-live");
+    return function (dt) {
+      var at = place(box, getComputedStyle(stage).display === "contents" ? pin : stage);
+      if (!at.seen) return false;
+      var t = called >= 0 ? [lit[called][0], lit[called][1], called] : told(at);
+      var k = reduce ? 1 : 1 - Math.exp(-dt / 130), off = Math.max(Math.abs(t[0] - a), Math.abs(t[1] - b));
+      if (off < .0008) { a = t[0]; b = t[1]; } else { a += (t[0] - a) * k; b += (t[1] - b) * k; }
+      draw(); mark(t[2]);
+      return off >= .0008;
+    };
+  }
+
+  /* — Ormoni — */
+  function wave(box) {
+    var pin = box.querySelector(".wave__pin"), body = box.querySelector(".wave__body"), canvas = box.querySelector(".wave__live"), g = canvas.getContext("2d");
+    var steps = [].slice.call(box.querySelectorAll(".wave__step")).map(function (el) { return { el: el, node: el.querySelector(".wave__node") }; });
+    if (!g) return null;
+    var W = 0, H = 0, wide = true, c, U = [], base = 0, end = 1, tint, cur = null;
+    // (As \`still\` in tools/scenes.mjs. \`w\`: how thick it is, thin where nervous.)
+    var WIDE = { long: 1600, wave: [74, 1050], swing: [178, 12], w: [6, 38], at: [.33, .52, .71, .9] };
+    var TALL = { long: 860, wave: [52, 620], swing: [62, 5], w: [4, 18], at: [.17, .4, .63, .86] }, TURN = 90;
+    function size() {
+      var r = body.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+      if (!r.width || (r.width === W && r.height === H)) return;
+      W = r.width; H = r.height; wide = window.innerWidth >= 1000; c = wide ? WIDE : TALL;
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.lineCap = g.lineJoin = "round";
+      // Points close together where it bends hard, far apart where it is calm.
+      U = []; var ph = 0, n = 0;
+      for (var u = 0; u <= 1.0001; ) {
+        var wl = c.wave[0] + Math.pow(u, 1.25) * c.wave[1];
+        U.push([u, ph]);
+        var du = Math.min(wl / 26, 14) / c.long;
+        ph += du * c.long / wl * Math.PI * 2; u += du;
+        if (++n > 900) break;
+      }
+      base = wide ? H * .5 : W * .27;
+      // On phones, at the foot, it turns and leaves level by the right edge:
+      // past 1, u goes on at the same pace along that turn.
+      end = 1;
+      if (!wide) { var tail = TURN * Math.PI / 2 + W + 30 - base - TURN; end = 1 + tail / c.long; for (var v = 8; v < tail + 8; v += 8) U.push([1 + Math.min(v, tail) / c.long, ph]); }
+      tint = g.createLinearGradient(0, 0, wide ? W : 0, wide ? 0 : H);
+      tint.addColorStop(0, "#51394f"); tint.addColorStop(.5, "#a8606a"); tint.addColorStop(1, "#e87c61");
+    }
+    // Where the line is at u, with p of the way gone: the further along, the
+    // calmer; what is still nervous runs on as the page moves.
+    function at(u, ph, p) {
+      if (u > 1) {
+        var foot = at(1, U[0].foot || (U[0].foot = phase(1)), p), s = (u - 1) * c.long, q = Math.min(s / TURN, Math.PI / 2);
+        return [foot[0] + TURN * (1 - Math.cos(q)) + Math.max(0, s - TURN * Math.PI / 2), foot[1] + TURN * Math.sin(q)];
+      }
+      var still = 1 - u, stir = (1 - p) * Math.pow(still, 5) * 9;
+      var swing = c.swing[0] * Math.pow(still, 1.9) * Math.min(1, u * 14 + (wide ? .35 : 0)) * (1 + .35 * (1 - p) * still) + c.swing[1] * still;
+      swing *= wide ? Math.min(1.15, H / 560) : Math.min(1, W / 390);
+      var off = base + swing * Math.sin(ph + stir);
+      if (wide) return [-W / 18 + u * W * 10 / 9, off];
+      // (In from the left edge.)
+      return [-30 + (off + 30) * ease(clamp(u / .04)), 24 + u * c.long];
+    }
+    function phase(u) { var i = 1; while (i < U.length - 1 && U[i][0] < u) i++; var a = U[i - 1], b = U[i]; return a[1] + (b[1] - a[1]) * (u - a[0]) / (b[0] - a[0] || 1); }
+    function line(upTo, p, colour) {
+      // Drawn in short runs, each a little thicker than the last.
+      g.strokeStyle = colour;
+      var k = wide ? Math.min(1.1, W / 1440) : 1, i = 0, last = null;
+      while (i < U.length - 1 && U[i][0] < upTo) {
+        g.beginPath(); g.lineWidth = (c.w[0] + c.w[1] * Math.pow(Math.min(1, U[i][0]), .8)) * k;
+        var q = last || at(U[i][0], U[i][1], p); g.moveTo(q[0], q[1]);
+        for (var j = 0; j < 5 && i < U.length - 1 && U[i][0] < upTo; j++, i++) {
+          var u = Math.min(U[i + 1][0], upTo); last = at(u, u === upTo ? phase(u) : U[i + 1][1], p); g.lineTo(last[0], last[1]);
+        }
+        g.stroke();
+      }
+    }
+    function draw(head, p) {
+      g.clearRect(0, 0, W, H);
+      line(end + 1, p, "#ecdccd"); line(head, p, tint);
+      steps.forEach(function (s, i) {
+        var u = c.at[i], q = at(u, phase(u), p);
+        if (wide) { s.el.style.transform = "translate(" + q[0].toFixed(1) + "px," + q[1].toFixed(1) + "px)"; s.node.style.transform = ""; }
+        else { s.el.style.transform = "translate(0," + q[1].toFixed(1) + "px)"; s.node.style.transform = "translate(" + q[0].toFixed(1) + "px,0)"; }
+        s.el.classList.toggle("is-on", head >= u - .004);
+      });
+    }
+    box.classList.add("is-live");
+    size();
+    var again = function () { size(); cur = null; ask(); };
+    if ("ResizeObserver" in window) new ResizeObserver(again).observe(body); else window.addEventListener("resize", again);
+    return function (dt) {
+      var pl = place(box, pin);
+      if (!W || (!pl.seen && cur !== null)) return false;
+      var to;
+      if (reduce) to = end + .02;
+      else if (wide) to = pl.run > 0 ? .24 + .78 * clamp(pl.run / .86) : .24 * pl.enter;
+      else { var r = body.getBoundingClientRect(); to = (window.innerHeight * .74 - r.top - 24) / c.long; if (to > 1) to = 1 + (to - 1) * 3; to = Math.max(0, Math.min(end + .02, to)); }
+      if (cur === null) cur = to;
+      var off = to - cur;
+      cur = Math.abs(off) < .0006 ? to : cur + off * (1 - Math.exp(-dt / 110));
+      draw(cur, clamp(cur));
+      return Math.abs(off) >= .0006;
+    };
+  }
+
+  /* — Online — */
+  function italy(box) {
+    var pin = box.querySelector(".italy__pin"), svg = box.querySelector("svg"), main = box.querySelector(".italy__main");
+    var islands = [].slice.call(box.querySelectorAll(".italy__island")), you = box.querySelector(".italy__you"), from = [260.1, 281.2];
+    // (When the line passes each island: Sardinia, then Sicily.)
+    var when = [[.42, .6], [.58, .74]], cur = null;
+    function dash(el, v) { el.style.visibility = v > .002 ? "" : "hidden"; el.style.strokeDasharray = v.toFixed(4) + " 3"; }
+    box.classList.add("is-live");
+    if (!reduce) {
+      // A thread from Siena to wherever the pointer is, over land.
+      var line = you.querySelector("path"), dot = you.querySelector("circle"), label = you.querySelector("text");
+      var land = [main].concat(islands), art = box.querySelector(".italy__art");
+      var reach = function (e) {
+        var m = svg.getScreenCTM(); if (!m || !box.classList.contains("is-lit")) return;
+        var p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
+        var on = land.some(function (l) { return l.isPointInFill(p); });
+        box.classList.toggle("is-reaching", on);
+        if (!on) return;
+        var dx = p.x - from[0], dy = p.y - from[1], k = dx > 0 ? -.2 : .2;
+        line.setAttribute("d", "M" + from + "Q" + ((from[0] + p.x) / 2 - dy * k).toFixed(1) + " " + ((from[1] + p.y) / 2 + dx * k).toFixed(1) + " " + p.x.toFixed(1) + " " + p.y.toFixed(1));
+        dot.setAttribute("cx", p.x); dot.setAttribute("cy", p.y);
+        label.setAttribute("x", p.x + 16); label.setAttribute("y", p.y - 12);
+      };
+      art.addEventListener("pointermove", reach); art.addEventListener("pointerdown", reach);
+      art.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") box.classList.remove("is-reaching"); });
+    }
+    return function (dt) {
+      var pl = place(box, pin);
+      if (!pl.seen && cur !== null) return false;
+      var held = box.offsetHeight - pin.offsetHeight > 40, to;
+      if (reduce) to = 1;
+      else if (held) to = pl.run > 0 ? .72 + .28 * clamp(pl.run / .5) : .72 * pl.enter;
+      else { var r = svg.getBoundingClientRect(); to = clamp((window.innerHeight * .86 - r.top) / (r.height * .95)); }
+      if (cur === null) cur = to;
+      var off = to - cur;
+      cur = Math.abs(off) < .0008 ? to : cur + off * (1 - Math.exp(-dt / 120));
+      dash(main, cur);
+      islands.forEach(function (el, i) { dash(el, clamp((cur - when[i][0]) / (when[i][1] - when[i][0]))); });
+      box.classList.toggle("is-home", cur > .5);
+      box.classList.toggle("is-lit", cur > .93);
+      if (cur <= .93) box.classList.remove("is-reaching");
+      return Math.abs(off) >= .0008;
+    };
+  }
+
+  [["[data-gut]", gut], ["[data-wave]", wave], ["[data-italy]", italy]].forEach(function (s) {
+    [].forEach.call(document.querySelectorAll(s[0]), function (el) { var f = s[1](el); if (f) scenes.push(f); });
+  });
+  if (!scenes.length) return;
+  ask();
+  window.addEventListener("scroll", ask, { passive: true });
+  window.addEventListener("resize", ask);
+  window.addEventListener("load", ask);
+})();

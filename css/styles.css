@@ -2702,3 +2702,165 @@ html.lenis, html.lenis body { height: auto; }
   .nf__ribbon { left: -62%; width: 180%; height: auto; aspect-ratio: 1440 / 800; top: auto; bottom: 20px; }
 }
 .site-footer__credit { white-space: nowrap; }
+
+/* — The scenes of the inner pages (Paolo's choice, 2026-12-25) —
+   tools/scenes.mjs draws them, js/08-scenes.js moves them. Each stands
+   finished without the script. On wide screens a scene is held under the
+   header while it plays (--run is how long); on phones the wave and Italy
+   play as they pass by, and only the gut is held. */
+.pg-sec--gut, .pg-sec--wave { padding: 0; }
+.pg-sec--scene { padding-top: 0; }
+.gut, .wave, .italy { position: relative; }
+.gut__pin, .wave__pin, .italy__pin { position: relative; }
+
+/* Intestino: the ribbon draws the gut. */
+.gut__art { position: relative; }
+.gut__art svg { display: block; height: 100%; aspect-ratio: 600 / 860; margin-inline: auto; overflow: visible; }
+.gut__tube { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+/* (Each stretch is one path used three times; the first is the cream edge
+   that lifts it off the stretch behind.) */
+.gut__edge { stroke: #fdf5ea; stroke-width: 50; stroke-linecap: butt; }
+.gut__route, .gut__line { stroke-width: 36; }
+.gut__route { stroke: #ecdccd; }
+.gut__line { stroke: url(#gut-ribbon); }
+.gut__patches circle { fill: none; stroke: var(--coral); stroke-width: 5; opacity: 0; transform: scale(.4); transform-box: fill-box; transform-origin: center; transition: opacity .3s, transform .45s cubic-bezier(.2, 1.3, .4, 1); transition-delay: calc(var(--i) * 60ms); }
+.is-patched .gut__patches circle { opacity: 1; transform: none; }
+.gut__node circle { fill: var(--plum-deep); stroke: var(--page-cream); stroke-width: 6; transition: fill .35s; }
+.gut__node text { font: italic 400 19px/1 var(--serif); text-anchor: middle; fill: var(--cream); transition: fill .35s; }
+.gut__node.is-lit circle { fill: var(--coral); }
+.gut__node.is-lit text { fill: var(--plum-deep); }
+.gut.is-live :is(.gut__node, .gut__tube) { cursor: pointer; }
+.gut__list { margin: 0; padding: 0; list-style: none; }
+.gut__list li { border-top: 1px solid rgba(74, 40, 62, .18); }
+.gut__list li:last-child { border-bottom: 1px solid rgba(74, 40, 62, .18); }
+.gut__row { display: grid; grid-template-columns: clamp(46px, 3vw, 78px) minmax(0, 1fr) auto; align-items: center; column-gap: 0; padding: clamp(10px, 1.7vh, 18px) 0; color: var(--plum-deep); text-decoration: none; }
+.gut__num { font: italic 400 clamp(19px, 1.25vw, 32px)/1 var(--serif); color: var(--coral-text); }
+.gut__name { font: 400 calc(clamp(30px, 2.5vw, 64px) * var(--serif-k))/1.08 var(--serif); letter-spacing: -.02em; transition: color .3s, translate .4s cubic-bezier(.2, .8, .2, 1); }
+.gut__body { grid-column: 2; margin-top: 4px; font-size: clamp(15px, 1.1vw, 26px); line-height: 1.35; text-wrap: balance; color: var(--ink-soft); }
+.gut__go { grid-area: 1 / 3 / span 2; display: grid; place-items: center; width: clamp(40px, 2.6vw, 66px); aspect-ratio: 1; border-radius: 50%; transition: background .3s, rotate .3s; }
+.gut__go svg { width: 45%; height: 45%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.gut__row.is-lit .gut__name, .gut__row:hover .gut__name { font-style: italic; color: var(--coral-ink); translate: 6px 0; }
+.gut__row.is-lit .gut__go, .gut__row:hover .gut__go { background: var(--coral); }
+.gut__row:hover .gut__go { rotate: -45deg; }
+.gut__row:focus-visible { outline: 2px solid var(--coral); outline-offset: 4px; border-radius: 6px; }
+
+/* Ormoni: the wave that settles. */
+.wave__body { position: relative; }
+.wave__live { display: none; position: absolute; inset: 0; width: 100%; height: 100%; }
+.is-live .wave__live { display: block; }
+.wave__still { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.is-live .wave__still { display: none; }
+.wave__still path { fill: none; stroke-width: 18; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.wave__steps { --n: clamp(58px, 4vw, 96px); position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
+.wave__step { position: absolute; left: var(--x); top: var(--y); width: 0; }
+.is-live .wave__step { left: 0; top: 0; }
+.wave__node { position: absolute; left: calc(var(--n) / -2); top: calc(var(--n) / -2); display: grid; place-items: center; width: var(--n); height: var(--n); border: 6px solid var(--page-cream); border-radius: 50%; background: #c4b5bf; font: italic 400 calc(var(--n) * .38 * var(--serif-s))/1 var(--serif); color: var(--plum-deep); transition: background .4s, color .4s; }
+.wave__text { font-size: clamp(16px, 1.15vw, 28px); }
+.wave__step h3 { font-size: calc(clamp(27px, 2.3vw, 58px) * var(--serif-k)); line-height: 1.05; color: #75606f; transition: color .5s; }
+.wave__step p { margin-top: 8px; font-size: 1em; line-height: 1.42; color: #75606f; transition: color .5s; }
+.wave__step.is-on .wave__node, .wave:not(.is-live) .wave__node { background: var(--plum-deep); color: var(--cream); }
+.wave__step:last-child.is-on .wave__node { background: var(--coral); color: var(--plum-deep); }
+.wave__step.is-on h3, .wave:not(.is-live) h3 { color: var(--plum-deep); }
+.wave__step.is-on p, .wave:not(.is-live) p { color: var(--ink-soft); }
+
+/* Online: Italy in one line. */
+.italy__art svg { display: block; margin-inline: auto; overflow: visible; }
+.italy__coast path { fill: none; stroke: url(#italy-ribbon); stroke-width: 13; stroke-linecap: round; stroke-linejoin: round; }
+.italy__reveal path { fill: none; stroke: #fff; stroke-width: 8; stroke-dasharray: 1 3; transition: stroke-dashoffset .9s cubic-bezier(.4, 0, .2, 1) calc(var(--i) * 70ms); }
+.italy__threads { fill: none; stroke: var(--plum); stroke-width: 1.8; stroke-dasharray: .1 6.5; stroke-linecap: round; }
+.italy__dots circle { fill: var(--page-cream); stroke: var(--plum); stroke-width: 2; transform-box: fill-box; transform-origin: center; transition: scale .4s cubic-bezier(.2, 1.4, .4, 1) calc(var(--i) * 70ms + .7s); }
+.italy.is-live:not(.is-lit) .italy__reveal path { stroke-dashoffset: 1; transition-duration: .3s; transition-delay: 0s; }
+.italy.is-live:not(.is-lit) .italy__dots circle { scale: 0; transition-duration: .2s; transition-delay: 0s; }
+.italy__siena circle { fill: var(--coral); }
+/* (Siena once the line has gone round it.) */
+.italy__siena { transition: opacity .5s; }
+.italy.is-live:not(.is-home) .italy__siena { opacity: 0; }
+.italy__siena circle:first-child { opacity: .24; }
+.italy__siena text, .italy__you text { font: italic 400 30px/1 var(--serif); fill: var(--plum-deep); paint-order: stroke; stroke: #fdf5ea; stroke-width: 7; stroke-linejoin: round; }
+.italy__siena text { text-anchor: end; }
+.italy__you { opacity: 0; transition: opacity .25s; pointer-events: none; }
+.italy__you path { fill: none; stroke: var(--coral); stroke-width: 3.5; stroke-linecap: round; }
+.italy__you circle { fill: var(--coral); }
+.is-reaching .italy__you { opacity: 1; }
+.is-reaching .italy__threads, .is-reaching .italy__dots { opacity: .35; }
+.italy__threads, .italy__dots { transition: opacity .3s; }
+
+@media (min-width: 1000px) {
+  .gut__pin, .wave__pin, .italy__pin { position: sticky; top: var(--header-h); height: calc(100svh - var(--header-h)); min-height: 560px; }
+  .gut { --run: 150vh; }
+  .wave { --run: 130vh; }
+  .italy { --run: 60vh; }
+  .gut::after, .wave::after, .italy::after { content: ""; display: block; height: var(--run); }
+  .gut__pin { display: grid; grid-template-columns: minmax(0, 40fr) minmax(0, 60fr); grid-template-rows: auto auto; align-content: center; column-gap: 5%; row-gap: clamp(22px, 4.4vh, 48px); }
+  .gut__stage { display: contents; }
+  .gut__pin .pg-head { grid-area: 1 / 1; align-self: end; display: block; }
+  .gut__pin .pg-head h2 { font-size: min(var(--fs-h2), 9.6vh); }
+  .gut__pin .pg-head__lead { max-width: 30em; margin-top: 16px; font-size: var(--fs-body); line-height: 1.5; }
+  .gut__list { grid-area: 2 / 1; align-self: start; }
+  .gut__art { grid-area: 1 / 2 / span 2; align-self: center; height: calc(100svh - var(--header-h)); min-height: 560px; translate: 6% 0; }
+
+  .wave__pin { display: flex; flex-direction: column; padding-top: clamp(28px, 6vh, 72px); }
+  .wave__pin .pg-head--split h2 { font-size: min(clamp(44px, 5.7vw, 108px), 12vh); }
+  .wave__body { flex: 1; min-height: 0; margin: 0 -21.0526% 0 -10.5263%; }
+  .wave__still--tall { display: none; }
+  .wave__text { position: absolute; left: calc(var(--n) / -2); top: calc(var(--n) * .82); width: 15em; }
+  /* (The first stands on a steep stretch: its words keep clear of it.) */
+  .wave__step:first-child .wave__text { left: calc(var(--n) * .6); top: calc(var(--n) * .45); width: 12em; }
+  .wave__text p { max-width: 14em; }
+  .wave__step:nth-child(2) .wave__text { left: 0; width: 18em; }
+  .wave__step:nth-child(2) p { max-width: none; }
+  .wave__step:nth-child(even) .wave__text { top: auto; bottom: calc(var(--n) * .82); }
+  .wave__step:last-child .wave__text { left: auto; right: calc(var(--n) / -2); }
+
+  .italy__pin { display: grid; grid-template-columns: minmax(0, 38fr) minmax(0, 62fr); align-items: center; column-gap: 4%; }
+  .italy__pin .pg-head { display: block; }
+  .italy__pin .pg-head h2 { font-size: min(clamp(44px, 5.7vw, 108px), 13vh); line-height: .96; letter-spacing: -.03em; }
+  .italy__pin .pg-head__lead { margin-top: 24px; max-width: 22em; }
+  .italy__art svg { height: min(calc(100svh - var(--header-h) - 60px), 58vw); aspect-ratio: 660 / 780; translate: 4% 0; }
+}
+@media (max-width: 999.98px) {
+  /* The gut stays on screen while its list lights up under it; the head goes by first. */
+  .gut { padding-top: 24px; }
+  .gut__pin::after { content: ""; display: block; height: var(--run); --run: 110svh; }
+  .gut__stage { position: sticky; top: var(--header-h); display: flex; flex-direction: column; gap: 12px; height: calc(100svh - var(--header-h)); min-height: 540px; padding: 14px 0 18px; }
+  .gut__art { flex: 1; min-height: 0; }
+  .gut__row { grid-template-columns: 38px minmax(0, 1fr) 40px; padding: 8px 0; }
+  .gut__name { font-size: calc(26px * var(--serif-k)); }
+  .gut__body { margin-top: 2px; font-size: 14.5px; }
+  .gut__node circle { r: 34px; stroke-width: 9; }
+  .gut__node text { font-size: 30px; translate: 0 4px; }
+
+  .pg-sec--wave { padding: clamp(56px, 9vw, 96px) 0; }
+  .wave__body { height: 1000px; margin: 4px -64px 0 -24px; }
+  .wave__still--wide { display: none; }
+  .wave__steps { --n: 48px; }
+  .wave__step { left: 0; top: var(--ty); width: auto; right: 0; }
+  .wave__node { left: calc(var(--tx) - 24px); border-width: 5px; }
+  .is-live .wave__node { left: -24px; }
+  .wave__text { margin: -16px 24px 0 53%; }
+  .wave__step h3 { font-size: calc(25px * var(--serif-k)); }
+
+  .pg-sec--scene { padding-top: clamp(56px, 9vw, 96px); }
+  .italy__art { margin: 28px 0 24px; }
+  .italy__art svg { width: min(100%, 520px); height: auto; aspect-ratio: 660 / 780; }
+  .italy__siena text, .italy__you text { font-size: 40px; }
+}
+/* Low laptop windows: the same, closer together. */
+@media (min-width: 1000px) and (max-height: 740px) {
+  .gut__pin { row-gap: 14px; }
+  .gut__pin .pg-head h2 { font-size: 7.6vh; }
+  .gut__pin .pg-head__lead { margin-top: 8px; font-size: 15px; line-height: 1.4; }
+  .gut__row { padding: 7px 0; }
+  .gut__name { font-size: calc(26px * var(--serif-k)); }
+  .gut__body { font-size: 14px; }
+}
+/* Too low to hold a whole scene: it passes by instead. */
+@media (min-width: 1000px) and (max-height: 599px) { .gut, .wave, .italy { --run: 0px; } .gut__pin, .wave__pin, .italy__pin { position: relative; top: 0; height: 640px; } .gut__art { height: 640px; } }
+@media (max-width: 999.98px) and (max-height: 559px) { .gut__stage { position: static; height: 640px; } .gut__pin::after { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .gut, .wave, .italy { --run: 0px; }
+  .gut__pin::after { display: none; }
+  .gut__pin *, .wave__pin *, .italy__pin * { transition: none !important; }
+}
+/* The steps follow Italy as they always were. */
+.pg-sec--scene .rules { margin-top: clamp(48px, 7vw, 110px); }
