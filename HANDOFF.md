@@ -40,7 +40,7 @@ This file replaces the handoff of 9 November. `README.md` is the detailed histor
 | Numbers | Beside the credentials, no longer in the hero (Paolo, 24 December). +300 patients and +100 reviews **confirmed**; 4 = "Fasi verso l'autonomia" (phases) |
 | Hero on phones | Option B: Riccardo wrapped in the ribbon, all the symptoms on it |
 | Symptoms in the hero | Four: Gonfiore, Digestione, Confusione alimentare, Poca energia. «Diete che non durano» removed (Paolo, 25 December) |
-| Way into «Ti riconosci?» | The ribbon comes in from the left, loops over itself on the right and swells into the chapter's plum, after the two26 site; the wave of words that stood there is gone (Paolo, 25 December). The one before the last section stays |
+| Way into «Ti riconosci?» | The ribbon comes in from the left, loops over itself on the right and swells into the chapter's plum, after the two26 site. Coral where it comes in, plum by the loop: confirmed; the wave of words that stood there is gone (Paolo, 25 December). The one before the last section stays |
 | Icons in circles | Centred for the eye, not by the box |
 | Pages cut | Contatti, Storie reali, Domande frequenti and Guide: their links go to home sections |
 | Online page | Shares the cream design; its own plum identity was dropped |
