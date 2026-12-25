@@ -14,7 +14,7 @@ For a new Claude chat. Everything here was checked against the site on 23 Decemb
 - **Repo:** `paolonicoletti10-dot/Florist-website-`. The name is historical; it holds this site only. Default branch `claude/egida-studio-redesign-yi72e5`; the work since 23 December is on `claude/quirky-clarke-nrbejg`, in a draft pull request.
 - **The repo is public.** Anything committed can be read by anyone. Never commit private details about Paolo, Riccardo or patients.
 - **Preview (private to Paolo):** https://claude.ai/artifact/8jNGKYqmWPkZo5jFwMANjk
-- **Client delivery:** `riccardo-lucioli-sito-2026-12-25-v4.zip`, sent to Paolo in the chat.
+- **Client delivery:** `riccardo-lucioli-sito-2026-12-25-v5.zip`, sent to Paolo in the chat.
 
 This file replaces the handoff of 9 November. `README.md` is the detailed history and is worth searching for a specific part. Keep this file up to date when something here changes.
 
@@ -163,7 +163,7 @@ Paolo's choice of four from the seven mock-ups. The other three stay unbuilt.
 - **Online, Italy:** outline from Natural Earth (public domain), smoothed. The dots are decoration, not cities. A thread follows the pointer over the land with the word «Tu», the only new word on the site. The plum twirl beside «In breve» is gone: it crossed Italy's line.
 - **Without script, with reduced motion or in very low windows** all three stand finished and nothing is held.
 - **Also fixed:** at 125% screen scaling a dark hairline ran down the side of every page (the footer behind showing at the edge). `main` is now a pixel wider each side.
-- **Measured** on the release build: Lighthouse 100 in all categories on the three pages (phone), home 93 on phones and 98 on desktop for speed, 100 for the rest. No accessibility violations on the 13 pages. Chromium only.
+- **Measured** on the release build: Lighthouse 100 in all categories on the three pages (phone). Home, speed: 90 to 94 on phones in four runs, the same as the version before it run in turn; 98 to 99 on desktop; 100 for the rest. No accessibility violations on the 13 pages. Chromium only.
 
 Page length now: last call to action at 16,322px on desktop, 15,549 on phones.
 
@@ -236,6 +236,7 @@ The preview follows the site's own rule: opening once per visit. To see it again
 - An unused, nearly empty repo called `riccardo-website` also exists. Paolo asked to undo its clone: leave it alone.
 
 ---
+- **Checks with reduced motion miss `.has-reveal`.** The script adds that class only when motion is on, so a rule under it can break every inner page while the reduced-motion checks stay green (25 December: side margins lost for one commit). Compare layouts with motion on too.
 
 ## Appendix: scripts
 
