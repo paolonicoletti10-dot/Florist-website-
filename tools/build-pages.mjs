@@ -8,7 +8,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { pages } from "../content/pages.mjs";
 import { illus, ILLUS_DEFS } from "./illus.mjs";
-import { gut, wave, italy } from "./scenes.mjs";
+import { gut, tract, wave, italy } from "./scenes.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://YOUR-DOMAIN.it/";
@@ -352,23 +352,20 @@ function bigHero(p, root, crumbHtml) {
     </header>`;
 }
 
-function artHero(p, root, crumbHtml) {
-  // A condition's page (2026-12-08): the headline across the top, its own
-  // drawing with the short name set large beside it, the lead on one side
-  // and the buttons on the other.
-  const a = p.art;
-  return `    <header class="pg-hero pg-hero--art">
+function tractHero(p, root, crumbHtml) {
+  // A condition's page (Paolo, 2026-12-25): the words on the left, and on the
+  // right the gut as Intestino draws it, with this condition's stretch lit
+  // (tools/scenes.mjs).
+  const a = p.tract;
+  return `    <header class="pg-hero pg-hero--tract">
       <nav class="crumbs" aria-label="Sei qui">${crumbHtml}</nav>
-      <div class="hero-art__title">
+      <div class="tract__title">
         <p class="eyebrow">${p.eyebrow}</p>
         <h1 data-lines>${p.h1}</h1>
       </div>
-      <p class="lead hero-art__lead">${p.lead}</p>
-      <figure class="hero-art hero-art--illus">
-        ${illus(a.illus, "hero")}
-        <span class="hero-art__word" aria-hidden="true" style="--k:${Math.min(30, 112 / a.word.length).toFixed(1)}">${a.word}</span>
-      </figure>
+      <p class="lead tract__lead">${p.lead}</p>
       <div class="pg-hero__actions"><a class="btn pg-hero__cta" href="${root}#questionario">Parliamone ${ARROW}</a><a class="pg__more" href="#${a.next}">${a.nextLabel} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a></div>
+      ${tract(a.cards, a.slug, root)}
     </header>`;
 }
 
@@ -390,7 +387,7 @@ function structured(p, ld, url) {
 }
 
 function page(p) {
-  if (!p.big && !p.art) throw new Error(`${p.slug}: no hero (big or art)`);
+  if (!p.big && !p.tract) throw new Error(`${p.slug}: no hero (big or tract)`);
   const depth = p.slug.split("/").length, root = "../".repeat(depth);
   const url = `${SITE}${p.slug}/`;
   const crumbs = [{ href: "", label: "Home" }].concat(p.crumbs);
@@ -440,7 +437,7 @@ ${sprite(true)}
   ${header(root)}
 
   <main class="pg" id="main">
-${p.big ? bigHero(p, root, crumbHtml) : artHero(p, root, crumbHtml)}
+${p.big ? bigHero(p, root, crumbHtml) : tractHero(p, root, crumbHtml)}
 
 ${p.sections.map((s, i) => section(s, root, i + 1)).join("\n\n")}
 
@@ -469,7 +466,7 @@ ${p.sections.some((s) => s.programme) ? `  <script src="${root}js/03-programme-g
 ` : ""}  <script src="${root}assets/vendor/lenis.min.js"></script>
   <script src="${root}js/06-motion.js"></script>
   <script src="${root}js/07-page.js"></script>
-${p.sections.some((s) => s.scene || s.type === "gut" || s.type === "wave") ? `  <script src="${root}js/08-scenes.js"></script>\n` : ""}</body>
+${p.sections.some((s) => s.scene || s.type === "gut" || s.type === "wave") || p.tract ? `  <script src="${root}js/08-scenes.js"></script>\n` : ""}</body>
 </html>
 `;
 }

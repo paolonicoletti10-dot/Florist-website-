@@ -44,16 +44,17 @@ const PERCORSI = { href: "intestino/", label: "Percorso Intestino" };
 
 // The four conditions under Intestino: their cards (on /intestino and, as
 // "the others", at the foot of each condition's page).
+// (In the order of the tract, from the stomach down.)
 const CONDITIONS = [
-  { href: "intestino/colon-irritabile/", short: "IBS", title: "Colon irritabile", body: "Sindrome dell’intestino irritabile" },
-  { href: "intestino/sibo/", short: "SIBO", title: "SIBO", body: "Sovracrescita batterica dell’intestino tenue" },
   { href: "intestino/gastrite/", short: "Gastrite", title: "Gastrite e reflusso", body: "Acidità, bruciore, digestione lenta" },
+  { href: "intestino/sibo/", short: "SIBO", title: "SIBO", body: "Sovracrescita batterica dell’intestino tenue" },
+  { href: "intestino/colon-irritabile/", short: "IBS", title: "Colon irritabile", body: "Sindrome dell’intestino irritabile" },
   { href: "intestino/mici/", short: "MICI", title: "MICI", body: "Malattie infiammatorie croniche intestinali" },
 ];
 
 // A condition's page (Paolo, 2026-12-08: in the design of the Percorsi,
-// with a way back to Intestino always at hand). The hero puts the
-// condition's short name on Riccardo's disc; then what to know, the method's
+// with a way back to Intestino always at hand). It opens on the
+// gut as Intestino draws it, with its own stretch lit; then what to know, the method's
 // ribbon, the doctor, the questions, and the other three conditions.
 function condition(slug, name, full, kw, about) {
   const Name = name.charAt(0).toUpperCase() + name.slice(1);
@@ -72,7 +73,7 @@ function condition(slug, name, full, kw, about) {
     ctaMarquee: true, back: PERCORSI,
     // (Structured data: the page is about this condition; schema.org MedicalCondition.)
     condition: { name: full.replace(/ \(.*\)$/, ""), ...(full.match(/\((.*)\)$/) ? { alternateName: full.match(/\((.*)\)$/)[1] } : {}) },
-    art: { word: me.short, illus: slug, next: "s1", nextLabel: "In breve" },
+    tract: { cards: CONDITIONS, slug, next: "s1", nextLabel: "In breve" },
     sections: [
       { type: "text", twirl: ["l", "blush"], eyebrow: "In breve", title: `${Name}: <em>cosa sapere.</em>`, body: [ph(`3–5 righe con parole tue su ${full.toLowerCase()}: cos’è, i sintomi più comuni, per chi è questa pagina`)], link: { href: "online/", label: "Il percorso anche online" } },
       // (Paolo, 2026-12-08: not the ribbon path again on every page; the four
@@ -158,7 +159,7 @@ export const pages = [
         steps: INTESTINO_SHORT },
       // (Paolo's choice, 2026-12-25: the ribbon draws the gut. The conditions
       // follow it down, from the stomach on.)
-      { type: "gut", eyebrow: "Per chi è", title: "Il tuo disturbo, <em>la tua pagina.</em>", lead: `Quattro disturbi, quattro pagine: cosa sapere e come lavoriamo, per ognuno. Tutti anche <a href="online/">online, in tutta Italia</a>.`, cards: [CONDITIONS[2], CONDITIONS[1], CONDITIONS[0], CONDITIONS[3]] },
+      { type: "gut", eyebrow: "Per chi è", title: "Il tuo disturbo, <em>la tua pagina.</em>", lead: `Quattro disturbi, quattro pagine: cosa sapere e come lavoriamo, per ognuno. Tutti anche <a href="online/">online, in tutta Italia</a>.`, cards: CONDITIONS },
       { type: "chat", layout: "stack", twirl: ["l", "blush"], eyebrow: "Domande", title: "Prima di scrivermi, <em>le domande di tutti.</em>", items: FAQ_BASE.slice(0, 3) },
       { type: "cross", href: "ormoni-dimagrimento/", title: "Ormoni e <em>dimagrimento?</em>", body: "Un percorso di dimagrimento costruito sulla tua situazione, con un ritmo sostenibile.", photo: "riccardo-ormoni.webp", w: 417, h: 590 },
     ],

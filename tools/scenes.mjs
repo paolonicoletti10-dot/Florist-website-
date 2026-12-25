@@ -2,6 +2,7 @@
 // each path, all drawn with the site's ribbon. js/08-scenes.js moves them;
 // without it, or with reduced motion, each stands finished.
 //   gut   Intestino: the ribbon draws the gut, a stretch for each condition
+//   tract the four condition pages open on it, each with its own stretch lit
 //   wave  Ormoni: a nervous wave that settles over the four phases
 //   italy Online: Italy in one line, threads leaving Siena
 
@@ -19,37 +20,82 @@ const GUT = {
   joints: [0, 0.3531, 0.546, 1],
 };
 const LIT = {
-  gastrite: { from: 0.2621, to: 0.3531, node: [453, 250] },
-  sibo: { from: 0.3531, to: 0.546, node: [300, 472] },
-  "colon-irritabile": { from: 0.546, to: 0.7574, node: [534, 452] },
+  gastrite: { from: 0.2621, to: 0.3531, node: [453, 250], pin: [457, 205] },
+  sibo: { from: 0.3531, to: 0.546, node: [300, 472], pin: [391, 442] },
+  "colon-irritabile": { from: 0.546, to: 0.7574, node: [534, 452], pin: [533, 540] },
   // (From the end of the small bowel on, in patches: the rings.)
-  mici: { from: 0.5010, to: 0.7574, node: [64, 470] },
+  mici: { from: 0.5010, to: 0.7574, node: [64, 470], pin: [500, 620] },
 };
 const PATCHES = [[196, 604], [68, 560], [104, 352], [330, 362], [528, 372], [500, 620]];
 
+const slugOf = (c) => c.href.replace(/\/$/, "").split("/").pop();
+// The line in its three stretches. `lit`: light only that much of it (the
+// still drawing of a condition's page; js/08-scenes.js moves it from there).
+function drawing(lit) {
+  const tube = (k, i) => {
+    const from = GUT.joints[i], to = GUT.joints[i + 1], at = (v) => Math.min(1, Math.max(0, (v - from) / (to - from)));
+    const a = lit ? at(lit.from) : 0, n = lit ? at(lit.to) - a : 1;
+    const dash = !lit ? "" : n > .001 ? ` stroke-dasharray="${n.toFixed(4)} 3" stroke-dashoffset="${(-a).toFixed(4)}"` : ` visibility="hidden"`;
+    return `<g class="gut__tube" data-from="${from}" data-to="${to}"><use class="gut__edge" href="#gut-${k}"/><use class="gut__route" href="#gut-${k}"/><use class="gut__line" href="#gut-${k}"${dash}/></g>`;
+  };
+  return `<defs><linearGradient id="gut-ribbon" gradientUnits="userSpaceOnUse" x1="60" y1="0" x2="200" y2="860"><stop offset="0" stop-color="#51394f"/><stop offset=".5" stop-color="#a8606a"/><stop offset="1" stop-color="#e87c61"/></linearGradient>${["a", "b", "c"].map((k) => `<path id="gut-${k}" pathLength="1" d="${GUT[k]}"/>`).join("")}</defs>
+                  ${tube("a", 0)}
+                  ${tube("c", 2)}
+                  ${tube("b", 1)}
+                  <g class="gut__patches">${PATCHES.map(([x, y], i) => `<circle style="--i:${i}" cx="${x}" cy="${y}" r="27"/>`).join("")}</g>`;
+}
+
 export function gut(cards, head, arrow) {
-  const key = (c) => c.href.replace(/\/$/, "").split("/").pop();
-  const tube = (k, i) => `<g class="gut__tube" data-from="${GUT.joints[i]}" data-to="${GUT.joints[i + 1]}"><use class="gut__edge" href="#gut-${k}"/><use class="gut__route" href="#gut-${k}"/><use class="gut__line" href="#gut-${k}"/></g>`;
   return `<div class="gut" data-gut>
           <div class="gut__pin">
             ${head}
             <div class="gut__stage">
               <div class="gut__art" aria-hidden="true">
                 <svg viewBox="0 0 600 860" focusable="false">
-                  <defs><linearGradient id="gut-ribbon" gradientUnits="userSpaceOnUse" x1="60" y1="0" x2="200" y2="860"><stop offset="0" stop-color="#51394f"/><stop offset=".5" stop-color="#a8606a"/><stop offset="1" stop-color="#e87c61"/></linearGradient>${["a", "b", "c"].map((k) => `<path id="gut-${k}" pathLength="1" d="${GUT[k]}"/>`).join("")}</defs>
-                  ${tube("a", 0)}
-                  ${tube("c", 2)}
-                  ${tube("b", 1)}
-                  <g class="gut__patches">${PATCHES.map(([x, y], i) => `<circle style="--i:${i}" cx="${x}" cy="${y}" r="27"/>`).join("")}</g>
-                  ${cards.map((c, j) => { const [x, y] = LIT[key(c)].node; return `<g class="gut__node" transform="translate(${x} ${y})"><circle r="23"/><text y="6">${num(j + 1)}</text></g>`; }).join("\n                  ")}
+                  ${drawing()}
+                  ${cards.map((c, j) => { const [x, y] = LIT[slugOf(c)].node; return `<g class="gut__node" transform="translate(${x} ${y})"><circle r="23"/><text y="6">${num(j + 1)}</text></g>`; }).join("\n                  ")}
                 </svg>
               </div>
               <ol class="gut__list">
-${cards.map((c, j) => `                <li><a class="gut__row" href="${c.href}" data-from="${LIT[key(c)].from}" data-to="${LIT[key(c)].to}"><span class="gut__num" aria-hidden="true">${num(j + 1)}</span><span class="gut__name">${c.title}</span><span class="gut__body">${c.body}</span><span class="gut__go" aria-hidden="true">${arrow}</span></a></li>`).join("\n")}
+${cards.map((c, j) => `                <li><a class="gut__row" href="${c.href}" data-from="${LIT[slugOf(c)].from}" data-to="${LIT[slugOf(c)].to}"><span class="gut__num" aria-hidden="true">${num(j + 1)}</span><span class="gut__name">${c.title}</span><span class="gut__body">${c.body}</span><span class="gut__go" aria-hidden="true">${arrow}</span></a></li>`).join("\n")}
               </ol>
             </div>
           </div>
         </div>`;
+}
+
+// A condition's page opens on the same drawing, in the same place, with only
+// its own stretch lit; the four names hang beside theirs, down the tract, and
+// the other three are the ways to their pages.
+// (`part` is said for whoever can't see it; `wide` is the short name's width
+// in ems; `out` brings a long one closer, where nothing stands in between.)
+const PLATE = {
+  gastrite: { part: "lo stomaco", wide: 3.5, out: -78 },
+  sibo: { part: "l’intestino tenue", wide: 2.6 },
+  "colon-irritabile": { part: "il colon", wide: 1.65 },
+  mici: { part: "la fine del tenue e il colon", wide: 2.4 },
+};
+export function tract(cards, slug, root) {
+  const own = cards.findIndex((c) => slugOf(c) === slug), { part, wide, out = 0 } = PLATE[slug];
+  const end = (j) => 574 + (j === own ? out : 0);
+  return `<div class="tract${slug === "mici" ? " is-patched" : ""}" data-gut data-own="${own}">
+        <div class="tract__sheet">
+          <div class="tract__art" role="img" aria-label="L’apparato digerente disegnato da un nastro, con un tratto acceso: ${part}.">
+                <svg viewBox="0 0 600 860" aria-hidden="true" focusable="false">
+                  ${drawing(LIT[slug])}
+                  ${cards.map((c, j) => { const [x, y] = LIT[slugOf(c)].pin; return `<g class="tract__pin${j === own ? " is-own" : ""}"><path d="M${x} ${y}H${end(j)}"/>${j === own ? `<circle class="tract__halo" cx="${x}" cy="${y}" r="26"/>` : ""}<circle cx="${x}" cy="${y}" r="${j === own ? 13 : 9}"/></g>`; }).join("\n                  ")}
+                </svg>
+          </div>
+          <ul class="tract__names" aria-label="Disturbi">
+${cards.map((c, j) => {
+    const l = LIT[slugOf(c)], at = `class="tract__name" style="--y:${(l.pin[1] / 8.6).toFixed(2)}%${j === own ? `;--w:${wide};--out:${(out / 860).toFixed(3)}` : ""}" data-from="${l.from}" data-to="${l.to}"`;
+    return j === own
+      ? `            <li><span ${at} aria-current="page">${c.short}</span></li>`
+      : `            <li><a ${at} href="${root}${c.href}">${c.title.replace(" e ", " e&nbsp;")}</a></li>`;
+  }).join("\n")}
+          </ul>
+        </div>
+      </div>`;
 }
 
 /* — Ormoni — the wave. The same sums as `shape` in js/08-scenes.js: u runs

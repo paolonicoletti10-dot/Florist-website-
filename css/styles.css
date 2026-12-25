@@ -2292,29 +2292,6 @@ html.lenis, html.lenis body { height: auto; }
 .pg-hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 34px; }
 .pg-hero__actions .pg-hero__cta { margin: 0; }
 .pg-hero__actions .pg__more { margin: 0; }
-.hero-art { position: relative; justify-self: center; width: min(100%, 460px); aspect-ratio: 460 / 560; margin: 0; container-type: inline-size; }
-
-/* A condition's page: its short name beside the drawing (the base; see
-   .hero-art--illus below). */
-.hero-art__word { position: absolute; left: 6%; right: 6%; bottom: 0; height: 88cqw; display: grid; place-items: center; overflow: hidden; border-radius: 50%; }
-@keyframes art-word { from { opacity: 0; transform: translateY(40%) rotate(4deg); } }
-.pg-hero--art { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr); grid-template-areas: "crumbs crumbs crumbs" "title title title" "lead art actions"; align-items: end; gap: 0 3%; min-height: 0; padding-bottom: clamp(40px, 5vw, 72px); }
-.pg-hero--art > .twirl { top: -2%; }
-.pg-hero--art .crumbs { grid-area: crumbs; }
-.hero-art__title { grid-area: title; position: relative; z-index: 1; text-align: center; margin-top: clamp(10px, 2vw, 30px); }
-.hero-art__title .eyebrow { justify-content: center; }
-.pg-hero--art h1 { max-width: 13em; margin-left: auto; margin-right: auto; font-size: calc(clamp(48px, 6.6vw, 104px) * var(--serif-k)); }
-.hero-art__lead { grid-area: lead; position: relative; z-index: 1; margin: 0 0 6% !important; max-width: 20em; }
-.pg-hero--art .pg-hero__actions { grid-area: actions; position: relative; z-index: 1; flex-direction: column; align-items: flex-start; justify-self: end; margin: 0 0 6%; }
-.pg-hero--art .hero-art { grid-area: art; justify-self: center; width: min(100%, 440px); margin-top: clamp(16px, 3vw, 40px); }
-@media (max-width: 999px) {
-  .pg-hero--art { grid-template-columns: minmax(0, 1fr); grid-template-areas: "crumbs" "title" "lead" "actions" "art"; }
-  .hero-art__title, .hero-art__title .eyebrow { text-align: left; justify-content: flex-start; }
-  .pg-hero--art h1 { margin-left: 0; }
-  .hero-art__lead { margin: 20px 0 0 !important; }
-  .pg-hero--art .pg-hero__actions { flex-direction: row; align-items: center; justify-self: start; margin: 26px 0 0; }
-  .pg-hero--art .hero-art { justify-self: center; width: min(88%, 360px); }
-}
 
 /* «Il mio metodo» (Paolo, 2026-12-07, after the "Four steps" reference):
    the head set off to the left, then a step to a screen, big nodes on a
@@ -2504,7 +2481,7 @@ html.lenis, html.lenis body { height: auto; }
 /* (Mobile pass: phones have no gutter for them. Beside running text and
    the chat their stroke reached over the words, so there they go; the
    others keep only a sliver at the screen's edge.) */
-@media (max-width: 759px) { .twirl { width: 92px; } .twirl--l { left: -66px; } .twirl--r { right: -66px; } .pg-sec--text .twirl, .pg-sec--chat .twirl { display: none; } .pg-hero--art > .twirl, .pg-cta .twirl { display: none; } }
+@media (max-width: 759px) { .twirl { width: 92px; } .twirl--l { left: -66px; } .twirl--r { right: -66px; } .pg-sec--text .twirl, .pg-sec--chat .twirl { display: none; } .pg-cta .twirl { display: none; } }
 
 /* Inner pages: the wave banner runs edge to edge before «Il primo passo». */
 .pg-marquee { width: 100vw; margin: clamp(40px, 6vw, 90px) 0 0 calc(50% - 50vw); }
@@ -2533,28 +2510,6 @@ html.lenis, html.lenis body { height: auto; }
 .ib-tile:hover .illus__line, .ib-tile:focus-visible .illus__line { stroke: url(#illus-ribbon-dark); }
 .ib-tile__short, .ib-tile__foot { position: relative; }
 @media (max-width: 560px) { .ib-tile .illus { width: 58%; top: -8%; right: -6%; } }
-
-/* A condition's hero: the drawing rises to the upper right, the short name
-   sits big and low on the left, overlapping it a little; no disc. */
-.hero-art--illus { aspect-ratio: 460 / 470; }
-.hero-art--illus .illus--hero { position: absolute; top: 2%; right: 0; width: 86%; height: auto; }
-.pg-hero--art .hero-art--illus { width: min(100%, 500px); }
-@media (max-width: 999px) { .pg-hero--art .hero-art--illus { width: min(80%, 380px); } }
-.hero-art--illus .illus__line { stroke-width: 10; }
-.hero-art--illus .hero-art__word { inset: auto auto 0 -4%; height: auto; display: block; overflow: visible; border-radius: 0; font: italic 400 calc(var(--k) * 1cqw * var(--serif-k))/.9 var(--serif); letter-spacing: -.03em; color: var(--plum-deep); animation: art-word 1.1s .35s cubic-bezier(.2, .8, .2, 1) both; }
-@media (prefers-reduced-motion: reduce) { .hero-art--illus .hero-art__word { animation: none; } }
-
-/* The hero's drawing unfolds as the page loads (Paolo, 2026-12-08): the
-   line draws out slowly while the whole drawing turns and settles, then the
-   dots, heat or rings pop in along it. */
-.js-illus .illus--hero .illus__line { transition: stroke-dashoffset 2.4s .25s cubic-bezier(.45, 0, .2, 1); }
-.illus--hero { transition: rotate 2.6s .2s cubic-bezier(.2, .8, .2, 1), scale 2.6s .2s cubic-bezier(.2, .8, .2, 1); transform-origin: 40% 60%; }
-.js-illus .illus--hero:not(.is-drawn) { rotate: -10deg; scale: .9; }
-.illus--hero :is(.illus__dot, .illus__heat, .illus__ring) { transition-delay: 1.9s; }
-.illus--hero :is(.illus__dot, .illus__heat, .illus__ring):nth-of-type(2) { transition-delay: 2.05s; }
-.illus--hero :is(.illus__dot, .illus__heat, .illus__ring):nth-of-type(3) { transition-delay: 2.2s; }
-.illus--hero .illus__dot:nth-of-type(n+4) { transition-delay: 2.35s; }
-.illus--hero .illus__dot:nth-of-type(n+7) { transition-delay: 2.5s; }
 
 /* The big hero (Intestino, Paolo, 2026-12-08, after his sketch): the
    title's two words either side of Riccardo, the second a little lower;
@@ -2632,22 +2587,6 @@ html.lenis, html.lenis body { height: auto; }
   .hero-big__copy { order: 1; } .hero-big__fig { order: 2; } .hero-big__band.marquee { order: 3; }
   .hero-big__copy { padding-bottom: 0; }
   .hero-big__band.marquee { grid-row: auto; }
-}
-
-/* (Paolo, 2026-12-08: the condition heroes' drawings mirrored.) */
-.hero-art--illus .illus--hero { transform: scaleX(-1); }
-/* (Paolo, 2026-12-08, "room to breathe": the condition heroes. The lead
-   and the buttons centred on the drawing rather than sunk to its foot; a
-   shorter box round the drawing, so no hole under the title.) */
-.pg-hero--art:has(.hero-art--illus) { align-items: center; row-gap: 0; padding-bottom: clamp(56px, 6vw, 96px); }
-.pg-hero--art:has(.hero-art--illus) .hero-art__title { margin-bottom: clamp(8px, 1.4vw, 24px); }
-.pg-hero--art:has(.hero-art--illus) .hero-art__lead, .pg-hero--art:has(.hero-art--illus) .pg-hero__actions { margin: 0 !important; align-self: center; }
-.pg-hero--art .hero-art--illus { aspect-ratio: 5 / 4; width: min(100%, 460px); margin-top: 0; }
-.hero-art--illus .illus--hero { top: -8%; right: 4%; width: 78%; }
-@media (max-width: 999px) {
-  .pg-hero--art:has(.hero-art--illus) .hero-art__lead { margin-top: 20px !important; }
-  .pg-hero--art:has(.hero-art--illus) .pg-hero__actions { margin-top: 28px !important; }
-  .pg-hero--art .hero-art--illus { width: min(84%, 380px); margin-top: 40px; }
 }
 
 /* «Cercavi invece…?» (Paolo, 2026-12-08): the other path, one card before
@@ -2868,5 +2807,51 @@ html.lenis, html.lenis body { height: auto; }
   .gut__pin::after { display: none; }
   .gut__pin *, .wave__pin *, .italy__pin * { transition: none !important; }
 }
+/* A condition's page opens on the same drawing, where Intestino leaves it,
+   with its own stretch lit (js/08-scenes.js runs the light down to it). The
+   four names stand beside their stretches; the other three are links.
+   --tract is the drawing's height; its box is 600 x 860. */
+.pg-hero--tract { --tract: min(110vw, 760px); grid-template-columns: minmax(0, 1fr); grid-template-areas: "crumbs" "title" "lead" "actions" "art"; gap: 0; min-height: 0; padding-bottom: clamp(40px, 6vw, 72px); }
+.pg-hero--tract .crumbs { grid-area: crumbs; }
+.tract__title { grid-area: title; margin-top: clamp(10px, 2vw, 30px); }
+.pg-hero--tract h1 { max-width: 13em; font-size: calc(clamp(44px, 6.6vw, 72px) * var(--serif-k)); }
+.pg-hero--tract h1 em { display: block; }
+.tract__lead { grid-area: lead; max-width: 24em; margin: 20px 0 0 !important; }
+.pg-hero--tract .pg-hero__actions { grid-area: actions; margin-top: 28px; }
+.tract { grid-area: art; margin: 36px calc(-1 * var(--pr)) 0 calc(-1 * var(--pl)); }
+.tract__sheet { position: relative; height: var(--tract); margin-left: max(2px, calc((100% - var(--tract)) / 2)); }
+.tract__art { width: calc(var(--tract) * .6977); height: 100%; }
+.tract__art svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.tract .gut__tube { cursor: pointer; }
+.tract__pin { fill: var(--plum-deep); stroke: var(--page-cream); stroke-width: 5; pointer-events: none; }
+.tract__pin path { fill: none; stroke: var(--plum-deep); stroke-width: 3; stroke-linecap: round; stroke-dasharray: .1 9; }
+.tract__pin.is-own { fill: var(--coral); }
+.tract__halo { stroke: none; opacity: .28; transform-box: fill-box; transform-origin: center; }
+.tract__names { position: absolute; inset: 0 14px 0 calc(var(--tract) * .69); margin: 0; padding: 0; list-style: none; container-type: inline-size; pointer-events: none; }
+.tract__name { position: absolute; top: var(--y); left: 0; translate: 0 -50%; pointer-events: auto; padding: 6px 0; font: 400 calc(clamp(19px, 12.5cqw, 40px) * var(--serif-k))/1.08 var(--serif); letter-spacing: -.01em; color: var(--plum-deep); text-decoration: underline; text-decoration-color: rgba(74, 40, 62, .3); text-decoration-thickness: 1px; text-underline-offset: .22em; text-wrap: balance; transition: color .3s; }
+a.tract__name.is-lit, a.tract__name:hover { font-style: italic; color: var(--coral-ink); }
+a.tract__name:focus-visible { outline: 2px solid var(--coral); outline-offset: 4px; border-radius: 4px; }
+.tract__name[aria-current] { left: calc(var(--tract) * var(--out)); padding: 0; text-decoration: none; font: italic 400 min(calc((97cqw - var(--tract) * var(--out)) / var(--w)), calc(var(--tract) * .135))/.9 var(--serif); letter-spacing: -.03em; white-space: nowrap; }
+.tract:has(a.is-lit) .tract__name[aria-current] { opacity: .35; }
+.js-illus .tract:not(.is-live) .gut__line { visibility: hidden; }
+.js-illus .tract :is(.tract__name[aria-current], .tract__pin.is-own > *) { transition: opacity .6s, transform .8s cubic-bezier(.2, 1.2, .4, 1); transform-box: fill-box; transform-origin: center; }
+.js-illus .tract:not(.is-open) .tract__name[aria-current] { opacity: 0; transform: translateX(-24px); }
+.js-illus .tract:not(.is-open) .tract__pin.is-own > * { opacity: 0; transform: scale(.3); }
+@media (min-width: 1000px) {
+  .pg-hero--tract { --tract: max(560px, min(calc(100svh - var(--header-h)), 62vw)); grid-template-columns: 48% minmax(0, 1fr); grid-template-rows: auto minmax(max-content, calc(var(--tract) * .44 - 60px)) auto 1fr; grid-template-areas: "crumbs crumbs" "title title" "lead ." "actions ."; min-height: var(--tract); padding: 0; }
+  .pg-hero--tract .crumbs { padding-top: clamp(28px, 4.4vh, 56px); }
+  .tract__title { align-self: end; position: relative; z-index: 1; margin: 0; padding-top: clamp(16px, 2.6vh, 32px); }
+  /* (The headline has the free ground up to the stomach, the lead and the
+     buttons the narrower one beside the large bowel.) */
+  .pg-hero--tract h1 { max-width: 8.7em; font-size: min(calc(clamp(58px, 7vw, 150px) * var(--serif-k)), 8.8vh); line-height: 1; text-wrap: balance; }
+  .tract__lead { max-width: 25em; margin-top: clamp(20px, 3.4vh, 40px) !important; font-size: clamp(17px, 1.32vw, 28px); line-height: 1.5; }
+  .pg-hero--tract .pg-hero__actions { align-self: start; }
+  /* (Its left edge and its size as in .gut__art, so the page opens on the
+     drawing where Intestino had it.) */
+  .tract { position: absolute; top: 0; left: 46.42%; right: calc(var(--pr) / -.76); margin: 0; }
+  .tract__sheet { margin-left: max(0px, calc((76.4% - var(--tract) * .698) / 2)); }
+}
+@media (prefers-reduced-motion: reduce) { .tract * { transition: none !important; } }
+
 /* The steps follow Italy as they always were. */
 .pg-sec--scene .rules { margin-top: clamp(48px, 7vw, 110px); }
