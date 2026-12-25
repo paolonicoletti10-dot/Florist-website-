@@ -10,11 +10,11 @@ For a new Claude chat. Everything here was checked against the site on 23 Decemb
 
 - **What it is:** the website of Riccardo Lucioli, nutritionist in Siena and online. The site leads with **ovaio policistico (PCOS)** and with **the studio in Siena**; gut problems (IBS, SIBO, gastritis, IBD) and hormones and weight are the other paths. Made by Paolo, who is Egida Studio.
 - **State:** design and build are finished to the current requests. The site is **not online**. It is waiting for Riccardo's material (section 6).
-- **No request is open.** Paolo's last one (ovaio policistico and Siena in front) is built: see the end of section 5.
+- **No request is open.** After the fourth review the words were brought into line and new mock-ups are on Paolo's plan page, waiting for his choice: see the end of section 5.
 - **Repo:** `paolonicoletti10-dot/Florist-website-`. The name is historical; it holds this site only. Default branch `claude/egida-studio-redesign-yi72e5`; the work since 23 December is on `claude/quirky-clarke-nrbejg`, in a draft pull request.
 - **The repo is public.** Anything committed can be read by anyone. Never commit private details about Paolo, Riccardo or patients.
 - **Preview (private to Paolo):** https://claude.ai/artifact/8jNGKYqmWPkZo5jFwMANjk
-- **Client delivery:** `riccardo-lucioli-sito-2026-12-25-v7.zip`, sent to Paolo in the chat.
+- **Client delivery:** `riccardo-lucioli-sito-2026-12-25-v8.zip`, sent to Paolo in the chat.
 
 This file replaces the handoff of 9 November. `README.md` is the detailed history and is worth searching for a specific part. Keep this file up to date when something here changes.
 
@@ -47,7 +47,7 @@ This file replaces the handoff of 9 November. `README.md` is the detailed histor
 | Pages cut | Contatti, Storie reali, Domande frequenti and Guide: their links go to home sections |
 | Online page | Shares the cream design; its own plum identity was dropped |
 | Illness pages | Drawn with one ribbon line |
-| Benefits, main review, videos | On the ribbon, without boxes; Maria V. as one large quotation; three portraits on a ribbon, never moving by themselves (24 December). The turning cube is gone |
+| Benefits, main review, videos | On the ribbon, without boxes; Maria V. as one large quotation, the sentence about being looked after set large; three portraits on a ribbon, never moving by themselves (24 December). The turning cube is gone |
 | Credentials | Before the headline of the reviews (Paolo, 25 December) |
 | One scene per pathway | Intestino: the ribbon draws the gut, in place of the four coloured cards. Ormoni: a nervous wave that settles, in place of the winding method ribbon. Online: Italy in one line, above the four steps (Paolo, 25 December) |
 | Openings of the condition pages | The gut as Intestino draws it, in the same place, with only that condition's stretch lit; the other three are links beside theirs. In place of the four small drawings, which stay on the cards at the foot (Paolo, 25 December) |
@@ -180,15 +180,24 @@ Paolo's choice from the mock-ups: the ribbon with new words, the skyline, the pa
 
 Page length now: the last chapter starts at 17,960px on desktop (16,322 before «In studio»), 16,468 on phones (15,552).
 
+### After the fourth review (25 December)
+A pasted review asked for the whole site, not only the opening, to speak of ovaio policistico. Done without a decision from Paolo; all the new words are drafts for Riccardo to approve:
+- **Home:** the line under the headline; the caption under Monash («Per l'intestino: certificato IBS»); the second beat of «Ti riconosci?» («Non sei tu a doverti adattare alla dieta.»), where his own gut story stood; two questions about ovaio policistico first in the «Domande» (six in all, two pairs merged). The story moved to Chi sono, reworded around listening.
+- **Maria V.'s review:** same words, another sentence set large. The «[…]» marks where it was taken from.
+- **Videos:** the one that fits the site's focus best comes first, with a better cover. The files keep their old numbers, so `video-3` is the first on the page.
+- **`ovaio-policistico/`:** its two empty questions are now the home's two drafts (`FAQ_PCOS` in `content/pages.mjs`): two marked gaps left.
+- **Faults found on tablets and big phones, fixed:** between 421 and 479px the name in the header went onto two lines and Menu ran off the edge; the ribbon crossed the text of «In breve» below 1000px; the drawings ran through the captions of the condition cards below 1100px; the first benefit sat on the ribbon between 960 and 1180px; headlines on tablets were smaller than on phones. The ring's names are larger on phones; nothing is set under 12px.
+- **Checked:** five tests, axe on 14 pages at two sizes, 828 links, sideways scrolling at six widths, the header at 23 widths, the home before and after with motion on.
+
 ## 6. Still open
 
 ### Waiting for Riccardo
 `tools/check-placeholders.sh` lists these. Paolo has already asked him for new material.
 
-- **Home:** four real Google reviews (Maria V.'s is real, the four cards under it are empty); the address of his Google profile; a name and one line for each video; length of the first visit; his approval of the "Domande" answers, which are drafts based on what the site already says.
+- **Home:** four real Google reviews (Maria V.'s is real, the four cards under it are empty); the address of his Google profile; a name and one line for each video; length of the first visit; his approval of the "Domande" answers, which are drafts based on what the site already says; the same goes for the two about ovaio policistico, used on that page too.
 - **In studio (home):** whether the address is shown, days and hours, how to get there; a photo of the studio and of the way in, when there are some.
-- **Ovaio policistico:** 3–5 lines in his words, how he works with the gynaecologist or the family doctor, one question with its answer; any training on it, for the credentials; reviews from people he followed for it.
-- **His approval** of the new words on the home (hero, «Ti riconosci?») and of the four phases on the ovaio policistico page.
+- **Ovaio policistico:** 3–5 lines in his words, how he works with the gynaecologist or the family doctor; any training on it, for the credentials; reviews from people he followed for it.
+- **His approval** of the new words on the home (hero, «Ti riconosci?»), of the line that opens Chi sono, and of the four phases on the ovaio policistico page.
 - **Chi sono:** new photos, his story in 4–6 lines, professional register and number if it applies.
 - **Come funziona:** new photos.
 - **IBS, gastritis, IBD and SIBO pages, each** (first ask whether the gut stays as a second path): 3–5 lines in his words, how he works with the doctor, two questions with answers.

@@ -47,6 +47,11 @@ const FAQ_BASE = [
   ["Quanto dura un percorso?", "Dipende da te. Il percorso ha quattro fasi, dai primi passi fino a gestire tutto in autonomia: ogni cambiamento ha il suo ritmo."],
   ["Quanto costa?", "Dipende dal percorso che ti serve: te lo dico chiaramente nella prima call, che è gratuita, prima di iniziare."],
 ];
+// (Drafts from what the site already says, for Riccardo to approve; the home has them too.)
+const FAQ_PCOS = [
+  ["Ho l’ovaio policistico: da dove partiamo?", "Dalla tua storia: il ciclo, la pelle, il peso, l’energia e le diete che hai già provato. La diagnosi resta al medico: io costruisco il piano alimentare sulla tua situazione, e lo adattiamo passo dopo passo."],
+  ["Devo rinunciare a quello che mi piace?", "L’idea è il contrario: più cibi, non meno. Il piano si allarga nel tempo, un passo alla volta, per tornare a mangiare con serenità."],
+];
 const PERCORSI = { href: "intestino/", label: "Percorso Intestino" };
 
 // The four conditions under Intestino: their cards (on /intestino and, as
@@ -100,12 +105,12 @@ export const pages = [
   {
     slug: "chi-sono",
     title: "Chi sono · Riccardo Lucioli, nutrizionista a Siena e online",
-    description: "Riccardo Lucioli, nutrizionista a Siena e online, laureato in Dietistica all’Università di Siena. Per anni ha avuto problemi gastrointestinali.",
+    description: "Riccardo Lucioli, nutrizionista a Siena e online, laureato in Dietistica all’Università di Siena. Ovaio policistico, intestino, ormoni: si parte dall’ascolto.",
     // (Structured data: the page is about Riccardo; only what the page states.)
     person: { alumniOf: "Università di Siena" },
     crumbs: [{ label: "Chi sono" }],
     eyebrow: "Nutrizionista a Siena e online",
-    lead: "Per anni ho avuto problemi gastrointestinali: so cosa significa raccontare i propri sintomi e sentirsi dire che non è niente.",
+    lead: "So cosa significa sentirsi dire che non è niente: per anni ho avuto problemi gastrointestinali. Per questo, qualunque sia il sintomo, parto dall’ascolto.",
     ctaMarquee: true,
     // (Paolo, 2026-12-08: the big hero, as on the paths; the portrait,
     // mirrored, so it isn't Intestino's picture twice.)
@@ -168,7 +173,7 @@ export const pages = [
         steps: ORMONI_STEPS },
       { type: "stack", eyebrow: "In pratica", title: "Cosa ricevi, <em>in pratica.</em>", lead: `Cosa succede, concretamente, quando inizi: dalla prima dieta al supporto di ogni settimana, in studio a Siena o <a href="online/">online</a>.`, cards: RICEVI_STACK },
       { type: "text", twirl: ["r", "plum"], eyebrow: "Insieme al medico", title: "La diagnosi <em>la fa il medico.</em>", body: [ph("come lavori con il ginecologo o il medico di base, e quando mandi qualcuno da loro")] },
-      { type: "chat", layout: "stack", twirl: ["l", "blush"], eyebrow: "Domande", title: "Prima di scrivermi, <em>le domande di tutti.</em>", items: [[ph("una domanda frequente sull’ovaio policistico"), ph("la tua risposta")], ...FAQ_BASE.slice(0, 3)] },
+      { type: "chat", layout: "stack", twirl: ["l", "blush"], eyebrow: "Domande", title: "Prima di scrivermi, <em>le domande di tutti.</em>", items: [...FAQ_PCOS, ...FAQ_BASE.slice(0, 2)] },
       { type: "cross", href: "intestino/", title: "Intestino e <em>digestione?</em>", body: "Gonfiore, stipsi, digestione lenta, reflusso: un percorso per intestino e digestione.", photo: "riccardo-intestino.webp", w: 680, h: 961 },
     ],
   },

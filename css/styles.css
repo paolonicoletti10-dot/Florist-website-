@@ -75,6 +75,8 @@
 }
 
 @media (min-width: 760px) { :root { --serif-k: .74; --serif-m: .8; --serif-s: .88; } }
+/* (On tablets the headlines keep at least the size they have on phones.) */
+@media (min-width: 760px) and (max-width: 1179.98px) { :root { --fs-h2: calc(56px * var(--serif-k)); --fs-h2-stage: calc(48px * var(--serif-k)); } }
 @media (max-width: 759.98px) { :root { --fs-statement: clamp(42px, 13.4vw, 76px); --fs-display: clamp(46px, 15.2vw, 96px); } }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -423,7 +425,7 @@ h2 em, .hero__title em, .approach__title em{ font-style: italic; color: var(--co
   .hero__portrait-mobile { grid-column: 2; grid-row: 1; width: 100%; margin-top: 0; }
   .ribbon--mobile, .approach, .cards--hero { grid-column: 1 / -1; }
   .ribbon--mobile { margin-top: 24px; }
-  .cards--hero { grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 40px; margin-bottom: 72px; }
+  .cards--hero { grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: calc(40px + max(0px, 100vw - 900px) * .32); margin-bottom: 72px; }
   .cards--hero .card { display: flex; flex-direction: column; }
   .cards--hero .card__icon { order: 2; margin: auto 0 4px; }
   .cards--hero .card p { margin-bottom: 26px; }
@@ -1278,7 +1280,7 @@ html.is-covering::after { content: ""; position: fixed; inset: 0; z-index: 199; 
   .site-nav { gap: 10px; }
 }
 @media (max-width: 420px) { .site-nav { gap: 6px; } .site-header .btn--small { padding: .6em .9em; font-size: 13px; } .site-header .btn--small svg { display: none; } }
-@media (max-width: 420px) { .menu-btn__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .menu-btn { padding: 0 14px; } }
+@media (max-width: 479.98px) { .menu-btn__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .menu-btn { padding: 0 14px; } }
 
 /* The menu (Paolo, 2026-12-07): the plum spreads out from the Menu button
    as a circle (the buttons' gesture, --mx/--my set by js/06-motion.js), a
@@ -1420,6 +1422,7 @@ mark.ph { background: var(--flag); color: var(--plum-deep); padding: 2px 6px; bo
 .pg__quote blockquote { font: italic 400 var(--fs-quote)/1.15 var(--serif); color: var(--plum-deep); }
 .pg__quote figcaption { margin-top: 10px; font-size: var(--fs-label); font-weight: 600; letter-spacing: var(--track-label); text-transform: uppercase; color: var(--coral-text); }
 .pg__more { margin-top: 20px; }
+.lead > .pg__more { display: flex; width: max-content; max-width: 100%; margin-top: 8px; }
 .pg-card__go svg, .pg__more svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s; }
 .pg h3 { font: 400 var(--fs-h3)/1.1 var(--serif); letter-spacing: -.02em; color: var(--plum-deep); }
  .pg-cols li, .pg-card p { margin-top: 10px; font-size: var(--fs-body); line-height: 1.55; color: var(--ink-soft); }
@@ -2282,7 +2285,8 @@ html.lenis, html.lenis body { height: auto; }
 .twirl--coral path { stroke: var(--coral); }
 .twirl--plum path { stroke: var(--plum); }
 .twirl--blush path { stroke: var(--blush); }
-@media (max-width: 999px) { .twirl--l { left: -24px; } .twirl--r { right: -64px; } .twirl { width: 120px; } }
+/* (Tablets: the text runs to the edges there, so no twirl beside it.) */
+@media (max-width: 999px) { .pg-sec--text .twirl { display: none; } .twirl--l { left: -24px; } .twirl--r { right: -64px; } .twirl { width: 120px; } }
 @media (prefers-reduced-motion: reduce) { .twirl path{ animation: none; stroke-dashoffset: 0; } }
 .pg-sec--tiles .twirl { top: -40px; }
 .pg-sec--chat .twirl { top: 18%; }
@@ -2463,7 +2467,7 @@ html.lenis, html.lenis body { height: auto; }
    of the screen, there once the hero has gone by, out of the way of the
    footer and the menu (js/07-page.js). */
 .back-pill { position: fixed; left: clamp(16px, 2.4vw, 32px); bottom: calc(clamp(16px, 2.4vw, 28px) + env(safe-area-inset-bottom, 0px)); z-index: 26; display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 22px 0 16px; border-radius: 999px; background: var(--plum-deep); color: var(--cream); font: 600 var(--fs-small)/1.15 var(--sans); text-decoration: none; box-shadow: 0 18px 40px -18px rgba(28, 15, 25, .7); translate: 0 calc(100% + 40px); opacity: 0; transition: translate .6s cubic-bezier(.2, .8, .2, 1), opacity .4s ease, background .3s; }
-.back-pill small { display: block; font: 600 10px/1.2 var(--sans); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--coral-on-dark); }
+.back-pill small { display: block; font: 600 12px/1.2 var(--sans); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--coral-on-dark); }
 .back-pill svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: translate .3s; }
 .back-pill:hover { background: var(--plum); } .back-pill:hover svg { translate: -4px 0; }
 .back-pill:focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; }
@@ -2509,6 +2513,7 @@ html.lenis, html.lenis body { height: auto; }
 .ib-tile:hover .illus, .ib-tile:focus-visible .illus { rotate: 0deg; translate: -4% 4%; }
 .ib-tile:hover .illus__line, .ib-tile:focus-visible .illus__line { stroke: url(#illus-ribbon-dark); }
 .ib-tile__short, .ib-tile__foot { position: relative; }
+@media (min-width: 560.02px) and (max-width: 1099.98px) { .ib-tile .illus, .ib-tiles li:nth-child(even) .ib-tile .illus { width: 60%; top: -7%; right: -5%; } }
 @media (max-width: 560px) { .ib-tile .illus { width: 58%; top: -8%; right: -6%; } }
 
 /* The big hero (Intestino, Paolo, 2026-12-08, after his sketch): the
@@ -2903,8 +2908,8 @@ a.tract__name:focus-visible { outline: 2px solid var(--coral); outline-offset: 4
   .pg-hero--ring h1 { max-width: 11em; font-size: calc(clamp(44px, 7.4vw, 76px) * var(--serif-k)); line-height: 1.02; }
   .pg-hero--ring h1 em { display: block; }
   .pg-hero--ring .lead { margin-top: 18px; }
-  .ring__stage { position: relative; inset: auto; --r: min(28.7vw, 230px); --cx: 38vw; --cy: calc(var(--r) * 1.57); height: calc(var(--r) * 3.05); margin: 12px calc(-1 * var(--pr)) 0 calc(-1 * var(--pl)); }
-  .ring__names li { font-size: calc(clamp(18px, 3.4vw, 28px) * var(--serif-k)); }
+  .ring__stage { position: relative; inset: auto; --r: min(28.7vw, 230px); --cx: 34vw; --cy: calc(var(--r) * 1.57); height: calc(var(--r) * 3.05); margin: 12px calc(-1 * var(--pr)) 0 calc(-1 * var(--pl)); }
+  .ring__names li { font-size: calc(clamp(20px, 5.9vw, 34px) * var(--serif-k)); }
   .ring__pins path { stroke-width: 14; stroke-dasharray: .1 40; }
   .ring__pins circle { r: 42px; stroke-width: 34; }
   .ring__days circle { r: 17px; }
