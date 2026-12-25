@@ -28,9 +28,6 @@
     digestione:
       '<path d="M4.6 4.4C3.5 6 3.2 8.6 3.2 12s.4 6.2 1.6 7.8M19.4 4.4c1.1 1.6 1.4 4.2 1.4 7.6"/>' +
       '<path class="glyph-anim" d="M7 6.2h10a1.9 1.9 0 0 1 0 3.8H8.6a1.9 1.9 0 0 0 0 3.8h7.8a1.9 1.9 0 0 1 0 3.8H9.4A2 2 0 0 0 7.4 19.6v1"/>',
-    diete:
-      '<rect x="3" y="5" width="14.5" height="13.5" rx="2"/><path d="M7 3v4M13.5 3v4M3 9.5h14.5M6.2 12.6h2M10 12.6h2M6.2 15.6h2"/>' +
-      '<g class="glyph-anim"><circle cx="17.4" cy="17.4" r="4.1"/><path d="M14.5 14.5l5.8 5.8"/></g>',
     confusione:
       '<path d="M8 21.2v-3.4c-2-1.4-3.6-3.8-3.6-6.7A7.6 7.6 0 0 1 12 3.6a7.6 7.6 0 0 1 7.5 6.4l1.5 3.3h-1.9v2.8a2 2 0 0 1-2 2h-2v3.1"/>' +
       '<g class="glyph-anim"><path d="M9.9 9.4a2.3 2.3 0 1 1 3.2 2.1c-.7.3-1.1.8-1.1 1.6v.4"/><path d="M12 15.8v.1"/></g>',
@@ -40,9 +37,8 @@
   };
   // Optical centring inside the ring (grid units): each glyph moved so its
   // weight, not its bounding box, sits in the middle (the battery's rays
-  // make it read high, the head's open chin pulls it right, the crossed-out
-  // calendar is heavy bottom right).
-  var OPTICAL = { gonfiore: [.25, .2], digestione: [.25, .1], diete: [-.15, -.5], confusione: [-.55, .35], energia: [1.2, 1.25] };
+  // make it read high, the head's open chin pulls it right).
+  var OPTICAL = { gonfiore: [.25, .2], digestione: [.25, .1], confusione: [-.55, .35], energia: [1.2, 1.25] };
 
   // Hero centrelines (viewBox units). The desktop one is traced from the
   // reference image; widths are smoothed along the ribbon afterwards.
@@ -74,15 +70,16 @@
         94, 88, 82, 74, 64, 56, 50, 46,
         44, 46, 50, 56, 62, 70, 76
       ],
+      // Four, evenly spaced along the band (Paolo, 25 Dec: «Diete che non
+      // durano» is gone), with the dividers midway.
       segments: [
         { at: 10, icon: "gonfiore", label: ["Gonfiore"] },
-        { at: 13, icon: "digestione", label: ["Digestione"] },
-        { at: 15, icon: "diete", label: ["Diete che", "non durano"] },
-        { at: 18, icon: "confusione", label: ["Confusione", "alimentare"] },
+        { at: 13.3, icon: "digestione", label: ["Digestione"] },
+        { at: 17, icon: "confusione", label: ["Confusione", "alimentare"] },
         // Further along than it was, clear of the hero's button (Paolo, 9 Nov).
         { at: 20.4, icon: "energia", label: ["Poca energia"] }
       ],
-      bounds: [11.8, 14.1, 16.6, 19.2],
+      bounds: [11.75, 15.15, 18.85],
       // (A little lower and smaller on 24 Dec, so his hair stays clear of the
       // band above it.)
       portrait: [74, 146, 374, 525], // x, y, width, height in the viewBox
@@ -101,15 +98,14 @@
       widths: [8, 96, 126, 128, 128, 128, 128, 128, 128, 128, 126, 104, 60, 34],
       segments: [
         { at: 2, icon: "gonfiore", label: ["Gonfiore"] },
-        { at: 4, icon: "digestione", label: ["Digestione"] },
-        { at: 6, icon: "diete", label: ["Diete che", "non durano"] },
-        { at: 8, icon: "confusione", label: ["Confusione", "alimentare"] },
+        { at: 4.7, icon: "digestione", label: ["Digestione"] },
+        { at: 7.3, icon: "confusione", label: ["Confusione", "alimentare"] },
         { at: 10, icon: "energia", label: ["Poca energia"] }
       ]
     },
     // Phones (Paolo, 2026-12-09, option B of the hero mockups): Riccardo
     // opens the page with the ribbon wrapped round him, behind his head and
-    // across his chest in front, carrying all five symptoms. It leaves on
+    // across his chest in front, carrying all the symptoms. It leaves on
     // the right and the page goes on without it (Paolo, same day: no S).
     phone: {
       mark: [0, 6],
@@ -128,9 +124,8 @@
       portraitClip: [6, 12],
       segments: [
         { at: 1.9, icon: "gonfiore", label: ["Gonfiore"] },
-        { at: 5.05, icon: "digestione", label: ["Digestione"] },
-        { at: 6.65, icon: "diete", label: ["Diete che", "non durano"] },
-        { at: 8.85, icon: "confusione", label: ["Confusione", "alimentare"] },
+        { at: 5.22, icon: "digestione", label: ["Digestione"] },
+        { at: 8.2, icon: "confusione", label: ["Confusione", "alimentare"] },
         { at: 10.6, icon: "energia", label: ["Poca energia"] }
       ]
     }

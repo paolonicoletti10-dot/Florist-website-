@@ -14,7 +14,7 @@ For a new Claude chat. Everything here was checked against the site on 23 Decemb
 - **Repo:** `paolonicoletti10-dot/Florist-website-`. The name is historical; it holds this site only. Default branch `claude/egida-studio-redesign-yi72e5`; the work since 23 December is on `claude/quirky-clarke-nrbejg`, in a draft pull request.
 - **The repo is public.** Anything committed can be read by anyone. Never commit private details about Paolo, Riccardo or patients.
 - **Preview (private to Paolo):** https://claude.ai/artifact/8jNGKYqmWPkZo5jFwMANjk
-- **Client delivery:** `riccardo-lucioli-sito-2026-12-24-v3.zip`, sent to Paolo in the chat.
+- **Client delivery:** `riccardo-lucioli-sito-2026-12-25.zip`, sent to Paolo in the chat.
 
 This file replaces the handoff of 9 November. `README.md` is the detailed history and is worth searching for a specific part. Keep this file up to date when something here changes.
 
@@ -38,7 +38,8 @@ This file replaces the handoff of 9 November. `README.md` is the detailed histor
 | Fonts | Headlines Fraunces Soft, text Figtree (chosen from mockups, "warmer, thicker, softer") |
 | Logo name | Stays in thin Instrument Serif |
 | Numbers | Beside the credentials, no longer in the hero (Paolo, 24 December). +300 patients and +100 reviews **confirmed**; 4 = "Fasi verso l'autonomia" (phases) |
-| Hero on phones | Option B: Riccardo wrapped in the ribbon, all five symptoms on it |
+| Hero on phones | Option B: Riccardo wrapped in the ribbon, all the symptoms on it |
+| Symptoms in the hero | Four: Gonfiore, Digestione, Confusione alimentare, Poca energia. «Diete che non durano» removed (Paolo, 25 December) |
 | Icons in circles | Centred for the eye, not by the box |
 | Pages cut | Contatti, Storie reali, Domande frequenti and Guide: their links go to home sections |
 | Online page | Shares the cream design; its own plum identity was dropped |
