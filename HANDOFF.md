@@ -14,7 +14,7 @@ For a new Claude chat. Everything here was checked against the site on 23 Decemb
 - **Repo:** `paolonicoletti10-dot/Florist-website-`. The name is historical; it holds this site only. Default branch `claude/egida-studio-redesign-yi72e5`; the work since 23 December is on `claude/quirky-clarke-nrbejg`, in a draft pull request.
 - **The repo is public.** Anything committed can be read by anyone. Never commit private details about Paolo, Riccardo or patients.
 - **Preview (private to Paolo):** https://claude.ai/artifact/8jNGKYqmWPkZo5jFwMANjk
-- **Client delivery:** `riccardo-lucioli-sito-2026-12-25-v9.zip`, sent to Paolo in the chat.
+- **Client delivery:** `riccardo-lucioli-sito-2026-12-25-v10.zip`, sent to Paolo in the chat.
 
 This file replaces the handoff of 9 November. `README.md` is the detailed history and is worth searching for a specific part. Keep this file up to date when something here changes.
 
@@ -202,6 +202,19 @@ A pasted review asked for the whole site, not only the opening, to speak of ovai
 - **The ribbon's turn into «Ti riconosci?»** used the review cards as its clock. With none it uses Maria V.'s review, which has more room under it for that (`.praise:has(+ .turn)`). Cards that come back take over again by themselves.
 - **Checked:** five tests, axe on 14 pages at two sizes, 823 links, sideways scrolling at five widths, the home before and after with motion on, the turn down and up on desktop and phone, and a copy of the site with stand-in answers in every home gap (kept out of the repo).
 
+### After the fifth review (25 December)
+Scored 7.37. Done at once, because Paolo asked for it: under 1000px the inner pages have the same margin on both sides (24px; the right one was 64px, the lane of an earlier ribbon). On tablets the plum loop beside the questions is gone, since it would have crossed the bubbles.
+
+**Checked and true, not fixed yet** (the order of work is Paolo's to choose):
+- Phone hero: Riccardo's left shoulder ends in a flat cut over the ribbon.
+- «Domande» in the header lands on the questions while the chapter rail still lights «In studio»: the rail has no chapter for them.
+- The rail's label touches the big «UniSI» at 1280px.
+- The rail's «La soluzione» lands on the gallery's first frame, which is almost empty.
+- At 1280 x 720 the hero's headline is 52px, «Quattro passi» 110px. The home is 24 screens long, of which «Ti riconosci?» 4.1 and the gallery 3.8.
+- The questionnaire asks for name and phone before the problem, and puts the health answers into the WhatsApp link.
+
+**Not so:** the number of patients is confirmed; the placeholder domain only waits for the real one.
+
 ## 6. Still open
 
 ### Waiting for Riccardo
@@ -233,7 +246,6 @@ A pasted review asked for the whole site, not only the opening, to speak of ovai
 - [ ] Egida's delivery promises (from Paolo's notes): domain in the client's name, client admin login, Google profile and Search Console connected, full backup, short how-to video, real-phone test, list of running costs
 
 ### Small known points
-- On phones the inner pages keep 64px on the right against 24px on the left: the lane of an earlier ribbon (`--pr` in `css/styles.css`), empty now. Offered to Paolo, not changed.
 - In the test browser, which has no graphics card, the desktop icon sequence ran at about 40 frames per second and phones at 60. Paolo was asked to watch it once on a real computer.
 - At 320px the overflow script names `intestino/`: a false alarm, the card title looks right.
 
