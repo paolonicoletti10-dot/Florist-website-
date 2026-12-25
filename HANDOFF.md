@@ -46,7 +46,9 @@ This file replaces the handoff of 9 November. `README.md` is the detailed histor
 | Online page | Shares the cream design; its own plum identity was dropped |
 | Illness pages | Drawn with one ribbon line |
 | Benefits, main review, videos | On the ribbon, without boxes; Maria V. as one large quotation; three portraits on a ribbon, never moving by themselves (24 December). The turning cube is gone |
-| Not chosen | The ribbon ending in the R; patient stories in place of the photo gallery |
+| Credentials | Before the headline of the reviews (Paolo, 25 December) |
+| One scene per pathway | Intestino: the ribbon draws the gut, in place of the four coloured cards. Ormoni: a nervous wave that settles, in place of the winding method ribbon. Online: Italy in one line, above the four steps (Paolo, 25 December) |
+| Not chosen | The ribbon ending in the R and patient stories along the ribbon (each passed over twice); the ribbon between before and after |
 | Opening | About 700 ms, once per visit, the logo's ribbon becomes the hero's |
 | Repeat visits | Finished hero straight away; scrolling is never locked after the opening |
 
@@ -64,6 +66,7 @@ Static HTML, CSS and JavaScript. Visitors need no build step, but the inner page
 | `js/05-ache.js` | "Ti riconosci?" scroll story, the ribbon that turns into its ground, and the closing marquee |
 | `js/06-motion.js` | The opening, page transitions, menu, smooth scroll, reveals, route map |
 | `js/02…`, `js/03…`, `js/07-page.js` | Testimonials, the four-step programme, inner pages |
+| `tools/scenes.mjs`, `js/08-scenes.js` | The three scenes (gut, wave, Italy): the first draws them into the page, the second moves them and loads only there. Styles at the foot of `css/styles.css` |
 | `privacy.html`, `brand.html` | Privacy notice; brand guide (hidden from Google) |
 | `tests/*.cjs` | Five test files |
 | `tools/check-placeholders.sh` | Lists everything that still blocks launch |
@@ -149,10 +152,20 @@ The page is 93px longer on desktop and 220 on phones. The ribbon adds about 4 ms
 ### After the third review (25 December)
 It scored the site 7.50/10 (6.98 before): design 8.1, usability 7.4, creativity 8.2, content 4.0, and about 7.9 once the texts are in. It read the 24 December version, before the loop. It approves and freezes palette, type, hero composition, benefits on the ribbon, «Ti riconosci?», the videos, the four steps and the desktop length.
 - **Done without asking:** the text under the three benefits is larger on wide screens (16 to 18px at 1440) with a third more room between the columns; the credentials on phones are 59px shorter (the ribbon redrawn at 88% of its height, words unchanged in size).
-- **Mocked up for Paolo to choose** (awards plan page, 25 December): the ribbon between before and after; four stories along the ribbon; Intestino, the ribbon draws the gut; Ormoni, the wave that settles; Online, Italy in one line; the ribbon ends in the R; credentials before the reviews. **None is built yet.**
+- **Mocked up for Paolo to choose** (awards plan page, 25 December): the ribbon between before and after; four stories along the ribbon; Intestino, the ribbon draws the gut; Ormoni, the wave that settles; Online, Italy in one line; the ribbon ends in the R; credentials before the reviews. He chose four of the seven: next section.
 - **Left alone:** the four links beside the Menu button (the menu also holds the pages they do not reach) and the hero icons.
 
-Page length now: last call to action at 16,228px on desktop, 15,552 on phones.
+### One scene per pathway (25 December)
+Paolo's choice of four from the seven mock-ups. The other three stay unbuilt.
+- **Credentials before the reviews:** order only. The hero's slow stretch is as long as before (855px at 1440) and starts about 110px sooner.
+- **Intestino, the gut:** one line in three stretches, held on screen for 150vh (110 on phones). A lit window travels down it and rests on each condition; pointing at a row or at a stretch, or reaching a row by keyboard, sends it there. **The conditions now follow the tract:** gastritis, SIBO, IBS, IBD (before: IBS, SIBO, gastritis, IBD). Which part each one lights is `LIT` in `tools/scenes.mjs`.
+- **Ormoni, the wave:** drawn on a canvas from one formula, written twice: `still` in `tools/scenes.mjs` (the picture without script) and `at` in `js/08-scenes.js`. Change both. It trembles only while the page moves. On phones it runs down the page and draws only what is on screen.
+- **Online, Italy:** outline from Natural Earth (public domain), smoothed. The dots are decoration, not cities. A thread follows the pointer over the land with the word «Tu», the only new word on the site. The plum twirl beside «In breve» is gone: it crossed Italy's line.
+- **Without script, with reduced motion or in very low windows** all three stand finished and nothing is held.
+- **Also fixed:** at 125% screen scaling a dark hairline ran down the side of every page (the footer behind showing at the edge). `main` is now a pixel wider each side.
+- **Measured** on the release build: Lighthouse 100 in all categories on the three pages (phone), home 93 on phones and 98 on desktop for speed, 100 for the rest. No accessibility violations on the 13 pages. Chromium only.
+
+Page length now: last call to action at 16,322px on desktop, 15,549 on phones.
 
 ## 6. Still open
 
@@ -166,6 +179,8 @@ Page length now: last call to action at 16,228px on desktop, 15,552 on phones.
 - **Ormoni:** who the pathway is for and when a doctor is needed.
 - **Online:** one question with its answer (which call app, what the patient needs).
 - **Privacy:** studio address and email, how long data is kept, who else can read it, hosting provider. The privacy page needs the address even though the site doesn't show it elsewhere: check with Paolo.
+- **The gut drawing on Intestino:** where each condition sits. As drawn, gastritis and reflux light the stomach, SIBO the small bowel, IBS the large bowel, IBD the end of the small bowel and the large one, in patches.
+- **Online:** the word «Tu» on the map.
 - **Domain name.**
 
 ### Before going online

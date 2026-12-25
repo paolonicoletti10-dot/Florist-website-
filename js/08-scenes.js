@@ -127,9 +127,9 @@
       for (var u = 0; u <= 1.0001; ) {
         var wl = c.wave[0] + Math.pow(u, 1.25) * c.wave[1];
         U.push([u, ph]);
-        var du = Math.min(wl / 26, 14) / c.long;
+        var du = Math.min(wl / 36, 9) / c.long;
         ph += du * c.long / wl * Math.PI * 2; u += du;
-        if (++n > 900) break;
+        if (++n > 1200) break;
       }
       base = wide ? H * .5 : W * .27;
       // On phones, at the foot, it turns and leaves level by the right edge:
@@ -159,14 +159,17 @@
       // Drawn in short runs, each a little thicker than the last; on phones
       // only the runs on the screen (`see`, from the drawing's own top).
       g.strokeStyle = colour;
-      var k = wide ? Math.min(1.1, W / 1440) : 1, i = 0, last = null;
+      var k = wide ? Math.min(1.1, W / 1440) : 1, i = 0, last = null, knot = null;
       while (i < U.length - 1 && U[i + 1][0] < from) i++;
       while (i < U.length - 1 && U[i][0] < upTo) {
         if (!wide && U[i][0] < 1 && (24 + U[i][0] * c.long < see[0] || 24 + U[i][0] * c.long > see[1])) { i++; last = null; continue; }
         g.beginPath(); g.lineWidth = (c.w[0] + c.w[1] * Math.pow(Math.min(1, U[i][0]), .8)) * k;
-        var q = last || at(U[i][0], U[i][1], p); g.moveTo(q[0], q[1]);
-        for (var j = 0; j < 5 && i < U.length - 1 && U[i][0] < upTo; j++, i++) {
-          var u = Math.min(U[i + 1][0], upTo); last = at(u, u === upTo ? phase(u) : U[i + 1][1], p); g.lineTo(last[0], last[1]);
+        if (!last) last = knot = at(U[i][0], U[i][1], p);
+        g.moveTo(last[0], last[1]);
+        for (var j = 0; j < 4 && i < U.length - 1 && U[i][0] < upTo; j++, i++) {
+          // (Through the middles, with the points as handles: no corners.)
+          var u = Math.min(U[i + 1][0], upTo), n = at(u, u === upTo ? phase(u) : U[i + 1][1], p), e = u === upTo ? n : [(knot[0] + n[0]) / 2, (knot[1] + n[1]) / 2];
+          g.quadraticCurveTo(knot[0], knot[1], e[0], e[1]); knot = n; last = e;
         }
         g.stroke();
       }
