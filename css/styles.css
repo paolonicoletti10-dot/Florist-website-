@@ -2807,7 +2807,7 @@ html.lenis, html.lenis body { height: auto; }
   /* (The first stands on a steep stretch: its words keep clear of it.) */
   .wave__step:first-child .wave__text { left: calc(var(--n) * .6); top: calc(var(--n) * .45); width: 12em; }
   .wave__text p { max-width: 14em; }
-  .wave__step:nth-child(2) .wave__text { left: 0; width: 18em; }
+  .wave__step:nth-child(2) .wave__text { left: 0; bottom: calc(var(--n) * 1.4); width: 18em; }
   .wave__step:nth-child(2) p { max-width: none; }
   .wave__step:nth-child(even) .wave__text { top: auto; bottom: calc(var(--n) * .82); }
   .wave__step:last-child .wave__text { left: auto; right: calc(var(--n) / -2); }

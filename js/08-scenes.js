@@ -112,12 +112,12 @@
     var pin = box.querySelector(".wave__pin"), body = box.querySelector(".wave__body"), canvas = box.querySelector(".wave__live"), g = canvas.getContext("2d");
     var steps = [].slice.call(box.querySelectorAll(".wave__step")).map(function (el) { return { el: el, node: el.querySelector(".wave__node") }; });
     if (!g) return null;
-    var W = 0, H = 0, wide = true, c, U = [], base = 0, end = 1, tint, cur = null;
+    var W = 0, H = 0, wide = true, c, U = [], base = 0, end = 1, see = [0, 0], tint, cur = null, was = "";
     // (As \`still\` in tools/scenes.mjs. \`w\`: how thick it is, thin where nervous.)
     var WIDE = { long: 1600, wave: [74, 1050], swing: [178, 12], w: [6, 38], at: [.33, .52, .71, .9] };
     var TALL = { long: 860, wave: [52, 620], swing: [62, 5], w: [4, 18], at: [.17, .4, .63, .86] }, TURN = 90;
     function size() {
-      var r = body.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+      var r = body.getBoundingClientRect(), dpr = Math.min(window.innerWidth >= 1000 ? 2 : 1.5, window.devicePixelRatio || 1);
       if (!r.width || (r.width === W && r.height === H)) return;
       W = r.width; H = r.height; wide = window.innerWidth >= 1000; c = wide ? WIDE : TALL;
       canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
@@ -155,11 +155,14 @@
       return [-30 + (off + 30) * ease(clamp(u / .04)), 24 + u * c.long];
     }
     function phase(u) { var i = 1; while (i < U.length - 1 && U[i][0] < u) i++; var a = U[i - 1], b = U[i]; return a[1] + (b[1] - a[1]) * (u - a[0]) / (b[0] - a[0] || 1); }
-    function line(upTo, p, colour) {
-      // Drawn in short runs, each a little thicker than the last.
+    function line(from, upTo, p, colour) {
+      // Drawn in short runs, each a little thicker than the last; on phones
+      // only the runs on the screen (`see`, from the drawing's own top).
       g.strokeStyle = colour;
       var k = wide ? Math.min(1.1, W / 1440) : 1, i = 0, last = null;
+      while (i < U.length - 1 && U[i + 1][0] < from) i++;
       while (i < U.length - 1 && U[i][0] < upTo) {
+        if (!wide && U[i][0] < 1 && (24 + U[i][0] * c.long < see[0] || 24 + U[i][0] * c.long > see[1])) { i++; last = null; continue; }
         g.beginPath(); g.lineWidth = (c.w[0] + c.w[1] * Math.pow(Math.min(1, U[i][0]), .8)) * k;
         var q = last || at(U[i][0], U[i][1], p); g.moveTo(q[0], q[1]);
         for (var j = 0; j < 5 && i < U.length - 1 && U[i][0] < upTo; j++, i++) {
@@ -169,8 +172,10 @@
       }
     }
     function draw(head, p) {
+      if (!wide) { var top = body.getBoundingClientRect().top; see = [-top - 60, window.innerHeight - top + 60]; }
       g.clearRect(0, 0, W, H);
-      line(end + 1, p, "#ecdccd"); line(head, p, tint);
+      if (head < end) line(head, end + 1, p, "#ecdccd");
+      if (head > 0) line(0, head, p, tint);
       steps.forEach(function (s, i) {
         var u = c.at[i], q = at(u, phase(u), p);
         if (wide) { s.el.style.transform = "translate(" + q[0].toFixed(1) + "px," + q[1].toFixed(1) + "px)"; s.node.style.transform = ""; }
@@ -180,7 +185,7 @@
     }
     box.classList.add("is-live");
     size();
-    var again = function () { size(); cur = null; ask(); };
+    var again = function () { size(); cur = null; was = ""; ask(); };
     if ("ResizeObserver" in window) new ResizeObserver(again).observe(body); else window.addEventListener("resize", again);
     return function (dt) {
       var pl = place(box, pin);
@@ -192,7 +197,9 @@
       if (cur === null) cur = to;
       var off = to - cur;
       cur = Math.abs(off) < .0006 ? to : cur + off * (1 - Math.exp(-dt / 110));
-      draw(cur, clamp(cur));
+      // (On phones what is on screen changes with every step of the page.)
+      var now = cur + (wide ? "" : " " + window.scrollY);
+      if (now !== was) { was = now; draw(cur, clamp(cur)); }
       return Math.abs(off) >= .0006;
     };
   }
