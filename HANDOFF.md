@@ -14,7 +14,7 @@ For a new Claude chat. Everything here was checked against the site on 23 Decemb
 - **Repo:** `paolonicoletti10-dot/Florist-website-`. The name is historical; it holds this site only. Default branch `claude/egida-studio-redesign-yi72e5`; the work since 23 December is on `claude/quirky-clarke-nrbejg`, in a draft pull request.
 - **The repo is public.** Anything committed can be read by anyone. Never commit private details about Paolo, Riccardo or patients.
 - **Preview (private to Paolo):** https://claude.ai/artifact/8jNGKYqmWPkZo5jFwMANjk
-- **Client delivery:** `riccardo-lucioli-sito-2026-12-25-v3.zip`, sent to Paolo in the chat.
+- **Client delivery:** `riccardo-lucioli-sito-2026-12-25-v4.zip`, sent to Paolo in the chat.
 
 This file replaces the handoff of 9 November. `README.md` is the detailed history and is worth searching for a specific part. Keep this file up to date when something here changes.
 
@@ -145,6 +145,14 @@ Paolo sent two films of the two26 site: a ribbon loops over itself and swells un
 - The shared gradient `#marquee-ribbon` now lives in the closing marquee.
 
 The page is 93px longer on desktop and 220 on phones. The ribbon adds about 4 ms to a frame of 45 (desktop, software rendering).
+
+### After the third review (25 December)
+It scored the site 7.50/10 (6.98 before): design 8.1, usability 7.4, creativity 8.2, content 4.0, and about 7.9 once the texts are in. It read the 24 December version, before the loop. It approves and freezes palette, type, hero composition, benefits on the ribbon, «Ti riconosci?», the videos, the four steps and the desktop length.
+- **Done without asking:** the text under the three benefits is larger on wide screens (16 to 18px at 1440) with a third more room between the columns; the credentials on phones are 59px shorter (the ribbon redrawn at 88% of its height, words unchanged in size).
+- **Mocked up for Paolo to choose** (awards plan page, 25 December): the ribbon between before and after; four stories along the ribbon; Intestino, the ribbon draws the gut; Ormoni, the wave that settles; Online, Italy in one line; the ribbon ends in the R; credentials before the reviews. **None is built yet.**
+- **Left alone:** the four links beside the Menu button (the menu also holds the pages they do not reach) and the hero icons.
+
+Page length now: last call to action at 16,228px on desktop, 15,552 on phones.
 
 ## 6. Still open
 
