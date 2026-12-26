@@ -25,18 +25,17 @@ export const HOURS = [["Lunedì–venerdì", "9–19"], ["Sabato", "8–12"]];
 // (weight, the cycle), other people's work, and the gut, which is off the site.
 // Each one is a row that opens (js/11-reviews.js). `line`: what the row says when
 // closed, words of that same passage (the builder stops if they are not in it).
-// `ribbon`: how its rule is drawn, after what it says: threads, stitches, ring,
-// wave. `open`: the one that is open when the page loads.
+// `open`: the one that is open when the page loads.
 export const GOOGLE = {
   profile: "https://share.google/SkNcYR6xEV2RQZKPS",
   reviews: [
-    { name: "Chiara B.", line: "Disponibile, empatico <em>e comprensivo.</em>", ribbon: "threads",
+    { name: "Chiara B.", line: "Disponibile, empatico <em>e comprensivo.</em>",
       text: "Soffro di PCOS, una condizione che mi ha sempre messa a disagio, nonostante le molteplici diete, e non mi ha mai fatta sentire capita e ascoltata al 100%. […] Sin da subito si è mostrato disponibile, empatico e comprensivo." },
-    { name: "Silvia R.", line: "Una dieta <em>cucita su misura</em> per voi.", ribbon: "stitches", open: true,
+    { name: "Silvia R.", line: "Una dieta <em>cucita su misura</em> per voi.", open: true,
       text: "Il percorso è stato strutturato passo dopo passo, riadattato al bisogno e rivisto nelle differenti fasi, con confronti settimanali costanti. Pertanto non aspettatevi una dieta “per tutti”, ma una dieta cucita su misura per voi." },
-    { name: "Arianna M.", line: "Non lascia mai <em>nulla al caso.</em>", ribbon: "ring",
+    { name: "Arianna M.", line: "Non lascia mai <em>nulla al caso.</em>",
       text: "Mi hanno incuriosito i suoi video perché parlava proprio dei problemi che stavo affrontando io in quel momento, cioè di PCOS […]. Mi è piaciuto subito il modo in cui lavora in modo davvero attento e professionale non lascia mai nulla al caso." },
-    { name: "Redi V.", line: "Mi ha insegnato ad <em>ascoltare il mio corpo.</em>", ribbon: "wave",
+    { name: "Redi V.", line: "Mi ha insegnato ad <em>ascoltare il mio corpo.</em>",
       text: "Spiega tutto in maniera precisa ma allo stesso tempo semplice, e ti aiuta a capire il perché delle cose. Attraverso il cibo mi ha insegnato ad ascoltare il mio corpo e a capire di cosa avesse realmente bisogno." },
   ],
 };

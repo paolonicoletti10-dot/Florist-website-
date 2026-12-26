@@ -515,7 +515,7 @@ const passage = (r) => {
 let home = readFileSync(HOME, "utf8");
 home = slot(home, "google", (reviews.length ? `
         <ul class="reviews" aria-label="Altre recensioni su Google">
-${reviews.map((r) => `          <li class="rise"><details data-ribbon="${r.ribbon}"${r.open ? ' class="is-on" open' : ""}>
+${reviews.map((r) => `          <li class="rise"><details${r.open ? ' class="is-on" open' : ""}>
             <summary><b class="reviews__who">${r.name}</b> <span class="reviews__line">«${r.line}»</span></summary>
             <div class="reviews__more"><div><p class="reviews__by">Recensione su Google</p><blockquote><p>«${passage(r)}»</p></blockquote></div></div>
           </details></li>`).join("\n")}

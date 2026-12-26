@@ -78,7 +78,7 @@ Static HTML, CSS and JavaScript. Visitors need no build step, but the inner page
 | `js/05-ache.js` | "Ti riconosci?" scroll story, the ribbon that turns into its ground, and the closing marquee |
 | `js/09-solution.js` | "La soluzione": one ribbon that becomes the ring round Riccardo and then the four promises, with its way in and out |
 | `js/10-stories.js` | The before/after photos: the four rings, drawn on a canvas from the scroll alone |
-| `js/11-reviews.js` | The four Google reviews: a list that opens, with a small ribbon for each |
+| `js/11-reviews.js` | The four Google reviews: a list that opens, and the small ribbon over an open row |
 | `js/06-motion.js` | The opening, page transitions, menu, smooth scroll, reveals, route map |
 | `js/07-page.js` | The inner pages |
 | `tools/scenes.mjs`, `js/08-scenes.js` | The scenes (ring, wave, Italy, and Siena on the home): the first draws them into the page, the second moves them and loads only there. The builder writes the skyline into `index.html` between `skyline:start` and `skyline:end`. Styles at the foot of `css/styles.css` |
@@ -313,11 +313,11 @@ Paolo chose the rings over the sliding photographs, and asked for four different
 Paolo: on desktop the four reviews looked like huge blocks of text. Of three mock-ups he chose B, a list that opens.
 - **A row** is a name and one line of that person's own words; it opens on the whole passage, where the same words are marked. The four passages are the same as before. Any number can be open, so the row you click never moves; Silvia R.'s is open from the start, to show what the rows do (`open` in `content/riccardo.mjs`).
 - **The words:** `line` in `content/riccardo.mjs`. The builder stops if a line is not, word for word, in its own passage.
-- **The ribbons:** the rule of an open row is drawn a different way in each, after what it says (`ribbon`): two threads that join, stitches, a line that ends on its ring, a wave that settles. Each draws once, when its row opens; with a mouse a closed row shows the first bit of it. Nothing moves by itself.
+- **The ribbon:** the rule of an open row is a small ribbon, a straight line that ends on a ring, the same in all four. It draws once, when the row opens; with a mouse a closed row shows the first bit of it. Nothing moves by itself. The first version had a different one for each person (threads, stitches, ring, wave: in git at `69f65da`); Paolo found that it felt unintentional: one only.
 - **Plain `<details>`:** they work without the script and from the keyboard. With reduced motion they open at once.
 - **The page doesn't move:** `opened()` in `js/04-ribbon.js` takes the open passages off the heights it measures. Without it, every click rebuilt the page's ribbon (40 to 70 ms) and recalculated the slow stretch.
 - **Length of the home:** 23.1 to 23.2 screens at 1440x900, 22.9 to 23.4 at 390x844.
-- **Checked:** the new test (four ribbons at five widths) and the other three; axe on 9 pages at two sizes, and on this section with every row open; 437 internal links; no script errors; clicks in a hurry, keyboard, reduced motion, no JavaScript, 320 to 2560px; the big ribbon at least 37px from every word, rows open or closed; the chapters below look the same with the rows open. Chromium only.
+- **Checked:** the new test (the ribbon at five widths) and the other three; axe on 9 pages at two sizes, and on this section with every row open; 437 internal links; no script errors; clicks in a hurry, keyboard, reduced motion, no JavaScript, 320 to 2560px; the big ribbon at least 37px from every word, rows open or closed; the chapters below look the same with the rows open. Chromium only.
 
 ---
 
