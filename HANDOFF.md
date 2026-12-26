@@ -10,7 +10,7 @@ For a new Claude chat. First checked against the site on 23 December 2026; each 
 
 - **What it is:** the website of Riccardo Lucioli, nutritionist in Siena and online. The site leads with **ovaio policistico (PCOS)** and with **the studio in Siena**; gut problems (IBS, SIBO, gastritis, IBD) and hormones and weight are the other paths. Made by Paolo, who is Egida Studio.
 - **State:** design and build are finished to the current requests. The site is **not online**. It is waiting for Riccardo's material (section 6).
-- **Waiting for Paolo's choice** (pictures on the plan page): the four steps on the home, and a photo on Intestino. See the end of section 5.
+- **Waiting for Paolo's choice** (pictures on the plan page): a photo on Intestino. The four steps on the home stay as they are.
 - **Repo:** `paolonicoletti10-dot/Florist-website-`. The name is historical; it holds this site only. Default branch `claude/egida-studio-redesign-yi72e5`; the work since 23 December is on `claude/quirky-clarke-nrbejg`, in a draft pull request.
 - **The repo is public.** Anything committed can be read by anyone. Never commit private details about Paolo, Riccardo or patients.
 - **Preview (private to Paolo):** https://claude.ai/artifact/8jNGKYqmWPkZo5jFwMANjk
@@ -57,6 +57,7 @@ This file replaces the handoff of 9 November. `README.md` is the detailed histor
 | Illness pages | Drawn with one ribbon line |
 | Benefits, main review, videos | On the ribbon, without boxes; Maria V. as one large quotation, the sentence about being looked after set large; three portraits on a ribbon, never moving by themselves (24 December). The turning cube is gone |
 | Credentials | Before the headline of the reviews (Paolo, 25 December) |
+| The four steps on the home | Stay as they are: four stops on the page's ribbon. Two mock-ups, an index with a photo and one line with four stops, were not chosen (Paolo, 26 December) |
 | One scene per pathway | Intestino: the ribbon draws the gut, in place of the four coloured cards. Ormoni: a nervous wave that settles, in place of the winding method ribbon. Online: Italy in one line, above the four steps (Paolo, 25 December) |
 | Openings of the condition pages | The gut as Intestino draws it, in the same place, with only that condition's stretch lit; the other three are links beside theirs. In place of the four small drawings, which stay on the cards at the foot (Paolo, 25 December) |
 | Not chosen | The ribbon ending as a thin line in the footer (passed over twice; the R that fills the last screen was chosen on 26 December); patient stories along the ribbon (passed over twice); the ribbon between before and after; Siena as the hero's background, the ring as the home's hero, Piazza del Campo in place of the skyline |
@@ -256,7 +257,7 @@ Paolo found the section flat and chose version A of three mock-ups, with two req
 - **One smoothing instead of two:** with a mouse wheel Lenis already smooths the scroll, so the scenes' own delay is halved there (`soft` in `js/08-scenes.js`, and the same idea in 04, 07 and 09). On touch nothing changed.
 - **The coral italic** is no longer in every headline: about half are now in one colour (the rule starts with `.approach__title em`).
 - **The questionnaire** says before starting that answers are optional and that the visitor sends the message.
-- **Length of the home:** 22.3 screens (20.9 before): the window adds one, the slower promises the rest. Both mock-ups of the four steps give one back.
+- **Length of the home:** 22.3 screens (20.9 before): the window adds one, the slower promises the rest. Both mock-ups of the four steps would have given one back; Paolo kept the steps as they are.
 - **Kept on purpose:** the before/after gallery (Paolo, 25 December), Instrument Serif, the ribbon, the ending. Splitting `js/04-ribbon.js` into modules is planned for the Developer Award.
 - **Checked:** the six tests; axe on 14 pages at two sizes; 828 internal links; no script errors and nothing loaded from outside on six pages; no sideways scroll from 320 to 2560px, nor on a phone held sideways; the new sections without motion and without JavaScript. Chromium only.
 
