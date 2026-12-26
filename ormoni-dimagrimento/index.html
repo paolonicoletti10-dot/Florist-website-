@@ -6,12 +6,11 @@
   <!-- Page transitions: a page reached through the ribbon starts covered
        (decided before the first paint); js/06-motion.js sweeps it away. -->
   <script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&sessionStorage.getItem("rl-cover")){sessionStorage.removeItem("rl-cover");sessionStorage.setItem("rl-opened","1");document.documentElement.classList.add("is-covering");window.rlOpening=new Promise(function(r){window.rlOpened=r;});setTimeout(function(){document.documentElement.classList.remove("is-covering");window.rlOpened();},4000);}}catch(e){}</script>
-  <script>if("IntersectionObserver"in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js-illus");</script>
   <title>Nutrizionista per ormoni e dimagrimento a Siena e online</title>
   <meta name="description" content="Un percorso di dimagrimento costruito sulla tua situazione, con un ritmo sostenibile: Riccardo Lucioli, nutrizionista a Siena e online.">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://YOUR-DOMAIN.it/ormoni-dimagrimento/">
-  <meta name="theme-color" content="#3f243b">
+  <meta name="theme-color" content="#fff8ee">
   <link rel="icon" href="../favicon.ico" sizes="48x48">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -22,20 +21,26 @@
   <meta property="og:description" content="Un percorso di dimagrimento costruito sulla tua situazione, con un ritmo sostenibile: Riccardo Lucioli, nutrizionista a Siena e online.">
   <meta property="og:url" content="https://YOUR-DOMAIN.it/ormoni-dimagrimento/">
   <meta property="og:image" content="https://YOUR-DOMAIN.it/assets/img/og-share.jpg">
-  <link rel="preload" href="../assets/fonts/FrauncesSoft-560.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../assets/fonts/FrauncesSoft-480-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/InstrumentSerif-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/InstrumentSerif-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/Figtree-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../css/styles.css">
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://YOUR-DOMAIN.it/"},{"@type":"ListItem","position":2,"name":"Ormoni e dimagrimento","item":"https://YOUR-DOMAIN.it/ormoni-dimagrimento/"}]},{"@context":"https://schema.org","@type":"Service","name":"Percorso nutrizionale per ormoni e dimagrimento","serviceType":"Consulenza nutrizionale","description":"Un percorso di dimagrimento costruito sulla tua situazione, con un ritmo sostenibile: Riccardo Lucioli, nutrizionista a Siena e online.","url":"https://YOUR-DOMAIN.it/ormoni-dimagrimento/","provider":{"@type":"Person","@id":"https://YOUR-DOMAIN.it/#riccardo","name":"Riccardo Lucioli","jobTitle":"Nutrizionista","url":"https://YOUR-DOMAIN.it/"},"areaServed":{"@type":"Country","name":"Italia"},"availableChannel":{"@type":"ServiceChannel","serviceUrl":"https://YOUR-DOMAIN.it/ormoni-dimagrimento/"}}]</script>
+  <!-- The tab turns cream as soon as the page answers (Paolo, 2026-12-23: no
+       black flash). A browser in dark mode shows an empty tab in black, and a
+       stylesheet in the <head> kept it empty until it had all arrived: so the
+       ground is set here and the stylesheet opens the <body>. The empty script
+       makes Firefox wait for it before drawing anything unstyled. -->
+  <meta name="color-scheme" content="light">
+  <style>html{background:#fff8ee}html.is-covering{background:#3f243b}</style>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://YOUR-DOMAIN.it/"},{"@type":"ListItem","position":2,"name":"Ormoni e dimagrimento","item":"https://YOUR-DOMAIN.it/ormoni-dimagrimento/"}]},{"@context":"https://schema.org","@type":"Service","name":"Percorso nutrizionale per ormoni e dimagrimento","serviceType":"Consulenza nutrizionale","description":"Un percorso di dimagrimento costruito sulla tua situazione, con un ritmo sostenibile: Riccardo Lucioli, nutrizionista a Siena e online.","url":"https://YOUR-DOMAIN.it/ormoni-dimagrimento/","provider":{"@type":"Person","@id":"https://YOUR-DOMAIN.it/#riccardo","name":"Riccardo Lucioli","jobTitle":["Dietista","Nutrizionista"],"url":"https://YOUR-DOMAIN.it/"},"areaServed":{"@type":"Country","name":"Italia"},"availableChannel":{"@type":"ServiceChannel","serviceUrl":"https://YOUR-DOMAIN.it/ormoni-dimagrimento/"}}]</script>
 </head>
 <body id="top" class="pg-body">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script> </script>
 <!-- Generated by tools/build-pages.mjs from content/pages.mjs: edit those, not this file. -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
       <linearGradient id="brand-ribbon" gradientUnits="userSpaceOnUse" x1="14" y1="54" x2="56" y2="50"><stop offset="0" stop-color="#51394f"/><stop offset=".55" stop-color="#8d5a68"/><stop offset="1" stop-color="#e87c61"/></linearGradient>
       <linearGradient id="brand-ribbon-dark" gradientUnits="userSpaceOnUse" x1="14" y1="54" x2="56" y2="50"><stop offset="0" stop-color="#fff8ee"/><stop offset=".55" stop-color="#f2d8ce"/><stop offset="1" stop-color="#e87c61"/></linearGradient>
-      <linearGradient id="illus-ribbon" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#51394f"/><stop offset=".55" stop-color="#8d5a68"/><stop offset="1" stop-color="#e87c61"/></linearGradient>
-      <linearGradient id="illus-ribbon-dark" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fff8ee"/><stop offset=".55" stop-color="#f2d8ce"/><stop offset="1" stop-color="#e87c61"/></linearGradient>
     </defs>
     <symbol id="mark" viewBox="9 5 54 56"><path d="M15 55C13 34 21 11 35 11C49 11 50 32 33 33C27 33 26 37 30 41C36 47 46 51 56 51" fill="none" style="stroke:var(--mark-paint)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="sprig" viewBox="-10 -14 140 260"><path vector-effect="non-scaling-stroke" d="M58 236C50 196 26 168 34 128C40 96 84 88 92 116C100 146 54 156 46 124C38 92 66 58 82 30C88 18 90 6 88 -4"/><path vector-effect="non-scaling-stroke" d="M66 236C58 198 36 170 42 130"/><circle cx="88" cy="-4" r="4" fill="#e87c61" stroke="none"/></symbol>
@@ -43,12 +48,12 @@
   <!-- header:start (written by tools/build-pages.mjs) -->
   <header class="site-header">
     <div class="site-header__inner">
-      <a class="brand" href="../" aria-label="Riccardo Lucioli, Nutrizionista: home">
+      <a class="brand" href="../">
         <svg class="brand__mark" aria-hidden="true" focusable="false"><use href="#mark"/></svg>
-        <span class="brand__text"><span class="brand__name">Riccardo Lucioli</span><span class="brand__role">Nutrizionista</span></span>
+        <span class="brand__text"><span class="brand__name">Riccardo Lucioli</span> <span class="brand__role">Nutrizionista</span></span>
       </a>
       <nav class="site-nav" aria-label="Principale">
-        <a class="site-nav__link" href="../intestino/">Percorsi</a>
+        <a class="site-nav__link" href="../ovaio-policistico/">Ovaio policistico</a>
         <a class="site-nav__link" href="../come-funziona/">Come funziona</a>
         <a class="site-nav__link" href="../chi-sono/">Chi sono</a>
         <a class="site-nav__link" href="../#domande">Domande</a>
@@ -73,8 +78,7 @@
         <div class="site-menu__group">
           <p class="site-menu__label">Percorsi</p>
           <ul class="site-menu__paths">
-            <li><a href="../intestino/">Intestino e digestione</a>
-              <ul class="site-menu__sub"><li><a href="../intestino/colon-irritabile/">Colon irritabile</a></li><li><a href="../intestino/gastrite/">Gastrite e reflusso</a></li><li><a href="../intestino/mici/">MICI</a></li><li><a href="../intestino/sibo/">SIBO</a></li></ul></li>
+            <li><a href="../ovaio-policistico/">Ovaio policistico</a></li>
             <li><a href="../ormoni-dimagrimento/">Ormoni e dimagrimento</a></li>
           </ul>
         </div>
@@ -109,22 +113,26 @@
       </div>
     </header>
 
-      <section class="pg-sec pg-sec--journey" aria-labelledby="s1">
-        <div class="journey" data-journey>
-          <svg class="journey__ribbon" aria-hidden="true" focusable="false"><path class="journey__route"/><path class="journey__line"/></svg>
-          <svg class="tape jtape jtape--a" viewBox="0 0 300 520" aria-hidden="true" focusable="false"><defs><linearGradient id="jtape-grad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="300" y2="520"><stop offset="0" stop-color="#51394f"/><stop offset=".55" stop-color="#8d5a68"/><stop offset="1" stop-color="#e87c61"/></linearGradient><mask id="jtape-a-m" maskUnits="userSpaceOnUse" x="-60" y="-60" width="420" height="640"><path class="tape__reveal" pathLength="1" d="M340 36C220 8 92 54 104 150C116 246 262 250 252 168C242 88 96 118 78 230C60 342 160 420 250 452C292 467 320 482 352 500"/></mask></defs><g mask="url(#jtape-a-m)"><path class="tape__band" d="M340 36C220 8 92 54 104 150C116 246 262 250 252 168C242 88 96 118 78 230C60 342 160 420 250 452C292 467 320 482 352 500"/><text class="tape__text"><textPath href="#jtape-a-p" startOffset="0">CON GRADUALITÀ • ORMONI E DIMAGRIMENTO • UN RITMO SOSTENIBILE • CON GRADUALITÀ • ORMONI E DIMAGRIMENTO • UN RITMO SOSTENIBILE • CON GRADUALITÀ • ORMONI E DIMAGRIMENTO • UN RITMO SOSTENIBILE • CON GRADUALITÀ • ORMONI E DIMAGRIMENTO • UN RITMO SOSTENIBILE • CON GRADUALITÀ • ORMONI E DIMAGRIMENTO • UN RITMO SOSTENIBILE • </textPath></text></g><path id="jtape-a-p" class="tape__guide" d="M340 36C220 8 92 54 104 150C116 246 262 250 252 168C242 88 96 118 78 230C60 342 160 420 250 452C292 467 320 482 352 500"/></svg>
-          <svg class="tape jtape jtape--b" viewBox="0 0 300 520" aria-hidden="true" focusable="false"><defs><mask id="jtape-b-m" maskUnits="userSpaceOnUse" x="-60" y="-60" width="420" height="640"><path class="tape__reveal" pathLength="1" d="M-40 36C80 8 208 54 196 150C184 246 38 250 48 168C58 88 204 118 222 230C240 342 140 420 50 452C8 467 -20 482 -52 500"/></mask></defs><g mask="url(#jtape-b-m)"><path class="tape__band" d="M-40 36C80 8 208 54 196 150C184 246 38 250 48 168C58 88 204 118 222 230C240 342 140 420 50 452C8 467 -20 482 -52 500"/><text class="tape__text"><textPath href="#jtape-b-p" startOffset="0">IL MIO METODO • SIENA E ONLINE • QUATTRO FASI • IL MIO METODO • SIENA E ONLINE • QUATTRO FASI • IL MIO METODO • SIENA E ONLINE • QUATTRO FASI • IL MIO METODO • SIENA E ONLINE • QUATTRO FASI • IL MIO METODO • SIENA E ONLINE • QUATTRO FASI • </textPath></text></g><path id="jtape-b-p" class="tape__guide" d="M-40 36C80 8 208 54 196 150C184 246 38 250 48 168C58 88 204 118 222 230C240 342 140 420 50 452C8 467 -20 482 -52 500"/></svg>
-          <div class="pg-head pg-head--split">
-            <p class="eyebrow"><span class="chapter-num" aria-hidden="true">01</span>Il mio metodo</p>
-            <h2 id="s1" data-lines>Quattro fasi, <em>un ritmo sostenibile.</em></h2>
-            <p class="lead">Non una dieta lampo: un percorso in quattro fasi, costruito sulla tua situazione e adattato nel tempo.</p>
+      <section class="pg-sec pg-sec--wave" aria-labelledby="s1">
+        <div class="wave" data-wave>
+          <div class="wave__pin">
+            <div class="pg-head pg-head--split">
+              <p class="eyebrow"><span class="chapter-num" aria-hidden="true">01</span>Il mio metodo</p>
+              <h2 id="s1" data-lines>Quattro fasi, <em>un ritmo sostenibile.</em></h2>
+              <p class="lead">Non una dieta lampo: un percorso in quattro fasi, costruito sulla tua situazione e adattato nel tempo.</p>
+            </div>
+            <div class="wave__body">
+              <canvas class="wave__live" aria-hidden="true"></canvas>
+              <svg class="wave__still wave__still--wide" viewBox="0 0 1440 580" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><linearGradient id="wave-w" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#51394f"/><stop offset=".5" stop-color="#a8606a"/><stop offset="1" stop-color="#e87c61"/></linearGradient></defs><path stroke="url(#wave-w)" d="M-80 314L-76 338L-72 360L-69 377L-65 386L-61 387L-57 377L-53 358L-50 331L-46 298L-42 262L-38 226L-34 193L-30 166L-27 147L-23 137L-19 138L-15 150L-11 172L-8 203L-4 241L0 282L4 323L8 361L11 395L15 422L19 442L23 453L27 457L30 453L34 442L38 424L42 401L46 374L50 344L53 313L57 282L61 251L65 223L69 198L72 176L76 159L80 146L84 138L88 135L91 137L95 143L99 153L103 167L107 184L110 203L114 224L118 247L122 269L126 292L130 315L133 336L137 356L141 373L145 389L149 403L152 413L156 421L160 427L164 429L168 429L171 427L175 422L179 415L183 406L187 395L190 383L194 369L198 355L202 339L206 324L210 308L213 292L217 277L221 262L225 248L229 234L232 222L236 211L240 201L244 192L248 185L251 179L255 174L259 171L263 169L267 169L270 170L274 172L278 175L282 180L286 185L290 192L293 199L297 207L301 215L305 224L309 234L312 244L316 254L320 264L324 274L328 284L331 294L335 304L339 313L343 322L347 331L350 339L354 347L358 354L362 360L366 366L370 371L373 376L377 379L381 383L385 385L389 387L392 388L396 389L400 389L404 388L408 387L411 385L415 383L419 380L423 377L427 373L430 369L434 365L438 360L442 355L446 350L450 344L453 339L457 333L461 327L465 321L469 316L472 310L476 304L480 298L484 292L488 287L491 281L495 276L499 270L503 265L507 261L510 256L514 252L518 247L522 244L526 240L530 237L533 234L537 231L541 228L545 226L549 224L552 222L556 221L560 220L564 219L568 218L571 218L575 218L579 218L583 219L587 219L590 220L594 221L598 222L602 224L606 225L610 227L613 229L617 231L621 233L625 236L629 238L632 241L636 243L640 246L644 249L648 251L651 254L655 257L659 260L663 263L667 266L670 269L674 272L678 275L682 278L686 281L690 283L693 286L697 289L701 292L705 294L709 297L712 299L716 302L720 304L724 306L728 308L731 310L735 312L739 314L743 316L747 318L750 319L754 321L758 322L762 324L766 325L770 326L773 327L777 328L781 329L785 329L789 330L792 330L796 331L800 331L804 331L808 332L811 332L815 332L819 332L823 332L827 331L830 331L834 331L838 330L842 330L846 329L850 329L853 328L857 327L861 327L865 326L869 325L872 324L876 323L880 322L884 321L888 320L891 319L895 318L899 317L903 316L907 315L910 314L914 313L918 312L922 311L926 310L930 309L933 307L937 306L941 305L945 304L949 303L952 302L956 301L960 300L964 299L968 298L971 297L975 296L979 295L983 294L987 293L990 292L994 291L998 290L1002 290L1006 289L1010 288L1013 287L1017 286L1021 286L1025 285L1029 284L1032 284L1036 283L1040 283L1044 282L1048 282L1051 281L1055 281L1059 280L1063 280L1067 279L1070 279L1074 279L1078 279L1082 278L1086 278L1090 278L1093 278L1097 277L1101 277L1105 277L1109 277L1112 277L1116 277L1120 277L1124 277L1128 277L1131 277L1135 277L1139 277L1143 277L1147 277L1150 277L1154 277L1158 277L1162 277L1166 278L1170 278L1173 278L1177 278L1181 278L1185 278L1189 279L1192 279L1196 279L1200 279L1204 279L1208 280L1211 280L1215 280L1219 280L1223 281L1227 281L1230 281L1234 281L1238 282L1242 282L1246 282L1250 282L1253 283L1257 283L1261 283L1265 283L1269 284L1272 284L1276 284L1280 284L1284 285L1288 285L1291 285L1295 285L1299 286L1303 286L1307 286L1310 286L1314 286L1318 287L1322 287L1326 287L1330 287L1333 287L1337 288L1341 288L1345 288L1349 288L1352 288L1356 288L1360 288L1364 289L1368 289L1371 289L1375 289L1379 289L1383 289L1387 289L1390 289L1394 289L1398 289L1402 290L1406 290L1410 290L1413 290L1417 290L1421 290L1425 290L1429 290L1432 290L1436 290L1440 290L1444 290L1448 290L1451 290L1455 290L1459 290L1463 290L1467 290L1470 290L1474 290L1478 290L1482 290L1486 290L1490 290L1493 290L1497 290L1501 290L1505 290L1509 290L1512 290L1516 290L1520 290"/></svg>
+              <svg class="wave__still wave__still--tall" viewBox="0 0 390 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><linearGradient id="wave-t" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#51394f"/><stop offset=".5" stop-color="#a8606a"/><stop offset="1" stop-color="#e87c61"/></linearGradient></defs><path stroke="url(#wave-t)" d="M-30 24L-29 26L-24 28L-18 30L-9 32L2 34L14 36L27 38L41 40L53 42L65 44L74 47L81 49L85 51L86 53L84 55L81 57L75 59L70 61L65 63L63 65L61 67L62 69L64 71L68 73L73 75L80 77L88 79L97 81L107 83L117 85L126 87L135 90L143 92L149 94L154 96L158 98L160 100L161 102L161 104L159 106L156 108L152 110L148 112L142 114L136 116L129 118L122 120L114 122L107 124L100 126L93 128L87 130L80 133L75 135L70 137L66 139L62 141L59 143L57 145L56 147L55 149L55 151L56 153L57 155L59 157L62 159L65 161L68 163L72 165L76 167L81 169L86 171L90 173L95 176L100 178L105 180L109 182L114 184L118 186L123 188L127 190L130 192L133 194L136 196L139 198L141 200L143 202L145 204L146 206L147 208L147 210L148 212L147 214L147 216L146 219L145 221L144 223L142 225L140 227L138 229L136 231L133 233L131 235L128 237L125 239L122 241L120 243L117 245L114 247L111 249L108 251L105 253L102 255L99 257L97 259L94 262L92 264L89 266L87 268L85 270L83 272L81 274L80 276L78 278L77 280L76 282L75 284L74 286L73 288L72 290L72 292L72 294L72 296L72 298L72 300L72 302L73 305L73 307L74 309L75 311L76 313L77 315L78 317L79 319L80 321L81 323L83 325L84 327L85 329L87 331L88 333L90 335L92 337L93 339L95 341L96 343L98 345L99 348L101 350L102 352L104 354L105 356L107 358L108 360L110 362L111 364L112 366L114 368L115 370L116 372L117 374L118 376L119 378L120 380L121 382L122 384L123 386L123 388L124 391L124 393L125 395L125 397L126 399L126 401L126 403L127 405L127 407L127 409L127 411L127 413L127 415L127 417L127 419L127 421L127 423L126 425L126 427L126 429L125 431L125 434L125 436L124 438L124 440L123 442L123 444L122 446L122 448L121 450L120 452L120 454L119 456L118 458L118 460L117 462L116 464L116 466L115 468L114 470L114 472L113 474L112 477L112 479L111 481L110 483L110 485L109 487L108 489L108 491L107 493L107 495L106 497L105 499L105 501L104 503L104 505L103 507L103 509L102 511L102 513L101 515L101 517L100 520L100 522L99 524L99 526L99 528L98 530L98 532L98 534L97 536L97 538L97 540L97 542L96 544L96 546L96 548L96 550L96 552L96 554L95 556L95 558L95 560L95 563L95 565L95 567L95 569L95 571L95 573L95 575L95 577L95 579L95 581L95 583L95 585L95 587L95 589L95 591L95 593L96 595L96 597L96 599L96 601L96 603L96 606L96 608L96 610L97 612L97 614L97 616L97 618L97 620L98 622L98 624L98 626L98 628L98 630L98 632L99 634L99 636L99 638L99 640L99 642L100 644L100 646L100 649L100 651L100 653L101 655L101 657L101 659L101 661L101 663L102 665L102 667L102 669L102 671L102 673L102 675L103 677L103 679L103 681L103 683L103 685L103 687L104 689L104 692L104 694L104 696L104 698L104 700L104 702L104 704L105 706L105 708L105 710L105 712L105 714L105 716L105 718L105 720L105 722L105 724L105 726L106 728L106 730L106 732L106 735L106 737L106 739L106 741L106 743L106 745L106 747L106 749L106 751L106 753L106 755L106 757L106 759L106 761L106 763L106 765L106 767L106 769L106 771L106 773L106 775L106 778L106 780L106 782L106 784L106 786L106 788L106 790L106 792L106 794L106 796L106 798L106 800L106 802L106 804L106 806L106 808L106 810L106 812L106 814L106 816L106 818L106 821L106 823L106 825L106 827L106 829L106 831L106 833L106 835L106 837L105 839L105 841L105 843L105 845L105 847L105 849L105 851L105 853L105 855L105 857L105 859L105 861L105 864L105 866L105 868L105 870L105 872L105 874L105 876L105 878L105 880L105 882L105 884L106 898L109 912L115 925L122 937L131 948L142 957L154 964L167 970L181 973L195 974L430 974"/></svg>
+              <ol class="wave__steps">
+                <li class="wave__step" style="--x:31.2%;--y:59.4%;--tx:20.7%;--ty:16.9%"><span class="wave__node" aria-hidden="true">01</span><div class="wave__text"><h3>Avviare il percorso</h3><p>Una prima fase mirata, sulla tua situazione.</p></div></li>
+                <li class="wave__step" style="--x:52.1%;--y:55.1%;--tx:29.1%;--ty:36.8%"><span class="wave__node" aria-hidden="true">02</span><div class="wave__text"><h3>Stabilizzare e adattare</h3><p>Il piano si adatta a come rispondi.</p></div></li>
+                <li class="wave__step" style="--x:73.3%;--y:48.4%;--tx:24.4%;--ty:56.7%"><span class="wave__node" aria-hidden="true">03</span><div class="wave__text"><h3>Proseguire con gradualità</h3><p>Un ritmo più sostenibile, indicazioni aggiornate.</p></div></li>
+                <li class="wave__step" style="--x:94.4%;--y:49.7%;--tx:27.2%;--ty:76.3%"><span class="wave__node" aria-hidden="true">04</span><div class="wave__text"><h3>Consolidare nel tempo</h3><p>L’alimentazione, gestita nel tempo.</p></div></li>
+              </ol>
+            </div>
           </div>
-          <ol class="journey__steps">
-            <li class="journey__step"><span class="journey__node" aria-hidden="true">01</span><h3>Avviare il percorso</h3><p>Una prima fase mirata, sulla tua situazione.</p></li>
-            <li class="journey__step"><span class="journey__node" aria-hidden="true">02</span><h3>Stabilizzare e adattare</h3><p>Il piano si adatta a come rispondi.</p></li>
-            <li class="journey__step"><span class="journey__node" aria-hidden="true">03</span><h3>Proseguire con gradualità</h3><p>Un ritmo più sostenibile, indicazioni aggiornate.</p></li>
-            <li class="journey__step"><span class="journey__node" aria-hidden="true">04</span><h3>Consolidare nel tempo</h3><p>L’alimentazione, gestita nel tempo.</p></li>
-          </ol>
         </div>
       </section>
 
@@ -138,12 +146,12 @@
           <li class="stack__card stack__card--cream" style="--i:0"><div class="stack__inner"><div class="stack__side"><p class="stack__num"><span aria-hidden="true">01</span> All’inizio</p><h3>Il tuo piano, <em>in 24–⁠48 ore.</em></h3></div><ul class="stack__list"><li><svg class="pg-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12.5l3.6 3.6 7.4-8"/></svg><span>La prima dieta entro 24–⁠48 ore</span></li><li><svg class="pg-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12.5l3.6 3.6 7.4-8"/></svg><span>Note e protocollo di integrazione</span></li><li><svg class="pg-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12.5l3.6 3.6 7.4-8"/></svg><span>Una call per spiegarti tutto, dopo la consegna</span></li></ul></div></li>
           <li class="stack__card stack__card--plum" style="--i:1"><div class="stack__inner"><div class="stack__side"><p class="stack__num"><span aria-hidden="true">02</span> Durante il percorso</p><h3>Riccardo, <em>ogni settimana.</em></h3></div><ul class="stack__list"><li><svg class="pg-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12.5l3.6 3.6 7.4-8"/></svg><span>Almeno un contatto a settimana con Riccardo</span></li><li><svg class="pg-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12.5l3.6 3.6 7.4-8"/></svg><span>Una visita o call al mese</span></li><li><svg class="pg-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12.5l3.6 3.6 7.4-8"/></svg><span>Call e revisioni quando servono</span></li></ul></div></li>
           <li class="stack__card stack__card--coral" style="--i:2"><div class="stack__inner"><div class="stack__side"><p class="stack__num"><span aria-hidden="true">03</span> Durante il percorso</p><h3>Sempre <em>raggiungibile.</em></h3></div><ul class="stack__list"><li><svg class="pg-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12.5l3.6 3.6 7.4-8"/></svg><span>WhatsApp 24/6, con risposta entro 24 ore</span></li><li><svg class="pg-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12.5l3.6 3.6 7.4-8"/></svg><span>Un’app dedicata al monitoraggio</span></li><li><svg class="pg-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12.5l3.6 3.6 7.4-8"/></svg><span>Assistenza continua</span></li></ul></div></li>
-          <li class="stack__card stack__card--blush" style="--i:3"><div class="stack__inner"><div class="stack__side"><p class="stack__num"><span aria-hidden="true">04</span> Durante il percorso</p><h3>Non sei <em>da solo.</em></h3></div><ul class="stack__list"><li><svg class="pg-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12.5l3.6 3.6 7.4-8"/></svg><span>Il supporto del team: Lisa, con 2 messaggi e 1 call a settimana</span></li><li><svg class="pg-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12.5l3.6 3.6 7.4-8"/></svg><span>In studio a Siena o online: lo stesso percorso</span></li></ul></div></li>
+          <li class="stack__card stack__card--blush" style="--i:3"><div class="stack__inner"><div class="stack__side"><p class="stack__num"><span aria-hidden="true">04</span> Durante il percorso</p><h3>Mai <em>da soli.</em></h3></div><ul class="stack__list"><li><svg class="pg-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12.5l3.6 3.6 7.4-8"/></svg><span>Il supporto del team: Lisa, con 2 messaggi e 1 call a settimana</span></li><li><svg class="pg-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12.5l3.6 3.6 7.4-8"/></svg><span>In studio a Siena o online: lo stesso percorso</span></li></ul></div></li>
         </ol>
       </section>
 
       <section class="pg-sec pg-sec--text" aria-labelledby="s3">
-        <svg class="twirl twirl--l twirl--blush" viewBox="0 0 240 640" aria-hidden="true" focusable="false"><path pathLength="1" d="M-20 6C70 70 150 140 178 238C204 330 176 430 104 452C40 472 -6 440 -60 470C-140 512 -150 300 -12 300C70 300 104 384 96 470C88 556 54 610 6 660"/></svg>
+        <svg class="twirl twirl--r twirl--blush" viewBox="0 0 240 640" aria-hidden="true" focusable="false"><path pathLength="1" d="M-20 6C70 70 150 140 178 238C204 330 176 430 104 452C40 472 -6 440 -60 470C-140 512 -150 300 -12 300C70 300 104 384 96 470C88 556 54 610 6 660"/></svg>
         <div class="pg-split">
           <div class="pg-head">
           <div class="pg-head__main">
@@ -152,13 +160,14 @@
           </div>
         </div>
           <div class="pg-split__body">
-            <p class="pg__p"><mark class="ph">[DA COMPLETARE: per chi è questo percorso: quali situazioni ormonali segui e quando serve il medico]</mark></p>
+            <p class="pg__p">Un ciclo che salta, la pelle che cambia, un peso che non si muove. E nessuno che ti spieghi perché.</p>
+            <a class="pg__more" href="../ovaio-policistico/">Hai l’ovaio policistico? La sua pagina <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></a>
           </div>
         </div>
       </section>
 
       <section class="pg-sec pg-sec--chat" aria-labelledby="s4">
-        <svg class="twirl twirl--r twirl--plum" viewBox="0 0 240 640" aria-hidden="true" focusable="false"><path pathLength="1" d="M-20 6C70 70 150 140 178 238C204 330 176 430 104 452C40 472 -6 440 -60 470C-140 512 -150 300 -12 300C70 300 104 384 96 470C88 556 54 610 6 660"/></svg>
+        <svg class="twirl twirl--l twirl--plum" viewBox="0 0 240 640" aria-hidden="true" focusable="false"><path pathLength="1" d="M-20 6C70 70 150 140 178 238C204 330 176 430 104 452C40 472 -6 440 -60 470C-140 512 -150 300 -12 300C70 300 104 384 96 470C88 556 54 610 6 660"/></svg>
         <div class="pg-split pg-split--chat pg-split--stack">
           <div class="pg-head">
           <div class="pg-head__main">
@@ -172,7 +181,7 @@
             <li class="chat__q"><p>Cosa succede dopo il questionario?</p></li>
             <li class="chat__a"><p>Mi arriva su WhatsApp quando premi invia: prima non parte nulla. Ti ricontatto e ci sentiamo in una prima call, gratuita, per capire la tua situazione e decidere insieme come procedere.</p></li>
             <li class="chat__q"><p>La prima call è gratuita?</p></li>
-            <li class="chat__a"><p>Sì, gratuita e senza impegno. Capiamo la tua situazione e poi decidi tu se iniziare.</p></li>
+            <li class="chat__a"><p>Sì, gratuita e senza impegno. Dura 45 minuti: capiamo la tua situazione e poi decidi tu se iniziare.</p></li>
           </ol>
         </div>
       </section>
@@ -181,11 +190,11 @@
         <div class="cross">
           <div class="cross__text">
             <p class="eyebrow cross__kicker">Cercavi invece</p>
-            <h2 id="s5" class="cross__title"><a class="cross__link" href="../intestino/">Intestino e <em>digestione?</em></a></h2>
-            <p class="cross__body">Gonfiore, stipsi, digestione lenta, reflusso: un percorso per intestino e digestione.</p>
+            <h2 id="s5" class="cross__title"><a class="cross__link" href="../ovaio-policistico/">Ovaio <em>policistico?</em></a></h2>
+            <p class="cross__body">Ciclo irregolare, acne, peli in eccesso, peso: un percorso pensato per la PCOS, ora PMOS.</p>
             <span class="cross__go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></span>
           </div>
-          <figure class="cross__pic"><img src="../assets/img/riccardo-intestino.webp" alt="" width="680" height="961" loading="lazy"></figure>
+          <figure class="cross__pic"><img src="../assets/img/riccardo-camice-01.webp" alt="" width="680" height="961" loading="lazy"></figure>
         </div>
       </section>
 
@@ -202,7 +211,7 @@
         <p class="eyebrow"><span class="chapter-num" aria-hidden="true">05</span>Il primo passo</p>
         <h2 id="pg-cta-title" data-lines>Capiamo insieme <em>da dove partire.</em></h2>
         <p class="lead">Compila il questionario, bastano pochi minuti. Poi ci sentiamo in una prima call gratuita e senza impegno, per capire la tua situazione e decidere insieme come procedere.</p>
-        <a class="btn btn--large pg-cta__btn" href="../#questionario">Compila il questionario <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></a>
+        <a class="btn btn--large pg-cta__btn" href="../#questionario">Inizia il questionario <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></a>
         <p class="final__small">Preferisci scrivere? WhatsApp: <a href="https://wa.me/393513123512" target="_blank" rel="noopener" class="nowrap">+39 351 312 3512</a></p>
       </section>
   </main>
@@ -218,7 +227,7 @@
       <div class="site-footer__cols">
         <div class="site-footer__col">
           <p class="site-footer__label">Percorsi</p>
-          <ul><li><a href="../intestino/">Intestino e digestione</a></li><li><a href="../ormoni-dimagrimento/">Ormoni e dimagrimento</a></li></ul>
+          <ul><li><a href="../ovaio-policistico/">Ovaio policistico</a></li><li><a href="../ormoni-dimagrimento/">Ormoni e dimagrimento</a></li></ul>
         </div>
         <div class="site-footer__col">
           <p class="site-footer__label">Il sito</p>
@@ -235,7 +244,7 @@
       </div>
       <p class="site-footer__word" aria-hidden="true"><svg class="site-footer__mark" focusable="false"><use href="#mark"/></svg><span class="site-footer__name">Riccardo <em>Lucioli</em></span></p>
       <div class="site-footer__legal">
-        <p>© 2026 Riccardo Lucioli · Nutrizionista · P.IVA 01534840523 · <a href="../privacy.html">Privacy e cookie</a> · <span class="site-footer__credit">Sito di Egida Studio</span></p>
+        <p>© 2026 Riccardo Lucioli · <span class="nowrap">Dietista, albo n. 79</span> · <span class="nowrap">P.IVA 01534840523</span> · <a href="../privacy.html">Privacy e cookie</a> · <span class="site-footer__credit">Sito di Egida Studio</span></p>
         <a class="site-footer__up" href="#top" data-to-top>Torna su <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M6 11l6-6 6 6"/></svg></a>
       </div>
     </div>
@@ -245,5 +254,6 @@
   <script src="../assets/vendor/lenis.min.js"></script>
   <script src="../js/06-motion.js"></script>
   <script src="../js/07-page.js"></script>
+  <script src="../js/08-scenes.js"></script>
 </body>
 </html>

@@ -3,18 +3,18 @@
      from the project root while `python3 -m http.server 8766` runs. -->
 <html lang="it"><head><meta charset="utf-8"><link rel="stylesheet" href="../css/styles.css">
 <style>
-  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  html, body { margin: 0; scrollbar-gutter: auto; width: 1200px; height: 630px; overflow: hidden; }
   .og { position: relative; width: 1200px; height: 630px; background: radial-gradient(60% 80% at 72% 40%, #5c3a57 0%, var(--plum-deep) 70%); color: var(--cream); overflow: hidden; }
   .og__ribbon { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .og__copy { position: absolute; left: 72px; top: 92px; width: 560px; }
+  .og__copy { position: absolute; left: 72px; top: 92px; width: 640px; }
   .og .eyebrow { color: var(--coral-on-dark); font-size: 15px; }
-  .og h1 { font: 400 68px/1.02 var(--serif); letter-spacing: -.02em; margin-top: 22px; }
-  .og h1 em { display: block; color: var(--coral); }
+  .og h1 { font: 400 78px/1 var(--serif); letter-spacing: var(--serif-ls); margin-top: 22px; }
+  .og h1 em { display: block; white-space: nowrap; color: var(--coral); }
   .og__sign { position: absolute; left: 72px; bottom: 64px; display: flex; align-items: center; gap: 14px; }
   .og__sign svg { width: 46px; height: 48px; overflow: visible; --mark-paint: url(#brand-ribbon-dark); }
   .og__sign .brand__name { color: var(--cream); font-size: 34px; }
   .og__sign .brand__role { color: var(--coral-on-dark); font-size: 13px; }
-  .og__photo { position: absolute; right: 70px; bottom: 0; height: 600px; -webkit-mask-image: linear-gradient(to top, transparent 0, #000 90px); mask-image: linear-gradient(to top, transparent 0, #000 90px); }
+  .og__photo { position: absolute; right: 10px; bottom: -70px; height: 640px; -webkit-mask-image: linear-gradient(to top, transparent 70px, #000 150px); mask-image: linear-gradient(to top, transparent 70px, #000 150px); }
 </style></head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -26,9 +26,9 @@
     <svg class="og__ribbon" viewBox="0 0 1200 630" aria-hidden="true"><path d="M560 700 C 640 540, 760 470, 900 470 S 1160 420, 1260 300" fill="none" stroke="url(#og-rb)" stroke-width="64" stroke-linecap="round" opacity=".95"/></svg>
     <img class="og__photo" src="../assets/img/hero-portrait-01.webp" alt="">
     <div class="og__copy">
-      <p class="eyebrow">Nutrizionista · Siena e online</p>
-      <h1>Il tuo percorso <em>verso l’equilibrio.</em></h1>
+      <p class="eyebrow">A Siena e online</p>
+      <h1>Ovaio policistico, <em>senza diete impossibili.</em></h1>
     </div>
-    <div class="og__sign"><svg aria-hidden="true"><use href="#mark"/></svg><span class="brand__text"><span class="brand__name">Riccardo Lucioli</span><span class="brand__role">Disturbi gastrointestinali</span></span></div>
+    <div class="og__sign"><svg aria-hidden="true"><use href="#mark"/></svg><span class="brand__text"><span class="brand__name">Riccardo Lucioli</span><span class="brand__role">Nutrizionista</span></span></div>
   </div>
 </body></html>

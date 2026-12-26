@@ -11,17 +11,25 @@
   <!-- noindex until every [DA COMPLETARE] below is filled: run tools/check-placeholders.sh, then change this to "index,follow" -->
   <meta name="robots" content="noindex,follow">
   <link rel="canonical" href="https://YOUR-DOMAIN.it/privacy.html">
-  <meta name="theme-color" content="#3f243b">
+  <meta name="theme-color" content="#fff8ee">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="preload" href="assets/fonts/FrauncesSoft-560.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/InstrumentSerif-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/Figtree-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="css/legal.css">
+  <!-- The tab turns cream as soon as the page answers (Paolo, 2026-12-23: no
+       black flash). A browser in dark mode shows an empty tab in black, and a
+       stylesheet in the <head> kept it empty until it had all arrived: so the
+       ground is set here and the stylesheet opens the <body>. The empty script
+       makes Firefox wait for it before drawing anything unstyled. -->
+  <meta name="color-scheme" content="light">
+  <style>html{background:#fff8ee}html.is-covering{background:#3f243b}</style>
 </head>
 <body class="legal-page">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/legal.css">
+  <script> </script>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
       <linearGradient id="brand-ribbon" gradientUnits="userSpaceOnUse" x1="14" y1="54" x2="56" y2="50"><stop offset="0" stop-color="#51394f"/><stop offset=".55" stop-color="#8d5a68"/><stop offset="1" stop-color="#e87c61"/></linearGradient>
@@ -34,12 +42,12 @@
 <!-- header:start (written by tools/build-pages.mjs) -->
   <header class="site-header">
     <div class="site-header__inner">
-      <a class="brand" href="./" aria-label="Riccardo Lucioli, Nutrizionista: home">
+      <a class="brand" href="./">
         <svg class="brand__mark" aria-hidden="true" focusable="false"><use href="#mark"/></svg>
-        <span class="brand__text"><span class="brand__name">Riccardo Lucioli</span><span class="brand__role">Nutrizionista</span></span>
+        <span class="brand__text"><span class="brand__name">Riccardo Lucioli</span> <span class="brand__role">Nutrizionista</span></span>
       </a>
       <nav class="site-nav" aria-label="Principale">
-        <a class="site-nav__link" href="./intestino/">Percorsi</a>
+        <a class="site-nav__link" href="./ovaio-policistico/">Ovaio policistico</a>
         <a class="site-nav__link" href="./come-funziona/">Come funziona</a>
         <a class="site-nav__link" href="./chi-sono/">Chi sono</a>
         <a class="site-nav__link" href="./#domande">Domande</a>
@@ -64,8 +72,7 @@
         <div class="site-menu__group">
           <p class="site-menu__label">Percorsi</p>
           <ul class="site-menu__paths">
-            <li><a href="./intestino/">Intestino e digestione</a>
-              <ul class="site-menu__sub"><li><a href="./intestino/colon-irritabile/">Colon irritabile</a></li><li><a href="./intestino/gastrite/">Gastrite e reflusso</a></li><li><a href="./intestino/mici/">MICI</a></li><li><a href="./intestino/sibo/">SIBO</a></li></ul></li>
+            <li><a href="./ovaio-policistico/">Ovaio policistico</a></li>
             <li><a href="./ormoni-dimagrimento/">Ormoni e dimagrimento</a></li>
           </ul>
         </div>
@@ -82,7 +89,7 @@
   <main class="legal" id="top">
     <p class="eyebrow">Informativa</p>
     <h1>Privacy <em>e cookie.</em></h1>
-    <p class="legal__updated">Ultimo aggiornamento: 9 novembre 2026</p>
+    <p class="legal__updated">Ultimo aggiornamento: 26 dicembre 2026</p>
 
     <nav class="legal__toc" aria-label="In questa pagina">
       <a href="#titolare">Chi tratta i tuoi dati</a>
@@ -95,9 +102,9 @@
 
     <section id="titolare" aria-labelledby="h-titolare">
       <h2 id="h-titolare">Chi tratta i tuoi dati</h2>
-      <p>Il titolare del trattamento è <strong>Riccardo Lucioli</strong>, nutrizionista, P.IVA 01534840523.</p>
+      <p>Il titolare del trattamento è <strong>Riccardo Lucioli</strong>, dietista (albo n. 79), P.IVA 01534840523.</p>
       <ul>
-        <li>Sede / studio: <mark>[DA COMPLETARE: indirizzo]</mark></li>
+        <li>Domicilio professionale o sede legale: <mark>[DA COMPLETARE: da decidere con il consulente privacy; non è per forza lo studio]</mark></li>
         <li>Email per le richieste sulla privacy: <mark>[DA COMPLETARE: email]</mark></li>
         <li>Telefono / WhatsApp: <a href="tel:+393513123512">+39 351 312 3512</a></li>
       </ul>
@@ -107,18 +114,18 @@
       <h2 id="h-dati">Quali dati e perché</h2>
       <p>Se compili il questionario o mi scrivi, tratto i dati che inserisci tu:</p>
       <ul>
-        <li><strong>Dati di contatto:</strong> nome e cognome, telefono / WhatsApp ed eventualmente l’email.</li>
-        <li><strong>Dati sulla salute:</strong> il disturbo principale, da quanto tempo ce l’hai, quanto incide sulla tua vita quotidiana e le note che scegli di aggiungere. Sono dati particolari (art. 9 GDPR).</li>
+        <li><strong>Dati di contatto:</strong> il nome con cui ti presenti e il numero da cui mi scrivi su WhatsApp. Il sito non te lo chiede: lo vedo quando ricevo il messaggio.</li>
+        <li><strong>Dati sulla salute:</strong> cosa ti porta qui (per esempio l’ovaio policistico) e da quanto tempo. Queste risposte restano nella pagina e non mi arrivano, a meno che tu scelga di aggiungerle al messaggio. Sono dati particolari (art. 9 GDPR), come quelli che decidi di scrivermi in chat.</li>
       </ul>
       <p><strong>Finalità:</strong> rispondere alla tua richiesta, ricontattarti e fissare una prima call. Non li uso per pubblicità né per altri scopi.</p>
-      <p><strong>Base giuridica:</strong> la tua richiesta di essere ricontattato (art. 6.1.b GDPR) e, per i dati sulla salute, il tuo consenso esplicito (art. 9.2.a GDPR), che dai spuntando la casella nel questionario. Puoi revocarlo in qualsiasi momento, senza effetto su quanto già fatto.</p>
-      <p>Conferire i dati è facoltativo, ma senza nome e un recapito non posso risponderti.</p>
+      <p><strong>Base giuridica:</strong> la tua richiesta di essere ricontattato (art. 6.1.b GDPR) e, per i dati sulla salute, il tuo consenso esplicito (art. 9.2.a GDPR), che dai spuntando «Aggiungi anche le mie risposte» alla fine del questionario. Puoi revocarlo in qualsiasi momento, senza effetto su quanto già fatto.</p>
+      <p>Conferire i dati è facoltativo, ma senza un messaggio e un recapito non posso risponderti. Nel questionario sono obbligatori solo il nome e il consenso; le domande sui sintomi puoi saltarle.</p>
     </section>
 
     <section id="whatsapp" aria-labelledby="h-whatsapp">
       <h2 id="h-whatsapp">Come arrivano a Riccardo</h2>
-      <p>Questo sito <strong>non salva le risposte del questionario</strong> su un proprio archivio. Alla fine prepara un messaggio WhatsApp con le tue risposte: lo invii tu, di tua iniziativa, premendo invio. Finché non lo fai, non mi arriva nulla.</p>
-      <p>Una volta inviato, il messaggio passa da WhatsApp (Meta Platforms), che lo tratta secondo la <a href="https://www.whatsapp.com/legal/privacy-policy-eea" target="_blank" rel="noopener">propria informativa</a>. Se preferisci non usare WhatsApp, puoi chiamarmi o scrivermi all’email indicata sopra.</p>
+      <p>Questo sito <strong>non salva le risposte del questionario</strong> su un proprio archivio. Alla fine prepara un messaggio WhatsApp con il tuo nome e la tua preferenza (in studio o online), e te lo mostra. Le risposte sui sintomi ci sono solo se scegli di aggiungerle. Quando apri WhatsApp, il testo passa a WhatsApp; a me arriva solo quando premi invio.</p>
+      <p>WhatsApp (Meta Platforms) tratta il messaggio secondo la <a href="https://www.whatsapp.com/legal/privacy-policy-eea" target="_blank" rel="noopener">propria informativa</a>. Se preferisci non usare WhatsApp, puoi chiamarmi o scrivermi all’email indicata sopra.</p>
       <p><mark>[DA COMPLETARE: chi altro può leggere i dati, per esempio collaboratori dello studio, e quale servizio ospita il sito (hosting)]</mark></p>
     </section>
 
@@ -135,7 +142,7 @@
 
     <section id="cookie" aria-labelledby="h-cookie">
       <h2 id="h-cookie">Cookie</h2>
-      <p>Questo sito <strong>non usa cookie</strong>, non salva dati nel tuo browser e non usa strumenti di analisi o di pubblicità. I caratteri tipografici, le immagini e i video sono ospitati sul sito stesso: non carica contenuti da altri servizi. Per questo non vedi nessun banner dei cookie.</p>
+      <p>Questo sito <strong>non usa cookie</strong> e non usa strumenti di analisi o di pubblicità. I caratteri tipografici, le immagini e i video sono ospitati sul sito stesso: non carica contenuti da altri servizi. Nel tuo browser annota solo due informazioni tecniche per le animazioni (che hai già visto l’apertura, che stai passando da una pagina all’altra): si cancellano quando chiudi la scheda. Per questo non vedi nessun banner dei cookie.</p>
       <p>Come ogni sito, il server che lo ospita può registrare dati tecnici di accesso (come l’indirizzo IP e l’ora della visita) per sicurezza e funzionamento. Se in futuro aggiungerò strumenti che usano cookie, aggiornerò questa pagina e chiederò prima il tuo consenso.</p>
       <p>Il pulsante WhatsApp e i link a Instagram portano su siti esterni, con le loro regole sulla privacy.</p>
     </section>
@@ -152,7 +159,7 @@
       <div class="site-footer__cols">
         <div class="site-footer__col">
           <p class="site-footer__label">Percorsi</p>
-          <ul><li><a href="./intestino/">Intestino e digestione</a></li><li><a href="./ormoni-dimagrimento/">Ormoni e dimagrimento</a></li></ul>
+          <ul><li><a href="./ovaio-policistico/">Ovaio policistico</a></li><li><a href="./ormoni-dimagrimento/">Ormoni e dimagrimento</a></li></ul>
         </div>
         <div class="site-footer__col">
           <p class="site-footer__label">Il sito</p>
@@ -169,7 +176,7 @@
       </div>
       <p class="site-footer__word" aria-hidden="true"><svg class="site-footer__mark" focusable="false"><use href="#mark"/></svg><span class="site-footer__name">Riccardo <em>Lucioli</em></span></p>
       <div class="site-footer__legal">
-        <p>© 2026 Riccardo Lucioli · Nutrizionista · P.IVA 01534840523 · <a href="./privacy.html">Privacy e cookie</a> · <span class="site-footer__credit">Sito di Egida Studio</span></p>
+        <p>© 2026 Riccardo Lucioli · <span class="nowrap">Dietista, albo n. 79</span> · <span class="nowrap">P.IVA 01534840523</span> · <a href="./privacy.html">Privacy e cookie</a> · <span class="site-footer__credit">Sito di Egida Studio</span></p>
         <a class="site-footer__up" href="#top" data-to-top>Torna su <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M6 11l6-6 6 6"/></svg></a>
       </div>
     </div>

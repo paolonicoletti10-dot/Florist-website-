@@ -6,12 +6,11 @@
   <!-- Page transitions: a page reached through the ribbon starts covered
        (decided before the first paint); js/06-motion.js sweeps it away. -->
   <script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&sessionStorage.getItem("rl-cover")){sessionStorage.removeItem("rl-cover");sessionStorage.setItem("rl-opened","1");document.documentElement.classList.add("is-covering");window.rlOpening=new Promise(function(r){window.rlOpened=r;});setTimeout(function(){document.documentElement.classList.remove("is-covering");window.rlOpened();},4000);}}catch(e){}</script>
-  <script>if("IntersectionObserver"in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js-illus");</script>
   <title>Nutrizionista online in tutta Italia · Riccardo Lucioli</title>
   <meta name="description" content="Consulenza nutrizionale online con Riccardo Lucioli: prima call gratuita, piano su misura in 24–48 ore, un contatto ogni settimana. In tutta Italia.">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://YOUR-DOMAIN.it/online/">
-  <meta name="theme-color" content="#3f243b">
+  <meta name="theme-color" content="#fff8ee">
   <link rel="icon" href="../favicon.ico" sizes="48x48">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -22,20 +21,26 @@
   <meta property="og:description" content="Consulenza nutrizionale online con Riccardo Lucioli: prima call gratuita, piano su misura in 24–48 ore, un contatto ogni settimana. In tutta Italia.">
   <meta property="og:url" content="https://YOUR-DOMAIN.it/online/">
   <meta property="og:image" content="https://YOUR-DOMAIN.it/assets/img/og-share.jpg">
-  <link rel="preload" href="../assets/fonts/FrauncesSoft-560.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../assets/fonts/FrauncesSoft-480-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/InstrumentSerif-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/InstrumentSerif-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/Figtree-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../css/styles.css">
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://YOUR-DOMAIN.it/"},{"@type":"ListItem","position":2,"name":"Online in tutta Italia","item":"https://YOUR-DOMAIN.it/online/"}]},{"@context":"https://schema.org","@type":"Service","name":"Consulenza nutrizionale online","serviceType":"Consulenza nutrizionale","description":"Consulenza nutrizionale online con Riccardo Lucioli: prima call gratuita, piano su misura in 24–48 ore, un contatto ogni settimana. In tutta Italia.","url":"https://YOUR-DOMAIN.it/online/","provider":{"@type":"Person","@id":"https://YOUR-DOMAIN.it/#riccardo","name":"Riccardo Lucioli","jobTitle":"Nutrizionista","url":"https://YOUR-DOMAIN.it/"},"areaServed":{"@type":"Country","name":"Italia"},"availableChannel":{"@type":"ServiceChannel","serviceUrl":"https://YOUR-DOMAIN.it/online/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"La consulenza online funziona come quella in studio?","acceptedAnswer":{"@type":"Answer","text":"Sì: è lo stesso percorso. Si parte allo stesso modo, dal questionario e da una prima call, e il contatto nel tempo è lo stesso."}},{"@type":"Question","name":"Cosa succede dopo il questionario?","acceptedAnswer":{"@type":"Answer","text":"Mi arriva su WhatsApp quando premi invia: prima non parte nulla. Ti ricontatto e ci sentiamo in una prima call, gratuita, per capire la tua situazione e decidere insieme come procedere."}},{"@type":"Question","name":"La prima call è gratuita?","acceptedAnswer":{"@type":"Answer","text":"Sì, gratuita e senza impegno. Capiamo la tua situazione e poi decidi tu se iniziare."}},{"@type":"Question","name":"In quanto tempo ricevo il piano?","acceptedAnswer":{"@type":"Answer","text":"La prima dieta arriva entro 24–48 ore, insieme a note e protocollo di integrazione. Poi ci sentiamo in una call per spiegarti tutto."}},{"@type":"Question","name":"Come ci sentiamo durante il percorso?","acceptedAnswer":{"@type":"Answer","text":"Almeno un contatto a settimana con me, una visita o call al mese, WhatsApp 24/6 con risposta entro 24 ore e un’app dedicata al monitoraggio."}},{"@type":"Question","name":"Quanto costa?","acceptedAnswer":{"@type":"Answer","text":"Dipende dal percorso che ti serve: te lo dico chiaramente nella prima call, che è gratuita, prima di iniziare."}}]}]</script>
+  <!-- The tab turns cream as soon as the page answers (Paolo, 2026-12-23: no
+       black flash). A browser in dark mode shows an empty tab in black, and a
+       stylesheet in the <head> kept it empty until it had all arrived: so the
+       ground is set here and the stylesheet opens the <body>. The empty script
+       makes Firefox wait for it before drawing anything unstyled. -->
+  <meta name="color-scheme" content="light">
+  <style>html{background:#fff8ee}html.is-covering{background:#3f243b}</style>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://YOUR-DOMAIN.it/"},{"@type":"ListItem","position":2,"name":"Online in tutta Italia","item":"https://YOUR-DOMAIN.it/online/"}]},{"@context":"https://schema.org","@type":"Service","name":"Consulenza nutrizionale online","serviceType":"Consulenza nutrizionale","description":"Consulenza nutrizionale online con Riccardo Lucioli: prima call gratuita, piano su misura in 24–48 ore, un contatto ogni settimana. In tutta Italia.","url":"https://YOUR-DOMAIN.it/online/","provider":{"@type":"Person","@id":"https://YOUR-DOMAIN.it/#riccardo","name":"Riccardo Lucioli","jobTitle":["Dietista","Nutrizionista"],"url":"https://YOUR-DOMAIN.it/"},"areaServed":{"@type":"Country","name":"Italia"},"availableChannel":{"@type":"ServiceChannel","serviceUrl":"https://YOUR-DOMAIN.it/online/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"La consulenza online funziona come quella in studio?","acceptedAnswer":{"@type":"Answer","text":"Sì: è lo stesso percorso. Si parte allo stesso modo, dal questionario e da una prima call, e il contatto nel tempo è lo stesso."}},{"@type":"Question","name":"Cosa succede dopo il questionario?","acceptedAnswer":{"@type":"Answer","text":"Mi arriva su WhatsApp quando premi invia: prima non parte nulla. Ti ricontatto e ci sentiamo in una prima call, gratuita, per capire la tua situazione e decidere insieme come procedere."}},{"@type":"Question","name":"La prima call è gratuita?","acceptedAnswer":{"@type":"Answer","text":"Sì, gratuita e senza impegno. Dura 45 minuti: capiamo la tua situazione e poi decidi tu se iniziare."}},{"@type":"Question","name":"In quanto tempo ricevo il piano?","acceptedAnswer":{"@type":"Answer","text":"La prima dieta arriva entro 24–48 ore, insieme a note e protocollo di integrazione. Poi ci sentiamo in una call per spiegarti tutto."}},{"@type":"Question","name":"Come ci sentiamo durante il percorso?","acceptedAnswer":{"@type":"Answer","text":"Almeno un contatto a settimana con me, una visita o call al mese, WhatsApp 24/6 con risposta entro 24 ore e un’app dedicata al monitoraggio."}},{"@type":"Question","name":"Con quale app ci sentiamo?","acceptedAnswer":{"@type":"Answer","text":"Con Google Meet: apri un link dal telefono o dal computer, e ci siamo."}},{"@type":"Question","name":"Quanto costa?","acceptedAnswer":{"@type":"Answer","text":"Dipende dal percorso che ti serve: te lo dico chiaramente nella prima call, che è gratuita, prima di iniziare."}}]}]</script>
 </head>
 <body id="top" class="pg-body">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script> </script>
 <!-- Generated by tools/build-pages.mjs from content/pages.mjs: edit those, not this file. -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
       <linearGradient id="brand-ribbon" gradientUnits="userSpaceOnUse" x1="14" y1="54" x2="56" y2="50"><stop offset="0" stop-color="#51394f"/><stop offset=".55" stop-color="#8d5a68"/><stop offset="1" stop-color="#e87c61"/></linearGradient>
       <linearGradient id="brand-ribbon-dark" gradientUnits="userSpaceOnUse" x1="14" y1="54" x2="56" y2="50"><stop offset="0" stop-color="#fff8ee"/><stop offset=".55" stop-color="#f2d8ce"/><stop offset="1" stop-color="#e87c61"/></linearGradient>
-      <linearGradient id="illus-ribbon" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#51394f"/><stop offset=".55" stop-color="#8d5a68"/><stop offset="1" stop-color="#e87c61"/></linearGradient>
-      <linearGradient id="illus-ribbon-dark" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fff8ee"/><stop offset=".55" stop-color="#f2d8ce"/><stop offset="1" stop-color="#e87c61"/></linearGradient>
     </defs>
     <symbol id="mark" viewBox="9 5 54 56"><path d="M15 55C13 34 21 11 35 11C49 11 50 32 33 33C27 33 26 37 30 41C36 47 46 51 56 51" fill="none" style="stroke:var(--mark-paint)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="sprig" viewBox="-10 -14 140 260"><path vector-effect="non-scaling-stroke" d="M58 236C50 196 26 168 34 128C40 96 84 88 92 116C100 146 54 156 46 124C38 92 66 58 82 30C88 18 90 6 88 -4"/><path vector-effect="non-scaling-stroke" d="M66 236C58 198 36 170 42 130"/><circle cx="88" cy="-4" r="4" fill="#e87c61" stroke="none"/></symbol>
@@ -43,12 +48,12 @@
   <!-- header:start (written by tools/build-pages.mjs) -->
   <header class="site-header">
     <div class="site-header__inner">
-      <a class="brand" href="../" aria-label="Riccardo Lucioli, Nutrizionista: home">
+      <a class="brand" href="../">
         <svg class="brand__mark" aria-hidden="true" focusable="false"><use href="#mark"/></svg>
-        <span class="brand__text"><span class="brand__name">Riccardo Lucioli</span><span class="brand__role">Nutrizionista</span></span>
+        <span class="brand__text"><span class="brand__name">Riccardo Lucioli</span> <span class="brand__role">Nutrizionista</span></span>
       </a>
       <nav class="site-nav" aria-label="Principale">
-        <a class="site-nav__link" href="../intestino/">Percorsi</a>
+        <a class="site-nav__link" href="../ovaio-policistico/">Ovaio policistico</a>
         <a class="site-nav__link" href="../come-funziona/">Come funziona</a>
         <a class="site-nav__link" href="../chi-sono/">Chi sono</a>
         <a class="site-nav__link" href="../#domande">Domande</a>
@@ -73,8 +78,7 @@
         <div class="site-menu__group">
           <p class="site-menu__label">Percorsi</p>
           <ul class="site-menu__paths">
-            <li><a href="../intestino/">Intestino e digestione</a>
-              <ul class="site-menu__sub"><li><a href="../intestino/colon-irritabile/">Colon irritabile</a></li><li><a href="../intestino/gastrite/">Gastrite e reflusso</a></li><li><a href="../intestino/mici/">MICI</a></li><li><a href="../intestino/sibo/">SIBO</a></li></ul></li>
+            <li><a href="../ovaio-policistico/">Ovaio policistico</a></li>
             <li><a href="../ormoni-dimagrimento/">Ormoni e dimagrimento</a></li>
           </ul>
         </div>
@@ -110,7 +114,6 @@
     </header>
 
       <section class="pg-sec pg-sec--text" aria-labelledby="s1">
-        <svg class="twirl twirl--r twirl--plum" viewBox="0 0 240 640" aria-hidden="true" focusable="false"><path pathLength="1" d="M-20 6C70 70 150 140 178 238C204 330 176 430 104 452C40 472 -6 440 -60 470C-140 512 -150 300 -12 300C70 300 104 384 96 470C88 556 54 610 6 660"/></svg>
         <div class="pg-split">
           <div class="pg-head">
           <div class="pg-head__main">
@@ -123,16 +126,35 @@
             <p class="pg__p">Il questionario, la prima call gratuita, il piano alimentare su misura e il contatto di ogni settimana sono gli stessi. Il percorso si costruisce sulla tua situazione e sui tuoi tempi, non su una dieta uguale per tutti.</p>
           </div>
         </div>
+        <figure class="praise pg-voice"><blockquote><p class="praise__big">«Nonostante le centinaia di km che ci separano, <em>il suo è stato un monitoraggio costante e scrupoloso.</em>»</p></blockquote><figcaption><b>Silvia R.</b> Recensione su Google</figcaption></figure>
       </section>
 
-      <section class="pg-sec pg-sec--rules" aria-labelledby="s2">
-        <div class="pg-head pg-head--split">
+      <section class="pg-sec pg-sec--rules pg-sec--scene" aria-labelledby="s2">
+        <div class="italy" data-italy>
+          <div class="italy__pin">
+            <div class="pg-head">
+          <div class="pg-head__main">
             <p class="eyebrow"><span class="chapter-num" aria-hidden="true">02</span>Come funziona online</p>
-            <h2 id="s2" data-lines>Lo stesso percorso, <em>a distanza.</em></h2>
+            <h2 id="s2" data-lines>Lo stesso percorso, <em>a distanza.</em></h2>
           </div>
+          <p class="lead pg-head__lead">In studio a Siena e online in tutta Italia: cambia solo il luogo.</p>
+        </div>
+            <div class="italy__art" aria-hidden="true">
+              <svg viewBox="0 0 660 780" focusable="false">
+                <defs><linearGradient id="italy-ribbon" gradientUnits="userSpaceOnUse" x1="60" y1="40" x2="560" y2="720"><stop offset="0" stop-color="#e87c61"/><stop offset=".5" stop-color="#a8606a"/><stop offset="1" stop-color="#51394f"/></linearGradient>
+                <mask id="italy-reveal" maskUnits="userSpaceOnUse" x="0" y="0" width="660" height="780"><g class="italy__reveal"><path pathLength="1" style="--i:0" d="M260.1 281.2Q213 182 110 142.1"/><path pathLength="1" style="--i:1" d="M260.1 281.2Q278 186 225.4 105.1"/><path pathLength="1" style="--i:2" d="M260.1 281.2Q251 165 324.4 75.5"/><path pathLength="1" style="--i:3" d="M260.1 281.2Q301 257 346.4 267.9"/><path pathLength="1" style="--i:4" d="M260.1 281.2Q352 305 401.4 386.3"/><path pathLength="1" style="--i:5" d="M260.1 281.2Q411 325 489.3 460.3"/><path pathLength="1" style="--i:6" d="M260.1 281.2Q468 379 550.9 593.5"/><path pathLength="1" style="--i:7" d="M260.1 281.2Q428 464 423.4 711.9"/><path pathLength="1" style="--i:8" d="M260.1 281.2Q151 376 137.5 519.5"/></g></mask></defs>
+                <g class="italy__coast"><path class="italy__main" pathLength="1" d="M1700 4.3L777.3 4.3C750.6 5.3 665.6 6.3 617.3 10.3C568.9 14.3 527.3 22.6 487.3 28.3C447.3 33.9 397.7 42.2 377.3 44.3C356.8 46.4 369 41.7 364.8 40.7C360.6 39.8 356.2 39.2 352 38.4C347.7 37.6 343.4 36.8 339.2 35.7C335.1 34.6 330.8 33.4 326.9 31.6C323 29.7 319.2 27.3 316 24.5C312.8 21.7 310.7 17.5 307.5 14.7C304.4 11.9 301 8.7 297.1 7.6C293.2 6.6 288.5 7.9 284.1 8.3C279.8 8.7 275.5 9.2 271.2 10C267 10.8 262.7 11.6 258.6 12.9C254.5 14.2 250.6 16.5 246.6 18C242.5 19.5 238.5 21.2 234.3 22.1C230.1 23 225.2 21.8 221.3 23.3C217.5 24.7 214.3 27.9 211.1 30.6C207.9 33.3 205.1 36.7 202.1 39.7C199.1 42.7 195.5 45.1 193 48.4C190.6 51.7 190.7 57.8 187.6 59.5C184.6 61.2 179 59.2 174.7 58.6C170.5 57.9 166.3 56.3 162.1 55.5C158 54.7 153.1 52.3 149.8 53.8C146.6 55.3 144.8 60.8 142.6 64.5C140.5 68.3 139 72.4 137 76.3C135 80.1 133.5 86.7 130.7 87.6C127.9 88.4 123.6 84.2 120.4 81.6C117.2 79 114.4 75.2 111.5 72C108.6 68.8 106.1 64.5 102.8 62.4C99.5 60.2 94.9 57.9 91.5 59C88.2 60 85.7 65.3 82.9 68.6C80.1 71.9 78 76 74.7 78.7C71.5 81.4 67.5 83.5 63.5 85C59.5 86.4 55 86.7 50.7 87.4C46.4 88.2 42.1 88.6 37.9 89.5C33.6 90.4 28.8 90.8 25.3 92.9C21.8 94.9 17.8 98.3 16.9 101.9C16.1 105.5 19 110.2 20.2 114.3C21.5 118.5 24.2 122.6 24.2 126.7C24.3 130.7 22.6 135.2 20.4 138.7C18.2 142.2 12.7 144.1 11 147.6C9.2 151.1 9 155.8 10 159.7C10.9 163.5 15.2 166.9 16.6 170.8C18.1 174.8 18.3 179.2 18.5 183.5C18.7 187.8 17.1 192.4 17.8 196.5C18.6 200.6 20.5 204.9 23.1 208.1C25.7 211.3 29.8 213.6 33.6 215.7C37.4 217.7 42.3 218.1 45.7 220.4C49.1 222.7 52 225.9 54.1 229.4C56.2 232.8 55.4 239.3 58.2 241.1C61 242.9 66.9 241.5 70.8 240.2C74.8 238.9 78.5 236.1 81.9 233.4C85.2 230.7 88 227.3 91 224.2C94 221 96.7 217.5 99.9 214.6C103.1 211.8 106.5 208.7 110.3 206.8C114.1 204.9 118.5 203.6 122.7 203.2C126.9 202.8 131.4 203.5 135.6 204.5C139.8 205.4 143.9 207.1 147.8 208.8C151.8 210.5 155.6 212.8 159.4 214.8C163.2 216.9 166.9 219.2 170.7 221.2C174.6 223.2 178.8 224.7 182.4 227C186.1 229.2 189.8 231.7 192.6 234.9C195.4 238.1 197.4 242.2 199.3 246.1C201.1 249.9 202.2 254.2 203.6 258.3C205 262.4 206.4 266.5 207.9 270.6C209.3 274.7 210.9 278.8 212.2 282.9C213.5 287.1 214.2 291.4 215.7 295.4C217.1 299.5 218.5 303.7 220.8 307.3C223.2 310.9 226.7 313.7 229.7 316.9C232.6 320 235.9 323 238.7 326.3C241.5 329.6 243.9 333.2 246.5 336.6C249.1 340.1 251.1 344.2 254.3 347C257.5 349.7 262.1 350.8 265.7 353.1C269.4 355.4 273 357.8 276.4 360.6C279.7 363.4 282.6 366.7 285.7 369.7C288.8 372.7 291.8 375.8 294.9 378.9C298 381.9 301.1 385 304.1 388.1C307.1 391.2 309.9 394.5 312.9 397.7C315.9 400.8 318.8 404.1 321.9 407.1C325.1 410 328.3 413 331.7 415.6C335.1 418.3 338.7 420.9 342.3 423.1C346 425.4 349.8 427.7 353.8 429.3C357.8 430.9 362.1 431.8 366.3 432.8C370.5 433.8 375 434 379.1 435.2C383.3 436.3 387.6 437.6 391.2 439.8C394.8 442.1 397.8 445.5 400.7 448.7C403.6 451.8 405.6 455.9 408.6 459C411.6 462 415.4 464.3 418.7 467.1C422 469.9 425 473.2 428.5 475.5C432.1 477.8 436.2 479.1 440 480.9C443.9 482.7 448.5 483.6 451.6 486.4C454.7 489.1 456.4 493.6 458.5 497.3C460.5 501.1 461.6 505.6 464.1 509.1C466.5 512.5 469.8 515.6 473.3 518.1C476.8 520.5 481.2 521.7 485.1 523.6C488.9 525.6 493.4 526.9 496.5 529.7C499.6 532.5 501.7 536.6 503.8 540.4C505.8 544.2 507 548.4 508.6 552.4C510.2 556.5 511.8 560.5 513.3 564.6C514.8 568.7 516.3 572.8 517.6 576.9C518.9 581 520.1 585.2 521.1 589.4C522.1 593.6 523.5 597.9 523.7 602.2C523.9 606.4 523.6 611 522.3 615C521 618.9 517.7 622.3 515.6 626.1C513.6 629.9 511.7 633.8 510 637.8C508.2 641.8 506.7 645.8 505.2 649.9C503.8 654 501.2 658.3 501.3 662.3C501.3 666.3 502.5 672 505.2 674C508 675.9 513.9 675.3 517.6 673.8C521.2 672.3 524.2 668.2 527.1 665.1C530.1 661.9 532.6 658.3 535.2 654.8C537.7 651.3 540.3 647.8 542.3 644C544.3 640.1 545.6 635.9 547.3 631.9C549 628 550.1 623.5 552.4 620C554.8 616.5 558.2 613.5 561.6 610.9C564.9 608.2 569.8 607.1 572.6 604C575.4 601 577.7 596.9 578.4 592.8C579.2 588.8 578.4 584 577.2 579.9C576.1 575.9 574 571.8 571.5 568.4C569 564.9 565.3 562.3 562.2 559.3C559.1 556.3 555.1 553.8 552.8 550.3C550.6 546.7 549.2 542.2 548.9 538.1C548.7 534 550.1 529.5 551.3 525.4C552.6 521.2 554.4 517.2 556.5 513.4C558.5 509.6 560.7 505.7 563.6 502.5C566.4 499.3 569.8 495.6 573.5 494.2C577.2 492.9 581.9 493.2 585.9 494.3C589.8 495.4 593.2 499 597 501C600.9 502.9 605.2 504.1 609 506.1C612.8 508.2 616.7 510.3 619.8 513.2C622.9 516.1 624.9 520.3 627.7 523.6C630.5 526.8 633.4 531.8 636.7 532.8C640.1 533.7 645.5 531.8 647.7 529.1C649.9 526.4 650.3 520.6 649.9 516.5C649.6 512.3 647.8 508 645.8 504.2C643.9 500.4 641 497 638.2 493.7C635.4 490.4 632.3 487.4 629 484.5C625.8 481.6 622.4 478.9 618.8 476.4C615.3 473.9 611.5 471.7 607.9 469.4C604.2 467.1 600.5 464.8 596.9 462.4C593.2 460.1 589.7 457.5 586 455.2C582.4 452.9 578.7 450.6 574.9 448.5C571.1 446.4 567.2 444.6 563.2 442.7C559.3 440.8 555.3 439.2 551.4 437.3C547.5 435.5 543.5 433.7 539.7 431.6C535.9 429.6 531.8 427.7 528.5 425C525.1 422.4 521.1 419.5 519.5 415.8C517.8 412.1 518.8 407.3 518.8 403.1C518.7 398.9 520.9 393.5 519 390.5C517.1 387.5 511.6 386.3 507.5 385.3C503.4 384.3 498.8 384.8 494.5 384.5C490.2 384.2 485.8 384.2 481.5 383.5C477.2 382.9 472.9 382.1 468.8 380.7C464.7 379.3 460.7 377.5 457 375.4C453.2 373.3 449.7 370.7 446.2 368.1C442.8 365.5 439.5 362.6 436.3 359.6C433.1 356.7 429.9 353.8 426.9 350.6C423.9 347.5 420.9 344.4 418.2 341C415.5 337.6 412.9 334.1 410.7 330.4C408.5 326.6 406.6 322.7 404.9 318.7C403.2 314.7 401.8 310.6 400.4 306.5C399 302.4 397.8 298.2 396.3 294.1C394.9 290 393.5 285.9 391.8 281.9C390 278 388.2 274 385.8 270.4C383.4 266.8 380.5 263.5 377.3 260.5C374.2 257.6 370.6 255.1 367.1 252.5C363.6 249.9 360 247.5 356.5 244.9C353 242.4 349.4 239.9 345.9 237.3C342.4 234.8 338.8 232.3 335.6 229.5C332.3 226.7 329 223.8 326.2 220.4C323.5 217.1 321 213.5 319.1 209.6C317.1 205.8 315.7 201.5 314.7 197.4C313.8 193.2 313 188.7 313.3 184.5C313.5 180.2 314.9 175.9 316.3 171.9C317.6 167.9 321.5 164.3 321.3 160.4C321.2 156.6 317.1 152.9 315.2 149C313.4 145.1 310.3 141.1 310.1 137.1C309.9 133.1 311.5 128 314 125.1C316.4 122.1 320.7 120.9 324.6 119.5C328.4 118 333 117.9 337 116.4C341 114.9 344.8 112.7 348.7 110.7C352.5 108.6 356 105.7 360.1 104.4C364.1 103.1 368.6 103 372.9 103C377.2 103 382.4 104.3 385.8 104.5C389.2 104.7 392.9 106.3 393.1 104.4C393.2 102.5 388.5 97 386.7 93C384.9 89.1 383.6 84.9 382.4 80.8C381.3 76.6 380 72.3 379.7 68.1C379.3 63.8 380.9 58.3 380.3 55.3C379.8 52.4 376.9 51.1 376.3 50.3"/><path class="italy__island" pathLength="1" d="M173.7 485.7C173.9 490.4 172.4 495 171.7 499.7C170.9 504.3 169.6 508.9 169.3 513.6C169 518.3 169.9 523.1 169.9 527.8C169.9 532.5 169.5 537.2 169.2 541.9C168.8 546.7 168.3 551.4 167.8 556.1C167.2 560.8 166.9 565.5 166 570.1C165.2 574.8 165.1 580.9 162.4 583.8C159.8 586.6 154.3 586.7 150 587.1C145.6 587.6 139.5 584.4 136.3 586.4C133 588.4 133.4 595.8 130.5 599.2C127.7 602.7 123.1 606.8 119.3 607C115.5 607.1 110.9 603.3 107.9 600.1C104.9 596.8 102.7 592 101.3 587.6C99.9 583.2 99.5 578.3 99.5 573.6C99.5 568.9 100.1 564.1 101 559.5C101.9 554.9 104.8 550.4 104.9 545.9C105 541.4 102.2 537.1 101.6 532.6C101 528 101.5 523.2 101.3 518.5C101.1 513.9 101.4 509 100.4 504.4C99.4 499.9 97.6 495.4 95.4 491.2C93.2 487.1 88.7 483.9 87.4 479.6C86.1 475.3 85.7 468.4 87.7 465.6C89.7 462.7 95.2 463.4 99.4 462.4C103.7 461.5 108.9 461.7 113.2 460C117.5 458.3 121.2 455 125 452.2C128.8 449.4 131.9 445.3 135.8 443C139.7 440.7 144.5 437.8 148.5 438.2C152.6 438.7 157.6 442.4 160.3 445.8C163.1 449.3 163.3 454.7 165 459C166.8 463.4 169.4 467.4 170.9 471.9C172.3 476.3 173.6 481.1 173.7 485.7Z"/><path class="italy__island" pathLength="1" d="M489 656.3C491.2 657.7 489.9 664 488.6 668C487.4 672 483.8 676.1 481.6 680.2C479.4 684.4 477.1 688.5 475.3 692.8C473.5 697.1 471.7 701.6 470.7 706.1C469.8 710.6 469.1 715.5 469.6 720C470.1 724.5 472.8 728.8 473.9 733.4C475 737.9 476.7 742.6 476.1 747.1C475.5 751.5 472.6 756 470.2 759.8C467.9 763.7 465.5 768.7 461.8 770.1C458 771.5 452.3 769.7 447.9 768.2C443.6 766.8 439.3 764.4 435.6 761.6C431.9 758.9 429.4 754.6 425.9 751.5C422.3 748.5 418.6 745.5 414.5 743.4C410.4 741.3 405.5 740.7 401.1 739C396.8 737.3 392.5 735.3 388.4 733.1C384.3 730.8 380.5 728.1 376.6 725.5C372.7 722.9 369 720 365 717.5C361 715 357 712.5 352.8 710.6C348.5 708.7 343.7 707.9 339.5 705.9C335.3 703.9 330.3 702 327.7 698.6C325 695.3 323.4 689.9 323.6 685.6C323.7 681.2 325.7 675.7 328.6 672.6C331.4 669.5 336.1 667.8 340.4 666.8C344.6 665.8 349.5 667.2 354 666.6C358.5 665.9 362.9 662.3 367.2 662.7C371.5 663 375.6 666.7 379.9 668.6C384.2 670.4 388.4 672.9 392.9 673.8C397.4 674.6 402.2 673.7 406.9 673.5C411.6 673.3 416.3 673.2 420.9 672.6C425.6 672 430.2 671.3 434.7 670.1C439.2 668.9 443.5 666.7 448 665.4C452.5 664.2 457.2 663.8 461.8 662.8C466.3 661.8 470.8 660.4 475.4 659.3C479.9 658.2 486.8 654.8 489 656.3Z"/></g>
+                <path class="italy__threads" mask="url(#italy-reveal)" d="M260.1 281.2Q213 182 110 142.1M260.1 281.2Q278 186 225.4 105.1M260.1 281.2Q251 165 324.4 75.5M260.1 281.2Q301 257 346.4 267.9M260.1 281.2Q352 305 401.4 386.3M260.1 281.2Q411 325 489.3 460.3M260.1 281.2Q468 379 550.9 593.5M260.1 281.2Q428 464 423.4 711.9M260.1 281.2Q151 376 137.5 519.5"/>
+                <g class="italy__dots"><circle style="--i:0" cx="110" cy="142.1" r="6.5"/><circle style="--i:1" cx="225.4" cy="105.1" r="6.5"/><circle style="--i:2" cx="324.4" cy="75.5" r="6.5"/><circle style="--i:3" cx="346.4" cy="267.9" r="6.5"/><circle style="--i:4" cx="401.4" cy="386.3" r="6.5"/><circle style="--i:5" cx="489.3" cy="460.3" r="6.5"/><circle style="--i:6" cx="550.9" cy="593.5" r="6.5"/><circle style="--i:7" cx="423.4" cy="711.9" r="6.5"/><circle style="--i:8" cx="137.5" cy="519.5" r="6.5"/></g>
+                <g class="italy__you"><path/><circle r="8"/><text>Tu</text></g>
+                <g class="italy__siena" transform="translate(260.1 281.2)"><circle r="24"/><circle r="11"/><text x="-78" y="26">Siena</text></g>
+              </svg>
+            </div>
+          </div>
+        </div>
         <ol class="rules" style="--n:4">
           <li class="rule" style="--i:0"><p class="rule__label">Online <span>01</span></p><h3>Il questionario</h3><p class="rule__body">Bastano pochi minuti; me lo mandi su WhatsApp.</p></li>
-          <li class="rule" style="--i:1"><p class="rule__label">Online <span>02</span></p><h3>La prima call, gratuita</h3><p class="rule__body">Capiamo la tua situazione e decidiamo insieme come procedere, senza impegno.</p></li>
+          <li class="rule" style="--i:1"><p class="rule__label">Online <span>02</span></p><h3>La prima call, gratuita</h3><p class="rule__body">45 minuti su Google Meet, senza impegno: capiamo la tua situazione e decidiamo insieme come procedere.</p></li>
           <li class="rule" style="--i:2"><p class="rule__label">Online <span>03</span></p><h3>Il tuo piano</h3><p class="rule__body">La prima dieta entro 24–48 ore, poi una call per spiegarti tutto.</p></li>
           <li class="rule" style="--i:3"><p class="rule__label">Online <span>04</span></p><h3>Il contatto nel tempo</h3><p class="rule__body">Almeno un contatto a settimana, WhatsApp e un’app dedicata al monitoraggio.</p></li>
         </ol>
@@ -148,7 +170,7 @@
           <li class="stack__card stack__card--cream" style="--i:0"><div class="stack__inner"><div class="stack__side"><p class="stack__num"><span aria-hidden="true">01</span> All’inizio</p><h3>Il tuo piano, <em>in 24–⁠48 ore.</em></h3></div><ul class="stack__list"><li><svg class="pg-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12.5l3.6 3.6 7.4-8"/></svg><span>La prima dieta entro 24–⁠48 ore</span></li><li><svg class="pg-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12.5l3.6 3.6 7.4-8"/></svg><span>Note e protocollo di integrazione</span></li><li><svg class="pg-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12.5l3.6 3.6 7.4-8"/></svg><span>Una call per spiegarti tutto, dopo la consegna</span></li></ul></div></li>
           <li class="stack__card stack__card--plum" style="--i:1"><div class="stack__inner"><div class="stack__side"><p class="stack__num"><span aria-hidden="true">02</span> Durante il percorso</p><h3>Riccardo, <em>ogni settimana.</em></h3></div><ul class="stack__list"><li><svg class="pg-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12.5l3.6 3.6 7.4-8"/></svg><span>Almeno un contatto a settimana con Riccardo</span></li><li><svg class="pg-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12.5l3.6 3.6 7.4-8"/></svg><span>Una visita o call al mese</span></li><li><svg class="pg-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12.5l3.6 3.6 7.4-8"/></svg><span>Call e revisioni quando servono</span></li></ul></div></li>
           <li class="stack__card stack__card--coral" style="--i:2"><div class="stack__inner"><div class="stack__side"><p class="stack__num"><span aria-hidden="true">03</span> Durante il percorso</p><h3>Sempre <em>raggiungibile.</em></h3></div><ul class="stack__list"><li><svg class="pg-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12.5l3.6 3.6 7.4-8"/></svg><span>WhatsApp 24/6, con risposta entro 24 ore</span></li><li><svg class="pg-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12.5l3.6 3.6 7.4-8"/></svg><span>Un’app dedicata al monitoraggio</span></li><li><svg class="pg-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12.5l3.6 3.6 7.4-8"/></svg><span>Assistenza continua</span></li></ul></div></li>
-          <li class="stack__card stack__card--blush" style="--i:3"><div class="stack__inner"><div class="stack__side"><p class="stack__num"><span aria-hidden="true">04</span> Durante il percorso</p><h3>Non sei <em>da solo.</em></h3></div><ul class="stack__list"><li><svg class="pg-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12.5l3.6 3.6 7.4-8"/></svg><span>Il supporto del team: Lisa, con 2 messaggi e 1 call a settimana</span></li><li><svg class="pg-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12.5l3.6 3.6 7.4-8"/></svg><span>In studio a Siena o online: lo stesso percorso</span></li></ul></div></li>
+          <li class="stack__card stack__card--blush" style="--i:3"><div class="stack__inner"><div class="stack__side"><p class="stack__num"><span aria-hidden="true">04</span> Durante il percorso</p><h3>Mai <em>da soli.</em></h3></div><ul class="stack__list"><li><svg class="pg-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12.5l3.6 3.6 7.4-8"/></svg><span>Il supporto del team: Lisa, con 2 messaggi e 1 call a settimana</span></li><li><svg class="pg-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12.5l3.6 3.6 7.4-8"/></svg><span>In studio a Siena o online: lo stesso percorso</span></li></ul></div></li>
         </ol>
       </section>
 
@@ -161,12 +183,8 @@
           <p class="lead pg-head__lead">Ogni percorso si può fare in studio a Siena oppure online.</p>
         </div>
         <ul class="pg-index">
-          <li><a class="pg-index__row" href="../intestino/"><span class="pg-index__num">01</span><span class="pg-index__title">Intestino e digestione</span><span class="pg-index__body">Gonfiore, stipsi, digestione lenta, reflusso</span><span class="pg-index__go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></span></a></li>
-          <li><a class="pg-index__row" href="../intestino/colon-irritabile/"><span class="pg-index__num">02</span><span class="pg-index__title">Colon irritabile (IBS)</span><span class="pg-index__body">Sindrome dell’intestino irritabile</span><span class="pg-index__go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></span></a></li>
-          <li><a class="pg-index__row" href="../intestino/sibo/"><span class="pg-index__num">03</span><span class="pg-index__title">SIBO</span><span class="pg-index__body">Sovracrescita batterica dell’intestino tenue</span><span class="pg-index__go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></span></a></li>
-          <li><a class="pg-index__row" href="../intestino/gastrite/"><span class="pg-index__num">04</span><span class="pg-index__title">Gastrite e reflusso</span><span class="pg-index__body">Acidità, bruciore, digestione lenta</span><span class="pg-index__go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></span></a></li>
-          <li><a class="pg-index__row" href="../intestino/mici/"><span class="pg-index__num">05</span><span class="pg-index__title">MICI</span><span class="pg-index__body">Malattie infiammatorie croniche intestinali</span><span class="pg-index__go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></span></a></li>
-          <li><a class="pg-index__row" href="../ormoni-dimagrimento/"><span class="pg-index__num">06</span><span class="pg-index__title">Ormoni e dimagrimento</span><span class="pg-index__body">Un percorso con un ritmo sostenibile</span><span class="pg-index__go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></span></a></li>
+          <li><a class="pg-index__row" href="../ovaio-policistico/"><span class="pg-index__num">01</span><span class="pg-index__title">Ovaio policistico (PCOS)</span><span class="pg-index__body">Ciclo irregolare, acne, peso, poca energia</span><span class="pg-index__go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></span></a></li>
+          <li><a class="pg-index__row" href="../ormoni-dimagrimento/"><span class="pg-index__num">02</span><span class="pg-index__title">Ormoni e dimagrimento</span><span class="pg-index__body">Un percorso con un ritmo sostenibile</span><span class="pg-index__go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></span></a></li>
         </ul>
       </section>
 
@@ -185,13 +203,13 @@
             <li class="chat__q"><p>Cosa succede dopo il questionario?</p></li>
             <li class="chat__a"><p>Mi arriva su WhatsApp quando premi invia: prima non parte nulla. Ti ricontatto e ci sentiamo in una prima call, gratuita, per capire la tua situazione e decidere insieme come procedere.</p></li>
             <li class="chat__q"><p>La prima call è gratuita?</p></li>
-            <li class="chat__a"><p>Sì, gratuita e senza impegno. Capiamo la tua situazione e poi decidi tu se iniziare.</p></li>
+            <li class="chat__a"><p>Sì, gratuita e senza impegno. Dura 45 minuti: capiamo la tua situazione e poi decidi tu se iniziare.</p></li>
             <li class="chat__q"><p>In quanto tempo ricevo il piano?</p></li>
             <li class="chat__a"><p>La prima dieta arriva entro 24–48 ore, insieme a note e protocollo di integrazione. Poi ci sentiamo in una call per spiegarti tutto.</p></li>
             <li class="chat__q"><p>Come ci sentiamo durante il percorso?</p></li>
             <li class="chat__a"><p>Almeno un contatto a settimana con me, una visita o call al mese, WhatsApp 24/6 con risposta entro 24 ore e un’app dedicata al monitoraggio.</p></li>
-            <li class="chat__q"><p><mark class="ph">[DA COMPLETARE: una domanda sulle call online: quale app usi, cosa serve al paziente]</mark></p></li>
-            <li class="chat__a"><p><mark class="ph">[DA COMPLETARE: la tua risposta]</mark></p></li>
+            <li class="chat__q"><p>Con quale app ci sentiamo?</p></li>
+            <li class="chat__a"><p>Con Google Meet: apri un link dal telefono o dal computer, e ci siamo.</p></li>
             <li class="chat__q"><p>Quanto costa?</p></li>
             <li class="chat__a"><p>Dipende dal percorso che ti serve: te lo dico chiaramente nella prima call, che è gratuita, prima di iniziare.</p></li>
           </ol>
@@ -211,7 +229,7 @@
         <p class="eyebrow"><span class="chapter-num" aria-hidden="true">06</span>Il primo passo</p>
         <h2 id="pg-cta-title" data-lines>Capiamo insieme <em>da dove partire.</em></h2>
         <p class="lead">Compila il questionario, bastano pochi minuti. Poi ci sentiamo in una prima call gratuita e senza impegno, per capire la tua situazione e decidere insieme come procedere.</p>
-        <a class="btn btn--large pg-cta__btn" href="../#questionario">Compila il questionario <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></a>
+        <a class="btn btn--large pg-cta__btn" href="../#questionario">Inizia il questionario <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></a>
         <p class="final__small">Preferisci scrivere? WhatsApp: <a href="https://wa.me/393513123512" target="_blank" rel="noopener" class="nowrap">+39 351 312 3512</a></p>
       </section>
   </main>
@@ -227,7 +245,7 @@
       <div class="site-footer__cols">
         <div class="site-footer__col">
           <p class="site-footer__label">Percorsi</p>
-          <ul><li><a href="../intestino/">Intestino e digestione</a></li><li><a href="../ormoni-dimagrimento/">Ormoni e dimagrimento</a></li></ul>
+          <ul><li><a href="../ovaio-policistico/">Ovaio policistico</a></li><li><a href="../ormoni-dimagrimento/">Ormoni e dimagrimento</a></li></ul>
         </div>
         <div class="site-footer__col">
           <p class="site-footer__label">Il sito</p>
@@ -244,7 +262,7 @@
       </div>
       <p class="site-footer__word" aria-hidden="true"><svg class="site-footer__mark" focusable="false"><use href="#mark"/></svg><span class="site-footer__name">Riccardo <em>Lucioli</em></span></p>
       <div class="site-footer__legal">
-        <p>© 2026 Riccardo Lucioli · Nutrizionista · P.IVA 01534840523 · <a href="../privacy.html">Privacy e cookie</a> · <span class="site-footer__credit">Sito di Egida Studio</span></p>
+        <p>© 2026 Riccardo Lucioli · <span class="nowrap">Dietista, albo n. 79</span> · <span class="nowrap">P.IVA 01534840523</span> · <a href="../privacy.html">Privacy e cookie</a> · <span class="site-footer__credit">Sito di Egida Studio</span></p>
         <a class="site-footer__up" href="#top" data-to-top>Torna su <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M6 11l6-6 6 6"/></svg></a>
       </div>
     </div>
@@ -254,5 +272,6 @@
   <script src="../assets/vendor/lenis.min.js"></script>
   <script src="../js/06-motion.js"></script>
   <script src="../js/07-page.js"></script>
+  <script src="../js/08-scenes.js"></script>
 </body>
 </html>

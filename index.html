@@ -11,11 +11,11 @@
        Later in the same visit the page waits for its ribbon (html.is-again,
        until the scripts have run) and appears finished, in one piece. -->
   <script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!document.documentElement.classList.contains("is-covering"))if(sessionStorage.getItem("rl-opened")&&!/[?&]intro\b/.test(location.search)){(function(r){document.documentElement.classList.add("is-again");document.addEventListener("DOMContentLoaded",r);setTimeout(r,1500);})(function(){document.documentElement.classList.remove("is-again");});}else{document.documentElement.classList.add("is-opening");sessionStorage.setItem("rl-opened","1");window.rlOpening=new Promise(function(r){window.rlOpened=r;});setTimeout(function(){document.documentElement.classList.remove("is-opening");window.rlOpened();},6000);}}catch(e){}</script>
-  <title>Nutrizionista a Siena e online · Riccardo Lucioli</title>
-  <meta name="description" content="Riccardo Lucioli, nutrizionista a Siena e online in tutta Italia. Percorsi su misura per IBS, SIBO, gonfiore e disturbi digestivi, con supporto continuo.">
+  <title>Nutrizionista a Siena · Ovaio policistico · Riccardo Lucioli</title>
+  <meta name="description" content="Riccardo Lucioli, nutrizionista a Siena e online. Un percorso su misura per l’ovaio policistico (PCOS, ora PMOS), con un contatto ogni settimana.">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://YOUR-DOMAIN.it/">
-  <meta name="theme-color" content="#3f243b">
+  <meta name="theme-color" content="#fff8ee">
   <meta name="author" content="Riccardo Lucioli">
 
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -27,36 +27,43 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="it_IT">
   <meta property="og:site_name" content="Riccardo Lucioli · Nutrizionista">
-  <meta property="og:title" content="Un intestino tranquillo, senza diete impossibili · Riccardo Lucioli, nutrizionista">
+  <meta property="og:title" content="Ovaio policistico, senza diete impossibili · Riccardo Lucioli, nutrizionista a Siena">
   <meta property="og:description" content="Capiamo insieme cosa ti fa stare male e costruiamo un percorso nutrizionale su misura, con supporto nel tempo. Siena e online.">
   <meta property="og:url" content="https://YOUR-DOMAIN.it/">
   <meta property="og:image" content="https://YOUR-DOMAIN.it/assets/img/og-share.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Riccardo Lucioli, nutrizionista a Siena e online: il tuo percorso verso l’equilibrio.">
+  <meta property="og:image:alt" content="Riccardo Lucioli, nutrizionista a Siena e online: ovaio policistico, senza diete impossibili.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Un intestino tranquillo, senza diete impossibili · Riccardo Lucioli, nutrizionista">
+  <meta name="twitter:title" content="Ovaio policistico, senza diete impossibili · Riccardo Lucioli, nutrizionista a Siena">
   <meta name="twitter:description" content="Capiamo insieme cosa ti fa stare male e costruiamo un percorso nutrizionale su misura, con supporto nel tempo. Siena e online.">
   <meta name="twitter:image" content="https://YOUR-DOMAIN.it/assets/img/og-share.jpg">
-  <meta name="twitter:image:alt" content="Riccardo Lucioli, nutrizionista a Siena e online: il tuo percorso verso l’equilibrio.">
+  <meta name="twitter:image:alt" content="Riccardo Lucioli, nutrizionista a Siena e online: ovaio policistico, senza diete impossibili.">
 
-  <link rel="preload" href="assets/fonts/FrauncesSoft-560.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/FrauncesSoft-480-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/InstrumentSerif-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/InstrumentSerif-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/Figtree-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/img/hero-portrait-01.webp" as="image" type="image/webp" fetchpriority="high">
-  <link rel="stylesheet" href="css/styles.css">
+  <!-- The tab turns cream as soon as the page answers (Paolo, 2026-12-23: no
+       black flash). A browser in dark mode shows an empty tab in black, and a
+       stylesheet in the <head> kept it empty until it had all arrived: so the
+       ground is set here and the stylesheet opens the <body>. The empty script
+       makes Firefox wait for it before drawing anything unstyled. -->
+  <meta name="color-scheme" content="light">
+  <style>html{background:#fff8ee}html.is-covering{background:#3f243b}</style>
 
   <!-- (SEO pass, 2026-12-08: who the site is about, from what it states;
        the patient and review counts stay out until Riccardo confirms them.
        FAQPage is on /online/ only: the answers recur there.) -->
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://YOUR-DOMAIN.it/#site","name":"Riccardo Lucioli · Nutrizionista","url":"https://YOUR-DOMAIN.it/","inLanguage":"it-IT","publisher":{"@id":"https://YOUR-DOMAIN.it/#riccardo"}},{"@context":"https://schema.org","@type":"Person","@id":"https://YOUR-DOMAIN.it/#riccardo","name":"Riccardo Lucioli","jobTitle":"Nutrizionista","url":"https://YOUR-DOMAIN.it/","image":"https://YOUR-DOMAIN.it/assets/img/hero-portrait-01.webp","alumniOf":{"@type":"CollegeOrUniversity","name":"Università di Siena"},"knowsAbout":["Intestino e digestione","Sindrome dell’intestino irritabile (IBS)","SIBO","Gastrite e reflusso","MICI","Ormoni e dimagrimento"],"sameAs":["https://www.instagram.com/riccardo_lucioli_nutrizionista/"]}]</script>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://YOUR-DOMAIN.it/#site","name":"Riccardo Lucioli · Nutrizionista","url":"https://YOUR-DOMAIN.it/","inLanguage":"it-IT","publisher":{"@id":"https://YOUR-DOMAIN.it/#riccardo"}},{"@context":"https://schema.org","@type":"Person","@id":"https://YOUR-DOMAIN.it/#riccardo","name":"Riccardo Lucioli","jobTitle":["Dietista","Nutrizionista"],"url":"https://YOUR-DOMAIN.it/","image":"https://YOUR-DOMAIN.it/assets/img/hero-portrait-01.webp","alumniOf":{"@type":"CollegeOrUniversity","name":"Università di Siena"},"knowsAbout":["Ovaio policistico (PCOS)","PMOS","Ormoni e dimagrimento"],"sameAs":["https://www.instagram.com/riccardo_lucioli_nutrizionista/"]}]</script>
 </head>
 <body id="top">
+  <link rel="stylesheet" href="css/styles.css">
+  <script> </script>
   <!-- The brand sprite: the mark and the drawn flourish (brand pass, 2026-12-02). -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
       <linearGradient id="brand-ribbon" gradientUnits="userSpaceOnUse" x1="14" y1="54" x2="56" y2="50"><stop offset="0" stop-color="#51394f"/><stop offset=".55" stop-color="#8d5a68"/><stop offset="1" stop-color="#e87c61"/></linearGradient>
-      <linearGradient id="tape-grad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="300" y2="520"><stop offset="0" stop-color="#51394f"/><stop offset=".55" stop-color="#8d5a68"/><stop offset="1" stop-color="#e87c61"/></linearGradient>
       <linearGradient id="brand-ribbon-dark" gradientUnits="userSpaceOnUse" x1="14" y1="54" x2="56" y2="50"><stop offset="0" stop-color="#fff8ee"/><stop offset=".55" stop-color="#f2d8ce"/><stop offset="1" stop-color="#e87c61"/></linearGradient>
     </defs>
     <!-- The mark: the ribbon drawn as an R, one loop (the knot) and then a
@@ -64,7 +71,6 @@
     <symbol id="mark" viewBox="9 5 54 56"><path d="M15 55C13 34 21 11 35 11C49 11 50 32 33 33C27 33 26 37 30 41C36 47 46 51 56 51" fill="none" style="stroke:var(--mark-paint)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <!-- The drawn flourish: the same ribbon as a single line, one loop, ending
          on a coral node (like the hero's and the notes' dots). -->
-    <symbol id="sprig" viewBox="-10 -14 140 260"><path vector-effect="non-scaling-stroke" d="M58 236C50 196 26 168 34 128C40 96 84 88 92 116C100 146 54 156 46 124C38 92 66 58 82 30C88 18 90 6 88 -4"/><path vector-effect="non-scaling-stroke" d="M66 236C58 198 36 170 42 130"/><circle cx="88" cy="-4" r="4" fill="#e87c61" stroke="none"/></symbol>
   </svg>
   <div class="opening" aria-hidden="true">
     <div class="opening__card">
@@ -80,12 +86,12 @@
 <!-- header:start (written by tools/build-pages.mjs) -->
   <header class="site-header">
     <div class="site-header__inner">
-      <a class="brand" href="#top" aria-label="Riccardo Lucioli, Nutrizionista">
+      <a class="brand" href="#top">
         <svg class="brand__mark" aria-hidden="true" focusable="false"><use href="#mark"/></svg>
-        <span class="brand__text"><span class="brand__name">Riccardo Lucioli</span><span class="brand__role">Nutrizionista</span></span>
+        <span class="brand__text"><span class="brand__name">Riccardo Lucioli</span> <span class="brand__role">Nutrizionista</span></span>
       </a>
       <nav class="site-nav" aria-label="Principale">
-        <a class="site-nav__link" href="intestino/">Percorsi</a>
+        <a class="site-nav__link" href="ovaio-policistico/">Ovaio policistico</a>
         <a class="site-nav__link" href="come-funziona/">Come funziona</a>
         <a class="site-nav__link" href="chi-sono/">Chi sono</a>
         <a class="site-nav__link" href="#domande">Domande</a>
@@ -110,8 +116,7 @@
         <div class="site-menu__group">
           <p class="site-menu__label">Percorsi</p>
           <ul class="site-menu__paths">
-            <li><a href="intestino/">Intestino e digestione</a>
-              <ul class="site-menu__sub"><li><a href="intestino/colon-irritabile/">Colon irritabile</a></li><li><a href="intestino/gastrite/">Gastrite e reflusso</a></li><li><a href="intestino/mici/">MICI</a></li><li><a href="intestino/sibo/">SIBO</a></li></ul></li>
+            <li><a href="ovaio-policistico/">Ovaio policistico</a></li>
             <li><a href="ormoni-dimagrimento/">Ormoni e dimagrimento</a></li>
           </ul>
         </div>
@@ -139,28 +144,21 @@
         <svg class="ribbon ribbon--phone" data-ribbon="phone" data-portrait="assets/img/hero-portrait-01.webp" viewBox="0 0 400 430" aria-hidden="true" focusable="false"></svg>
 
         <div class="hero">
-          <p class="eyebrow reveal">Disturbi gastrointestinali</p>
-          <h1 class="hero__title reveal" id="hero-title">Un intestino tranquillo,<br> <em>senza diete impossibili.</em></h1>
-          <p class="hero__lead reveal">Nutrizionista a Siena e online. Capiamo cosa scatena i sintomi e costruiamo un piano che puoi seguire davvero.</p>
+          <p class="eyebrow reveal">Nutrizionista a Siena</p>
+          <h1 class="hero__title reveal" id="hero-title">Ovaio policistico,<br> <em>senza diete impossibili.</em></h1>
+          <p class="hero__lead reveal">Un piano con più cibi, non meno: costruito sulle tue giornate e seguito ogni settimana, a Siena oppure online.</p>
           <div class="hero__cta reveal">
             <a class="btn btn--talk" href="#questionario" data-open-quiz>Parliamone <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></a>
           </div>
           <ul class="sr-only">
-            <li>Gonfiore</li>
-            <li>Digestione</li>
-            <li>Diete che non durano</li>
-            <li>Confusione alimentare</li>
+            <li>Ciclo irregolare</li>
+            <li>Acne</li>
+            <li>Peso</li>
             <li>Poca energia</li>
           </ul>
         </div>
 
-        <ul class="tally" aria-label="In numeri">
-          <li><strong><span class="tally__plus">+</span><span class="count" data-to="300">300</span></strong><span>Pazienti</span></li>
-          <li><strong><span class="tally__plus">+</span><span class="count" data-to="100">100</span></strong><span>Recensioni</span></li>
-          <li><strong><span class="count" data-to="4">4</span></strong><span>Fasi verso<br> l’autonomia</span></li>
-        </ul>
-
-        <img class="hero__portrait-mobile" src="assets/img/hero-portrait-01.webp" alt="Riccardo Lucioli, nutrizionista" width="456" height="640" fetchpriority="high" decoding="async">
+        <img class="hero__portrait-mobile" src="assets/img/hero-portrait-01.webp" alt="Riccardo Lucioli, nutrizionista" width="800" height="960" fetchpriority="high" decoding="async">
         <svg class="ribbon ribbon--mobile" data-ribbon="mobile" viewBox="0 0 400 940" aria-hidden="true" focusable="false"></svg>
 
         <div class="approach" id="approccio">
@@ -168,9 +166,15 @@
           <h2 class="approach__title">Dal sintomo <em>a un nuovo equilibrio.</em></h2>
           <p class="approach__lead">Capiamo insieme cosa scatena il problema e costruiamo<br> un percorso nutrizionale sostenibile, nel tempo.</p>
         </div>
+        <!-- Three stops on the ribbon (Paolo's choice, 2026-12-24): on wide screens
+             on the hero's own, below that on this one (initStops lays it). -->
+        <svg class="stops" aria-hidden="true" focusable="false">
+          <defs><linearGradient id="stops-band" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#51394f"/><stop offset="1" stop-color="#a8606a"/></linearGradient></defs>
+          <path pathLength="1" stroke="url(#stops-band)"/>
+        </svg>
         <ul class="cards cards--hero">
           <li class="card">
-            <span class="card__icon" aria-hidden="true">
+            <span class="card__icon stop" aria-hidden="true">
               <svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9z"/><path d="M8.5 10.5h1M12 10.5h3.5M8.5 14h1M12 14h3.5M8.5 17.5h1M12 17.5h3.5"/></svg>
             </span>
             <div>
@@ -179,7 +183,7 @@
             </div>
           </li>
           <li class="card">
-            <span class="card__icon" aria-hidden="true">
+            <span class="card__icon stop" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M5 19C4 11 9 5 20 4c.5 9-4.5 15-13 15H5z"/><path d="M5 19c3-5 6.5-8.5 11-11"/></svg>
             </span>
             <div>
@@ -188,12 +192,12 @@
             </div>
           </li>
           <li class="card">
-            <span class="card__icon" aria-hidden="true">
+            <span class="card__icon stop" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg>
             </span>
             <div>
               <h3>Più serenità</h3>
-              <p>Sollievo, meno disagio per gonfiore e peso, una quotidianità più tranquilla.</p>
+              <p>Sollievo, meno disagio, una quotidianità più tranquilla.</p>
             </div>
           </li>
         </ul>
@@ -202,8 +206,8 @@
       <!-- Room for the slow stretch: the hero glides over it (set by the script) -->
       <div class="pin-space" aria-hidden="true"></div>
 
-      <!-- 01. Social proof (structure, 2026-12-05): who has been here before,
-           then their stories (the before/after stage follows right after). -->
+      <!-- 01. Social proof (structure, 2026-12-05): his credentials, who has been
+           here before, then their stories (the before/after stage follows right after). -->
       <section class="j-sec proof" id="fiducia" aria-labelledby="proof-title">
         <svg class="proof__lines" viewBox="0 0 1440 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
           <path pathLength="1" d="M1500 -40 C 1240 40, 1080 150, 900 236 C 700 330, 420 300, 220 262 C 80 236, -20 260, -80 300"/>
@@ -212,58 +216,78 @@
           <path pathLength="1" d="M-80 760 C 220 700, 520 830, 820 860 C 1080 886, 1300 830, 1520 760"/>
           <path pathLength="1" d="M-80 790 C 226 732, 524 860, 822 890 C 1084 916, 1304 862, 1520 792"/>
         </svg>
+        <!-- His credentials as big words (Paolo's choice, 2026-12-24; before the
+             reviews' headline since 2026-12-25), the page's own ribbon unrolling
+             under them from the right edge: across on wide screens, winding
+             between the three on phones. -->
+        <div class="creds" data-banner>
+          <svg class="creds__band creds__band--wide" viewBox="0 0 1440 540" aria-hidden="true" focusable="false">
+            <defs><linearGradient id="creds-band" gradientUnits="userSpaceOnUse" x1="1440" x2="0" y1="0" y2="0"><stop offset="0" stop-color="#51394f"/><stop offset=".55" stop-color="#a8606a"/><stop offset="1" stop-color="#e87c61"/></linearGradient></defs>
+            <path pathLength="1" stroke="url(#creds-band)" d="M1500 330C1400 330 1330 452 1160 456C980 460 900 344 720 344C540 344 450 478 280 470C150 464 90 372 -60 400"/>
+          </svg>
+          <svg class="creds__band creds__band--tall" viewBox="0 0 390 496" aria-hidden="true" focusable="false">
+            <defs><linearGradient id="creds-band-tall" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="496"><stop offset="0" stop-color="#51394f"/><stop offset=".55" stop-color="#a8606a"/><stop offset="1" stop-color="#e87c61"/></linearGradient></defs>
+            <path pathLength="1" stroke="url(#creds-band-tall)" d="M424 16C366 12 356 65 344 92C322 142 240 129 150 133C60 136 24 168 26 216C28 271 84 297 180 297C276 297 356 301 362 366C368 430 300 471 190 473C100 474 50 460 -34 478"/>
+          </svg>
+          <ul class="creds__list">
+            <li><strong>UniSI</strong><span>Laurea in Dietistica</span></li>
+            <li><strong>Siena</strong><span>e online in tutta Italia</span></li>
+            <li><strong>+300</strong><span>Pazienti</span></li>
+          </ul>
+        </div>
         <div class="proof__head">
           <p class="eyebrow">Recensioni</p>
           <h2 id="proof-title">Storie reali di chi <em>si è fatto coraggio.</em></h2>
           <p class="lead">Le parole di chi ha fatto il primo passo, prima di te.</p>
         </div>
-        <div class="banner" data-banner>
-          <svg class="banner__art" viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true" focusable="false"></svg>
-          <ul class="banner__items">
-            <li><strong>UniSI</strong><span>Laurea in Dietistica</span></li>
-            <li><strong>Monash</strong><span>Certificato per l’IBS</span></li>
-            <li><strong>Siena</strong><span>e online in tutta Italia</span></li>
-          </ul>
-        </div>
-        <div class="rating rise">
-          <strong class="stars" aria-label="5 stelle"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></strong>
-          <span>Recensioni su Google</span>
-        </div>
-        <!-- Real Google reviews only. Maria V.'s review is one review (it used to be
-             split across six cards). DA COMPLETARE: the other cards are waiting for
-             real Google reviews from Riccardo's profile, copied with name as shown. -->
-        <div class="reviews" data-reviews aria-label="Recensioni dei pazienti">
-          <ul class="reviews__src">
-            <li><b>Maria V.</b><p>«Scelta più giusta che avessi mai fatto! Già fin dalla prima settimana qualche problema intestinale si è risolto.»</p></li>
-            <li><b>Maria V.</b><p>«Ho smesso di avere quei forti crampi alla pancia che avevo durante e post pasti. Si prendono a cuore il loro paziente senza lasciarlo allo sbaraglio.»</p></li>
-            <li><b>Recensione</b><p><mark class="ph">[DA COMPLETARE: recensione Google reale]</mark></p></li>
-            <li><b>Recensione</b><p><mark class="ph">[DA COMPLETARE: recensione Google reale]</mark></p></li>
-            <li><b>Recensione</b><p><mark class="ph">[DA COMPLETARE: recensione Google reale]</mark></p></li>
-            <li><b>Recensione</b><p><mark class="ph">[DA COMPLETARE: recensione Google reale]</mark></p></li>
-          </ul>
-        </div>
+        <ul class="tally" aria-label="In numeri">
+          <li><strong><span class="tally__plus">+</span><span class="count" data-to="100">100</span></strong><span>Recensioni</span></li>
+          <li><strong><span class="count" data-to="4">4</span></strong><span>Fasi verso l’autonomia</span></li>
+        </ul>
+        <!-- One patient first (Paolo's choice, 2026-12-24): Maria V.'s Google review,
+             in her own words, the sentence about being looked after set large. Every
+             «[…]» marks a cut: her age, her gut trouble (off the site with
+             Intestino), her results. -->
+        <figure class="praise">
+          <strong class="stars rise" role="img" aria-label="5 stelle"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></strong>
+          <blockquote>
+            <p class="praise__big rise">«Si prendono a cuore il loro paziente <em>senza lasciarlo allo sbaraglio.</em>»</p>
+            <p class="praise__rest rise">«Soffro della sindrome dell’ovaio policistico (PCOS) […] e fin da piccola ho sempre fatto diete su diete […]. Così decisi di affidarmi a lui e provare. Scelta più giusta che avessi mai fatto!»</p>
+          </blockquote>
+          <figcaption><b>Maria V.</b> Recensione su Google</figcaption>
+        </figure>
+        <!-- Four more reviews, standing still, and the link to his profile:
+             written by tools/build-pages.mjs from content/riccardo.mjs. -->
+        <!-- google:start -->
+        <ul class="reviews rise" aria-label="Altre recensioni su Google">
+          <li><blockquote><p>«Soffro di PCOS, una condizione che mi ha sempre messa a disagio, nonostante le molteplici diete, e non mi ha mai fatta sentire capita e ascoltata al 100%. […] Sin da subito si è mostrato disponibile, empatico e comprensivo.»</p></blockquote><p class="reviews__by"><b>Chiara B.</b> Recensione su Google</p></li>
+          <li><blockquote><p>«Il percorso è stato strutturato passo dopo passo, riadattato al bisogno e rivisto nelle differenti fasi, con confronti settimanali costanti. Pertanto non aspettatevi una dieta “per tutti”, ma una dieta cucita su misura per voi.»</p></blockquote><p class="reviews__by"><b>Silvia R.</b> Recensione su Google</p></li>
+          <li><blockquote><p>«Mi hanno incuriosito i suoi video perché parlava proprio dei problemi che stavo affrontando io in quel momento, cioè di PCOS […]. Mi è piaciuto subito il modo in cui lavora in modo davvero attento e professionale non lascia mai nulla al caso.»</p></blockquote><p class="reviews__by"><b>Arianna M.</b> Recensione su Google</p></li>
+          <li><blockquote><p>«Spiega tutto in maniera precisa ma allo stesso tempo semplice, e ti aiuta a capire il perché delle cose. Attraverso il cibo mi ha insegnato ad ascoltare il mio corpo e a capire di cosa avesse realmente bisogno.»</p></blockquote><p class="reviews__by"><b>Redi V.</b> Recensione su Google</p></li>
+        </ul>
+        <p class="praise__all"><a href="https://share.google/SkNcYR6xEV2RQZKPS" target="_blank" rel="noopener">Leggi tutte le recensioni su Google</a></p>
+        <!-- google:end -->
+        <!-- The way into «Ti riconosci?» (Paolo, 2026-12-25, after two26): the ribbon
+             comes back in on the left, where the credentials' one went out, runs down
+             beside the review, loops over itself under the cards and swells until it is
+             the next chapter's ground. Drawn by js/05-ache.js. -->
+        <svg class="turn" aria-hidden="true" focusable="false">
+          <defs><linearGradient id="turn-ribbon" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#e87c61"/><stop offset=".5" stop-color="#a8606a"/><stop offset="1" stop-color="#3f243b"/></linearGradient></defs>
+          <path pathLength="1"/>
+        </svg>
       </section>
 
       <div class="pin-space pin-space--proof" aria-hidden="true"></div>
 
-      <!-- The way in: two26's curved marquee in the brand's own terms, words
-           running along a ribbon (js/05-ache.js lays the path to the screen
-           width and moves the words with the scroll). -->
-      <div class="marquee" aria-hidden="true">
-        <svg class="marquee__art" focusable="false">
-          <defs><linearGradient id="marquee-ribbon" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#51394f"/><stop offset=".6" stop-color="#8d5a68"/><stop offset="1" stop-color="#e87c61"/></linearGradient></defs>
-          <path class="marquee__band" id="marquee-path" d="M0 0"/>
-          <text class="marquee__text"><textPath href="#marquee-path">Intestino e digestione • Ormoni e dimagrimento • Siena e online • Un passo alla volta • Intestino e digestione • Ormoni e dimagrimento • Siena e online • Un passo alla volta • Intestino e digestione • Ormoni e dimagrimento • Siena e online • Un passo alla volta •</textPath></text>
-        </svg>
-      </div>
-
       <!-- 1. Ti riconosci? (brand pass, 2026-12-02: replaces the knot video
-           and the flower). A scroll story on one held screen (js/05-ache.js):
-           the words fill in and the symptoms stick to them; then the symptoms
-           land scattered (with the evenings put off, «rimandata»), the page's
-           ribbon threads them one by one into a calm line («Il filo da seguire»,
-           2026-12-05) and carries on into the gallery. Without the script,
-           or with reduced motion, the same content simply stands in order. -->
+           and the flower). A scroll story on one held screen (js/05-ache.js),
+           on a sheet of deep plum: the words fill in and the symptoms stick to
+           them; then the symptoms land joined by one tangled thread (with the
+           evenings put off, «rimandata»). The scroll, or a hand pulling it,
+           loosens the thread into the page's ribbon, and the light opens
+           behind it (Paolo's choices, 2026-12-24); the gallery picks the ribbon
+           up. Without the script, or with reduced motion, the same content
+           simply stands in order. -->
       <section class="j-sec ache" id="problema" aria-labelledby="problem-title">
         <div class="ache__pin">
           <p class="eyebrow ache__eyebrow"><span class="chapter-num" aria-hidden="true">02</span>Ti riconosci?</p>
@@ -275,10 +299,10 @@
           <svg class="ache__twirl ache__twirl--l" viewBox="0 0 260 440" aria-hidden="true" focusable="false"><path pathLength="1" d="M70 -40C74 40 150 84 186 150C220 214 192 286 132 282C76 278 80 206 138 200C204 194 230 286 186 346C150 396 70 410 -30 402"/></svg>
           <svg class="ache__twirl ache__twirl--r" viewBox="0 0 320 260" aria-hidden="true" focusable="false"><path pathLength="1" d="M-30 56C64 46 134 66 154 116C172 162 134 196 104 174C74 152 108 100 164 106C222 112 244 172 220 206C200 234 162 222 170 190C180 152 250 150 278 198C298 234 300 272 302 320"/></svg>
           <div class="ache__phase ache__phase--words">
-            <h2 class="ache__words" id="problem-title">Gonfiore dopo ogni pasto, crampi, un intestino che non sai mai come si comporterà. <em>E nessuno che ti spieghi perché.</em></h2>
-            <span class="sticker ache__tag" data-word="0" style="--r: -7deg">Ogni giorno</span>
-            <span class="sticker sticker--blush ache__tag" data-word="3" style="--r: 4deg">Da mesi</span>
-            <span class="sticker sticker--coral ache__tag ache__tag--below" data-word="last" style="--r: -4deg">Non è solo ansia</span>
+            <h2 class="ache__words" id="problem-title">Un ciclo che salta, la pelle che cambia, un peso che non si muove. <em>E nessuno che ti spieghi perché.</em></h2>
+            <span class="sticker ache__tag" data-word="0" style="--r: -7deg">Un mese sì, uno no</span>
+            <span class="sticker sticker--blush ache__tag" data-word="3" style="--r: 4deg">Da anni</span>
+            <span class="sticker sticker--coral ache__tag ache__tag--below" data-word="last" style="--r: -4deg">Non è pigrizia</span>
             <p class="ache__cue" aria-hidden="true">Scorri <svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></p>
           </div>
           <figure class="ache__tangle" aria-hidden="true">
@@ -292,12 +316,12 @@
             <!-- Two beats (Paolo, 2026-12-05): the problem and its cost; then
                why it matters to understand it. One clearly after the other. -->
             <article class="ache__beat" data-beat="0">
-              <h3>Il problema non è un cibo. <em>È non sapere quale.</em></h3>
-              <p>Togli glutine, lattosio, frutta: i sintomi restano. E intanto rimandi le cene fuori, scegli i vestiti in base alla pancia, l’energia finisce a metà giornata. Con <a href="intestino/colon-irritabile/">IBS</a>, <a href="intestino/sibo/">SIBO</a> o <a href="intestino/gastrite/">gastrite</a> i consigli generici non bastano.</p>
+              <h3>Il problema non è la volontà. <em>È non sapere perché.</em></h3>
+              <p>Provi una dieta, poi un’altra: il peso torna, il ciclo salta ancora. E intanto rimandi le cene fuori, scegli i vestiti per coprirti, l’energia finisce a metà giornata. Con l’<a href="ovaio-policistico/">ovaio policistico</a> i consigli generici non bastano.</p>
             </article>
             <article class="ache__beat" data-beat="1">
-              <h3>Capire il perché <em>cambia tutto.</em></h3>
-              <p>Per anni ho avuto problemi gastrointestinali: so cosa vuol dire sentirsi dire “è solo ansia”. Non serve togliere a caso: serve capire cosa succede a te, e partire da lì.</p>
+              <h3>Non sei tu a doverti adattare <em>alla dieta.</em></h3>
+              <p>Partiamo dal perché: la tua storia, i tuoi sintomi, le tue abitudini. Poi costruiamo insieme un percorso che trovi spazio nella tua vita, anche quando le giornate non vanno come previsto.</p>
               <p class="ache__sign">Riccardo Lucioli</p>
               <a class="btn btn--talk ache__talk" href="#questionario" data-open-quiz>Parliamone <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></a>
             </article>
@@ -305,115 +329,97 @@
         </div>
       </section>
 
-      <!-- 03. The way out of the knot (2026-12-05): the before/after gallery opens
-           the solution. Client photographs supplied with the project and documented as usable
-           in tools/prep_stories.py. No new names, conditions, outcomes or quotes.
-           Only the supplied before/after photography is shown; no inferred descriptions. -->
-      <section class="j-sec tales" id="casi" aria-label="Storie reali: prima e dopo, poi le loro voci">
+      <!-- 03. Four people, before and after: one ribbon and a ring for each, every
+           one closed in its own way (Paolo, 2026-12-26; js/10-stories.js). The
+           photographs are Riccardo's (tools/prep_stories.py), brought to one light
+           by tools/match_stories.py. No name, result or quote is made up: what
+           Riccardo and the four people send goes in content/riccardo.mjs
+           (STORIES) and appears under each ring. -->
+      <section class="j-sec tales" id="casi" aria-labelledby="tales-title">
         <div class="tales__pin">
           <a class="tales__skip" href="#parliamone">Salta le storie e parliamone</a>
+          <canvas class="tales__ink" aria-hidden="true"></canvas>
           <div class="tales__track">
-            <svg class="tales__under" aria-hidden="true" focusable="false"></svg>
-            <svg class="tales__path" aria-hidden="true" focusable="false"></svg>
-            <!-- Margin notes and sprigs in the gallery's open spaces (placed by
-                 initTales; the notes' wording is a placeholder, to be approved
-                 by Riccardo). -->
-            <div class="tales__marks" aria-hidden="true">
-              <span class="note note--open" aria-hidden="true"><svg class="note__lead" viewBox="0 0 200 80" focusable="false"><path d="M4 40 C 70 44, 140 50, 196 66"/><circle cx="196" cy="66" r="3.5"/></svg>Ogni storia parte<br>da un punto diverso.</span>
-              <span class="note note--gap" aria-hidden="true"><svg class="note__lead" viewBox="0 0 200 80" focusable="false"><path d="M100 4 C 96 30, 80 56, 40 76"/><circle cx="40" cy="76" r="3.5"/></svg>Ogni cambiamento<br>ha il suo ritmo.</span>
-              <span class="sprig-box sprig--open" aria-hidden="true"><svg class="sprig" focusable="false"><use href="#sprig"/></svg></span>
-              <span class="sprig-box sprig--gap sprig--gap-1" aria-hidden="true"><svg class="sprig" focusable="false"><use href="#sprig"/></svg></span>
-              <span class="sprig-box sprig--gap sprig--gap-2" aria-hidden="true"><svg class="sprig" focusable="false"><use href="#sprig"/></svg></span>
-            </div>
+            <h2 class="tales__say" id="tales-title"><span class="sol__row"><span>Ogni storia parte</span></span> <em class="sol__row"><span>da un punto diverso.</span></em></h2>
             <ol class="tales__list">
-              <li class="tale" aria-label="Sequenza fotografica 1, prima e dopo">
-                <figure class="tale__media" aria-label="Materiale fotografico fornito, sequenza 1">
-                  <span class="tale__shot"><img src="assets/img/story-1-before.webp" alt="Prima, fotografia fornita della sequenza 1" width="506" height="1048" loading="lazy" decoding="async"><small>Prima</small></span>
-                  <span class="tale__shot tale__shot--lead"><img src="assets/img/story-1-after.webp" alt="Dopo, fotografia fornita della sequenza 1" width="504" height="1048" loading="lazy" decoding="async"><small>Dopo</small></span>
+              <li class="tale">
+                <figure class="tale__media" aria-label="Storia 1, prima e dopo">
+                  <span class="tale__shot"><img src="assets/img/story-1-before.webp" alt="Storia 1, prima del percorso" width="506" height="1048" loading="lazy" decoding="async"></span>
+                  <span class="tale__shot"><img src="assets/img/story-1-after.webp" alt="Storia 1, dopo il percorso" width="504" height="1048" loading="lazy" decoding="async"></span>
+                  <figcaption class="tale__tags"><small>Prima</small><small>Dopo</small><!-- storia-1:start --><!-- storia-1:end --></figcaption>
                 </figure>
-                <span class="tale__node" aria-hidden="true"></span>
               </li>
-              <li class="tale" aria-label="Sequenza fotografica 2, prima e dopo">
-                <figure class="tale__media" aria-label="Materiale fotografico fornito, sequenza 2">
-                  <span class="tale__shot"><img src="assets/img/story-2-before.webp" alt="Prima, fotografia fornita della sequenza 2" width="402" height="858" loading="lazy" decoding="async"><small>Prima</small></span>
-                  <span class="tale__shot tale__shot--lead"><img src="assets/img/story-2-after.webp" alt="Dopo, fotografia fornita della sequenza 2" width="345" height="858" loading="lazy" decoding="async"><small>Dopo</small></span>
+              <li class="tale">
+                <figure class="tale__media" aria-label="Storia 2, prima e dopo">
+                  <span class="tale__shot"><img src="assets/img/story-2-before.webp" alt="Storia 2, prima del percorso" width="402" height="858" loading="lazy" decoding="async"></span>
+                  <span class="tale__shot"><img src="assets/img/story-2-after.webp" alt="Storia 2, dopo il percorso" width="345" height="858" loading="lazy" decoding="async"></span>
+                  <figcaption class="tale__tags"><small>Prima</small><small>Dopo</small><!-- storia-2:start --><!-- storia-2:end --></figcaption>
                 </figure>
-                <span class="tale__node" aria-hidden="true"></span>
               </li>
-              <li class="tale" aria-label="Sequenza fotografica 3, prima e dopo">
-                <figure class="tale__media" aria-label="Materiale fotografico fornito, sequenza 3">
-                  <span class="tale__shot"><img src="assets/img/story-3-before.webp" alt="Prima, fotografia fornita della sequenza 3" width="359" height="912" loading="lazy" decoding="async"><small>Prima</small></span>
-                  <span class="tale__shot tale__shot--lead"><img src="assets/img/story-3-after.webp" alt="Dopo, fotografia fornita della sequenza 3" width="361" height="912" loading="lazy" decoding="async"><small>Dopo</small></span>
+              <li class="tale">
+                <figure class="tale__media" aria-label="Storia 3, prima e dopo">
+                  <span class="tale__shot"><img src="assets/img/story-3-before.webp" alt="Storia 3, prima del percorso" width="359" height="912" loading="lazy" decoding="async"></span>
+                  <span class="tale__shot"><img src="assets/img/story-3-after.webp" alt="Storia 3, dopo il percorso" width="361" height="912" loading="lazy" decoding="async"></span>
+                  <figcaption class="tale__tags"><small>Prima</small><small>Dopo</small><!-- storia-3:start --><!-- storia-3:end --></figcaption>
                 </figure>
-                <span class="tale__node" aria-hidden="true"></span>
               </li>
-              <li class="tale" aria-label="Sequenza fotografica 4, prima e dopo">
-                <figure class="tale__media" aria-label="Materiale fotografico fornito, sequenza 4">
-                  <span class="tale__shot"><img src="assets/img/story-4-before.webp" alt="Prima, fotografia fornita della sequenza 4" width="430" height="668" loading="lazy" decoding="async"><small>Prima</small></span>
-                  <span class="tale__shot tale__shot--lead"><img src="assets/img/story-4-after.webp" alt="Dopo, fotografia fornita della sequenza 4" width="430" height="668" loading="lazy" decoding="async"><small>Dopo</small></span>
+              <li class="tale">
+                <figure class="tale__media" aria-label="Storia 4, prima e dopo">
+                  <span class="tale__shot"><img src="assets/img/story-4-before.webp" alt="Storia 4, prima del percorso" width="430" height="668" loading="lazy" decoding="async"></span>
+                  <span class="tale__shot"><img src="assets/img/story-4-after.webp" alt="Storia 4, dopo il percorso" width="430" height="668" loading="lazy" decoding="async"></span>
+                  <figcaption class="tale__tags"><small>Prima</small><small>Dopo</small><!-- storia-4:start --><!-- storia-4:end --></figcaption>
                 </figure>
-                <span class="tale__node" aria-hidden="true"></span>
               </li>
             </ol>
-            <div class="tales__isolation" aria-hidden="true"></div>
+            <p class="tales__say tales__say--two"><span class="sol__row"><span>Ogni cambiamento</span></span> <em class="sol__row"><span>ha il suo ritmo.</span></em></p>
           </div>
           <p class="stage-mark stage-mark--tales" aria-hidden="true"><b>03</b><i></i>La soluzione</p>
           <p class="tales__position" aria-hidden="true"><span data-story-position>01</span><span class="tales__position-rule"></span>04</p>
         </div>
       </section>
 
-      <!-- 4. Solution: what Riccardo offers (Paolo's brief, 2026-10-15). The
-           ribbon sweeps in from the right and leads the way through it,
-           accompanies the service passage, then leads the four phases and stories. -->
+      <!-- 3. La soluzione: one ribbon, four promises (Paolo's choice, 2026-12-26;
+           js/09-solution.js). The gallery's last ring, in coral, swells into
+           the ground; a cream one goes round Riccardo, turns into
+           each promise in turn and swells into the page again. As written here
+           (no script, or reduced motion) it all stands in order on coral. -->
       <section class="j-sec solution" id="metodo" aria-labelledby="solution-title">
-        <!-- La soluzione on its panel (Paolo, 2026-12-05: "an award winning
-             composition", no ribbon here): it lifts up over the finished
-             gallery. An editorial spread: a meta row, the headline set large
-             beside Riccardo in an arch with a slowly turning badge, and the
-             four promises as a numbered row along a hairline. -->
-        <header class="sol__meta">
-          <p class="eyebrow"><span class="chapter-num" aria-hidden="true">03</span>La soluzione</p>
-        </header>
-        <div class="sol__spread">
-          <div class="solution__intro">
-            <h2 id="solution-title">Per questo non mi fermo <em>all’apparenza.</em></h2>
+        <div class="sol__pin">
+          <canvas class="sol__ink" aria-hidden="true"></canvas>
+          <p class="sol__hours" aria-hidden="true">48<small>ore</small></p>
+          <div class="solution__intro sol__scene">
+            <p class="eyebrow sol__mark"><span class="chapter-num" aria-hidden="true">03</span>La soluzione</p>
+            <h2 id="solution-title"><span class="sol__row"><span>Per questo</span></span> <span class="sol__row"><span>non mi fermo</span></span> <span class="sol__row"><span><em>all’apparenza.</em></span></span></h2>
+            <!-- Riccardo leans out of the ring: his jacket is cut by a circle a
+                 little larger than it, touching it at the foot, his head by nothing. -->
+            <figure class="sol__portrait">
+              <span class="sol__disc" aria-hidden="true"></span>
+              <span class="sol__ring" aria-hidden="true"></span>
+              <span class="sol__lift"><span class="sol__cut"><img src="assets/img/riccardo-studio-01.webp" alt="Riccardo Lucioli, nutrizionista" width="860" height="875" loading="lazy" decoding="async"></span></span>
+            </figure>
             <p class="lead">Partiamo dal tuo problema reale e capiamo insieme cosa lo sta alimentando. Poi costruisco un intervento nutrizionale su misura, te lo spiego e lo adatto nel tempo, con monitoraggio e contatto continuo: per arrivare a una situazione più stabile e gestibile.</p>
             <div class="sol__actions">
               <a class="btn btn--talk" href="#questionario" data-open-quiz>Parliamone <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></a>
               <a class="solution__details" href="#offerta-dettagli" data-open-offer>Cosa comprende, nel dettaglio <span aria-hidden="true">↗</span></a>
             </div>
           </div>
-          <!-- After the clinic poster Paolo sent (2026-12-05): Riccardo rises
-               out of a large soft circle with a coral crescent round it, his
-               head above its rim, and stands on the contact bar below. -->
-          <figure class="sol__portrait">
-            <svg class="sol__ring" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
-              <defs><linearGradient id="sol-ring-grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e87c61"/><stop offset="1" stop-color="#8d5a68"/></linearGradient></defs>
-              <path class="sol__crescent" d="M100 4A96 96 0 0 1 100 196A100 100 0 0 0 100 4Z" transform="rotate(28 100 100)"/>
-              <circle class="sol__hairline" cx="100" cy="100" r="99"/>
-            </svg>
-            <span class="sol__disc" aria-hidden="true"></span>
-            <span class="sol__lift"><span class="sol__cut"><img src="assets/img/desk-riccardo-01.webp" alt="Riccardo Lucioli, nutrizionista" width="541" height="447" loading="lazy" decoding="async"></span></span>
-          </figure>
+          <ol class="proms">
+            <li class="prom"><p class="prom__label">La mia promessa <b><span>01</span></b></p><h3><span class="sol__row"><span>Inizi</span></span> <span class="sol__row"><span><em>subito</em></span></span></h3><p class="prom__text">La prima dieta entro 24–48 ore, con una call per spiegarti tutto.</p></li>
+            <li class="prom"><p class="prom__label">La mia promessa <b><span>02</span></b></p><h3><span class="sol__row"><span>Mai</span></span> <span class="sol__row"><span><em>da soli</em></span></span></h3><p class="prom__text">Almeno un contatto a settimana e WhatsApp, con risposta entro 24 ore.</p></li>
+            <li class="prom"><p class="prom__label">La mia promessa <b><span>03</span></b></p><h3><span class="sol__row"><span>Più cibi,</span></span> <span class="sol__row"><span><em>non meno</em></span></span></h3><p class="prom__text">Un piano che si allarga nel tempo, per tornare a mangiare con serenità, un passo alla volta.</p></li>
+            <li class="prom"><p class="prom__label">La mia promessa <b><span>04</span></b></p><h3><span class="sol__row"><span>Progressi</span></span> <span class="sol__row"><span><em>che vedi</em></span></span></h3><p class="prom__text">Un’app dedicata al monitoraggio, e revisioni del piano quando servono.</p></li>
+          </ol>
         </div>
-        <ol class="rules sol__rules" style="--n:4">
-          <li class="rule" style="--i:0"><p class="rule__label">La mia promessa <span>01</span></p><h3>Inizi subito</h3><p class="rule__body">La prima dieta entro 24–48 ore, con una call per spiegarti tutto.</p></li>
-          <li class="rule" style="--i:1"><p class="rule__label">La mia promessa <span>02</span></p><h3>Mai da solo</h3><p class="rule__body">Almeno un contatto a settimana e WhatsApp, con risposta entro 24 ore.</p></li>
-          <li class="rule" style="--i:2"><p class="rule__label">La mia promessa <span>03</span></p><h3>Più cibi, non meno</h3><p class="rule__body">Reintroduzioni guidate, per tornare a mangiare con serenità un passo alla volta.</p></li>
-          <li class="rule" style="--i:3"><p class="rule__label">La mia promessa <span>04</span></p><h3>Progressi che vedi</h3><p class="rule__body">Un’app dedicata al monitoraggio, e revisioni del piano quando servono.</p></li>
-        </ol>
       </section>
 
       <!-- 4. Come iniziare (Paolo, 2026-12-05, after the "Four steps" reference):
            how simple it is to get in touch, in four steps along a ribbon of
            its own that fills in with the scroll over its pale track (one loop
-           on the way, out to the right in a wide U), with two printed ribbon
-           tapes curling in from the edges (js/05-ache.js). The page ribbon
-           steps aside off-screen meanwhile (wideRoute / narrowRoute).
-           The programme's own four phases live on the pathway pages now. -->
+           on the way, out to the right in a wide U; js/05-ache.js). The two
+           printed tapes at the edges went on 2026-12-26: after the four
+           promises one ribbon is enough. The page ribbon steps aside off-screen meanwhile (wideRoute / narrowRoute).
+           -->
       <section class="j-sec start" id="come-iniziare" aria-labelledby="start-title">
-        <svg class="tape tape--a" viewBox="0 0 300 520" aria-hidden="true" focusable="false"><defs><mask id="tape-a-m" maskUnits="userSpaceOnUse" x="-60" y="-60" width="420" height="640"><path class="tape__reveal" pathLength="1" d="M340 36C220 8 92 54 104 150C116 246 262 250 252 168C242 88 96 118 78 230C60 342 160 420 250 452C292 467 320 482 352 500"/></mask></defs><g mask="url(#tape-a-m)"><path class="tape__band" d="M340 36C220 8 92 54 104 150C116 246 262 250 252 168C242 88 96 118 78 230C60 342 160 420 250 452C292 467 320 482 352 500"/><text class="tape__text"><textPath href="#tape-a-p" startOffset="0">PRIMA CHIAMATA GRATUITA • UN PASSO ALLA VOLTA • SIENA E ONLINE • PRIMA CHIAMATA GRATUITA • UN PASSO ALLA VOLTA • SIENA E ONLINE • PRIMA CHIAMATA GRATUITA • UN PASSO ALLA VOLTA • SIENA E ONLINE • PRIMA CHIAMATA GRATUITA • UN PASSO ALLA VOLTA • SIENA E ONLINE • </textPath></text></g><path id="tape-a-p" class="tape__guide" d="M340 36C220 8 92 54 104 150C116 246 262 250 252 168C242 88 96 118 78 230C60 342 160 420 250 452C292 467 320 482 352 500"/></svg>
-        <svg class="tape tape--b" viewBox="0 0 300 520" aria-hidden="true" focusable="false"><defs><mask id="tape-b-m" maskUnits="userSpaceOnUse" x="-60" y="-60" width="420" height="640"><path class="tape__reveal" pathLength="1" d="M-40 36C80 8 208 54 196 150C184 246 38 250 48 168C58 88 204 118 222 230C240 342 140 420 50 452C8 467 -20 482 -52 500"/></mask></defs><g mask="url(#tape-b-m)"><path class="tape__band" d="M-40 36C80 8 208 54 196 150C184 246 38 250 48 168C58 88 204 118 222 230C240 342 140 420 50 452C8 467 -20 482 -52 500"/><text class="tape__text"><textPath href="#tape-b-p" startOffset="0">PRIMA CHIAMATA GRATUITA • UN PASSO ALLA VOLTA • SIENA E ONLINE • PRIMA CHIAMATA GRATUITA • UN PASSO ALLA VOLTA • SIENA E ONLINE • PRIMA CHIAMATA GRATUITA • UN PASSO ALLA VOLTA • SIENA E ONLINE • PRIMA CHIAMATA GRATUITA • UN PASSO ALLA VOLTA • SIENA E ONLINE • </textPath></text></g><path id="tape-b-p" class="tape__guide" d="M-40 36C80 8 208 54 196 150C184 246 38 250 48 168C58 88 204 118 222 230C240 342 140 420 50 452C8 467 -20 482 -52 500"/></svg>
         <svg class="start__path" aria-hidden="true" focusable="false"></svg>
         <div class="start__head">
           <p class="eyebrow"><span class="chapter-num" aria-hidden="true">04</span>Come iniziare</p>
@@ -423,7 +429,7 @@
         <ol class="start__steps">
           <li class="start__step">
             <span class="start__node" aria-hidden="true">01</span>
-            <div class="start__text"><h3>Compili il questionario</h3><p>Poche domande sulla tua situazione, in pochi minuti. Da qui capisco da dove partire.</p></div>
+            <div class="start__text"><h3>Compili il questionario</h3><p>Poche domande sulla tua situazione, in pochi minuti. È da qui che partiamo.</p></div>
           </li>
           <li class="start__step">
             <span class="start__node" aria-hidden="true">02</span>
@@ -431,7 +437,7 @@
           </li>
           <li class="start__step">
             <span class="start__node" aria-hidden="true">03</span>
-            <div class="start__text"><h3>La prima visita</h3><p>Ricostruiamo insieme sintomi, abitudini e storia, in studio a Siena o online. [DA COMPLETARE: durata della prima visita]</p></div>
+            <div class="start__text"><h3>La prima visita</h3><p>Ricostruiamo insieme sintomi, abitudini e storia, in studio a Siena o online.<!-- visit:start --><!-- visit:end --></p></div>
           </li>
           <li class="start__step">
             <span class="start__node" aria-hidden="true">04</span>
@@ -451,61 +457,95 @@
            behind. It turns by itself while in view (not on hover or focus,
            nor with reduced motion); the arrows turn it too; the front card
            opens the video (js/04-ribbon.js: initReel, initGallery). -->
+      <!-- In studio (Paolo's choice, 25 December): Siena in one line, drawn from
+           left to right with the scroll (js/08-scenes.js). The drawing is
+           written here by tools/build-pages.mjs, from tools/scenes.mjs. The first
+           visit and the hours stand beside it (Paolo, 26 December: they were a
+           section of their own). The address stays off the site (Riccardo). -->
+      <section class="j-sec siena" id="studio" aria-labelledby="studio-title" data-siena>
+        <div class="siena__pin">
+          <!-- skyline:start (written by tools/build-pages.mjs) -->
+          <div class="siena__art" aria-hidden="true">
+            <svg viewBox="0 0 1440 828" preserveAspectRatio="xMaxYMax meet" focusable="false" data-line="0 -1500,.0245 -1338,.0718 -1023,.0802 -968,.1250 -670,.1279 -651,.1670 -390,.1717 -359,.2015 -160,.2075 -120,.2254 -1,.2257 1,.2433 118,.2490 155,.2597 226,.2641 255,.2657 262,.2705 262,.2725 268,.2774 294,.2793 306,.2842 332,.2862 338,.2877 338,.2894 345,.2953 385,.2970 392,.3006 392,.3023 399,.3098 449,.3115 456,.3136 456,.3153 463,.3197 493,.3214 500,.3301 500,.3318 507,.3357 533,.3374 540,.3392 540,.3411 546,.3454 570,.3467 574,.3469 574,.3478 578,.3478 578,.3488 582,.3493 583,.3511 584,.3512 584,.3529 588,.3529 588,.3546 593,.3546 593,.3562 599,.3562 599,.3576 606,.3577 606,.3591 614,.3596 617,.3599 619,.3599 619,.3602 620,.3629 620,.3649 623,.3664 627,.3670 629,.3684 633,.3705 636,.3731 636,.3734 637,.3734 637,.3738 639,.3743 642,.3756 650,.3757 650,.3771 657,.3772 657,.3787 663,.3788 663,.3804 668,.3805 668,.3822 672,.3822 672,.3840 673,.3845 674,.3855 678,.3855 678,.3865 682,.3896 682,.3913 689,.3937 705,.3954 712,.4230 712,.4240 716,.4240 716,.4250 721,.4326 733,.4331 735,.4407 747,.4417 752,.4417 752,.4427 756,.4742 756,.4759 763,.4789 783,.4806 790,.4860 790,.4874 796,.4934 830,.4952 842,.5012 876,.5031 882,.5043 882,.5060 889,.5084 905,.5101 912,.5720 912,.5740 908,.5753 902,.5773 898,.5824 898,.5841 905,.5844 907,.5861 914,.5919 914,.5929 918,.5929 918,.5939 924,.5967 931,.5982 937,.6010 944,.6020 950,.6020 950,.6030 954,.6088 954,.6105 961,.6108 963,.6125 970,.6176 970,.6196 966,.6209 960,.6230 956,.6714 956,.6731 963,.6820 1023,.6837 1030,.6882 1030,.6899 1037,.7058 1143,.7074 1150,.7119 1150,.7136 1157,.7229 1219,.7246 1226,.7347 1226,.7364 1233,.7439 1283,.7456 1290,.7483 1290,.7502 1296,.7553 1324,.7571 1336,.7622 1364,.7641 1370,.7695 1370,.7713 1377,.7741 1395,.7816 1445,.7884 1490,.8094 1630,.8171 1681,.8527 1919,.8623 1982,.9098 2299,.9163 2341,.9639 2659,1 2900">
+              <defs><linearGradient id="siena-ribbon" gradientUnits="userSpaceOnUse" x1="250" x2="960" y1="0" y2="0"><stop offset="0" stop-color="#51394f"/><stop offset=".5" stop-color="#a8606a"/><stop offset="1" stop-color="#e87c61"/></linearGradient>
+              <linearGradient id="siena-ground" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="120" y2="828"><stop offset="0" stop-color="#f3cfc3" stop-opacity=".62"/><stop offset="1" stop-color="#f3cfc3" stop-opacity="0"/></linearGradient>
+              <clipPath id="siena-past"><rect class="siena__past" x="-1500" y="0" width="4400" height="900"/></clipPath></defs>
+              <path class="siena__ground" clip-path="url(#siena-past)" d="M-1500 690L-1338.1 664.7Q-1180 640 -1023.1 671.4L-968.1 682.4Q-820 712 -670 694L-650.6 691.7Q-520 676 -390 696L-358.9 700.8Q-260 716 -160 714L-120 713.2Q-60 712 -1 701.2L1 700.8Q60 690 118.3 704.3L155 713.4Q190 722 226 722L255 722Q262 722 262 715L262 683Q262 676 267.6 671.8L294.4 652.2Q300 648 305.6 652.2L332.4 671.8Q338 676 338 683L338 693Q338 700 345 700L385 700Q392 700 392 693L392 669Q392 662 399 662L449 662Q456 662 456 669L456 683Q456 690 463 690L493 690Q500 690 500 683L500 625Q500 618 507 618L533 618Q540 618 540 611L540 599Q540 592 545.9 588.2L569.8 572.7Q574 570 574 565L574 564Q574 560 578 560L578 560Q582 560 582.3 556L582.6 552.7Q583 546.7 584.3 540.8L584.4 540.6Q585.7 535 587.8 529.6L587.9 529.3Q589.9 524.2 592.7 519.5L592.8 519.2Q595.5 514.7 598.9 510.8L599.1 510.6Q602.3 506.9 606.2 504L606.4 503.9Q610 501.1 614.2 499.2L617.5 497.8Q618.4 497.4 619.2 496.7L619.2 496.7Q620 496 620 495L620 477Q620 470 622.8 463.6L626.8 454.7Q628 452 629.2 454.7L633.2 463.6Q636 470 636 477L636 495Q636 496 636.8 496.7L636.8 496.7Q637.6 497.4 638.5 497.8L641.8 499.2Q646 501.1 649.6 503.9L649.8 504Q653.7 506.9 656.9 510.6L657.1 510.8Q660.5 514.7 663.2 519.2L663.3 519.5Q666.1 524.2 668.1 529.3L668.2 529.6Q670.3 535 671.6 540.6L671.7 540.8Q673 546.7 673.4 552.7L673.7 556Q674 560 678 560L678 560Q682 560 682 564L682 585Q682 592 689 592L705 592Q712 592 712 585L712 400Q712 396 716 396L716 396Q720 396 721 392.1L733.3 342.9Q734 340 734.7 342.9L747 392.1Q748 396 752 396L752 396Q756 396 756 400L756 611Q756 618 763 618L783 618Q790 618 790 625L790 661Q790 668 796 664.4L830 643.6Q836 640 842 643.6L876 664.4Q882 668 882 675L882 683Q882 690 889 690L905 690Q912 690 912 683L912 269Q912 262 907.7 256.5L902.3 249.5Q898 244 898 237L898 203Q898 196 905 196L907 196Q914 196 914 189L914 150Q914 146 918 146L918 146Q922 146 923.6 142.3L930.8 125.4Q934 118 937.2 125.4L944.4 142.3Q946 146 950 146L950 146Q954 146 954 150L954 189Q954 196 961 196L963 196Q970 196 970 203L970 237Q970 244 965.7 249.5L960.3 256.5Q956 262 956 269L956 593Q956 600 963 600L1023 600Q1030 600 1030 593L1030 563Q1030 556 1037 556L1143 556Q1150 556 1150 563L1150 593Q1150 600 1157 600L1219 600Q1226 600 1226 607L1226 675Q1226 682 1233 682L1283 682Q1290 682 1290 675L1290 657Q1290 650 1295.9 646.2L1324.1 627.8Q1330 624 1335.9 627.8L1364.1 646.2Q1370 650 1370 657L1370 693Q1370 700 1376.8 701.6L1395 706Q1420 712 1445.4 708L1490 701Q1560 690 1630.2 699.4L1681.1 706.1Q1800 722 1918.5 703.2L1982 693.1Q2140 668 2298.6 689.1L2341.4 694.9Q2500 716 2659.4 701.7L2900 680L2900 900L-1500 900Z"/>
+              <path class="siena__bits" data-x="756" d="M724 420H744M724 436H744M724 452H744M724 468H744M724 484H744M724 500H744M724 516H744M724 532H744M724 548H744M724 564H744M724 580H744M724 596H744"/>
+              <path class="siena__bits" data-x="970" d="M927.5 192V171.5a6.5 6.5 0 0 1 13 0V192M934 300v16M934 380v16M934 460v16"/>
+              <path class="siena__lamp" style="--i:0" d="M1056 594V584a7 7 0 0 1 14 0V594Z"/><path class="siena__lamp" style="--i:1" d="M1083 594V584a7 7 0 0 1 14 0V594Z"/><path class="siena__lamp" style="--i:2" d="M1110 594V584a7 7 0 0 1 14 0V594Z"/>
+              <path class="siena__line" pathLength="1" d="M-1500 690L-1338.1 664.7Q-1180 640 -1023.1 671.4L-968.1 682.4Q-820 712 -670 694L-650.6 691.7Q-520 676 -390 696L-358.9 700.8Q-260 716 -160 714L-120 713.2Q-60 712 -1 701.2L1 700.8Q60 690 118.3 704.3L155 713.4Q190 722 226 722L255 722Q262 722 262 715L262 683Q262 676 267.6 671.8L294.4 652.2Q300 648 305.6 652.2L332.4 671.8Q338 676 338 683L338 693Q338 700 345 700L385 700Q392 700 392 693L392 669Q392 662 399 662L449 662Q456 662 456 669L456 683Q456 690 463 690L493 690Q500 690 500 683L500 625Q500 618 507 618L533 618Q540 618 540 611L540 599Q540 592 545.9 588.2L569.8 572.7Q574 570 574 565L574 564Q574 560 578 560L578 560Q582 560 582.3 556L582.6 552.7Q583 546.7 584.3 540.8L584.4 540.6Q585.7 535 587.8 529.6L587.9 529.3Q589.9 524.2 592.7 519.5L592.8 519.2Q595.5 514.7 598.9 510.8L599.1 510.6Q602.3 506.9 606.2 504L606.4 503.9Q610 501.1 614.2 499.2L617.5 497.8Q618.4 497.4 619.2 496.7L619.2 496.7Q620 496 620 495L620 477Q620 470 622.8 463.6L626.8 454.7Q628 452 629.2 454.7L633.2 463.6Q636 470 636 477L636 495Q636 496 636.8 496.7L636.8 496.7Q637.6 497.4 638.5 497.8L641.8 499.2Q646 501.1 649.6 503.9L649.8 504Q653.7 506.9 656.9 510.6L657.1 510.8Q660.5 514.7 663.2 519.2L663.3 519.5Q666.1 524.2 668.1 529.3L668.2 529.6Q670.3 535 671.6 540.6L671.7 540.8Q673 546.7 673.4 552.7L673.7 556Q674 560 678 560L678 560Q682 560 682 564L682 585Q682 592 689 592L705 592Q712 592 712 585L712 400Q712 396 716 396L716 396Q720 396 721 392.1L733.3 342.9Q734 340 734.7 342.9L747 392.1Q748 396 752 396L752 396Q756 396 756 400L756 611Q756 618 763 618L783 618Q790 618 790 625L790 661Q790 668 796 664.4L830 643.6Q836 640 842 643.6L876 664.4Q882 668 882 675L882 683Q882 690 889 690L905 690Q912 690 912 683L912 269Q912 262 907.7 256.5L902.3 249.5Q898 244 898 237L898 203Q898 196 905 196L907 196Q914 196 914 189L914 150Q914 146 918 146L918 146Q922 146 923.6 142.3L930.8 125.4Q934 118 937.2 125.4L944.4 142.3Q946 146 950 146L950 146Q954 146 954 150L954 189Q954 196 961 196L963 196Q970 196 970 203L970 237Q970 244 965.7 249.5L960.3 256.5Q956 262 956 269L956 593Q956 600 963 600L1023 600Q1030 600 1030 593L1030 563Q1030 556 1037 556L1143 556Q1150 556 1150 563L1150 593Q1150 600 1157 600L1219 600Q1226 600 1226 607L1226 675Q1226 682 1233 682L1283 682Q1290 682 1290 675L1290 657Q1290 650 1295.9 646.2L1324.1 627.8Q1330 624 1335.9 627.8L1364.1 646.2Q1370 650 1370 657L1370 693Q1370 700 1376.8 701.6L1395 706Q1420 712 1445.4 708L1490 701Q1560 690 1630.2 699.4L1681.1 706.1Q1800 722 1918.5 703.2L1982 693.1Q2140 668 2298.6 689.1L2341.4 694.9Q2500 716 2659.4 701.7L2900 680"/>
+            </svg>
+          </div>
+          <!-- skyline:end -->
+          <div class="siena__copy">
+            <p class="eyebrow"><span class="chapter-num" aria-hidden="true">05</span>In studio</p>
+            <h2 id="studio-title">Ci vediamo <em>a Siena.</em></h2>
+            <p class="lead">La prima visita si fa qui, oppure <a href="online/">online in tutta Italia</a>: ricostruiamo insieme sintomi, abitudini e storia.</p>
+            <!-- (The opening hours, from content/riccardo.mjs.) -->
+            <!-- hours:start -->
+            <dl class="siena__hours">
+              <div><dt>Lunedì–venerdì</dt><dd>9–19</dd></div>
+              <div><dt>Sabato</dt><dd>8–12</dd></div>
+            </dl>
+            <!-- hours:end -->
+            <p class="siena__go"><a class="btn" href="#questionario" data-open-quiz>Parliamone <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></a></p>
+          </div>
+        </div>
+      </section>
+
       <section class="j-sec videos" id="recensioni" aria-labelledby="videos-title">
         <div class="videos__head">
           <p class="eyebrow">Video testimonianze</p>
-          <h2 id="videos-title" class="sr-only">Le loro parole. La loro voce.</h2>
-          <p class="lead">Tre persone che hanno fatto il percorso lo raccontano con parole loro.</p>
+          <h2 id="videos-title">Le loro parole, <em>la loro voce.</em></h2>
         </div>
         <div class="reel" data-reel>
-          <p class="reel__words" aria-hidden="true"><span>Le loro parole <i></i> La loro voce <i></i> Le loro parole <i></i> La loro voce <i></i> </span><span>Le loro parole <i></i> La loro voce <i></i> Le loro parole <i></i> La loro voce <i></i> </span></p>
           <div class="reel__stage">
-            <div class="reel__cube">
-          <article class="reel__face" data-face="0" aria-label="Video testimonianza 1">
-              <noscript><a class="vid__nojs" href="assets/video/video-1.mp4">Guarda la video testimonianza 1 (video MP4, 1 minuto e 18 secondi)</a></noscript>
-              <button class="vid" type="button" data-src="assets/video/video-1.mp4" data-title="Video testimonianza 1" aria-label="Guarda la video testimonianza 1, durata 1 minuto e 18 secondi">
-              <video muted playsinline preload="none" poster="assets/img/video-poster-01.webp" data-src="assets/video/video-1.mp4"></video>
+            <svg class="reel__band" aria-hidden="true" focusable="false">
+              <defs><linearGradient id="reel-band" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#51394f"/><stop offset=".55" stop-color="#a8606a"/><stop offset="1" stop-color="#e87c61"/></linearGradient></defs>
+              <path pathLength="1" stroke="url(#reel-band)"/>
+            </svg>
+            <article class="reel__face is-front" data-slot="front" aria-label="Video testimonianza 1">
+              <noscript><a class="vid__nojs" href="assets/video/video-3.mp4">Guarda la video testimonianza 1 (video MP4, 1 minuto e 6 secondi)</a></noscript>
+              <button class="vid" type="button" data-src="assets/video/video-3.mp4" data-title="Video testimonianza 1">
+              <video muted playsinline preload="none" poster="assets/img/video-poster-03.webp" data-src="assets/video/video-3.mp4"></video>
               <span class="vid__fallback" aria-hidden="true">Testimonianza 01</span>
               <span class="vid__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-              <span class="vid__label">Ascolta la sua storia</span>
+              <span class="sr-only">Video testimonianza 1.</span>
+              <span class="vid__label"><!-- video-3:start --><!-- video-3:end --><b><!-- video-3-line:start -->Ascolta la sua storia<!-- video-3-line:end --></b><small>1 min 6 s</small></span>
               </button>
             </article>
-          <article class="reel__face" data-face="1" aria-label="Video testimonianza 2">
+            <article class="reel__face" data-slot="right" aria-label="Video testimonianza 2">
               <noscript><a class="vid__nojs" href="assets/video/video-2.mp4">Guarda la video testimonianza 2 (video MP4, 2 minuti e 11 secondi)</a></noscript>
-              <button class="vid" type="button" data-src="assets/video/video-2.mp4" data-title="Video testimonianza 2" aria-label="Guarda la video testimonianza 2, durata 2 minuti e 11 secondi">
+              <button class="vid" type="button" data-src="assets/video/video-2.mp4" data-title="Video testimonianza 2">
               <video muted playsinline preload="none" poster="assets/img/video-poster-02.webp" data-src="assets/video/video-2.mp4"></video>
               <span class="vid__fallback" aria-hidden="true">Testimonianza 02</span>
               <span class="vid__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-              <span class="vid__label">Ascolta la sua storia</span>
+              <span class="sr-only">Video testimonianza 2.</span>
+              <span class="vid__label"><!-- video-2:start --><!-- video-2:end --><b><!-- video-2-line:start -->Ascolta la sua storia<!-- video-2-line:end --></b><small>2 min 11 s</small></span>
               </button>
             </article>
-          <article class="reel__face" data-face="2" aria-label="Video testimonianza 3">
-              <noscript><a class="vid__nojs" href="assets/video/video-3.mp4">Guarda la video testimonianza 3 (video MP4, 1 minuto e 6 secondi)</a></noscript>
-              <button class="vid" type="button" data-src="assets/video/video-3.mp4" data-title="Video testimonianza 3" aria-label="Guarda la video testimonianza 3, durata 1 minuto e 6 secondi">
-              <video muted playsinline preload="none" poster="assets/img/video-poster-03.webp" data-src="assets/video/video-3.mp4"></video>
+            <article class="reel__face" data-slot="left" aria-label="Video testimonianza 3">
+              <noscript><a class="vid__nojs" href="assets/video/video-1.mp4">Guarda la video testimonianza 3 (video MP4, 1 minuto e 18 secondi)</a></noscript>
+              <button class="vid" type="button" data-src="assets/video/video-1.mp4" data-title="Video testimonianza 3">
+              <video muted playsinline preload="none" poster="assets/img/video-poster-01.webp" data-src="assets/video/video-1.mp4"></video>
               <span class="vid__fallback" aria-hidden="true">Testimonianza 03</span>
               <span class="vid__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-              <span class="vid__label">Ascolta la sua storia</span>
+              <span class="sr-only">Video testimonianza 3.</span>
+              <span class="vid__label"><!-- video-1:start --><!-- video-1:end --><b><!-- video-1-line:start -->Ascolta la sua storia<!-- video-1-line:end --></b><small>1 min 18 s</small></span>
               </button>
             </article>
-            <div class="reel__face reel__face--brand" data-face="3" aria-hidden="true">
-                <svg viewBox="9 5 54 56" focusable="false"><use href="#mark"/></svg>
-                <p>Storie vere, <em>raccontate da loro.</em></p>
-                <span>Riccardo Lucioli · Nutrizionista</span>
-              </div>
-            </div>
-            <span class="reel__cursor" aria-hidden="true">Guarda</span>
           </div>
           <div class="reel__nav">
             <button class="reel__arrow" type="button" data-reel-prev aria-label="Video precedente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M10 6l-6 6 6 6"/></svg></button>
-            <p class="reel__count" aria-live="polite"><b data-reel-now>01</b> / <span data-reel-total>03</span></p>
+            <p class="reel__count" aria-live="polite"><b data-reel-now>01</b> / <span>03</span></p>
             <button class="reel__arrow" type="button" data-reel-next aria-label="Video successivo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></button>
           </div>
         </div>
       </section>
 
       <!-- Domande (site plan, step 3): the questions people search before
-           booking, as a chat with Riccardo. DA COMPLETARE: the answers are
+           booking, as a chat with Riccardo. TO APPROVE: the answers are
            drafts written from what the site already says; Riccardo approves
            or rewrites them (and the price answer, once his prices are known).
            (FAQPage is marked up on /online/ only: the same answers recur
@@ -513,41 +553,57 @@
            sites.) -->
       <section class="j-sec faq" id="domande" aria-labelledby="faq-title">
         <div class="faq__head">
-          <p class="eyebrow">Domande frequenti</p>
+          <p class="eyebrow"><span class="chapter-num" aria-hidden="true">06</span>Domande frequenti</p>
           <h2 id="faq-title">Prima di scrivermi, <em>le domande di tutti.</em></h2>
-          <p class="lead">Se la tua non c’è, scrivimela nel questionario: rispondo a tutte.</p>
+          <p class="lead">Se la tua non c’è, <a href="https://wa.me/393513123512" target="_blank" rel="noopener">scrivimela su WhatsApp</a>: rispondo a tutte.</p>
         </div>
         <ol class="chat">
+          <li class="chat__q"><p>Ho l’ovaio policistico: da dove partiamo?</p></li>
+          <li class="chat__a"><p>Dalla tua storia: il ciclo, la pelle, il peso, l’energia e le diete che hai già provato. La diagnosi resta al medico: io costruisco il piano alimentare sulla tua situazione, e lo adattiamo <a href="ovaio-policistico/">passo dopo passo</a>.</p></li>
+          <li class="chat__q"><p>Devo rinunciare a quello che mi piace?</p></li>
+          <li class="chat__a"><p>L’idea è il contrario: più cibi, non meno. Il piano si allarga nel tempo, un passo alla volta, per tornare a mangiare con serenità.</p></li>
           <li class="chat__q"><p>Posso fare il percorso online?</p></li>
           <li class="chat__a"><p>Sì. Seguo persone in studio a Siena e <a href="online/">online in tutta Italia</a>: si parte allo stesso modo, dal questionario e da una prima call.</p></li>
           <li class="chat__q"><p>Cosa succede dopo il questionario?</p></li>
-          <li class="chat__a"><p>Mi arriva su WhatsApp quando premi invia: prima non parte nulla. Ti ricontatto e ci sentiamo in una prima call, gratuita, per capire la tua situazione e decidere insieme come procedere.</p></li>
-          <li class="chat__q"><p>La prima call è gratuita?</p></li>
-          <li class="chat__a"><p>Sì, gratuita e senza impegno. Capiamo la tua situazione e poi decidi tu se iniziare.</p></li>
-          <li class="chat__q"><p>Quanto dura un percorso?</p></li>
-          <li class="chat__a"><p>Dipende da te. Il percorso ha quattro fasi, dall’individuare i trigger fino a stabilizzare e gestire da solo: ogni cambiamento ha il suo ritmo.</p></li>
-          <li class="chat__q"><p>Quanto costa?</p></li>
-          <li class="chat__a"><p>Dipende dal percorso che ti serve: te lo dico chiaramente nella prima call, che è gratuita, prima di iniziare.</p></li>
+          <li class="chat__a"><p>Mi arriva su WhatsApp quando premi invia: prima non parte nulla. Poi ci sentiamo in una prima call di 45 minuti, gratuita e senza impegno, per capire la tua situazione. Dopo decidi tu.</p></li>
+          <!-- The last two open on a tap; all six are named at a glance. -->
+          <li class="chat__fold"><details><summary>Quanto dura un percorso?</summary><div class="chat__a"><p>Dipende da te. Il percorso ha quattro fasi, dai primi passi fino a gestire tutto in autonomia: ogni cambiamento ha il suo ritmo.</p></div></details></li>
+          <li class="chat__fold"><details><summary>Quanto costa?</summary><div class="chat__a"><p>Dipende dal percorso che ti serve: te lo dico chiaramente nella prima call, che è gratuita, prima di iniziare.</p></div></details></li>
         </ol>
       </section>
 
       <div class="marquee marquee--end" aria-hidden="true">
         <svg class="marquee__art" focusable="false">
+          <defs><linearGradient id="marquee-ribbon" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#51394f"/><stop offset=".6" stop-color="#8d5a68"/><stop offset="1" stop-color="#e87c61"/></linearGradient></defs>
+          <path class="marquee__ground" d="M0 0"/>
           <path class="marquee__band" id="marquee-path-end" d="M0 0" style="stroke: url(#marquee-ribbon)"/>
-          <text class="marquee__text"><textPath href="#marquee-path-end">Il primo passo • Bastano pochi minuti • Poi ne parliamo insieme • Il primo passo • Bastano pochi minuti • Poi ne parliamo insieme • Il primo passo • Bastano pochi minuti • Poi ne parliamo insieme •</textPath></text>
+          <text class="marquee__text" data-times="6"><textPath href="#marquee-path-end">Bastano pochi minuti • Poi ne parliamo insieme • Siena e online • Bastano pochi minuti • Poi ne parliamo insieme • Siena e online • Bastano pochi minuti • Poi ne parliamo insieme • Siena e online • Bastano pochi minuti • Poi ne parliamo insieme • Siena e online • Bastano pochi minuti • Poi ne parliamo insieme • Siena e online • Bastano pochi minuti • Poi ne parliamo insieme • Siena e online •</textPath></text>
         </svg>
       </div>
 
-      <!-- 8. Final CTA: the ribbon calms down and ends here -->
-      <section class="j-sec final" id="parliamone" aria-labelledby="final-title">
-        <div class="final__text">
-          <p class="eyebrow"><span class="chapter-num" aria-hidden="true">05</span>Il primo passo</p>
-          <h2 id="final-title">Capiamo insieme <em>da dove partire.</em></h2>
-          <p class="lead">Compila il questionario, bastano pochi minuti. Poi ci sentiamo in una prima call gratuita e senza impegno, per capire la tua situazione e decidere insieme come procedere.</p>
-          <a class="btn btn--large" data-anchor="end" href="#questionario" data-open-quiz>Compila il questionario <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></a>
-          <p class="final__small">Preferisci scrivere? WhatsApp: <a href="https://wa.me/393513123512" target="_blank" rel="noopener" class="nowrap">+39 351 312 3512</a></p>
+      <!-- 8. The first step, the opening in reverse (Paolo, 26 Dec): on plum,
+           the ribbon comes up from below and writes the R; its last stroke
+           points at the button (js/08-scenes.js, `ending`). As written here
+           the R stands finished. -->
+      <section class="j-sec ending" id="parliamone" aria-labelledby="final-title" data-ending>
+        <div class="ending__pin">
+          <svg class="ending__r" viewBox="11.25 7.25 48.5 51.5" preserveAspectRatio="xMinYMid meet" data-foot=".5286" aria-hidden="true" focusable="false">
+            <defs><linearGradient id="ending-ribbon" gradientUnits="userSpaceOnUse" x1="14" x2="56" y1="54" y2="50"><stop offset="0" stop-color="#fff8ee"/><stop offset=".55" stop-color="#f2d8ce"/><stop offset="1" stop-color="#e87c61"/></linearGradient>
+            <path id="ending-path" pathLength="1" d="M6 200C10 150 18.5 91 15 55C13 34 21 11 35 11C49 11 50 32 33 33C27 33 26 37 30 41C36 47 46 51 56 51"/></defs>
+            <g class="ending__line" stroke-dasharray=".4714 3" stroke-dashoffset="-.5286">
+              <g class="ending__shade"><use href="#ending-path" stroke-width="8.4" x=".5" y=".9"/><use href="#ending-path" stroke-width="9.9" x=".8" y="1.4"/><use href="#ending-path" stroke-width="11.4" x="1.1" y="1.9"/></g>
+              <use href="#ending-path" stroke="url(#ending-ribbon)" stroke-width="7.5"/>
+            </g>
+          </svg>
+          <div class="ending__text">
+            <p class="eyebrow"><span class="chapter-num" aria-hidden="true">07</span>Parliamone</p>
+            <h2 id="final-title">Il primo passo <em>lo facciamo insieme.</em></h2>
+            <div class="ending__late">
+              <p class="lead">Una prima call gratuita e senza impegno, per capire la tua situazione e da dove partire.</p>
+              <div class="ending__go"><a class="btn btn--large" data-anchor="end" href="#questionario" data-open-quiz>Inizia il questionario <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></a><a class="ending__wa" href="https://wa.me/393513123512" target="_blank" rel="noopener">Scrivimi su WhatsApp</a></div>
+            </div>
+          </div>
         </div>
-        <span class="sprig-box sprig--final" aria-hidden="true"><svg class="sprig" focusable="false"><use href="#sprig"/></svg></span>
       </section>
     </div>
   </main>
@@ -563,7 +619,7 @@
       <div class="site-footer__cols">
         <div class="site-footer__col">
           <p class="site-footer__label">Percorsi</p>
-          <ul><li><a href="intestino/">Intestino e digestione</a></li><li><a href="ormoni-dimagrimento/">Ormoni e dimagrimento</a></li></ul>
+          <ul><li><a href="ovaio-policistico/">Ovaio policistico</a></li><li><a href="ormoni-dimagrimento/">Ormoni e dimagrimento</a></li></ul>
         </div>
         <div class="site-footer__col">
           <p class="site-footer__label">Il sito</p>
@@ -580,72 +636,82 @@
       </div>
       <p class="site-footer__word" aria-hidden="true"><svg class="site-footer__mark" focusable="false"><use href="#mark"/></svg><span class="site-footer__name">Riccardo <em>Lucioli</em></span></p>
       <div class="site-footer__legal">
-        <p>© 2026 Riccardo Lucioli · Nutrizionista · P.IVA 01534840523 · <a href="privacy.html">Privacy e cookie</a> · <span class="site-footer__credit">Sito di Egida Studio</span></p>
+        <p>© 2026 Riccardo Lucioli · <span class="nowrap">Dietista, albo n. 79</span> · <span class="nowrap">P.IVA 01534840523</span> · <a href="privacy.html">Privacy e cookie</a> · <span class="site-footer__credit">Sito di Egida Studio</span></p>
         <a class="site-footer__up" href="#top" data-to-top>Torna su <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M6 11l6-6 6 6"/></svg></a>
       </div>
     </div>
   </footer>
   <!-- footer:end -->
 
+  <!-- The questionnaire (Paolo, 26 Dec): what brings the person here first, the
+       name last. Nothing is sent or kept by the site: it writes a WhatsApp
+       message, shown before it goes, and the answers about symptoms are left
+       out of it unless the person adds them (js/04-ribbon.js, initQuiz). What
+       it asks and does is described in privacy.html: change them together. -->
   <dialog class="quiz" id="questionario" aria-labelledby="quiz-title">
     <form class="quiz__form" method="dialog" novalidate>
       <div class="quiz__top">
         <div>
           <p class="eyebrow">Questionario</p>
-          <h2 id="quiz-title">Raccontami la tua situazione</h2>
+          <h2 id="quiz-title" tabindex="-1">Partiamo da te</h2>
         </div>
         <button class="quiz__close" type="button" data-close aria-label="Chiudi">×</button>
       </div>
       <div class="quiz__progress" aria-hidden="true"><span></span></div>
-      <p class="quiz__intro">Due passaggi, circa un minuto. Mi servono per capire da dove partire e ricontattarti. I campi con * sono obbligatori.</p>
 
-      <fieldset class="quiz__step" data-step="1">
-        <legend class="sr-only">Passo 1 di 2: i tuoi contatti</legend>
-        <label>Nome e cognome *<input id="q-nome" name="Nome" required autocomplete="name"></label>
-        <label>Telefono / WhatsApp *<input id="q-tel" name="Telefono" type="tel" required autocomplete="tel" inputmode="tel"></label>
-        <label class="wide">Email (facoltativa)<input id="q-email" name="Email" type="email" autocomplete="email"></label>
-        <label class="wide">Qual è il disturbo principale? *
-          <select id="q-prob" name="Disturbo principale" required>
-            <option value="">Seleziona…</option>
-            <option>Gonfiore / pancia gonfia</option><option>Dolore o crampi addominali</option><option>Stitichezza / diarrea</option>
-            <option>Reflusso / digestione lenta</option><option>Stanchezza e gonfiore</option><option>Peso e ormoni</option><option>Altro</option>
-          </select>
-        </label>
-      </fieldset>
-
-      <fieldset class="quiz__step" data-step="2" hidden>
-        <legend class="sr-only">Passo 2 di 2: la tua situazione</legend>
-        <div class="wide choice" role="radiogroup" aria-label="Da quanto tempo hai questo disturbo?">
-          <p>Da quanto tempo hai questo disturbo? *</p>
-          <label><input type="radio" name="Da quanto tempo" value="Meno di 1 anno" required> Meno di 1 anno</label>
-          <label><input type="radio" name="Da quanto tempo" value="1-5 anni"> 1-5 anni</label>
-          <label><input type="radio" name="Da quanto tempo" value="5-10 anni"> 5-10 anni</label>
-          <label><input type="radio" name="Da quanto tempo" value="Più di 10 anni"> Più di 10 anni</label>
+      <div class="quiz__step" data-title="Partiamo da te">
+        <p class="quiz__intro">Due passaggi, circa un minuto: alla fine mi invii tu un messaggio su WhatsApp. Qui rispondi solo se vuoi.</p>
+        <div class="quiz__ask" role="group" aria-labelledby="q-cosa">
+          <p class="quiz__q" id="q-cosa">Cosa ti porta qui? <small>Puoi sceglierne più di una.</small></p>
+          <div class="chips">
+            <label><input type="checkbox" name="Cosa" value="Ovaio policistico"><span>Ovaio policistico</span></label>
+            <label><input type="checkbox" name="Cosa" value="Ciclo irregolare"><span>Ciclo irregolare</span></label>
+            <label><input type="checkbox" name="Cosa" value="Acne"><span>Acne</span></label>
+            <label><input type="checkbox" name="Cosa" value="Peso"><span>Peso</span></label>
+            <label><input type="checkbox" name="Cosa" value="Poca energia"><span>Poca energia</span></label>
+            <label><input type="checkbox" name="Cosa" value="Altro"><span>Altro</span></label>
+          </div>
         </div>
-        <div class="wide choice" role="radiogroup" aria-label="Quanto incide sulla tua vita quotidiana e sul lavoro?">
-          <p>Quanto incide sulla tua vita quotidiana e sul lavoro?</p>
-          <label><input type="radio" name="Incidenza sulla vita quotidiana" value="Molto"> Molto</label>
-          <label><input type="radio" name="Incidenza sulla vita quotidiana" value="Abbastanza"> Abbastanza</label>
-          <label><input type="radio" name="Incidenza sulla vita quotidiana" value="Poco"> Poco</label>
+        <div class="quiz__ask" role="radiogroup" aria-labelledby="q-quanto">
+          <p class="quiz__q" id="q-quanto">Da quanto tempo?</p>
+          <div class="chips">
+            <label><input type="radio" name="Tempo" value="Meno di 1 anno"><span>Meno di 1 anno</span></label>
+            <label><input type="radio" name="Tempo" value="1-5 anni"><span>1-5 anni</span></label>
+            <label><input type="radio" name="Tempo" value="5-10 anni"><span>5-10 anni</span></label>
+            <label><input type="radio" name="Tempo" value="Più di 10 anni"><span>Più di 10 anni</span></label>
+          </div>
         </div>
-        <label class="wide">Vuoi raccontarmi qualcosa in più? (facoltativo)<textarea id="q-storia" name="Note" rows="3" placeholder="Per esempio: da quando succede, cosa hai già provato."></textarea></label>
-        <div class="wide consent-box">
-          <label class="consent"><input id="q-gdpr" type="checkbox" name="Consenso" required> Acconsento al trattamento dei dati che inserisco, compresi quelli sulla mia salute, per essere ricontattato/a riguardo a questa richiesta. *</label>
-          <p class="consent__note">Titolare: Riccardo Lucioli. Uso i dati solo per risponderti. Puoi chiederne la cancellazione in qualsiasi momento. <a href="privacy.html" target="_blank" rel="noopener">Leggi l’informativa privacy</a>.</p>
-        </div>
-      </fieldset>
-
-      <div class="quiz__step quiz__done" data-step="3" hidden>
-        <h3>Ultimo passo: invia su WhatsApp</h3>
-        <p>Le tue risposte sono pronte. Toccando il pulsante si apre WhatsApp con il messaggio già scritto: premi invio per mandarmelo. Lo leggo di persona e ti ricontatto per fissare la call.</p>
-        <!-- TODO: connect the form to Riccardo's real endpoint; until then the answers go out as a WhatsApp message -->
-        <a class="btn" id="quiz-wa" href="https://wa.me/393513123512" target="_blank" rel="noopener">Apri WhatsApp</a>
       </div>
 
-      <p class="quiz__error" role="alert" hidden>Controlla i campi evidenziati per continuare.</p>
+      <div class="quiz__step" data-title="Come ci sentiamo?" hidden>
+        <p class="quiz__intro">Passo 2 di 2. Servono solo il nome e il consenso (*).</p>
+        <div class="quiz__ask" role="radiogroup" aria-labelledby="q-dove">
+          <p class="quiz__q" id="q-dove">Dove preferisci?</p>
+          <div class="chips">
+            <label><input type="radio" name="Dove" value="In studio a Siena"><span>In studio a Siena</span></label>
+            <label><input type="radio" name="Dove" value="Online"><span>Online</span></label>
+            <label><input type="radio" name="Dove" value="Non lo so ancora"><span>Non lo so ancora</span></label>
+          </div>
+        </div>
+        <label class="quiz__name">Come ti chiami? *<input id="q-nome" name="Nome" required autocomplete="given-name"></label>
+        <div class="consent-box">
+          <label class="consent"><input id="q-gdpr" type="checkbox" name="Consenso" required> Acconsento al trattamento dei dati che inserisco per essere ricontattato/a riguardo a questa richiesta. *</label>
+          <p class="consent__note">Titolare: Riccardo Lucioli. Uso i dati solo per risponderti. Puoi chiederne la cancellazione in qualsiasi momento. <a href="privacy.html" target="_blank" rel="noopener">Leggi l’informativa privacy</a>.</p>
+        </div>
+      </div>
+
+      <div class="quiz__step" data-title="Un ultimo tocco" hidden>
+        <p class="quiz__q">Il messaggio è pronto <small>Lo invii tu da WhatsApp. Lo leggo e rispondo di persona.</small></p>
+        <p class="quiz__bubble" id="quiz-text" aria-live="polite"></p>
+        <label class="quiz__add"><input id="q-add" type="checkbox"> <span><strong>Aggiungi anche le mie risposte</strong> sui sintomi. Spuntando acconsenti che io usi questi dati sulla tua salute per risponderti. Se non le aggiungi restano qui, e ne parliamo nella call.</span></label>
+        <p class="quiz__else">Non usi WhatsApp? Chiamami: <a href="tel:+393513123512" class="nowrap">+39 351 312 3512</a></p>
+      </div>
+
+      <p class="quiz__error" role="alert" hidden>Per continuare mi servono il tuo nome e il consenso.</p>
       <div class="quiz__nav">
         <button class="btn btn--ghost" type="button" data-back hidden>← Indietro</button>
         <button class="btn" type="button" data-next>Avanti →</button>
+        <a class="btn" id="quiz-wa" href="https://wa.me/393513123512" target="_blank" rel="noopener" hidden>Apri WhatsApp</a>
       </div>
     </form>
   </dialog>
@@ -694,11 +760,12 @@
 
 
 <script src="js/asset-path.js"></script>
-  <script src="js/02-offer-testimonials.js"></script>
-  <script src="js/03-programme-geometry.js"></script>
   <script src="js/05-ache.js"></script>
+  <script src="js/09-solution.js"></script>
+  <script src="js/10-stories.js"></script>
   <script src="js/04-ribbon.js"></script>
   <script src="assets/vendor/lenis.min.js"></script>
   <script src="js/06-motion.js"></script>
+  <script src="js/08-scenes.js"></script>
 </body>
 </html>
