@@ -7,9 +7,8 @@ import { writeFileSync, readFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { pages } from "../content/pages.mjs";
-import { STUDIO, GOOGLE, FIRST_VISIT, VIDEOS, isGap } from "../content/riccardo.mjs";
-import { illus, ILLUS_DEFS } from "./illus.mjs";
-import { gut, tract, wave, italy, ring, skyline } from "./scenes.mjs";
+import { ALBO, GOOGLE, FIRST_VISIT, VIDEOS, isGap } from "../content/riccardo.mjs";
+import { wave, italy, ring, skyline } from "./scenes.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://YOUR-DOMAIN.it/";
@@ -28,14 +27,12 @@ const MENU_MAIN = [
   ["", "Home"], ["chi-sono/", "Chi sono"], ["come-funziona/", "Come funziona"], ["online/", "Online in tutta Italia"],
   ["#parliamone", "Contatti"],
 ];
-const SUB = [["colon-irritabile/", "Colon irritabile"], ["gastrite/", "Gastrite e reflusso"], ["mici/", "MICI"], ["sibo/", "SIBO"]];
 
 export function sprite(full = true) {
   return `  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
       <linearGradient id="brand-ribbon" gradientUnits="userSpaceOnUse" x1="14" y1="54" x2="56" y2="50"><stop offset="0" stop-color="#51394f"/><stop offset=".55" stop-color="#8d5a68"/><stop offset="1" stop-color="#e87c61"/></linearGradient>
       <linearGradient id="brand-ribbon-dark" gradientUnits="userSpaceOnUse" x1="14" y1="54" x2="56" y2="50"><stop offset="0" stop-color="#fff8ee"/><stop offset=".55" stop-color="#f2d8ce"/><stop offset="1" stop-color="#e87c61"/></linearGradient>
-      ${ILLUS_DEFS}
     </defs>
     <symbol id="mark" viewBox="9 5 54 56"><path d="${MARK}" fill="none" style="stroke:var(--mark-paint)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>${full ? `
     <symbol id="sprig" viewBox="-10 -14 140 260"><path vector-effect="non-scaling-stroke" d="M58 236C50 196 26 168 34 128C40 96 84 88 92 116C100 146 54 156 46 124C38 92 66 58 82 30C88 18 90 6 88 -4"/><path vector-effect="non-scaling-stroke" d="M66 236C58 198 36 170 42 130"/><circle cx="88" cy="-4" r="4" fill="#e87c61" stroke="none"/></symbol>` : ""}
@@ -73,8 +70,6 @@ ${MENU_MAIN.map(([h, l], i) => `          <li><a href="${h === "" && home ? "#to
           <p class="site-menu__label">Percorsi</p>
           <ul class="site-menu__paths">
             <li><a href="${root}ovaio-policistico/">Ovaio policistico</a></li>
-            <li><a href="${root}intestino/">Intestino e digestione</a>
-              <ul class="site-menu__sub">${SUB.map(([h, l]) => `<li><a href="${root}intestino/${h}">${l}</a></li>`).join("")}</ul></li>
             <li><a href="${root}ormoni-dimagrimento/">Ormoni e dimagrimento</a></li>
           </ul>
         </div>
@@ -105,7 +100,7 @@ export function footer(root, home = false) {
       <div class="site-footer__cols">
         <div class="site-footer__col">
           <p class="site-footer__label">Percorsi</p>
-          <ul><li><a href="${root}ovaio-policistico/">Ovaio policistico</a></li><li><a href="${root}intestino/">Intestino e digestione</a></li><li><a href="${root}ormoni-dimagrimento/">Ormoni e dimagrimento</a></li></ul>
+          <ul><li><a href="${root}ovaio-policistico/">Ovaio policistico</a></li><li><a href="${root}ormoni-dimagrimento/">Ormoni e dimagrimento</a></li></ul>
         </div>
         <div class="site-footer__col">
           <p class="site-footer__label">Il sito</p>
@@ -122,7 +117,7 @@ export function footer(root, home = false) {
       </div>
       <p class="site-footer__word" aria-hidden="true"><svg class="site-footer__mark" focusable="false"><use href="#mark"/></svg><span class="site-footer__name">Riccardo <em>Lucioli</em></span></p>
       <div class="site-footer__legal">
-        <p>© 2026 Riccardo Lucioli · Nutrizionista · P.IVA 01534840523 · <a href="${root}privacy.html">Privacy e cookie</a> · <span class="site-footer__credit">Sito di Egida Studio</span></p>
+        <p>© 2026 Riccardo Lucioli · <span class="nowrap">Dietista, albo n. ${ALBO}</span> · <span class="nowrap">P.IVA 01534840523</span> · <a href="${root}privacy.html">Privacy e cookie</a> · <span class="site-footer__credit">Sito di Egida Studio</span></p>
         <a class="site-footer__up" href="#top" data-to-top>Torna su ${UP}</a>
       </div>
     </div>
@@ -143,44 +138,6 @@ function filled(sections) {
 
 const esc = (s) => s.replace(/<[^>]+>/g, "").replace(/&/g, "&amp;").replace(/"/g, "&quot;");
 
-// The programme's four phases as the animated path (Paolo, 2026-12-05: moved
-// here from the home page). js/04-ribbon.js runs it with the programme fixed;
-// without motion it is the same list along the ribbon.
-function processSection(s, i) {
-  const CHECK = '<svg class="pstep__check" viewBox="0 0 24 24"><path d="M6.5 12.5l3.6 3.6 7.4-8"/></svg>';
-  const steps = s.steps.map((st, j) => {
-    const n = String(j + 1).padStart(2, "0");
-    return `              <li class="pstep">
-                <span class="pstep__big" aria-hidden="true">${n}</span><span class="pstep__node station" aria-hidden="true"><span class="pstep__num">${n}</span>${CHECK}</span>
-                <div class="pstep__text">
-                  <h3>${st.title}</h3>
-                  <p>${st.body}</p>
-                </div>
-              </li>`;
-  }).join("\n");
-  return `      <section class="j-sec process process--page" id="percorso" data-programme-fixed="${s.programme}" aria-labelledby="s${i}">
-        <div class="process__pin">
-          <p class="process__status sr-only" aria-live="polite" aria-atomic="true"></p>
-          <div class="process__world">
-            <svg class="process__under" aria-hidden="true" focusable="false"></svg>
-            <svg class="process__path" aria-hidden="true" focusable="false"></svg>
-            <div class="process__head">
-              <p class="eyebrow"><span class="chapter-num" aria-hidden="true">${String(i).padStart(2, "0")}</span>${s.eyebrow}</p>
-              <h2 id="s${i}">${s.title}</h2>${s.lead ? `\n              <p class="lead">${s.lead}</p>` : ""}
-            </div>
-            <ol class="process__steps">
-${steps}
-            </ol>
-            <div class="process__end">
-              <p class="eyebrow">Come si inizia</p>
-              <h2>Iniziare è semplice. <em>La prima call è gratuita.</em></h2>
-              <p class="lead">Compili il questionario in pochi minuti, ci sentiamo in una call gratuita e senza impegno, poi decidi tu se iniziare.</p>
-            </div>
-          </div>
-        </div>
-      </section>`;
-}
-
 // (Paolo, 2026-12-07: the inner pages felt rough beside the home.) Each
 // section now follows the home's editorial language: a numbered chapter
 // mark, the headline with its note set beside it, and a composition that
@@ -188,16 +145,6 @@ ${steps}
 // of large rows), not one narrow column between hairlines.
 const CHECK = '<svg class="pg-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12.5l3.6 3.6 7.4-8"/></svg>';
 const num = (i) => String(i).padStart(2, "0");
-// A printed tape (as in the home's «Come iniziare»): a band along a curl,
-// its words running along it, drawn in by a mask as it comes into view
-// (js/07-page.js). The gradient lives in the first one and serves both.
-const TAPE_A = "M340 36C220 8 92 54 104 150C116 246 262 250 252 168C242 88 96 118 78 230C60 342 160 420 250 452C292 467 320 482 352 500";
-const TAPE_B = "M-40 36C80 8 208 54 196 150C184 246 38 250 48 168C58 88 204 118 222 230C240 342 140 420 50 452C8 467 -20 482 -52 500";
-function jtape(k, d, text) {
-  const words = Array(5).fill(text.toUpperCase() + " • ").join("");
-  const grad = k === "a" ? `<linearGradient id="jtape-grad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="300" y2="520"><stop offset="0" stop-color="#51394f"/><stop offset=".55" stop-color="#8d5a68"/><stop offset="1" stop-color="#e87c61"/></linearGradient>` : "";
-  return `          <svg class="tape jtape jtape--${k}" viewBox="0 0 300 520" aria-hidden="true" focusable="false"><defs>${grad}<mask id="jtape-${k}-m" maskUnits="userSpaceOnUse" x="-60" y="-60" width="420" height="640"><path class="tape__reveal" pathLength="1" d="${d}"/></mask></defs><g mask="url(#jtape-${k}-m)"><path class="tape__band" d="${d}"/><text class="tape__text"><textPath href="#jtape-${k}-p" startOffset="0">${words}</textPath></text></g><path id="jtape-${k}-p" class="tape__guide" d="${d}"/></svg>`;
-}
 
 function head(s, i, side = true) {
   return `<div class="pg-head${s.lead && side ? " pg-head--note" : ""}">
@@ -216,7 +163,6 @@ export function twirl(side, colour, cls = "") {
 }
 
 function section(s, root, i) {
-  if (s.programme) return processSection(s, i);
   const fix = (html) => html.replace(/href="(?!https?:|#|mailto:|tel:)([^"]*)"/g, (m, h) => `href="${root}${h}"`);
   let inner = "";
   if (s.type === "text") {
@@ -267,9 +213,6 @@ ${s.items.map((t) => `          <figure class="pg-pair__one"><img src="assets/im
           <figure class="cross__pic"><img src="assets/img/${s.photo}" alt="" width="${s.w}" height="${s.h}" loading="lazy"></figure>
         </div>
       </section>`).replace(/src="assets\//g, `src="${root}assets/`);
-  } else if (s.type === "gut") {
-    // «Il tuo disturbo, la tua pagina.» (Intestino): the ribbon draws the gut.
-    inner = gut(s.cards, head(s, i, false), ARROW);
   } else if (s.type === "wave") {
     // «Quattro fasi» (Ormoni): the wave that settles.
     inner = wave(s.steps, `<div class="pg-head pg-head--split">
@@ -281,7 +224,7 @@ ${s.items.map((t) => `          <figure class="pg-pair__one"><img src="assets/im
     // The method's four steps as stacking rows (a condition's page, Paolo
     // 2026-12-08, after the "office rules" reference): each row sticks a
     // little lower than the last, so the next slides up over it and the
-    // titles pile up into a list. No ribbon here: Intestino has it.
+    // titles pile up into a list.
     // (`scene`: Italy opens the section, with the head beside it: Online.)
     inner = `${s.scene ? italy(head(s, i, false)) : `<div class="pg-head pg-head--split">
             <p class="eyebrow"><span class="chapter-num" aria-hidden="true">${num(i)}</span>${s.eyebrow}</p>
@@ -320,49 +263,13 @@ ${s.cards.map((c, j) => c.href
 ${s.items.map(([q, a]) => `            <li class="chat__q"><p>${q}</p></li>\n            <li class="chat__a"><p>${a}</p></li>`).join("\n")}
           </ol>
         </div>`;
-  } else if (s.type === "tiles") {
-    inner = `<div class="pg-head pg-head--center">
-          <p class="eyebrow"><span class="chapter-num" aria-hidden="true">${num(i)}</span>${s.eyebrow}</p>
-          <h2 id="s${i}" data-lines>${s.title}</h2>${s.lead ? `\n          <p class="lead">${s.lead}</p>` : ""}
-        </div>
-        <ul class="ib-tiles">
-${s.cards.map((c, j) => `          <li><a class="ib-tile" href="${c.href}">${illus(c.href.replace(/\/$/, "").split("/").pop())}<span class="ib-tile__num">${num(j + 1)}</span><span class="ib-tile__short">${c.short}</span><span class="ib-tile__foot">${c.title !== c.short ? `<span class="ib-tile__title">${c.title}</span>` : ""}<span class="ib-tile__body">${c.body}</span></span><span class="ib-tile__go" aria-hidden="true">${ARROW}</span></a></li>`).join("\n")}
-        </ul>`;
-  } else if (s.type === "journey") {
-    // «Il mio metodo» (Intestino, 2026-12-07): four short steps down a
-    // meandering track; one ribbon curls in from the edge, loops on the
-    // way as the page scrolls and leaves off the other edge (js/07-page.js).
-    // (Paolo, 2026-12-07, after the "Four steps" reference: a step to a
-    // screen, arcs only, big nodes, a visible track, the head set off to
-    // the left and two printed tapes curling in from the page's edges.)
-    // (Paolo, 2026-12-08: `mirror` turns it round, from the top right down
-    // to the bottom left; the tapes swap edges with it.)
-    const tapes = (s.tapes || []).map((t, k) => jtape(k ? "b" : "a", (k ? 1 : 0) ^ (s.mirror ? 1 : 0) ? TAPE_B : TAPE_A, t)).join("\n");
-    inner = `<div class="journey${s.mirror ? " journey--mirror" : ""}" data-journey>
-          <svg class="journey__ribbon" aria-hidden="true" focusable="false"><path class="journey__route"/><path class="journey__line"/></svg>${tapes ? "\n" + tapes : ""}
-          <div class="pg-head pg-head--split">
-            <p class="eyebrow"><span class="chapter-num" aria-hidden="true">${num(i)}</span>${s.eyebrow}</p>
-            <h2 id="s${i}" data-lines>${s.title}</h2>${s.lead ? `\n            <p class="lead">${s.lead}</p>` : ""}
-          </div>
-          <ol class="journey__steps">
-${s.steps.map((st, j) => `            <li class="journey__step"><span class="journey__node" aria-hidden="true">${num(j + 1)}</span><h3>${st.title}</h3><p>${st.body}</p></li>`).join("\n")}
-          </ol>
-        </div>`;
-  } else if (s.type === "stories") {
-    inner = `${head(s, i)}
-        <p class="pg__p pg__note">${s.note}</p>
-        <ul class="pg-stories">
-${s.stories.map((n) => `          <li class="pg-story"><figure class="pg-story__pair"><span class="pg-story__shot"><img src="assets/img/story-${n}-before.webp" alt="Prima, fotografia fornita della sequenza ${n}" loading="lazy" decoding="async" data-pic><small>Prima</small></span><span class="pg-story__shot"><img src="assets/img/story-${n}-after.webp" alt="Dopo, fotografia fornita della sequenza ${n}" loading="lazy" decoding="async" data-pic><small>Dopo</small></span></figure><p class="pg-story__num">${num(n)}</p><p>${"<mark class=\"ph\">[DA COMPLETARE: la storia in breve, con il consenso scritto]</mark>"}</p></li>`).join("\n")}
-        </ul>`;
   }
   return fix(`      <section class="pg-sec pg-sec--${s.type}${s.scene ? " pg-sec--scene" : ""}" aria-labelledby="s${i}">${s.twirl ? "\n        " + twirl(...s.twirl) : ""}
         ${inner}
       </section>`).replace(/src="assets\//g, `src="${root}assets/`).replace(/href="#questionario"/g, `href="${root}#questionario"`);
 }
 
-// A hero of its own (Intestino, 2026-12-07): Riccardo pointing up, the
-// symptoms floating around him on a blush disc.
-// The big hero (Intestino, Paolo, 2026-12-08, after his own sketch): the
+// The big hero (Paolo, 2026-12-08, after his own sketch): the
 // two words of the title either side of Riccardo, the short line, lead and
 // button below on the left, and the printed band across the page covering
 // the bottom of his photo.
@@ -389,23 +296,6 @@ function bigHero(p, root, crumbHtml) {
     </header>`;
 }
 
-function tractHero(p, root, crumbHtml) {
-  // A condition's page (Paolo, 2026-12-25): the words on the left, and on the
-  // right the gut as Intestino draws it, with this condition's stretch lit
-  // (tools/scenes.mjs).
-  const a = p.tract;
-  return `    <header class="pg-hero pg-hero--tract">
-      <nav class="crumbs" aria-label="Sei qui">${crumbHtml}</nav>
-      <div class="tract__title">
-        <p class="eyebrow">${p.eyebrow}</p>
-        <h1 data-lines>${p.h1}</h1>
-      </div>
-      <p class="lead tract__lead">${p.lead}</p>
-      <div class="pg-hero__actions"><a class="btn pg-hero__cta" href="${root}#questionario">Parliamone ${ARROW}</a><a class="pg__more" href="#s1">${p.sections[0].eyebrow} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a></div>
-      ${tract(a.cards, a.slug, root)}
-    </header>`;
-}
-
 function ringHero(p, root, crumbHtml) {
   // Ovaio policistico (Paolo's choice, 2026-12-25): the words on the left; an
   // uneven ribbon comes in from the right, goes round once and settles into a
@@ -428,7 +318,7 @@ function ringHero(p, root, crumbHtml) {
 // (a condition, a service, a person) and its questions.
 function structured(p, ld, url) {
   const out = [ld];
-  const riccardo = { "@type": "Person", "@id": SITE + "#riccardo", name: "Riccardo Lucioli", jobTitle: "Nutrizionista" }; // (the home's Person)
+  const riccardo = { "@type": "Person", "@id": SITE + "#riccardo", name: "Riccardo Lucioli", jobTitle: ["Dietista", "Nutrizionista"] }; // (the home's Person)
   if (p.condition) out.push({ "@context": "https://schema.org", "@type": "MedicalWebPage", name: p.title, description: p.description, url, inLanguage: "it-IT", about: { "@type": "MedicalCondition", ...p.condition }, author: riccardo });
   if (p.service) out.push({ "@context": "https://schema.org", "@type": "Service", name: p.service.name, serviceType: p.service.serviceType, description: p.description, url, provider: { ...riccardo, url: SITE }, areaServed: { "@type": "Country", name: p.service.areaServed }, availableChannel: { "@type": "ServiceChannel", serviceUrl: url } });
   const strip = (h) => h.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
@@ -441,7 +331,7 @@ function structured(p, ld, url) {
 }
 
 function page(p) {
-  if (!p.big && !p.tract && !p.ring) throw new Error(`${p.slug}: no hero (big, tract or ring)`);
+  if (!p.big && !p.ring) throw new Error(`${p.slug}: no hero (big or ring)`);
   const depth = p.slug.split("/").length, root = "../".repeat(depth);
   const url = `${SITE}${p.slug}/`;
   const crumbs = [{ href: "", label: "Home" }].concat(p.crumbs);
@@ -455,7 +345,6 @@ function page(p) {
   <!-- Page transitions: a page reached through the ribbon starts covered
        (decided before the first paint); js/06-motion.js sweeps it away. -->
   <script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&sessionStorage.getItem("rl-cover")){sessionStorage.removeItem("rl-cover");sessionStorage.setItem("rl-opened","1");document.documentElement.classList.add("is-covering");window.rlOpening=new Promise(function(r){window.rlOpened=r;});setTimeout(function(){document.documentElement.classList.remove("is-covering");window.rlOpened();},4000);}}catch(e){}</script>
-  <script>if("IntersectionObserver"in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js-illus");</script>
   <title>${p.title}</title>
   <meta name="description" content="${esc(p.description)}">
   <meta name="robots" content="index,follow,max-image-preview:large">
@@ -491,7 +380,7 @@ ${sprite(true)}
   ${header(root)}
 
   <main class="pg" id="main">
-${(p.big ? bigHero : p.ring ? ringHero : tractHero)(p, root, crumbHtml)}
+${(p.big ? bigHero : ringHero)(p, root, crumbHtml)}
 
 ${p.sections.map((s, i) => section(s, root, i + 1)).join("\n\n")}
 
@@ -510,17 +399,15 @@ ${p.ctaTwirl ? "        " + twirl(...p.ctaTwirl) + "\n" : ""}        <svg class=
         <p class="lead">Compila il questionario, bastano pochi minuti. Poi ci sentiamo in una prima call gratuita e senza impegno, per capire la tua situazione e decidere insieme come procedere.</p>
         <a class="btn btn--large pg-cta__btn" href="${root}#questionario">Inizia il questionario ${ARROW}</a>
         <p class="final__small">Preferisci scrivere? WhatsApp: ${WA}</p>
-      </section>${p.back ? `\n    <a class="back-pill" href="${root}${p.back.href}" data-back><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M10 6l-6 6 6 6"/></svg><span><small>Torna al</small> ${p.back.label}</span></a>` : ""}
+      </section>
   </main>
 
   ${footer(root)}
 
-${p.sections.some((s) => s.programme) ? `  <script src="${root}js/03-programme-geometry.js"></script>
-  <script src="${root}js/04-ribbon.js"></script>
-` : ""}  <script src="${root}assets/vendor/lenis.min.js"></script>
+  <script src="${root}assets/vendor/lenis.min.js"></script>
   <script src="${root}js/06-motion.js"></script>
   <script src="${root}js/07-page.js"></script>
-${p.sections.some((s) => s.scene || s.type === "gut" || s.type === "wave") || p.tract || p.ring ? `  <script src="${root}js/08-scenes.js"></script>\n` : ""}</body>
+${p.sections.some((s) => s.scene || s.type === "wave") || p.ring ? `  <script src="${root}js/08-scenes.js"></script>\n` : ""}</body>
 </html>
 `;
 }
@@ -587,7 +474,6 @@ ${sprite(false)}
       <a class="btn btn--large" href="/">Torna alla home ${ARROW}</a>
       <ul class="nf__links">
         <li><a href="/ovaio-policistico/">Ovaio policistico</a></li>
-        <li><a href="/intestino/">Intestino e digestione</a></li>
         <li><a href="/ormoni-dimagrimento/">Ormoni e dimagrimento</a></li>
         <li><a href="/come-funziona/">Come funziona</a></li>
         <li><a href="/chi-sono/">Chi sono</a></li>
@@ -607,7 +493,7 @@ patch("index.html", "", true);
 // The home's skyline (tools/scenes.mjs), between its own markers.
 const HOME = join(ROOT, "index.html");
 writeFileSync(HOME, readFileSync(HOME, "utf8").replace(/<!-- skyline:start[\s\S]*?<!-- skyline:end -->/, () => `<!-- skyline:start (written by tools/build-pages.mjs) -->
-          ${skyline(!isGap(STUDIO.street))}
+          ${skyline()}
           <!-- skyline:end -->`));
 // What Riccardo has told us so far (content/riccardo.mjs), between its markers.
 const slot = (html, key, inner) => {
@@ -616,9 +502,6 @@ const slot = (html, key, inner) => {
   return html.replace(at, () => `<!-- ${key}:start -->${inner}<!-- ${key}:end -->`);
 };
 const has = (v) => !isGap(v), AWAY = 'target="_blank" rel="noopener"';
-const town = (STUDIO.postcode ? STUDIO.postcode + " " : "") + "Siena", address = has(STUDIO.street) ? `${STUDIO.street}, ${town}` : "";
-const facts = [["Dove", address && `${STUDIO.street}, <span class="nowrap">${town}</span>`], ["Quando", STUDIO.when], ["Come arrivare", STUDIO.how]].filter(([, v]) => has(v));
-const map = address && (STUDIO.map || "https://www.google.com/maps/search/?api=1&amp;query=" + encodeURIComponent(address));
 const reviews = GOOGLE.reviews.filter((r) => has(r.name) && has(r.text));
 let home = readFileSync(HOME, "utf8");
 home = slot(home, "google", (has(GOOGLE.profile) ? `
@@ -628,28 +511,13 @@ home = slot(home, "google", (has(GOOGLE.profile) ? `
 ${reviews.map((r) => `            <li><b>${r.name}</b><p>${r.text}</p></li>`).join("\n")}
           </ul>
         </div>` : "") + "\n        ");
-home = slot(home, "studio", (facts.length ? `
-            <dl class="siena__facts">
-${facts.map(([k, v]) => `              <div><dt>${k}</dt><dd>${v}</dd></div>`).join("\n")}
-            </dl>` : "") + (map ? `
-            <p class="siena__go"><a class="siena__map" href="${map}" ${AWAY}>Apri in Google Maps</a></p>` : "") + "\n            ");
 home = slot(home, "visit", has(FIRST_VISIT) ? " " + FIRST_VISIT : "");
 for (const [file, v] of Object.entries(VIDEOS)) {
   home = slot(home, file, has(v.name) ? `<i class="vid__name">${v.name}</i>` : "");
   home = slot(home, file + "-line", has(v.name) && has(v.line) ? v.line : "Ascolta la sua storia");
 }
-// (The structured data: where he works, once it is known.)
-home = home.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/, (m, a, json, z) => {
-  const ld = JSON.parse(json), him = ld.find((x) => x["@type"] === "Person");
-  delete him.workLocation;
-  if (address) him.workLocation = { "@type": "Place", name: "Studio di Riccardo Lucioli", address: { "@type": "PostalAddress", streetAddress: STUDIO.street, ...(STUDIO.postcode ? { postalCode: STUDIO.postcode } : {}), addressLocality: "Siena", addressCountry: "IT" } };
-  return a + JSON.stringify(ld) + z;
-});
 writeFileSync(HOME, home);
 patch("privacy.html", "./", false);
-// (A legal text: its gaps stay marked until they are filled.)
-const PRIVACY = join(ROOT, "privacy.html");
-writeFileSync(PRIVACY, slot(readFileSync(PRIVACY, "utf8"), "address", address || "<mark>[DA COMPLETARE: indirizzo]</mark>"));
 // The sitemap lists every page (privacy stays out while it is noindex).
 const urls = [""].concat(pages.map((p) => p.slug + "/"));
 writeFileSync(join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>

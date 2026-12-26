@@ -12,7 +12,7 @@ if [ -n "$GAPS" ]; then
 fi
 FILES=$(find . -name '*.html' -not -path './tools/*' -not -path './node_modules/*' -not -path './.git/*'; echo robots.txt sitemap.xml)
 if grep -n -o '\[DA COMPLETARE: [^]]*\]' $FILES; then
-  BAD=1; echo; echo "MARKED ON THE PAGES: fill the lines above by hand (the studio's address comes from content/riccardo.mjs)."; echo
+  BAD=1; echo; echo "MARKED ON THE PAGES: fill the lines above by hand."; echo
 fi
 if grep -l 'YOUR-DOMAIN' $FILES; then
   BAD=1; echo; echo "NO ADDRESS YET for the site in the files above: ./set-domain.sh https://www.example.it"; echo

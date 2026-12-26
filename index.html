@@ -12,7 +12,7 @@
        until the scripts have run) and appears finished, in one piece. -->
   <script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!document.documentElement.classList.contains("is-covering"))if(sessionStorage.getItem("rl-opened")&&!/[?&]intro\b/.test(location.search)){(function(r){document.documentElement.classList.add("is-again");document.addEventListener("DOMContentLoaded",r);setTimeout(r,1500);})(function(){document.documentElement.classList.remove("is-again");});}else{document.documentElement.classList.add("is-opening");sessionStorage.setItem("rl-opened","1");window.rlOpening=new Promise(function(r){window.rlOpened=r;});setTimeout(function(){document.documentElement.classList.remove("is-opening");window.rlOpened();},6000);}}catch(e){}</script>
   <title>Nutrizionista a Siena · Ovaio policistico · Riccardo Lucioli</title>
-  <meta name="description" content="Riccardo Lucioli, nutrizionista a Siena e online. Un percorso su misura per l’ovaio policistico (PCOS), e per intestino e ormoni, con supporto continuo.">
+  <meta name="description" content="Riccardo Lucioli, nutrizionista a Siena e online. Un percorso su misura per l’ovaio policistico (PCOS, ora PMOS), con un contatto ogni settimana.">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://YOUR-DOMAIN.it/">
   <meta name="theme-color" content="#fff8ee">
@@ -55,7 +55,7 @@
   <!-- (SEO pass, 2026-12-08: who the site is about, from what it states;
        the patient and review counts stay out until Riccardo confirms them.
        FAQPage is on /online/ only: the answers recur there.) -->
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://YOUR-DOMAIN.it/#site","name":"Riccardo Lucioli · Nutrizionista","url":"https://YOUR-DOMAIN.it/","inLanguage":"it-IT","publisher":{"@id":"https://YOUR-DOMAIN.it/#riccardo"}},{"@context":"https://schema.org","@type":"Person","@id":"https://YOUR-DOMAIN.it/#riccardo","name":"Riccardo Lucioli","jobTitle":"Nutrizionista","url":"https://YOUR-DOMAIN.it/","image":"https://YOUR-DOMAIN.it/assets/img/hero-portrait-01.webp","alumniOf":{"@type":"CollegeOrUniversity","name":"Università di Siena"},"knowsAbout":["Ovaio policistico (PCOS)","Intestino e digestione","Sindrome dell’intestino irritabile (IBS)","SIBO","Gastrite e reflusso","MICI","Ormoni e dimagrimento"],"sameAs":["https://www.instagram.com/riccardo_lucioli_nutrizionista/"]}]</script>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://YOUR-DOMAIN.it/#site","name":"Riccardo Lucioli · Nutrizionista","url":"https://YOUR-DOMAIN.it/","inLanguage":"it-IT","publisher":{"@id":"https://YOUR-DOMAIN.it/#riccardo"}},{"@context":"https://schema.org","@type":"Person","@id":"https://YOUR-DOMAIN.it/#riccardo","name":"Riccardo Lucioli","jobTitle":["Dietista","Nutrizionista"],"url":"https://YOUR-DOMAIN.it/","image":"https://YOUR-DOMAIN.it/assets/img/hero-portrait-01.webp","alumniOf":{"@type":"CollegeOrUniversity","name":"Università di Siena"},"knowsAbout":["Ovaio policistico (PCOS)","PMOS","Ormoni e dimagrimento"],"sameAs":["https://www.instagram.com/riccardo_lucioli_nutrizionista/"]}]</script>
 </head>
 <body id="top">
   <link rel="stylesheet" href="css/styles.css">
@@ -118,8 +118,6 @@
           <p class="site-menu__label">Percorsi</p>
           <ul class="site-menu__paths">
             <li><a href="ovaio-policistico/">Ovaio policistico</a></li>
-            <li><a href="intestino/">Intestino e digestione</a>
-              <ul class="site-menu__sub"><li><a href="intestino/colon-irritabile/">Colon irritabile</a></li><li><a href="intestino/gastrite/">Gastrite e reflusso</a></li><li><a href="intestino/mici/">MICI</a></li><li><a href="intestino/sibo/">SIBO</a></li></ul></li>
             <li><a href="ormoni-dimagrimento/">Ormoni e dimagrimento</a></li>
           </ul>
         </div>
@@ -248,19 +246,21 @@
           <li><strong><span class="count" data-to="4">4</span></strong><span>Fasi verso l’autonomia</span></li>
         </ul>
         <!-- One patient first (Paolo's choice, 2026-12-24): Maria V.'s Google review,
-             whole and in her own words, the sentence about being looked after set
-             large. The «[…]» stands where that sentence was. -->
+             in her own words, the sentence about being looked after set large. The
+             «[…]» stands for the rest: that sentence, and her gut trouble (off the
+             site with Intestino, 2026-12-26). -->
         <figure class="praise">
           <strong class="stars rise" role="img" aria-label="5 stelle"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></strong>
           <blockquote>
             <p class="praise__big rise">«Si prendono a cuore il loro paziente <em>senza lasciarlo allo sbaraglio.</em>»</p>
-            <p class="praise__rest rise">«Scelta più giusta che avessi mai fatto! Già fin dalla prima settimana qualche problema intestinale si è risolto. Ho smesso di avere quei forti crampi alla pancia che avevo durante e post pasti. […]»</p>
+            <p class="praise__rest rise">«Scelta più giusta che avessi mai fatto! […]»</p>
           </blockquote>
           <figcaption><b>Maria V.</b> Recensione su Google</figcaption>
         </figure>
         <!-- The link to his profile and the other reviews, once there are some:
              written by tools/build-pages.mjs from content/riccardo.mjs. -->
         <!-- google:start -->
+        <p class="praise__all"><a href="https://share.google/SkNcYR6xEV2RQZKPS" target="_blank" rel="noopener">Leggi tutte le recensioni su Google</a></p>
         <!-- google:end -->
         <!-- The way into «Ti riconosci?» (Paolo, 2026-12-25, after two26): the ribbon
              comes back in on the left, where the credentials' one went out, runs down
@@ -421,7 +421,7 @@
            on the way, out to the right in a wide U; js/05-ache.js). The two
            printed tapes at the edges went on 2026-12-26: after the four
            promises one ribbon is enough. The page ribbon steps aside off-screen meanwhile (wideRoute / narrowRoute).
-           The programme's own four phases live on the pathway pages now. -->
+           -->
       <section class="j-sec start" id="come-iniziare" aria-labelledby="start-title">
         <svg class="start__path" aria-hidden="true" focusable="false"></svg>
         <div class="start__head">
@@ -489,8 +489,8 @@
       </section>
 
       <!-- The room itself (Paolo's choice, 2026-12-26): the skyline's line comes
-           back in from the left and goes round one window. Where he is, when and
-           how to get there appear beside it once content/riccardo.mjs has them. -->
+           back in from the left and goes round one window. The
+           address stays off the site (Riccardo, 2026-12-26). -->
       <section class="room" aria-labelledby="room-title" data-room>
         <div class="room__art">
           <figure class="room__win"><img src="assets/img/studio-siena-01.webp" alt="Lo studio di Riccardo Lucioli: la scrivania e i suoi attestati alla parete" width="940" height="1400" loading="lazy" decoding="async"></figure>
@@ -506,8 +506,6 @@
         <div class="room__side">
           <h3 id="room-title">Entra <em>pure.</em></h3>
           <p class="lead">La prima visita si fa qui oppure online: ricostruiamo insieme sintomi, abitudini e storia.</p>
-          <!-- studio:start -->
-            <!-- studio:end -->
         </div>
       </section>
 
@@ -582,7 +580,7 @@
           <li class="chat__q"><p>Posso fare il percorso online?</p></li>
           <li class="chat__a"><p>Sì. Seguo persone in studio a Siena e <a href="online/">online in tutta Italia</a>: si parte allo stesso modo, dal questionario e da una prima call.</p></li>
           <li class="chat__q"><p>Cosa succede dopo il questionario?</p></li>
-          <li class="chat__a"><p>Mi arriva su WhatsApp quando premi invia: prima non parte nulla. Poi ci sentiamo in una prima call, gratuita e senza impegno, per capire la tua situazione. Dopo decidi tu.</p></li>
+          <li class="chat__a"><p>Mi arriva su WhatsApp quando premi invia: prima non parte nulla. Poi ci sentiamo in una prima call di 45 minuti, gratuita e senza impegno, per capire la tua situazione. Dopo decidi tu.</p></li>
           <!-- The last two open on a tap; all six are named at a glance. -->
           <li class="chat__fold"><details><summary>Quanto dura un percorso?</summary><div class="chat__a"><p>Dipende da te. Il percorso ha quattro fasi, dai primi passi fino a gestire tutto in autonomia: ogni cambiamento ha il suo ritmo.</p></div></details></li>
           <li class="chat__fold"><details><summary>Quanto costa?</summary><div class="chat__a"><p>Dipende dal percorso che ti serve: te lo dico chiaramente nella prima call, che è gratuita, prima di iniziare.</p></div></details></li>
@@ -636,7 +634,7 @@
       <div class="site-footer__cols">
         <div class="site-footer__col">
           <p class="site-footer__label">Percorsi</p>
-          <ul><li><a href="ovaio-policistico/">Ovaio policistico</a></li><li><a href="intestino/">Intestino e digestione</a></li><li><a href="ormoni-dimagrimento/">Ormoni e dimagrimento</a></li></ul>
+          <ul><li><a href="ovaio-policistico/">Ovaio policistico</a></li><li><a href="ormoni-dimagrimento/">Ormoni e dimagrimento</a></li></ul>
         </div>
         <div class="site-footer__col">
           <p class="site-footer__label">Il sito</p>
@@ -653,7 +651,7 @@
       </div>
       <p class="site-footer__word" aria-hidden="true"><svg class="site-footer__mark" focusable="false"><use href="#mark"/></svg><span class="site-footer__name">Riccardo <em>Lucioli</em></span></p>
       <div class="site-footer__legal">
-        <p>© 2026 Riccardo Lucioli · Nutrizionista · P.IVA 01534840523 · <a href="privacy.html">Privacy e cookie</a> · <span class="site-footer__credit">Sito di Egida Studio</span></p>
+        <p>© 2026 Riccardo Lucioli · <span class="nowrap">Dietista, albo n. 79</span> · <span class="nowrap">P.IVA 01534840523</span> · <a href="privacy.html">Privacy e cookie</a> · <span class="site-footer__credit">Sito di Egida Studio</span></p>
         <a class="site-footer__up" href="#top" data-to-top>Torna su <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M6 11l6-6 6 6"/></svg></a>
       </div>
     </div>
@@ -686,7 +684,6 @@
             <label><input type="checkbox" name="Cosa" value="Acne"><span>Acne</span></label>
             <label><input type="checkbox" name="Cosa" value="Peso"><span>Peso</span></label>
             <label><input type="checkbox" name="Cosa" value="Poca energia"><span>Poca energia</span></label>
-            <label><input type="checkbox" name="Cosa" value="Intestino e digestione"><span>Intestino e digestione</span></label>
             <label><input type="checkbox" name="Cosa" value="Altro"><span>Altro</span></label>
           </div>
         </div>
@@ -779,7 +776,6 @@
 
 <script src="js/asset-path.js"></script>
   <script src="js/02-offer-testimonials.js"></script>
-  <script src="js/03-programme-geometry.js"></script>
   <script src="js/05-ache.js"></script>
   <script src="js/09-solution.js"></script>
   <script src="js/04-ribbon.js"></script>

@@ -6,7 +6,6 @@
   <!-- Page transitions: a page reached through the ribbon starts covered
        (decided before the first paint); js/06-motion.js sweeps it away. -->
   <script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&sessionStorage.getItem("rl-cover")){sessionStorage.removeItem("rl-cover");sessionStorage.setItem("rl-opened","1");document.documentElement.classList.add("is-covering");window.rlOpening=new Promise(function(r){window.rlOpened=r;});setTimeout(function(){document.documentElement.classList.remove("is-covering");window.rlOpened();},4000);}}catch(e){}</script>
-  <script>if("IntersectionObserver"in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js-illus");</script>
   <title>Nutrizionista online in tutta Italia · Riccardo Lucioli</title>
   <meta name="description" content="Consulenza nutrizionale online con Riccardo Lucioli: prima call gratuita, piano su misura in 24–48 ore, un contatto ogni settimana. In tutta Italia.">
   <meta name="robots" content="index,follow,max-image-preview:large">
@@ -32,7 +31,7 @@
        makes Firefox wait for it before drawing anything unstyled. -->
   <meta name="color-scheme" content="light">
   <style>html{background:#fff8ee}html.is-covering{background:#3f243b}</style>
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://YOUR-DOMAIN.it/"},{"@type":"ListItem","position":2,"name":"Online in tutta Italia","item":"https://YOUR-DOMAIN.it/online/"}]},{"@context":"https://schema.org","@type":"Service","name":"Consulenza nutrizionale online","serviceType":"Consulenza nutrizionale","description":"Consulenza nutrizionale online con Riccardo Lucioli: prima call gratuita, piano su misura in 24–48 ore, un contatto ogni settimana. In tutta Italia.","url":"https://YOUR-DOMAIN.it/online/","provider":{"@type":"Person","@id":"https://YOUR-DOMAIN.it/#riccardo","name":"Riccardo Lucioli","jobTitle":"Nutrizionista","url":"https://YOUR-DOMAIN.it/"},"areaServed":{"@type":"Country","name":"Italia"},"availableChannel":{"@type":"ServiceChannel","serviceUrl":"https://YOUR-DOMAIN.it/online/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"La consulenza online funziona come quella in studio?","acceptedAnswer":{"@type":"Answer","text":"Sì: è lo stesso percorso. Si parte allo stesso modo, dal questionario e da una prima call, e il contatto nel tempo è lo stesso."}},{"@type":"Question","name":"Cosa succede dopo il questionario?","acceptedAnswer":{"@type":"Answer","text":"Mi arriva su WhatsApp quando premi invia: prima non parte nulla. Ti ricontatto e ci sentiamo in una prima call, gratuita, per capire la tua situazione e decidere insieme come procedere."}},{"@type":"Question","name":"La prima call è gratuita?","acceptedAnswer":{"@type":"Answer","text":"Sì, gratuita e senza impegno. Capiamo la tua situazione e poi decidi tu se iniziare."}},{"@type":"Question","name":"In quanto tempo ricevo il piano?","acceptedAnswer":{"@type":"Answer","text":"La prima dieta arriva entro 24–48 ore, insieme a note e protocollo di integrazione. Poi ci sentiamo in una call per spiegarti tutto."}},{"@type":"Question","name":"Come ci sentiamo durante il percorso?","acceptedAnswer":{"@type":"Answer","text":"Almeno un contatto a settimana con me, una visita o call al mese, WhatsApp 24/6 con risposta entro 24 ore e un’app dedicata al monitoraggio."}},{"@type":"Question","name":"Quanto costa?","acceptedAnswer":{"@type":"Answer","text":"Dipende dal percorso che ti serve: te lo dico chiaramente nella prima call, che è gratuita, prima di iniziare."}}]}]</script>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://YOUR-DOMAIN.it/"},{"@type":"ListItem","position":2,"name":"Online in tutta Italia","item":"https://YOUR-DOMAIN.it/online/"}]},{"@context":"https://schema.org","@type":"Service","name":"Consulenza nutrizionale online","serviceType":"Consulenza nutrizionale","description":"Consulenza nutrizionale online con Riccardo Lucioli: prima call gratuita, piano su misura in 24–48 ore, un contatto ogni settimana. In tutta Italia.","url":"https://YOUR-DOMAIN.it/online/","provider":{"@type":"Person","@id":"https://YOUR-DOMAIN.it/#riccardo","name":"Riccardo Lucioli","jobTitle":["Dietista","Nutrizionista"],"url":"https://YOUR-DOMAIN.it/"},"areaServed":{"@type":"Country","name":"Italia"},"availableChannel":{"@type":"ServiceChannel","serviceUrl":"https://YOUR-DOMAIN.it/online/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"La consulenza online funziona come quella in studio?","acceptedAnswer":{"@type":"Answer","text":"Sì: è lo stesso percorso. Si parte allo stesso modo, dal questionario e da una prima call, e il contatto nel tempo è lo stesso."}},{"@type":"Question","name":"Cosa succede dopo il questionario?","acceptedAnswer":{"@type":"Answer","text":"Mi arriva su WhatsApp quando premi invia: prima non parte nulla. Ti ricontatto e ci sentiamo in una prima call, gratuita, per capire la tua situazione e decidere insieme come procedere."}},{"@type":"Question","name":"La prima call è gratuita?","acceptedAnswer":{"@type":"Answer","text":"Sì, gratuita e senza impegno. Dura 45 minuti: capiamo la tua situazione e poi decidi tu se iniziare."}},{"@type":"Question","name":"In quanto tempo ricevo il piano?","acceptedAnswer":{"@type":"Answer","text":"La prima dieta arriva entro 24–48 ore, insieme a note e protocollo di integrazione. Poi ci sentiamo in una call per spiegarti tutto."}},{"@type":"Question","name":"Come ci sentiamo durante il percorso?","acceptedAnswer":{"@type":"Answer","text":"Almeno un contatto a settimana con me, una visita o call al mese, WhatsApp 24/6 con risposta entro 24 ore e un’app dedicata al monitoraggio."}},{"@type":"Question","name":"Con quale app ci sentiamo?","acceptedAnswer":{"@type":"Answer","text":"Con Google Meet: apri un link dal telefono o dal computer, e ci siamo."}},{"@type":"Question","name":"Quanto costa?","acceptedAnswer":{"@type":"Answer","text":"Dipende dal percorso che ti serve: te lo dico chiaramente nella prima call, che è gratuita, prima di iniziare."}}]}]</script>
 </head>
 <body id="top" class="pg-body">
   <link rel="stylesheet" href="../css/styles.css">
@@ -42,8 +41,6 @@
     <defs>
       <linearGradient id="brand-ribbon" gradientUnits="userSpaceOnUse" x1="14" y1="54" x2="56" y2="50"><stop offset="0" stop-color="#51394f"/><stop offset=".55" stop-color="#8d5a68"/><stop offset="1" stop-color="#e87c61"/></linearGradient>
       <linearGradient id="brand-ribbon-dark" gradientUnits="userSpaceOnUse" x1="14" y1="54" x2="56" y2="50"><stop offset="0" stop-color="#fff8ee"/><stop offset=".55" stop-color="#f2d8ce"/><stop offset="1" stop-color="#e87c61"/></linearGradient>
-      <linearGradient id="illus-ribbon" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#51394f"/><stop offset=".55" stop-color="#8d5a68"/><stop offset="1" stop-color="#e87c61"/></linearGradient>
-      <linearGradient id="illus-ribbon-dark" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fff8ee"/><stop offset=".55" stop-color="#f2d8ce"/><stop offset="1" stop-color="#e87c61"/></linearGradient>
     </defs>
     <symbol id="mark" viewBox="9 5 54 56"><path d="M15 55C13 34 21 11 35 11C49 11 50 32 33 33C27 33 26 37 30 41C36 47 46 51 56 51" fill="none" style="stroke:var(--mark-paint)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="sprig" viewBox="-10 -14 140 260"><path vector-effect="non-scaling-stroke" d="M58 236C50 196 26 168 34 128C40 96 84 88 92 116C100 146 54 156 46 124C38 92 66 58 82 30C88 18 90 6 88 -4"/><path vector-effect="non-scaling-stroke" d="M66 236C58 198 36 170 42 130"/><circle cx="88" cy="-4" r="4" fill="#e87c61" stroke="none"/></symbol>
@@ -82,8 +79,6 @@
           <p class="site-menu__label">Percorsi</p>
           <ul class="site-menu__paths">
             <li><a href="../ovaio-policistico/">Ovaio policistico</a></li>
-            <li><a href="../intestino/">Intestino e digestione</a>
-              <ul class="site-menu__sub"><li><a href="../intestino/colon-irritabile/">Colon irritabile</a></li><li><a href="../intestino/gastrite/">Gastrite e reflusso</a></li><li><a href="../intestino/mici/">MICI</a></li><li><a href="../intestino/sibo/">SIBO</a></li></ul></li>
             <li><a href="../ormoni-dimagrimento/">Ormoni e dimagrimento</a></li>
           </ul>
         </div>
@@ -139,7 +134,7 @@
             <div class="pg-head">
           <div class="pg-head__main">
             <p class="eyebrow"><span class="chapter-num" aria-hidden="true">02</span>Come funziona online</p>
-            <h2 id="s2" data-lines>Lo stesso percorso, <em>a distanza.</em></h2>
+            <h2 id="s2" data-lines>Lo stesso percorso, <em>a distanza.</em></h2>
           </div>
           <p class="lead pg-head__lead">In studio a Siena e online in tutta Italia: cambia solo il luogo.</p>
         </div>
@@ -158,7 +153,7 @@
         </div>
         <ol class="rules" style="--n:4">
           <li class="rule" style="--i:0"><p class="rule__label">Online <span>01</span></p><h3>Il questionario</h3><p class="rule__body">Bastano pochi minuti; me lo mandi su WhatsApp.</p></li>
-          <li class="rule" style="--i:1"><p class="rule__label">Online <span>02</span></p><h3>La prima call, gratuita</h3><p class="rule__body">Capiamo la tua situazione e decidiamo insieme come procedere, senza impegno.</p></li>
+          <li class="rule" style="--i:1"><p class="rule__label">Online <span>02</span></p><h3>La prima call, gratuita</h3><p class="rule__body">45 minuti su Google Meet, senza impegno: capiamo la tua situazione e decidiamo insieme come procedere.</p></li>
           <li class="rule" style="--i:2"><p class="rule__label">Online <span>03</span></p><h3>Il tuo piano</h3><p class="rule__body">La prima dieta entro 24–48 ore, poi una call per spiegarti tutto.</p></li>
           <li class="rule" style="--i:3"><p class="rule__label">Online <span>04</span></p><h3>Il contatto nel tempo</h3><p class="rule__body">Almeno un contatto a settimana, WhatsApp e un’app dedicata al monitoraggio.</p></li>
         </ol>
@@ -188,12 +183,7 @@
         </div>
         <ul class="pg-index">
           <li><a class="pg-index__row" href="../ovaio-policistico/"><span class="pg-index__num">01</span><span class="pg-index__title">Ovaio policistico (PCOS)</span><span class="pg-index__body">Ciclo irregolare, acne, peso, poca energia</span><span class="pg-index__go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></span></a></li>
-          <li><a class="pg-index__row" href="../intestino/"><span class="pg-index__num">02</span><span class="pg-index__title">Intestino e digestione</span><span class="pg-index__body">Gonfiore, stipsi, digestione lenta, reflusso</span><span class="pg-index__go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></span></a></li>
-          <li><a class="pg-index__row" href="../intestino/colon-irritabile/"><span class="pg-index__num">03</span><span class="pg-index__title">Colon irritabile (IBS)</span><span class="pg-index__body">Sindrome dell’intestino irritabile</span><span class="pg-index__go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></span></a></li>
-          <li><a class="pg-index__row" href="../intestino/sibo/"><span class="pg-index__num">04</span><span class="pg-index__title">SIBO</span><span class="pg-index__body">Sovracrescita batterica dell’intestino tenue</span><span class="pg-index__go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></span></a></li>
-          <li><a class="pg-index__row" href="../intestino/gastrite/"><span class="pg-index__num">05</span><span class="pg-index__title">Gastrite e reflusso</span><span class="pg-index__body">Acidità, bruciore, digestione lenta</span><span class="pg-index__go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></span></a></li>
-          <li><a class="pg-index__row" href="../intestino/mici/"><span class="pg-index__num">06</span><span class="pg-index__title">MICI</span><span class="pg-index__body">Malattie infiammatorie croniche intestinali</span><span class="pg-index__go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></span></a></li>
-          <li><a class="pg-index__row" href="../ormoni-dimagrimento/"><span class="pg-index__num">07</span><span class="pg-index__title">Ormoni e dimagrimento</span><span class="pg-index__body">Un percorso con un ritmo sostenibile</span><span class="pg-index__go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></span></a></li>
+          <li><a class="pg-index__row" href="../ormoni-dimagrimento/"><span class="pg-index__num">02</span><span class="pg-index__title">Ormoni e dimagrimento</span><span class="pg-index__body">Un percorso con un ritmo sostenibile</span><span class="pg-index__go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></span></a></li>
         </ul>
       </section>
 
@@ -212,11 +202,13 @@
             <li class="chat__q"><p>Cosa succede dopo il questionario?</p></li>
             <li class="chat__a"><p>Mi arriva su WhatsApp quando premi invia: prima non parte nulla. Ti ricontatto e ci sentiamo in una prima call, gratuita, per capire la tua situazione e decidere insieme come procedere.</p></li>
             <li class="chat__q"><p>La prima call è gratuita?</p></li>
-            <li class="chat__a"><p>Sì, gratuita e senza impegno. Capiamo la tua situazione e poi decidi tu se iniziare.</p></li>
+            <li class="chat__a"><p>Sì, gratuita e senza impegno. Dura 45 minuti: capiamo la tua situazione e poi decidi tu se iniziare.</p></li>
             <li class="chat__q"><p>In quanto tempo ricevo il piano?</p></li>
             <li class="chat__a"><p>La prima dieta arriva entro 24–48 ore, insieme a note e protocollo di integrazione. Poi ci sentiamo in una call per spiegarti tutto.</p></li>
             <li class="chat__q"><p>Come ci sentiamo durante il percorso?</p></li>
             <li class="chat__a"><p>Almeno un contatto a settimana con me, una visita o call al mese, WhatsApp 24/6 con risposta entro 24 ore e un’app dedicata al monitoraggio.</p></li>
+            <li class="chat__q"><p>Con quale app ci sentiamo?</p></li>
+            <li class="chat__a"><p>Con Google Meet: apri un link dal telefono o dal computer, e ci siamo.</p></li>
             <li class="chat__q"><p>Quanto costa?</p></li>
             <li class="chat__a"><p>Dipende dal percorso che ti serve: te lo dico chiaramente nella prima call, che è gratuita, prima di iniziare.</p></li>
           </ol>
@@ -252,7 +244,7 @@
       <div class="site-footer__cols">
         <div class="site-footer__col">
           <p class="site-footer__label">Percorsi</p>
-          <ul><li><a href="../ovaio-policistico/">Ovaio policistico</a></li><li><a href="../intestino/">Intestino e digestione</a></li><li><a href="../ormoni-dimagrimento/">Ormoni e dimagrimento</a></li></ul>
+          <ul><li><a href="../ovaio-policistico/">Ovaio policistico</a></li><li><a href="../ormoni-dimagrimento/">Ormoni e dimagrimento</a></li></ul>
         </div>
         <div class="site-footer__col">
           <p class="site-footer__label">Il sito</p>
@@ -269,7 +261,7 @@
       </div>
       <p class="site-footer__word" aria-hidden="true"><svg class="site-footer__mark" focusable="false"><use href="#mark"/></svg><span class="site-footer__name">Riccardo <em>Lucioli</em></span></p>
       <div class="site-footer__legal">
-        <p>© 2026 Riccardo Lucioli · Nutrizionista · P.IVA 01534840523 · <a href="../privacy.html">Privacy e cookie</a> · <span class="site-footer__credit">Sito di Egida Studio</span></p>
+        <p>© 2026 Riccardo Lucioli · <span class="nowrap">Dietista, albo n. 79</span> · <span class="nowrap">P.IVA 01534840523</span> · <a href="../privacy.html">Privacy e cookie</a> · <span class="site-footer__credit">Sito di Egida Studio</span></p>
         <a class="site-footer__up" href="#top" data-to-top>Torna su <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M6 11l6-6 6 6"/></svg></a>
       </div>
     </div>

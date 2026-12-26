@@ -71,7 +71,7 @@
         44, 46, 50, 56, 62, 70, 76
       ],
       // Four, evenly spaced along the band, with the dividers midway (Paolo,
-      // 25 Dec: ovaio policistico first; the gut's four stood here before).
+      // 25 Dec: ovaio policistico first).
       segments: [
         { at: 10.5, icon: "ciclo", label: ["Ciclo irregolare"] },
         { at: 13.3, icon: "pelle", label: ["Acne"] },
@@ -607,30 +607,6 @@
     for (var i = 0; i <= n; i++) pts.push([x, y0 + (y1 - y0) * i / n, w]);
     return pts;
   }
-  // From node to node with a twirl halfway (the compact method, after
-  // two26's services list): a small loop tangent to the way between them,
-  // on alternating sides. `nodes` are [x, y]; the first is where it starts.
-  // `back`: the loop sits that far before the next node instead of halfway
-  // (phones: in the gap above the next step, clear of the words).
-  function twirlRun(pts, nodes, w, r, firstSide, oneSide, back) {
-    var side = firstSide || 1;
-    for (var i = 1; i < nodes.length; i++) {
-      var a = nodes[i - 1], b = nodes[i], dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy) || 1;
-      var d = [dx / len, dy / len], n = [-d[1] * side, d[0] * side], m = back ? [b[0] - d[0] * back, b[1] - d[1] * back] : [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
-      if (len > 4.6 * r) {
-        pts.push([m[0] - d[0] * 2.2 * r, m[1] - d[1] * 2.2 * r, w, 1]);
-        for (var k = 0; k <= 14; k++) {
-          var th = k / 14 * Math.PI * 2;
-          pts.push([m[0] + d[0] * r * Math.sin(th) + n[0] * r * (1 - Math.cos(th)), m[1] + d[1] * r * Math.sin(th) + n[1] * r * (1 - Math.cos(th)), w, 1]);
-        }
-        pts.push([m[0] + d[0] * 2.2 * r, m[1] + d[1] * 2.2 * r, w, 1]);
-      }
-      pts.push([b[0], b[1], w, 1]);
-      if (!oneSide) side = -side;
-    }
-  }
-
-
   // Where the laptop on Riccardo's desk is on the page when the problem's
   // stage lets go of it (it is sticky until then, so it is measured from
   // the section's end), with its screen; null without the desk.
@@ -704,11 +680,9 @@
   function wideRoute(J, W, w, from, plans) {
     var q = function (sel) { return rel(J.querySelector(sel), J.o); };
     var sol = q("#metodo"), intro = q(".solution__intro");
-    var hasProc = !!J.querySelector(".process"), proc = hasProc ? q(".process") : null, head = hasProc ? q(".process__head") : null;
     var startEl = J.querySelector("#come-iniziare.start"), start = startEl ? rel(startEl, J.o) : null;
     var cases = q("#casi"), fin = q("#parliamone"), btn = q("[data-anchor=end]");
     var calm = w * .85, off = W + w * 3, lap = laptopAt(J);
-    var nums = [].map.call(J.querySelectorAll(".pstep__node"), function (n) { return rel(n, J.o); });
     // Stages above the solution (the stories, since 2026-12-05) are passed on
     // the lane down from the proof; those below it (the method) after it.
     var early = plans.filter(function (pl) { return pl.top < sol.top; }), late = plans.filter(function (pl) { return pl.top >= sol.top; });
@@ -766,7 +740,7 @@
     if (late.length) {
       pts.push([p0.entry, p0.top - 36, w, 1]);
       seamRun(pts, late, w);
-    } else if (!hasProc && start) {
+    } else if (start) {
       // «Come iniziare» draws its own ribbon (js/05-ache.js, after the
       // reference): the page ribbon slips out through the right edge above
       // it and comes back in from the right below it.
@@ -776,18 +750,10 @@
       // (2026-12-05) The page ribbon ends here: below the four steps the
       // page goes on without it.
       return pts;
-    } else {
-      // The compact method (2026-12-05): down beside the heading, then
-      // through the zigzag of steps with a twirl between each, and out to
-      // the right past the closing lines.
-      var last = nums[nums.length - 1], end = q(".process__end"), tw = Math.max(26, Math.round(w * .36));
-      pts.push([entry, head.top, w, 1], [entry, head.bottom, (w + tw) / 2, 1]);
-      twirlRun(pts, [[entry, head.bottom]].concat(nums.map(function (nu) { return [nu.cx, nu.cy]; })), tw, Math.max(52, tw * 1.8), -1);
-      pts.push([last.cx + W * .06, last.cy + 150, tw, 1], [W * .93, Math.max(last.cy + 300, end.top + 60), (tw + calm) / 2, 1], [W * .95, proc.bottom, calm, 1]);
     }
     // From the method down to the final step: a wandering lane, with a
     // loop where the questions begin.
-    var faqEl = J.querySelector("#domande"), fy0 = Math.max(pts[pts.length - 1][1] + 160, proc.bottom);
+    var faqEl = J.querySelector("#domande"), fy0 = pts[pts.length - 1][1] + 160;
     if (fy0 < fin.top - 300) {
       pts.push([W * .95, fy0, calm, 1]);
       meander(pts, W * .95, fy0, fin.top + 20, calm, W * .026, { loops: faqEl ? [rel(faqEl, J.o).top - 40] : [], r: Math.max(calm * .95, 56), seed: 1.7 });
@@ -876,7 +842,7 @@
         y += .26 * last.V;
       }
       laneRun(pts, lane, y + 200, btn.cy - 160, w, []);
-    } else if (!J.querySelector(".process") && J.querySelector("#come-iniziare.start")) {
+    } else if (J.querySelector("#come-iniziare.start")) {
       // «Come iniziare» draws its own ribbon: out through the right edge
       // above it, back in from the right below it.
       var st = q("#come-iniziare"), ly = pts[pts.length - 1][1];
@@ -884,17 +850,6 @@
       pts.push([W + w * 3, st.top + 60, w]);
       // (2026-12-05) The page ribbon ends here, as on wide screens.
       return pts.map(function (p) { return [p[0], p[1], p[2], 1]; });
-    } else {
-      // The compact method: the nodes stand in the lane, a small twirl
-      // between each, the words to their left.
-      var proc = q(".process"), head = q(".process__head"), end = q(".process__end");
-      var nums = [].map.call(J.querySelectorAll(".pstep__node"), function(n) { return rel(n,J.o); });
-      // (A thinner band here, every twirl on the left: the right is the edge.)
-      var tw = Math.max(18, Math.round(w * .62));
-      pts.push([entry, head.top, w], [entry, head.bottom + 12, tw]);
-      twirlRun(pts, [[entry, head.bottom + 12]].concat(nums.map(function (n) { return [n.cx, n.cy]; })), tw, Math.max(32, tw * 1.3), 1, true, 84);
-      pts.push([nums[3].cx, end.bottom + 40, tw], [lane, Math.max(end.bottom + 120, proc.bottom + 20), w]);
-      laneRun(pts, lane, pts[pts.length - 1][1] + 180, btn.cy - 160, w, []);
     }
     // One quarter turn into the button's row, ending under its right end.
     landing(pts, btn.cy, btn.right - 30, w);
@@ -984,18 +939,6 @@
     var plans = [];
     stages.forEach(function (sg) { var pl = sg.layout(J, W, wide, w); if (pl) { pl.stage = sg; plans.push(pl); } });
     plans.sort(function (a, b) { return a.top - b.top; });
-    // On wide screens the method hands the band to the stories along one
-    // straight diagonal through their shared edge: from below the method's
-    // closing copy (`sweep`, in its world) to the first photograph (`lead`,
-    // in the stories' world, whose top is the method's bottom), instead of
-    // dropping down the edge and hooking back into the gallery.
-    if (wide) plans.forEach(function (a, j) {
-      var b = plans[j + 1];
-      if (!b || Math.abs(a.bottom - b.top) > 2 || !a.sweep || !b.lead) return;
-      var m = (b.lead.x - a.sweep.x) / Math.max(1, a.worldH + b.lead.y - a.sweep.y);
-      a.exit = b.entry = a.sweep.x + m * (a.worldH - a.sweep.y);
-      a.exitSlope = m;
-    });
     // Below the hero everything is measured in the final layout, where the
     // hero (and this ribbon) sit shifted down by the slow stretch.
     var route = wide ? wideRoute(J, W, w, start, plans) : narrowRoute(J, W, start, w, plans);
@@ -1285,12 +1228,12 @@
 
     function geometryStamp() {
       var stage=J.querySelector(".stage"), intro=J.querySelector(".solution__intro");
-      var service=J.querySelector(".solution__service-copy"), head=J.querySelector(".process__head");
+      var service=J.querySelector(".solution__service-copy");
       // (offsetHeight, not scrollHeight: the ribbon's own SVG keeps the old
       // scroll height, so a shorter layout would go unnoticed and the
       // ribbon would meet the stages' edges lower than they are.)
       return [J.clientWidth,J.offsetHeight,stage&&stage.clientWidth,stage&&stage.clientHeight,
-        intro&&intro.offsetHeight,service&&service.offsetHeight,head&&head.offsetHeight].join(":");
+        intro&&intro.offsetHeight,service&&service.offsetHeight].join(":");
     }
     var builtStamp = "";
     function rebuild() {
@@ -1817,278 +1760,7 @@
     };
   }
 
-  /* ---------- Method: four steps along one path ---------- */
-
-  // The two programmes share a camera, entry and exit. Only the interior
-  // curve changes shape. The rendered band is one filled SVG path throughout.
-  var PROCESS = {
-    arrive: [.18, .38, .58, .78], hold: .065, close: .825,
-    duration: 720, cameraResponse: .085, ribbonResponse: .17
-  };
-
-  // `opts.compact` (Paolo, 2026-12-05: the four steps took too much room):
-  // no held stage; the steps stand in a short zigzag and the page ribbon
-  // itself runs through their nodes with a twirl between each (wideRoute,
-  // narrowRoute). The programme switch still changes the words.
-  function initProcess(opts) {
-    var sec = document.querySelector(".process"), M = window.RiccardoProgrammeMotion;
-    if (!sec || !M) return null;
-    var pin = sec.querySelector(".process__pin"), world = sec.querySelector(".process__world");
-    var under = sec.querySelector(".process__under"), svg = sec.querySelector(".process__path"), head = sec.querySelector(".process__head");
-    var items = [].slice.call(sec.querySelectorAll(".pstep")), closing = sec.querySelector(".process__end");
-    var selector = sec.querySelector(".programme-switch"), buttons = [].slice.call(sec.querySelectorAll("[data-programme]"));
-    var status = sec.querySelector(".process__status");
-    if (!pin || !world || !svg || !head || items.length !== 4) return null;
-    // «Come iniziare» (2026-12-05): fixed words, no programmes to switch.
-    if (opts && opts.compact && !sec.querySelector("[data-programme]")) { sec.classList.add("is-compact"); return null; }
-    var animated = !reduceMotion && window.innerHeight >= 480;
-    var choice = "intestino", mix = 0, morph = null, copyAt = null, plan = null;
-    // (A pathway page shows one programme: its shape and words, no switch.)
-    if (opts && opts.fixed && M.data[opts.fixed]) { choice = opts.fixed; mix = choice === "ormoni" ? 1 : 0; }
-    var band = null, samples = null, current = null, tipY = null, lastTick = null, cameraKeys = null;
-    var revealFull = null, revealFaint = null, revealEnd = null, shownAhead = "";
-    var at = {top:0, run:1}, lastShape = "", lastCamera = "", active = -1, fades = [];
-    var mark = sec.querySelector(".stage-mark--process"), shownMark = -1, sideGroup = null, sideBand = null, sideFrames = [];
-
-    function copy() {
-      var data = M.data[choice];
-      items.forEach(function (li,i) {
-        li.querySelector("h3").textContent = data.steps[i].title;
-        li.querySelector(".pstep__text p").textContent = data.steps[i].body;
-      });
-      sec.dataset.programme = choice;
-      if (status) status.textContent = data.label + (active >= 0 ? ", passo " + (active+1) + " di 4." : ". Quattro passi.");
-    }
-    function select(next) {
-      if (!M.data[next] || next === choice) return;
-      var now = performance.now();
-      // Retarget from the shape currently on screen, including an interrupted
-      // switch. There is never a second band or an opacity crossfade.
-      if (morph) mix = morph.from + (morph.to-morph.from) * M.easeLiquid(Math.min(1,(now-morph.start)/PROCESS.duration));
-      choice = next;
-      var target = choice === "ormoni" ? 1 : 0;
-      if (selector) selector.style.setProperty("--choice", target);
-      buttons.forEach(function (b) {
-        var selected = b.dataset.programme === choice;
-        b.setAttribute("aria-checked", selected ? "true" : "false"); b.tabIndex = selected ? 0 : -1;
-      });
-      if (!animated || !plan) { mix = target; morph = null; copy(); return; }
-      morph = {from:mix,to:target,start:now}; copyAt = now + 600;
-      sec.classList.add("is-changing"); kick();
-    }
-    buttons.forEach(function (button,i) {
-      button.addEventListener("click", function () { select(button.dataset.programme); });
-      button.addEventListener("keydown", function (event) {
-        var next = null;
-        if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (i+1)%buttons.length;
-        if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (i+buttons.length-1)%buttons.length;
-        if (event.key === "Home") next = 0;
-        if (event.key === "End") next = buttons.length-1;
-        if (next === null) return;
-        event.preventDefault(); buttons[next].focus(); select(buttons[next].dataset.programme);
-      });
-    });
-    copy();
-    // A real static list still has a working, keyboard-accessible selector.
-    if (opts && opts.compact) { sec.classList.add("is-compact"); return null; }
-    if (!animated) return null;
-    sec.classList.add("is-pinned");
-    items.forEach(function (li) { li.querySelector(".pstep__node").classList.remove("station"); });
-
-    function measure() {
-      at.top = sec.getBoundingClientRect().top + window.scrollY;
-      at.run = Math.max(1,sec.offsetHeight-pin.clientHeight);
-    }
-    function position() {
-      var W=plan.W, edge=plan.wide?W*.075:24, textWidth=plan.textWidth;
-      items.forEach(function(li,i) {
-        var base=plan.nodes[i], x=base.x+(W-2*base.x)*mix;
-        // A small, mirrored editorial stagger places each paragraph in the
-        // cream pocket beside its bend. Mobile keeps its full reading lane.
-        var inset=edge+(plan.wide?[0,.024,.008,.036][i]*W:0);
-        var ax=base.x > W/2 ? inset : W-inset-textWidth;
-        var bx=base.x > W/2 ? W-inset-textWidth : inset;
-        var tx=ax+(bx-ax)*mix;
-        li.style.setProperty("--x",x.toFixed(2)+"px"); li.style.setProperty("--y",base.y+"px");
-        li.style.setProperty("--tw",textWidth+"px");
-        var text=li.querySelector(".pstep__text");
-        text.style.left=(tx-x).toFixed(2)+"px"; text.style.right="auto";
-        // The step's large number: in the open space beside its node on
-        // desktops (the band stands upright through a node at the end of
-        // its swing), under its words on narrow screens.
-        var big=li.querySelector(".pstep__big"), note=li.querySelector(".note--step"), below=0;
-        if (big) {
-          if (plan.wide) {
-            var right=x>W/2, bw=big.offsetWidth||260, lo=right?x+56:W*.06, hi=right?W*.94:x-56;
-            big.style.left=(Math.max(lo,Math.min(hi-bw,(lo+hi-bw)/2))-x).toFixed(1)+"px"; big.style.top="0px";
-          } else {
-            var tb=(text.offsetTop||0)+(text.offsetHeight||0)+26;
-            big.style.left=(tx-x).toFixed(1)+"px"; big.style.top=tb.toFixed(1)+"px";
-            below=tb+(big.offsetHeight||0);
-          }
-        }
-        // The margin note under the words, its hairline across to the band.
-        if (note) {
-          note.style.left=(tx-x).toFixed(1)+"px";
-          note.style.top=(plan.wide?.3*plan.V:below+22).toFixed(1)+"px";
-          note.dataset.side=x>tx+textWidth/2?"right":"left";
-        }
-      });
-      var last=plan.nodes[3], closeInset=edge+(plan.wide?.036*W:0);
-      var ax=last.x>W/2?closeInset:W-closeInset-textWidth, bx=last.x>W/2?W-closeInset-textWidth:closeInset;
-      closing.style.setProperty("--x",(ax+(bx-ax)*mix).toFixed(2)+"px");
-      closing.style.setProperty("--y",(last.y+(plan.wide?.36:.48)*plan.V)+"px");
-      closing.style.setProperty("--tw",textWidth+"px");
-    }
-    function shape() {
-      samples = M.sample(M.route(plan,mix),48);
-      position(); lastShape = "";
-      trace();
-    }
-    function widthAt(y) {
-      var inner = plan.wide ? Math.min(36,plan.bandWidth*.52) : Math.min(22,plan.bandWidth*.65);
-      var first=plan.nodes[0].y, last=plan.nodes[3].y;
-      if (y < first) return plan.bandWidth+(inner-plan.bandWidth)*M.smoothstep((y-2*plan.s)/Math.max(1,first-2*plan.s));
-      // (Out to the next stage's width where it continues the band.)
-      if (y > last) return inner+((plan.seamOut || plan.bandWidth)-inner)*M.smoothstep((y-last)/Math.max(1,plan.worldH-2*plan.s-last));
-      return inner;
-    }
-    // One visible outline includes both the painted passage and the faint
-    // way ahead. A luminance mask advances its colour, never a second path.
-    function trace() {
-      var pts=samples.points,end=pts[pts.length-1];
-      var left=[],right=[],last=pts.length-1;
-      pts.forEach(function(p,i) {
-        var a=pts[Math.max(0,i-1)],b=pts[Math.min(last,i+1)];
-        var dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1,r=widthAt(p.y)/2;
-        left.push([(p.x-dy/len*r).toFixed(2),(p.y+dx/len*r).toFixed(2)]);
-        right.push([(p.x+dy/len*r).toFixed(2),(p.y-dx/len*r).toFixed(2)]);
-      });
-      sideFrames=pts.map(function(p,i){var a=pts[Math.max(0,i-1)],b=pts[Math.min(last,i+1)],dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1;return {x:p.x,y:p.y,nx:-dy/len,ny:dx/len,w:widthAt(p.y)};});
-      if(!sideBand&&sideGroup)sideBand=sideLines(sideGroup,function(k){return sideFrames[k];},0,last,{n:2,first:plan.wide?18:12,gap:plan.wide?16:12,opacity:[.2,.12],chunk:24,step:1});
-      else if(sideBand)sideBand.shape();
-      var r=widthAt(end.y)/2;
-      var d="M"+left.map(function(p){return p.join(",");}).join("L")+"A"+r+","+r+" 0 0 0 "+right[last].join(",")+"L"+right.slice(0,last).reverse().map(function(p){return p.join(",");}).join("L")+"Z";
-      if(d!==lastShape){band.setAttribute("d",d);lastShape=d;}
-    }
-    function draw(y) {
-      var start=-3*plan.s,span=plan.worldH+6*plan.s;
-      var full=Math.max(0,Math.min(1,(y-6-start)/span));
-      var faint=Math.max(full,Math.min(1,(y+9-start)/span));
-      revealFull.setAttribute("offset",full.toFixed(6));
-      revealFaint.setAttribute("offset",faint.toFixed(6));
-      // The pale way ahead comes up as the band starts in: before that it
-      // stood under the solution as a block cut off at the stage's top edge.
-      var ahead=(.03+.09*M.smoothstep(full*span/(.2*plan.V+3*plan.s))).toFixed(3);
-      if(ahead!==shownAhead){shownAhead=ahead;revealFaint.setAttribute("stop-opacity",ahead);revealEnd.setAttribute("stop-opacity",ahead);}
-    }
-    function frame(now) {
-      if (!plan || !band) return;
-      var raw=(ticker.y-at.top)/at.run, target=Math.max(0,Math.min(1,raw));
-      var dt=lastTick===null?1/60:Math.max(0,Math.min(.064,(now-lastTick)/1000));
-      var offscreen=ticker.y>at.top+at.run+plan.V || ticker.y+plan.V<at.top;
-      if(current===null||offscreen)current=target;
-      else current=M.follow(current,target,dt,PROCESS.cameraResponse,1);
-      if(Math.abs(current-target)<.000015)current=target;
-      var desired=raw<0?Math.min(plan.startY,READ*plan.V-(at.top-ticker.y)):M.pacing(target,plan.nodes.map(function(n){return n.y;}),plan.startY,plan.worldH+3*plan.s,plan.V);
-      if(tipY===null||offscreen)tipY=desired;
-      else tipY=M.follow(tipY,desired,dt,PROCESS.ribbonResponse,plan.V*.18);
-      if(Math.abs(tipY-desired)<.05)tipY=desired;
-      if(morph){
-        var t=Math.min(1,(now-morph.start)/PROCESS.duration);
-        mix=morph.from+(morph.to-morph.from)*M.easeLiquid(t); shape();
-        if(t>=1)morph=null;
-      }
-      if(copyAt!==null&&now>=copyAt){copyAt=null;copy();sec.classList.remove("is-changing");}
-      var cy=keyed(cameraKeys,current), transform="translate3d(0,"+cy.toFixed(3)+"px,0)";
-      if(transform!==lastCamera){world.style.transform=transform;lastCamera=transform;}
-      // A step on its way out fades as it rises towards the selector,
-      // instead of running through its label and buttons (review,
-      // 2026-10-18).
-      items.forEach(function(li,i){
-        var c=Math.round(Math.max(0,Math.min(1,(plan.nodes[i].y+cy-plan.clearTop)/plan.clearFade))*40)/40;
-        if(c!==fades[i]){fades[i]=c;li.style.opacity=c===1?"":String(c);}
-      });
-      // (On narrow screens the heading starts just below the selector:
-      // it goes as soon as the view sets off.)
-      if(!plan.wide){var hf=Math.round(Math.max(0,Math.min(1,1+cy/48))*40)/40;if(hf!==fades.head){fades.head=hf;head.style.opacity=hf===1?"":String(hf);}}
-      draw(tipY);
-      var reached=-1;
-      plan.nodes.forEach(function(n,i){if(tipY>=n.y-.5)reached=i;});
-      var focus=reached>=0&&current<=PROCESS.arrive[reached]+PROCESS.hold+.04?reached:-1;
-      // Hierarchy follows the painted node. Camera progress never seeks the band.
-      items.forEach(function(li,i){li.classList.toggle("is-active",i===focus);li.classList.toggle("is-done",i<reached||(i===reached&&focus<0));});
-      if(focus!==active){active=focus;if(status&&focus>=0)status.textContent=M.data[choice].label+", passo "+(focus+1)+" di 4: "+M.data[choice].steps[focus].title+".";}
-      // The chapter's mark takes over from the heading once it has gone.
-      if(mark){var mk=Math.round(Math.max(0,Math.min(1,(plan.header+10-(plan.hb+cy))/90))*40)/40;if(mk!==shownMark){shownMark=mk;sec.style.setProperty("--mark",mk);}}
-      if(sideBand)sideBand.sync(function(pc){return sideFrames[pc.from].y<=tipY;});
-      closing.classList.toggle("is-in",reached===3&&current>=PROCESS.close);
-      sec.classList.toggle("is-closing",reached===3&&current>=PROCESS.close);
-      var moving=current!==target||tipY!==desired||morph||copyAt!==null;
-      lastTick=moving?now:null;
-      if(moving)ticker.request(frame);
-    }
-    function kick(){if(lastTick===null)lastTick=performance.now();ticker.request(frame);}
-    window.addEventListener("scroll",kick,{passive:true});
-    onPageResize(function(){if(plan){measure();kick();}});
-
-    function layout(J,W,wide) {
-      var V=pin.clientHeight, hb=head.offsetTop+head.offsetHeight;
-      var gap=Math.max(V*.72,wide?520:420), y1=Math.max(V*.76,hb+V*.22);
-      var xs=wide?[.66,.33,.71,.29]:[.88,.92,.92,.88],spaces=[0,.92,2.02,3.13];
-      var nodes=xs.map(function(x,i){return{x:Math.round(W*x),y:Math.round(y1+gap*spaces[i])};});
-      // Keep the closing line present as the next chapter enters: less
-      // empty camera travel after the fourth phase, same reading holds.
-      var header=parseFloat(getComputedStyle(sec).getPropertyValue("--header-h")) || (wide?72:64);
-      var closingClearance=Math.max(0,header+24-V*(wide?.14:.26));
-      var H=Math.round(nodes[3].y+V*1.22-closingClearance),box=rel(sec,J.o),s=Math.round(V*.10);
-      world.style.height=H+"px";
-      plan={top:box.top,bottom:box.bottom,V:V,W:W,worldW:W,worldH:H,nodes:nodes,wide:wide,hb:hb,header:header,
-        headBottom:hb+24,camEnd:[0,V-H],s:s,entry:wide?W*.50:W-26,exit:wide?W*.90:W*.94,
-        textWidth:Math.round(wide?Math.min(510,W*.36):Math.min(520,W-112)),startY:Math.max(2*s,hb*.72)};
-      position();
-      // Below the selector a step's words fade out (see frame).
-      var below=selector?selector.offsetTop+selector.offsetHeight:NaN;
-      plan.clearTop=(Number.isFinite(below)?below:V*.18)+(wide?52:40);plan.clearFade=wide?90:70;fades=[];
-      // The closing copy's box (for each programme's side), which the band
-      // passes below before it heads across to the exit; and where, for the
-      // first programme, it starts across (the next stage lines its way in
-      // up with that).
-      var last=nodes[3],inset=(wide?W*.075:24)+(wide?.036*W:0),tw=plan.textWidth,room=wide?84:30;
-      var a0=last.x>W/2?inset:W-inset-tw,a1=last.x>W/2?W-inset-tw:inset;
-      plan.close={left0:a0,left1:a1,width:tw,bottom:last.y+(wide?.36:.48)*V+(closing.offsetHeight||0),room:room};
-      plan.sweep={x:a0>last.x?Math.min(last.x+W*.13,a0-room):Math.max(last.x-W*.13,a0+tw+room),y:M.clearY(plan)};
-      cameraKeys=[[0,0],[.045,0]];
-      nodes.forEach(function(n,i){var cam=Math.min(0,V*.49-n.y);cameraKeys.push([PROCESS.arrive[i],cam,travel(.25,.35)],[PROCESS.arrive[i]+PROCESS.hold,cam-V*.014]);});
-      cameraKeys.push([1,plan.camEnd[1],travel(.35,.20)]);
-      return plan;
-    }
-    function path(route,p,w,colourIn) {
-      plan=p;plan.bandWidth=w;
-      [under,svg].forEach(function(v){if(!v)return;while(v.firstChild)v.removeChild(v.firstChild);v.setAttribute("width",p.worldW);v.setAttribute("height",p.worldH);v.setAttribute("viewBox","0 0 "+p.worldW+" "+p.worldH);});
-      var defs=el("defs",{},svg),g=el("linearGradient",{id:"programme-ribbon-gradient",gradientUnits:"userSpaceOnUse",x1:0,x2:0,y1:0,y2:p.worldH},defs);
-      var colour=function(a){return"rgb("+a.map(function(v){return Math.round(v);}).join(",")+")";};
-      el("stop",{offset:0,"stop-color":colour(colourIn)},g);
-      el("stop",{offset:.14,"stop-color":"#51394F"},g);
-      el("stop",{offset:.9,"stop-color":"#E87C61"},g);
-      el("stop",{offset:1,"stop-color":"#E87C61"},g);
-      var maskGradient=el("linearGradient",{id:"programme-ribbon-reveal",gradientUnits:"userSpaceOnUse",x1:0,x2:0,y1:-3*p.s,y2:p.worldH+3*p.s},defs);
-      el("stop",{offset:0,"stop-color":"white","stop-opacity":1},maskGradient);
-      revealFull=el("stop",{offset:0,"stop-color":"white","stop-opacity":1,"data-ribbon-painted":""},maskGradient);
-      revealFaint=el("stop",{offset:0,"stop-color":"white","stop-opacity":.12,"data-ribbon-ahead":""},maskGradient);
-      revealEnd=el("stop",{offset:1,"stop-color":"white","stop-opacity":.12},maskGradient);shownAhead="";
-      var mask=el("mask",{id:"programme-ribbon-ink",maskUnits:"userSpaceOnUse",x:-w,y:-3*p.s,width:p.W+2*w,height:p.worldH+6*p.s},defs);
-      el("rect",{x:-w,y:-3*p.s,width:p.W+2*w,height:p.worldH+6*p.s,fill:"url(#programme-ribbon-reveal)"},mask);
-      // Thin lines beside the band (as the hero's), under it.
-      sideGroup=el("g",{"class":"lines lines--stage"},svg);sideBand=null;
-      band=el("path",{fill:"url(#programme-ribbon-gradient)",mask:"url(#programme-ribbon-ink)","data-programme-band":"",d:""},svg);
-      shape();measure();kick();
-      return [232,124,97];
-    }
-    return {layout:layout,path:path};
-  }
-
-  /* ---------- Real stories: a vertical scroll through a horizontal chapter ---------- */
+  /* ---------- The stories ---------- */
 
   // Photographs are individual objects in one spatial field. Pairs retain
   // their source order, but are separated in scale and height, not boxed.
@@ -2631,30 +2303,8 @@
 
   /* ---------- Boot ---------- */
 
-  // The pathway pages (2026-12-05): the programme's animated path on its own,
-  // without the home page's ribbon. Its band comes in and leaves in the lane
-  // of the inner pages' ribbon (js/07-page.js), which runs on beneath it.
-  function initPageProcess() {
-    var sec = document.querySelector(".process[data-programme-fixed]");
-    if (!sec) return;
-    var proc = initProcess({ fixed: sec.getAttribute("data-programme-fixed") });
-    if (!proc) return;
-    function lay() {
-      var W = sec.clientWidth, wide = wideScreen();
-      if (!W) return;
-      var plan = proc.layout({ o: sec.getBoundingClientRect() }, W, wide);
-      var lane = W >= 1000 ? W * .92 : W - 26;
-      plan.entry = lane; plan.exit = lane;
-      proc.path(null, plan, W >= 1000 ? 44 : 28, [81, 57, 79]);
-    }
-    lay();
-    onPageResize(lay);
-    window.addEventListener("load", lay);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(lay);
-  }
-
   function init() {
-    if (document.querySelector(".pg")) { initPageProcess(); return; }
+    if (document.querySelector(".pg")) return;
     document.documentElement.classList.add("has-ribbon");
     var heroes = [].slice.call(document.querySelectorAll("svg[data-ribbon]"));
     function visibleHero() {
@@ -2668,7 +2318,7 @@
     var finished = !document.documentElement.classList.contains("is-opening");
     var journey = document.getElementById("journey");
     if (journey) {
-      var ribbon = initRibbon(journey, visibleHero, [initProcess({ compact: true }), initTales()].filter(Boolean));
+      var ribbon = initRibbon(journey, visibleHero, [initTales()].filter(Boolean));
       window.heroRibbon = ribbon;
       var stage = document.querySelector(".stage");
       // After the opening, when there is one (site plan, step 3).

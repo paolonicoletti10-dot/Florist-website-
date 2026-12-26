@@ -8,20 +8,20 @@ For a new Claude chat. First checked against the site on 23 December 2026; each 
 
 ## 1. In short
 
-- **What it is:** the website of Riccardo Lucioli, nutritionist in Siena and online. The site leads with **ovaio policistico (PCOS)** and with **the studio in Siena**; gut problems (IBS, SIBO, gastritis, IBD) and hormones and weight are the other paths. Made by Paolo, who is Egida Studio.
+- **What it is:** the website of Riccardo Lucioli, nutritionist in Siena and online. The site leads with **ovaio policistico (PCOS)** and with **the studio in Siena**; hormones and weight is the other path. **The gut is off the site altogether** (Riccardo, 26 December). Made by Paolo, who is Egida Studio.
 - **State:** design and build are finished to the current requests. The site is **not online**. It is waiting for Riccardo's material (section 6).
-- **Waiting for Paolo's choice** (pictures on the plan page): a photo on Intestino. The four steps on the home stay as they are.
+- **Nothing is waiting for a design choice.** The four steps on the home stay as they are.
 - **Repo:** `paolonicoletti10-dot/Florist-website-`. The name is historical; it holds this site only. Default branch `claude/egida-studio-redesign-yi72e5`; the work since 23 December is on `claude/quirky-clarke-nrbejg`, in a draft pull request.
 - **The repo is public.** Anything committed can be read by anyone. Never commit private details about Paolo, Riccardo or patients.
 - **Preview (private to Paolo):** https://claude.ai/artifact/8jNGKYqmWPkZo5jFwMANjk
-- **Client delivery:** `riccardo-lucioli-sito-2026-12-26-v16.zip`, sent to Paolo in the chat.
+- **Client delivery:** `riccardo-lucioli-sito-2026-12-26-v17.zip`, sent to Paolo in the chat.
 
 This file replaces the handoff of 9 November. `README.md` is the detailed history and is worth searching for a specific part. Keep this file up to date when something here changes.
 
 ## 2. Paolo's rules
 
 - Talk to Paolo **in English**. The site's text is **Italian**.
-- **No prices** on the site. The studio's **address is shown** once it is known (Paolo, 25 December; before that it was kept off).
+- **No prices** on the site, and **no studio address** (Riccardo, 26 December; it replaces the choice of the day before to show it). Don't look it up and don't write it here.
 - **Never invent** reviews, numbers, credentials or medical claims. What is missing is **not drawn** on the site (Paolo, 25 December): it stays as a `ph("…")` in `content/`, and `tools/check-placeholders.sh` lists it. Only the privacy page still shows its `[DA COMPLETARE: …]` marks, because a legal text with parts missing must not look finished.
 - Everything is **self-hosted**: fonts, images, scripts. No third-party requests, no cookies.
 - After each piece of work: run the tests, commit, push, **update the preview**, and send a **fresh client zip** if the site changed.
@@ -38,30 +38,29 @@ This file replaces the handoff of 9 November. `README.md` is the detailed histor
 | Fonts | Headlines Instrument Serif, text and small titles Figtree (Paolo, 26 December, from pictures of four free fonts on the real pages; before: Fraunces Soft). Patients' words always in italic |
 | Logo name | Instrument Serif, the same files as the headlines |
 | Numbers | Beside the credentials, no longer in the hero (Paolo, 24 December). +300 patients and +100 reviews **confirmed**; 4 = "Fasi verso l'autonomia" (phases) |
-| Credentials | UniSI, Siena, **+300 pazienti** (Paolo, 25 December: in place of Monash, which is about irritable bowel and now sits on Intestino, on the IBS page and on Chi sono). The row of numbers under them keeps +100 and 4. A training on ovaio policistico would take this place |
+| Credentials | UniSI, Siena, **+300 pazienti** (Paolo, 25 December). The row of numbers under them keeps +100 and 4. The Monash certificate is about irritable bowel: it left the site with the gut. There is no training on ovaio policistico to put there |
 | Patient stories | The before/after gallery and the videos stay as they are (Paolo, 25 December, over two mock-ups) |
 | Missing answers | Hidden until they are written; the list stays with the checker |
 | Hero on phones | Option B: Riccardo wrapped in the ribbon, all the symptoms on it |
-| Hero | «Ovaio policistico, senza diete impossibili.» with four symptoms: Ciclo irregolare, Acne, Peso, Poca energia (Paolo, 25 December; the gut's four stood there before) |
+| Hero | «Ovaio policistico, senza diete impossibili.» with four symptoms: Ciclo irregolare, Acne, Peso, Poca energia (Paolo, 25 December) |
 | Studio in Siena | Chapter 05 of the home: Siena's skyline in one line (Paolo, 25 December) |
 | Portrait in the home's opening | Riccardo in the open white coat, whole figure, behind the ribbon (Paolo, 26 December, "Photo 6 my pick") |
 | Ovaio policistico, «Cosa ricevi» | Riccardo with the tablet on the plum card «Riccardo, ogni settimana», his head out of the card (Paolo, 26 December). Only on this page |
-| Studio photo on the home | One tall window under the skyline, with the address beside it as soon as it arrives (Paolo left this one to us, 26 December) |
+| Studio photo on the home | One tall window under the skyline, without an address (Paolo left this one to us, 26 December) |
 | Come funziona, «A Siena o da casa» | The caliper and the laptop on one ribbon (left to us, 26 December) |
-| Chi sono | Opens on the desk, with the laptop on the ribbon (Paolo, 26 December). The story is a picture and words side by side; its text waits for Riccardo |
+| Chi sono | Opens on the desk, with the laptop on the ribbon (Paolo, 26 December). The story is a picture and words side by side, from his own notes (he approves the shortened text) |
 | Ovaio policistico page | First of the paths everywhere; it opens on the ring that settles (Paolo, 25 December) |
 | Way into «Ti riconosci?» | The ribbon comes in from the left, loops over itself on the right and swells into the chapter's plum, after the two26 site. Coral where it comes in, plum by the loop: confirmed; the wave of words that stood there is gone (Paolo, 25 December). The one before the last section stays |
 | Icons in circles | Centred for the eye, not by the box |
 | Pages cut | Contatti, Storie reali, Domande frequenti and Guide: their links go to home sections |
 | Online page | Shares the cream design; its own plum identity was dropped |
-| Illness pages | Drawn with one ribbon line |
 | Benefits, main review, videos | On the ribbon, without boxes; Maria V. as one large quotation, the sentence about being looked after set large; three portraits on a ribbon, never moving by themselves (24 December). The turning cube is gone |
 | Credentials | Before the headline of the reviews (Paolo, 25 December) |
 | The four steps on the home | Stay as they are: four stops on the page's ribbon. Two mock-ups, an index with a photo and one line with four stops, were not chosen (Paolo, 26 December) |
-| One scene per pathway | Intestino: the ribbon draws the gut, in place of the four coloured cards. Ormoni: a nervous wave that settles, in place of the winding method ribbon. Online: Italy in one line, above the four steps (Paolo, 25 December) |
-| Openings of the condition pages | The gut as Intestino draws it, in the same place, with only that condition's stretch lit; the other three are links beside theirs. In place of the four small drawings, which stay on the cards at the foot (Paolo, 25 December) |
+| One scene per pathway | Ovaio policistico: the ring that settles. Ormoni: a nervous wave that settles. Online: Italy in one line, above the four steps (Paolo, 25 December) |
 | Not chosen | The ribbon ending as a thin line in the footer (passed over twice; the R that fills the last screen was chosen on 26 December); patient stories along the ribbon (passed over twice); the ribbon between before and after; Siena as the hero's background, the ring as the home's hero, Piazza del Campo in place of the skyline |
 | Opening | About 700 ms, once per visit, the logo's ribbon becomes the hero's |
+| Paths | Two: Ovaio policistico, then Ormoni e dimagrimento. Online stays a page of its own; calls are on Google Meet (Riccardo, 26 December) |
 | Repeat visits | Finished hero straight away; scrolling is never locked after the opening |
 
 ## 4. Where everything is
@@ -79,14 +78,14 @@ Static HTML, CSS and JavaScript. Visitors need no build step, but the inner page
 | `js/05-ache.js` | "Ti riconosci?" scroll story, the ribbon that turns into its ground, and the closing marquee |
 | `js/09-solution.js` | "La soluzione": one ribbon that becomes the ring round Riccardo and then the four promises, with its way in and out |
 | `js/06-motion.js` | The opening, page transitions, menu, smooth scroll, reveals, route map |
-| `js/02…`, `js/03…`, `js/07-page.js` | Testimonials, the four-step programme, inner pages |
-| `tools/scenes.mjs`, `js/08-scenes.js` | The scenes (ring, gut, wave, Italy, and Siena on the home): the first draws them into the page, the second moves them and loads only there. The builder writes the skyline into `index.html` between `skyline:start` and `skyline:end`. Styles at the foot of `css/styles.css` |
+| `js/02…`, `js/07-page.js` | Testimonials; the inner pages |
+| `tools/scenes.mjs`, `js/08-scenes.js` | The scenes (ring, wave, Italy, and Siena on the home): the first draws them into the page, the second moves them and loads only there. The builder writes the skyline into `index.html` between `skyline:start` and `skyline:end`. Styles at the foot of `css/styles.css` |
 | `privacy.html`, `brand.html` | Privacy notice; brand guide (hidden from Google) |
-| `tests/*.cjs` | Six test files |
+| `tests/*.cjs` | Four test files |
 | `tools/check-placeholders.sh` | Lists everything that still blocks launch |
 | `set-domain.sh` | Puts the real domain in every file |
 
-**Pages:** home, `ovaio-policistico/`, `intestino/` (with `colon-irritabile`, `gastrite`, `mici`, `sibo`), `ormoni-dimagrimento/`, `come-funziona/`, `online/`, `chi-sono/`, privacy, brand, 404.
+**Pages:** home, `ovaio-policistico/`, `ormoni-dimagrimento/`, `come-funziona/`, `online/`, `chi-sono/`, privacy, brand, 404.
 
 **Home sections, in order:** hero → `#fiducia` (reviews) → `#problema` (Ti riconosci?) → `#casi` (before/after) → `#metodo` → `#come-iniziare` → `#studio` (In studio) → `#recensioni` (videos) → `#domande` → `#parliamone` (the ribbon writes the R).
 
@@ -172,8 +171,7 @@ It scored the site 7.50/10 (6.98 before): design 8.1, usability 7.4, creativity 
 ### One scene per pathway (25 December)
 Paolo's choice of four from the seven mock-ups. The other three stay unbuilt.
 - **Credentials before the reviews:** order only. The hero's slow stretch is as long as before (855px at 1440) and starts about 110px sooner.
-- **Intestino, the gut:** one line in three stretches, held on screen for 150vh (110 on phones). A lit window travels down it and rests on each condition; pointing at a row or at a stretch, or reaching a row by keyboard, sends it there. **The conditions now follow the tract:** gastritis, SIBO, IBS, IBD (before: IBS, SIBO, gastritis, IBD). Which part each one lights is `LIT` in `tools/scenes.mjs`.
-- **The four condition pages open on it** (`tract` in `tools/scenes.mjs`, `.tract` in the CSS): same drawing, same place and size as on Intestino (checked at 1280, 1440 and 1920). On load, or as the page's sweep lifts, the light runs down from the mouth in 1.9 s and rests on the page's own stretch, then its name appears. On phones it waits until the drawing is in view. The labels are real links; pointing at one or reaching it by keyboard sends the light there. Measured: 60 frames a second at a 4x slowdown, Lighthouse 100 in every category on SIBO and Gastrite (phone) and SIBO (desktop).
+- *(The gut drawing on Intestino and on the four condition pages was built here too; it left the site on 26 December.)*
 - **Ormoni, the wave:** drawn on a canvas from one formula, written twice: `still` in `tools/scenes.mjs` (the picture without script) and `at` in `js/08-scenes.js`. Change both. It trembles only while the page moves. On phones it runs down the page and draws only what is on screen.
 - **Online, Italy:** outline from Natural Earth (public domain), smoothed. The dots are decoration, not cities. A thread follows the pointer over the land with the word «Tu», the only new word on the site. The plum twirl beside «In breve» is gone: it crossed Italy's line.
 - **Without script, with reduced motion or in very low windows** all three stand finished and nothing is held.
@@ -269,6 +267,14 @@ Paolo found the section flat and chose version A of three mock-ups, with two req
 - **A fault found and fixed:** on phones and tablets the opening's «Parliamone» did not answer a tap, because the empty layer of the three stops (`.stops`) lay over it. It had been so since 24 December. Every link and button on 14 pages was then tried at 390, 820 and 1440px.
 - **Checked:** the six tests; axe on 14 pages at two sizes; 830 internal links; no script errors; 12 widths from 320 to 2560px; sideways phone; without motion; without JavaScript. Chromium only.
 
+### The gut leaves the site; Riccardo's answers go in (26 December, last)
+- **Removed:** Intestino and its four condition pages, their menus and links, the gut drawing, the four small drawings (`tools/illus.mjs`), the winding method ribbon of those pages, the back pill, the questionnaire's choice, the Monash certificate, the sentence of Maria V.'s review about her gut (a «[…]» stands for it), and the portrait's old file name (`riccardo-camice-01.webp` now). All of it is in the history: commit `e06c4a5` is the last with it.
+- **Removed with it, already unused:** the selector of the old four phases (Intestino / Ormoni), with `js/03-programme-geometry.js` and its two tests. The styles went from 254 to 210 KB, the ribbon's script lost 330 lines. The home was compared section by section with the version before, on a computer and a phone: only the shorter quotation moves it.
+- **Written from his answers, for his approval:** who the ovaio policistico page is for; the new name (PCOS is now called PMOS: *The Lancet*, 12 May 2026; both names are in use until 2028, and Italian sources translate it in different ways, so it stands as initials); how he works with a gynaecologist; his story on Chi sono; calls on Google Meet; the first call lasts 45 minutes; the register of dietitians, number 79 (Chi sono, the last line of every page, privacy, structured data).
+- **The link to his Google profile** is on the home, under Maria V.
+- **The address** is not shown, so the map link, the pin on the skyline and the facts beside the studio's photo are gone from the builder. The privacy page keeps one gap for the professional's legal address, which need not be the studio: the law on websites (D.Lgs. 70/2003, art. 7) asks for a domicile or registered office, the professional body with the number, and the title. Someone qualified decides.
+- **Two headings put right:** the story on Chi sono starts below the ribbon at every width; «a distanza» on Online stays on one line.
+
 ---
 
 ## 6. Still open
@@ -276,18 +282,15 @@ Paolo found the section flat and chose version A of three mock-ups, with two req
 ### Waiting for Riccardo
 `tools/check-placeholders.sh` lists these. None of them shows on the site until it is written: the home's go in `content/riccardo.mjs`, the inner pages' in `content/pages.mjs`, the privacy page's in `privacy.html`.
 
-- **Home:** four real Google reviews (Maria V.'s is real; the row of cards under it comes back with the first one); the address of his Google profile; a name and one line for each video; length of the first visit; his approval of the "Domande" answers, which are drafts based on what the site already says; the same goes for the two about ovaio policistico, used on that page too.
-- **In studio (home):** the **address** (Paolo has decided to show it), days and hours, how to get there; a photo of the way in; his word that the room in the photos is the one in Siena.
-- **Ovaio policistico:** 3–5 lines in his words, how he works with the gynaecologist or the family doctor; any training on it, for the credentials; reviews from people he followed for it.
+- **Home:** four real Google reviews, copied by a person (Google shows this tool a robot check); a name and one line for each video; length of the first visit; his approval of the "Domande" answers, which are drafts based on what the site already says; the same goes for the two about ovaio policistico, used on that page too.
+- **In studio (home):** his word that the room in the photos is the one in Siena; whether to say that the address comes with the appointment.
+- **Ovaio policistico:** his approval of the new text (who it is for, PMOS, the gynaecologist); reviews from people he followed for it.
 - **His approval** of the new words on the home (hero, «Ti riconosci?», the last screen's «Il primo passo lo facciamo insieme.», the questionnaire), of the line that opens Chi sono, and of the four phases on the ovaio policistico page.
-- **Chi sono:** his story in 4–6 lines (a draft from his own notes is on Paolo's plan page, for him to approve), professional register and number if it applies.
+- **Chi sono:** his approval of the story; which Ordine holds number 79; and the title he wants on the site, checked with the Ordine: it says «Nutrizionista» in the headlines and «Dietista, albo n. 79» in Chi sono and at the foot.
 - **The photos:** his approval of the six on the site and of where they stand (the opening of the home first), and the original files (these came through a chat, in small size).
 - **Certificates seen in the photos** (ISAK level one, and the degree's exact title): he must confirm them before they are written on the site.
-- **IBS, gastritis, IBD and SIBO pages, each** (first ask whether the gut stays as a second path): 3–5 lines in his words, how he works with the doctor, two questions with answers.
 - **Ormoni:** who the pathway is for and when a doctor is needed.
-- **Online:** one question with its answer (which call app, what the patient needs).
-- **Privacy:** studio address and email, how long data is kept, who else can read it, hosting provider. (The address comes from `STUDIO` by itself.)
-- **The gut drawing, on Intestino and at the top of the four condition pages:** where each condition sits. As drawn, gastritis and reflux light the stomach, SIBO the small bowel, IBS the large bowel, IBD the end of the small bowel and the large one, in patches.
+- **Privacy:** legal address (not necessarily the studio) and email, how long data is kept, who else can read it, hosting provider.
 - **Online:** the word «Tu» on the map.
 - **Domain name.**
 
@@ -295,7 +298,7 @@ Paolo found the section flat and chose version A of three mock-ups, with two req
 - [ ] Write the missing answers, run the builder, then `./set-domain.sh https://…`
 - [ ] `sh tools/check-placeholders.sh` must report nothing
 - [ ] In `privacy.html`, change `noindex` to `index,follow`
-- [ ] Written consent from the patients in the videos and before/after photos
+- [ ] **Written consent from the patients** in the videos and before/after photos, for this site and for health data. Riccardo is asking for it (26 December): the site doesn't go online with them before. With the gut off the site, he also says whether all three videos stay
 - [ ] Have someone qualified check the privacy text **with the questionnaire beside it** (rewritten on 26 December) and the advertising rules for health professionals (before/after photos, claims)
 - [ ] Captions for the three videos: none yet. `tools/make-captions.py` makes drafts that a person must correct
 - [ ] Decide whether the form should confirm the visitor is over 18: it doesn't ask
@@ -304,7 +307,6 @@ Paolo found the section flat and chose version A of three mock-ups, with two req
 
 ### Small known points
 - In the test browser, which has no graphics card, the desktop icon sequence ran at about 40 frames per second and phones at 60. Paolo was asked to watch it once on a real computer.
-- At 320px the overflow script names `intestino/`: a false alarm, the card title looks right.
 
 ## 7. How to work on it
 
@@ -453,7 +455,7 @@ console.log('errors',err);await b.close()})();
 // overflow.cjs WIDTH : pages that scroll sideways, and text cut off, at one width (try 320 360 390 768 1180 1440 1920)
 const {chromium}=require('playwright'),w=+process.argv[2]||390,U='http://localhost:8766/';
 (async()=>{const b=await chromium.launch();let bad=0;
-for(const u of ['','ovaio-policistico/','chi-sono/','online/','come-funziona/','intestino/','intestino/sibo/','intestino/mici/','intestino/gastrite/','intestino/colon-irritabile/','ormoni-dimagrimento/','privacy.html','brand.html','404.html']){
+for(const u of ['','ovaio-policistico/','chi-sono/','online/','come-funziona/','ormoni-dimagrimento/','privacy.html','brand.html','404.html']){
 const p=await b.newPage({viewport:{width:w,height:w<700?800:900},isMobile:w<700,reducedMotion:'reduce'});await p.goto(U+u);await p.waitForTimeout(700);
 const r=await p.evaluate(()=>{const o=[],d=document.documentElement;if(d.scrollWidth>d.clientWidth+1)o.push('PAGE '+d.scrollWidth);
 document.querySelectorAll('h1,h2:not(.sr-only),h3,.btn,.eyebrow,.lead,blockquote,.tally span').forEach(e=>{const q=e.getBoundingClientRect(),s=getComputedStyle(e);if(!q.width||s.visibility==='hidden')return;if(q.right>innerWidth+1&&q.left>=0&&q.left<innerWidth||e.scrollWidth>e.clientWidth+3&&s.display!=='inline')o.push(e.textContent.trim().slice(0,30))});return o});

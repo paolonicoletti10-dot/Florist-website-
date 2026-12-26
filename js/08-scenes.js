@@ -4,10 +4,6 @@
  *              once as the page opens; scrolling, it settles into a circle
  *   In studio  (the home) Siena's skyline in one line, from left to right,
  *              then the same line round one window with the studio in it
- *   Intestino  a lit stretch of ribbon travels down the gut with the scroll
- *              and rests on each condition; pointing at one calls it there
- *              Each condition's page opens on the same drawing: the light runs
- *              down from the mouth to its own stretch and stays there
  *   Ormoni     the wave draws itself across, nervous at first, then level;
  *              it trembles only while the page is moving
  *   Online     Italy in one line, then the threads leaving Siena; a thread
@@ -49,92 +45,6 @@
     if (again) ask();
   }
   function ask() { if (!raf) raf = requestAnimationFrame(frame); }
-
-  /* — Intestino — */
-  function gut(box) {
-    // (Wide screens hold the whole scene, phones the drawing and its list.)
-    var pin = box.querySelector(".gut__pin"), stage = box.querySelector(".gut__stage");
-    // (`own`: on a condition's page, which one it is; there the names beside
-    // the drawing take the place of the rows.)
-    var own = box.hasAttribute("data-own") ? +box.getAttribute("data-own") : -1, opened = reduce ? 1 : 0, held = !reduce && own >= 0 && !!window.rlOpening;
-    if (held) window.rlOpening.then(function () { held = false; ask(); });
-    var rows = [].slice.call(box.querySelectorAll(".gut__row, .tract__name")), nodes = [].slice.call(box.querySelectorAll(".gut__node"));
-    var tubes = [].slice.call(box.querySelectorAll(".gut__tube")).map(function (g) {
-      return { line: g.querySelector(".gut__line"), from: +g.dataset.from, to: +g.dataset.to, el: g };
-    });
-    var lit = rows.map(function (r) { return [+r.dataset.from, +r.dataset.to]; });
-    var mici = lit.length - 1, a = reduce && own >= 0 ? lit[own][0] : 0, b = !reduce ? 0 : own >= 0 ? lit[own][1] : 1, called = -1, shown = -2, drawn = "";
-    // The scroll's own story: [how far, from, to, which condition].
-    var story = [[0, lit[0], 0], [.1, lit[0], 0], [.24, lit[1], 1], [.36, lit[1], 1], [.5, lit[2], 2], [.62, lit[2], 2], [.72, lit[3], 3], [.86, lit[3], 3], [1, [0, 1], -1]];
-    // A condition's page: down from the mouth to its own stretch, once.
-    function opening(dt) {
-      opened = Math.min(1, opened + dt / 1900);
-      var e = opened < .5 ? 4 * opened * opened * opened : 1 - Math.pow(2 - 2 * opened, 3) / 2;
-      if (opened > .72) box.classList.add("is-open");
-      return [lit[own][0] * clamp(e * 1.7 - .7), lit[own][1] * e, opened > .72 ? own : -1];
-    }
-    function told(at) {
-      if (reduce) return [0, 1, -1];
-      if (at.enter < 1) { var e = ease(at.enter); return [lit[0][0] * clamp(e * 2 - 1), lit[0][1] * e, at.enter > .8 ? 0 : -1]; }
-      for (var i = 1; i < story.length; i++) if (at.run <= story[i][0]) {
-        var p = story[i - 1], q = story[i], k = ease((at.run - p[0]) / (q[0] - p[0]));
-        return [p[1][0] + (q[1][0] - p[1][0]) * k, p[1][1] + (q[1][1] - p[1][1]) * k, k > .5 ? q[2] : p[2]];
-      }
-      return [0, 1, -1];
-    }
-    function draw() {
-      var key = a.toFixed(4) + " " + b.toFixed(4);
-      if (key === drawn) return;
-      drawn = key;
-      tubes.forEach(function (t) {
-        var len = t.to - t.from, f = clamp((a - t.from) / len), n = clamp((b - t.from) / len) - f;
-        // (A dash of no length would still leave its round ends behind.)
-        t.line.style.visibility = n > .001 ? "visible" : "hidden";
-        t.line.style.strokeDasharray = n.toFixed(4) + " 3";
-        t.line.style.strokeDashoffset = (-f).toFixed(4);
-      });
-    }
-    function mark(i) {
-      if (i === shown) return;
-      shown = i;
-      rows.forEach(function (r, j) { r.classList.toggle("is-lit", j === i); });
-      nodes.forEach(function (n, j) { n.classList.toggle("is-lit", j === i); });
-      box.classList.toggle("is-patched", i === mici);
-    }
-    function call(i) { called = i; ask(); }
-    rows.forEach(function (r, i) {
-      r.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") call(i); });
-      r.addEventListener("pointerleave", function () { call(-1); });
-      r.addEventListener("focus", function () { if (r.matches(":focus-visible")) call(i); });
-      r.addEventListener("blur", function () { call(-1); });
-    });
-    // The drawing answers too: a stretch, or its number, calls its condition.
-    var whose = [0, 2, 1];
-    nodes.concat(tubes.map(function (t) { return t.el; })).forEach(function (el, i) {
-      var c = i < nodes.length ? i : whose[i - nodes.length];
-      el.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") call(c); });
-      el.addEventListener("pointerleave", function () { call(-1); });
-      el.addEventListener("click", function () { rows[c].click(); });
-    });
-    box.classList.add("is-live");
-    return function (dt) {
-      if (held) return false;
-      var run = own >= 0 && opened < 1;
-      // (On phones the drawing stands under the words: it waits to be seen.)
-      if (run && !opened) {
-        var r = box.getBoundingClientRect();
-        if (r.top > window.innerHeight * .62) return false;
-        if (r.bottom < 0) dt = 1e4;
-      }
-      var at = own >= 0 || place(box, getComputedStyle(stage).display === "contents" ? pin : stage);
-      if (!run && own < 0 && !at.seen) return false;
-      var t = run ? opening(dt) : called >= 0 || own >= 0 ? lit[called >= 0 ? called : own].concat(called >= 0 ? called : own) : told(at);
-      var k = reduce || run ? 1 : soft(dt, 130), off = Math.max(Math.abs(t[0] - a), Math.abs(t[1] - b));
-      if (off < .0008) { a = t[0]; b = t[1]; } else { a += (t[0] - a) * k; b += (t[1] - b) * k; }
-      draw(); mark(t[2]);
-      return run || off >= .0008;
-    };
-  }
 
   /* — Ormoni — */
   function wave(box) {
@@ -493,7 +403,7 @@
     };
   }
 
-  [["[data-gut]", gut], ["[data-wave]", wave], ["[data-italy]", italy], ["[data-ring]", ring], ["[data-siena]", siena], ["[data-room]", room], ["[data-ending]", ending]].forEach(function (s) {
+  [["[data-wave]", wave], ["[data-italy]", italy], ["[data-ring]", ring], ["[data-siena]", siena], ["[data-room]", room], ["[data-ending]", ending]].forEach(function (s) {
     [].forEach.call(document.querySelectorAll(s[0]), function (el) { var f = s[1](el); if (f) scenes.push(f); });
   });
   if (!scenes.length) return;

@@ -3,102 +3,10 @@
 // without it, or with reduced motion, each stands finished.
 //   ring  Ovaio policistico: an uneven ribbon that settles into a circle
 //   siena the home's «In studio»: Siena's skyline in one line
-//   gut   Intestino: the ribbon draws the gut, a stretch for each condition
-//   tract the four condition pages open on it, each with its own stretch lit
 //   wave  Ormoni: a nervous wave that settles over the four phases
 //   italy Online: Italy in one line, threads leaving Siena
 
 const num = (i) => String(i).padStart(2, "0");
-
-/* — Intestino — in a 600 x 860 box. One line in three stretches, so that the
-   small bowel can pass in front of the large one: a mouth to stomach, b small
-   bowel, c large bowel. `joints` is where they meet, as shares of the whole
-   length; `lit` is the part of the line each condition lights.
-   (Where each condition sits is Riccardo's to approve: HANDOFF.md, "Still open".) */
-const GUT = {
-  a: "M1700 22L560 22C556.8 22 547.2 21.9 540.8 21.9C534.4 21.9 528 21.9 521.6 21.9C515.2 21.8 508.8 21.8 502.5 21.9C496.1 21.9 489.7 21.9 483.3 21.9C476.9 22 470.5 22 464.1 22.1C457.7 22.2 451.3 22.3 444.9 22.4C438.5 22.5 432.1 22.7 425.7 22.9C419.3 23.1 413 23.3 406.6 23.6C400.2 23.9 393.8 24.3 387.4 24.7C381 25.1 374.7 25.6 368.3 26.2C361.9 26.8 355.5 27.3 349.2 28.2C342.9 29 336.5 29.9 330.3 31.3C324.1 32.7 317.8 34.3 311.9 36.6C306 39 300.1 41.9 294.9 45.5C289.8 49.1 284.9 53.6 280.9 58.4C276.8 63.3 273.3 68.9 270.6 74.6C267.9 80.3 265.9 86.5 264.5 92.7C263.1 98.9 262.4 105.4 262.2 111.7C262 118.1 262.3 124.6 263.2 130.9C264.1 137.1 265.2 143.8 267.8 149.4C270.3 155.1 273.9 161.7 278.7 164.9C283.6 168 291.1 169.3 296.9 168.3C302.7 167.3 308.4 162.6 313.5 158.9C318.5 155.1 322.8 150.1 327.4 145.7C332.1 141.4 336.5 136.7 341.4 132.6C346.4 128.6 351.4 124.5 357 121.4C362.5 118.4 368.6 115.7 374.7 114.2C380.8 112.8 387.4 112.3 393.7 112.8C400 113.3 406.5 114.8 412.3 117.1C418.2 119.5 423.9 122.9 428.8 126.9C433.6 130.9 437.9 135.9 441.5 141.1C445.1 146.3 448 152.2 450.2 158.1C452.5 164 454.1 170.3 455.2 176.6C456.3 182.9 456.7 189.3 456.7 195.7C456.7 202.1 456.1 208.5 455 214.8C454 221.1 452.4 227.4 450.4 233.4C448.4 239.4 445.8 245.4 442.8 251C439.8 256.6 436.2 262 432.3 267C428.4 272.1 424 276.8 419.4 281.1C414.7 285.4 409.5 289.4 404.2 292.8C398.8 296.3 393.1 299.2 387.2 301.7C381.4 304.2 375.2 306.2 369 307.8C362.9 309.3 356.5 310.5 350.2 311.1C343.8 311.8 337.4 312.1 331 311.9C324.6 311.6 318.2 310.9 312 309.9C305.7 308.8 299.4 307.3 293.3 305.6C287.1 303.8 281.1 301.7 275.1 299.5C269.1 297.3 263.2 294.7 257.4 292.1C251.5 289.5 246 285.9 240 284",
-  b: "M240 284C234 282.1 227.6 281.3 221.3 280.8C215.1 280.3 208.5 279.8 202.4 281C196.4 282.1 190 284.4 184.9 287.8C179.8 291.2 175.2 296.2 171.8 301.3C168.4 306.5 166 312.7 164.7 318.8C163.3 324.8 163.1 331.4 163.7 337.6C164.3 343.8 165.9 350.2 168.4 355.9C170.8 361.7 174.2 367.3 178.3 372C182.3 376.7 187.4 380.8 192.6 384.2C197.9 387.7 203.8 390.3 209.6 392.6C215.5 394.9 221.6 396.6 227.8 398.1C233.9 399.5 240.2 400.5 246.4 401.4C252.7 402.3 259 402.9 265.3 403.5C271.6 404 277.9 404.4 284.2 404.9C290.5 405.3 296.8 405.7 303.1 406.1C309.4 406.5 315.7 406.8 322 407.2C328.3 407.7 334.7 408 340.9 408.8C347.2 409.6 353.6 410.4 359.6 412.2C365.6 414 371.9 416 377 419.5C382 423 387.8 427.8 389.9 433.1C392 438.3 391.8 446.1 389.4 451.2C387 456.3 380.8 460.7 375.5 463.7C370.2 466.8 363.7 468.2 357.5 469.5C351.4 470.8 345 471.1 338.7 471.5C332.4 471.8 326 471.8 319.7 471.9C313.4 472 307.1 471.9 300.8 472C294.4 472 288.1 472.1 281.8 472.2C275.5 472.3 269.2 472.4 262.8 472.7C256.5 473 250.2 473.2 243.9 474C237.7 474.8 231.3 475.8 225.4 477.7C219.4 479.7 213 482 208.3 485.9C203.6 489.7 198.1 495.3 197.2 500.6C196.2 506 198.9 513.4 202.5 517.9C206 522.4 212.8 525.3 218.5 527.6C224.3 529.8 230.8 530.7 237 531.6C243.3 532.5 249.6 532.7 255.9 533C262.2 533.3 268.6 533.3 274.9 533.5C281.2 533.6 287.5 533.7 293.8 533.9C300.2 534.1 306.5 534.3 312.8 534.6C319.1 534.9 325.4 535.1 331.7 535.5C338 536 344.4 536.4 350.6 537.5C356.8 538.6 363.2 539.7 368.9 542.2C374.6 544.6 381 547.6 384.9 552.1C388.8 556.5 392.3 563.4 392.2 569C392.1 574.5 388.2 581.2 384.1 585.6C380.1 590 373.7 592.9 368 595.2C362.2 597.6 355.8 598.6 349.5 599.5C343.3 600.4 337 600.6 330.6 600.8C324.3 601.1 318 601 311.7 601C305.4 601.1 299 601 292.7 601.1C286.4 601.1 280.1 601.1 273.8 601.2C267.4 601.2 261.1 601.2 254.8 601.4C248.5 601.5 242.1 601.6 235.8 602C229.5 602.4 223.2 602.9 217 603.8C210.7 604.7 204.5 605.9 198.3 607.3C192.2 608.7 186.1 610.6 180.1 612.4C174 614.2 168 616.2 162 618.2C156 620.1 150 622.1 144 624.1C138 626.1 132 628.1 126 630.1C120 632 114.1 634.8 108 636",
-  c: "M108 636C101.9 637.2 95.2 638.5 89.4 637.2C83.5 636 77 632.9 73.1 628.6C69.1 624.2 67.2 617.3 65.5 611.3C63.8 605.4 63.5 598.9 62.9 592.6C62.4 586.3 62.3 579.9 62.2 573.6C62.1 567.3 62.2 561 62.3 554.7C62.4 548.3 62.7 542 62.8 535.7C63 529.4 63.2 523 63.4 516.7C63.5 510.4 63.7 504.1 63.8 497.8C63.9 491.4 63.9 485.1 64 478.8C64 472.5 64 466.1 64.1 459.8C64.2 453.5 64.3 447.2 64.6 440.9C64.9 434.5 65.3 428.2 65.9 421.9C66.6 415.7 67.4 409.3 68.6 403.2C69.8 397 71.2 390.7 73.4 384.8C75.5 378.9 78 372.9 81.6 367.8C85.1 362.7 89.7 357.9 94.8 354.4C99.9 350.8 106 348.3 112 346.5C118 344.8 124.4 344.1 130.7 343.7C137 343.3 143.4 343.6 149.7 343.9C156 344.3 162.3 345.1 168.5 345.9C174.8 346.7 181 347.7 187.3 348.8C193.5 349.8 199.7 350.9 206 351.9C212.2 352.9 218.5 354 224.7 354.9C231 355.9 237.2 356.8 243.5 357.6C249.8 358.4 256 359.2 262.3 359.9C268.6 360.6 274.9 361.3 281.2 361.8C287.5 362.3 293.8 362.7 300.1 363C306.4 363.2 312.8 363.2 319.1 363.1C325.4 362.9 331.7 362.6 338 362.1C344.3 361.6 350.6 360.9 356.9 360.1C363.2 359.2 369.4 358.3 375.6 357.1C381.8 355.9 388 354.6 394.1 353C400.3 351.4 406.3 349.6 412.3 347.6C418.3 345.5 424.1 343.1 430 340.7C435.8 338.3 441.5 335.5 447.4 333.2C453.3 330.8 459.2 328.3 465.3 326.9C471.4 325.5 477.9 324.3 484 324.7C490.2 325.1 496.8 326.5 502.3 329.2C507.8 331.9 513 336.3 516.9 341.1C520.9 345.8 523.7 351.8 525.9 357.6C528.2 363.5 529.3 369.8 530.4 376.1C531.5 382.3 531.9 388.6 532.5 394.9C533 401.2 533.3 407.5 533.6 413.8C533.9 420.2 534.1 426.5 534.3 432.8C534.5 439.1 534.7 445.4 534.9 451.8C535 458.1 535.1 464.4 535.1 470.7C535.2 477.1 535.1 483.4 535.1 489.7C535 496 534.9 502.3 534.7 508.7C534.5 515 534.3 521.3 534 527.6C533.8 533.9 533.5 540.3 533.1 546.6C532.7 552.9 532.3 559.2 531.6 565.5C531 571.8 530.3 578.1 529.2 584.3C528.1 590.5 526.8 596.7 524.9 602.7C523 608.8 520.7 614.7 517.8 620.3C515 625.9 511.6 631.4 507.8 636.4C504.1 641.5 499.8 646.2 495.2 650.6C490.7 654.9 485.7 659 480.5 662.5C475.3 666 469.7 669.1 464 671.8C458.3 674.5 452.2 676.5 446.2 678.4C440.2 680.4 434 681.7 428 683.5C421.9 685.2 415.7 686.8 409.8 689C403.9 691.1 398 693.6 392.4 696.6C386.9 699.5 381.5 703 376.5 706.8C371.5 710.7 366.8 715 362.6 719.7C358.5 724.4 354.6 729.6 351.7 735.1C348.7 740.6 346.4 746.7 345.1 752.8C343.8 758.9 343.4 765.5 344 771.7C344.7 777.9 346.4 784.3 349.1 789.9C351.7 795.5 355.6 800.9 359.9 805.3C364.2 809.8 369.6 813.6 375 816.7C380.5 819.8 386.5 822 392.5 824C398.5 826 404.7 827.3 410.9 828.7C417 830 423.3 831 429.5 832C435.8 832.9 442.1 833.7 448.4 834.4C454.6 835.1 460.9 835.6 467.2 836C473.6 836.5 479.9 836.8 486.2 837C492.5 837.3 498.8 837.5 505.2 837.6C511.5 837.8 517.8 837.9 524.1 838C530.4 838 536.8 838.1 543.1 838.1C549.4 838.2 555.7 838.2 562.1 838.2C568.4 838.2 574.7 838.1 581 838.1C587.4 838.1 596.8 838 600 838H1700",
-  joints: [0, 0.3531, 0.546, 1],
-};
-const LIT = {
-  gastrite: { from: 0.2621, to: 0.3531, node: [453, 250], pin: [457, 205] },
-  sibo: { from: 0.3531, to: 0.546, node: [300, 472], pin: [391, 442] },
-  "colon-irritabile": { from: 0.546, to: 0.7574, node: [534, 452], pin: [533, 540] },
-  // (From the end of the small bowel on, in patches: the rings.)
-  mici: { from: 0.5010, to: 0.7574, node: [64, 470], pin: [500, 620] },
-};
-const PATCHES = [[196, 604], [68, 560], [104, 352], [330, 362], [528, 372], [500, 620]];
-
-const slugOf = (c) => c.href.replace(/\/$/, "").split("/").pop();
-// The line in its three stretches. `lit`: light only that much of it (the
-// still drawing of a condition's page; js/08-scenes.js moves it from there).
-function drawing(lit) {
-  const tube = (k, i) => {
-    const from = GUT.joints[i], to = GUT.joints[i + 1], at = (v) => Math.min(1, Math.max(0, (v - from) / (to - from)));
-    const a = lit ? at(lit.from) : 0, n = lit ? at(lit.to) - a : 1;
-    const dash = !lit ? "" : n > .001 ? ` stroke-dasharray="${n.toFixed(4)} 3" stroke-dashoffset="${(-a).toFixed(4)}"` : ` visibility="hidden"`;
-    return `<g class="gut__tube" data-from="${from}" data-to="${to}"><use class="gut__edge" href="#gut-${k}"/><use class="gut__route" href="#gut-${k}"/><use class="gut__line" href="#gut-${k}"${dash}/></g>`;
-  };
-  return `<defs><linearGradient id="gut-ribbon" gradientUnits="userSpaceOnUse" x1="60" y1="0" x2="200" y2="860"><stop offset="0" stop-color="#51394f"/><stop offset=".5" stop-color="#a8606a"/><stop offset="1" stop-color="#e87c61"/></linearGradient>${["a", "b", "c"].map((k) => `<path id="gut-${k}" pathLength="1" d="${GUT[k]}"/>`).join("")}</defs>
-                  ${tube("a", 0)}
-                  ${tube("c", 2)}
-                  ${tube("b", 1)}
-                  <g class="gut__patches">${PATCHES.map(([x, y], i) => `<circle style="--i:${i}" cx="${x}" cy="${y}" r="27"/>`).join("")}</g>`;
-}
-
-export function gut(cards, head, arrow) {
-  return `<div class="gut" data-gut>
-          <div class="gut__pin">
-            ${head}
-            <div class="gut__stage">
-              <div class="gut__art" aria-hidden="true">
-                <svg viewBox="0 0 600 860" focusable="false">
-                  ${drawing()}
-                  ${cards.map((c, j) => { const [x, y] = LIT[slugOf(c)].node; return `<g class="gut__node" transform="translate(${x} ${y})"><circle r="23"/><text y="6">${num(j + 1)}</text></g>`; }).join("\n                  ")}
-                </svg>
-              </div>
-              <ol class="gut__list">
-${cards.map((c, j) => `                <li><a class="gut__row" href="${c.href}" data-from="${LIT[slugOf(c)].from}" data-to="${LIT[slugOf(c)].to}"><span class="gut__num" aria-hidden="true">${num(j + 1)}</span><span class="gut__name">${c.title}</span><span class="gut__body">${c.body}</span><span class="gut__go" aria-hidden="true">${arrow}</span></a></li>`).join("\n")}
-              </ol>
-            </div>
-          </div>
-        </div>`;
-}
-
-// A condition's page opens on the same drawing, in the same place, with only
-// its own stretch lit; the four names hang beside theirs, down the tract, and
-// the other three are the ways to their pages.
-// (`part` is said for whoever can't see it; `wide` is the short name's width
-// in ems; `out` brings a long one closer, where nothing stands in between.)
-const PLATE = {
-  gastrite: { part: "lo stomaco", wide: 3.5, out: -78 },
-  sibo: { part: "l’intestino tenue", wide: 2.6 },
-  "colon-irritabile": { part: "il colon", wide: 1.65 },
-  mici: { part: "la fine del tenue e il colon", wide: 2.4 },
-};
-export function tract(cards, slug, root) {
-  const own = cards.findIndex((c) => slugOf(c) === slug), { part, wide, out = 0 } = PLATE[slug];
-  const end = (j) => 574 + (j === own ? out : 0);
-  return `<div class="tract${slug === "mici" ? " is-patched" : ""}" data-gut data-own="${own}">
-        <div class="tract__sheet">
-          <div class="tract__art" role="img" aria-label="L’apparato digerente disegnato da un nastro, con un tratto acceso: ${part}.">
-                <svg viewBox="0 0 600 860" aria-hidden="true" focusable="false">
-                  ${drawing(LIT[slug])}
-                  ${cards.map((c, j) => { const [x, y] = LIT[slugOf(c)].pin; return `<g class="tract__pin${j === own ? " is-own" : ""}"><path d="M${x} ${y}H${end(j)}"/>${j === own ? `<circle class="tract__halo" cx="${x}" cy="${y}" r="26"/>` : ""}<circle cx="${x}" cy="${y}" r="${j === own ? 13 : 9}"/></g>`; }).join("\n                  ")}
-                </svg>
-          </div>
-          <ul class="tract__names" aria-label="Disturbi">
-${cards.map((c, j) => {
-    const l = LIT[slugOf(c)], at = `class="tract__name" style="--y:${(l.pin[1] / 8.6).toFixed(2)}%${j === own ? `;--w:${wide};--out:${(out / 860).toFixed(3)}` : ""}" data-from="${l.from}" data-to="${l.to}"`;
-    return j === own
-      ? `            <li><span ${at} aria-current="page">${c.short}</span></li>`
-      : `            <li><a ${at} href="${root}${c.href}">${c.title.replace(" e ", " e&nbsp;")}</a></li>`;
-  }).join("\n")}
-          </ul>
-        </div>
-      </div>`;
-}
 
 /* — Ormoni — the wave. The same sums as `shape` in js/08-scenes.js: u runs
    from 0 to 1 along it, the waves get longer and lower as it goes. Here only
@@ -209,8 +117,7 @@ const SIENA = [
   [1030, 600], [1030, 556], [1150, 556], [1150, 600], [1226, 600], [1226, 682], [1290, 682], [1290, 650], [1330, 624], [1370, 650], [1370, 700],
   [1420, 712, 30], [1560, 690, 80], [1800, 722, 120], [2140, 668, 160], [2500, 716, 160], [2900, 680],
 ];
-// (`here`: the pin on the little house between the two towers, once the site shows the address.)
-export function skyline(here = false) {
+export function skyline() {
   const P = SIENA, n1 = (v) => +v.toFixed(1);
   let d = `M${P[0][0]} ${P[0][1]}`, at = P[0], len = 0;
   const stops = [[0, P[0][0]]], go = (q) => { len += Math.hypot(q[0] - at[0], q[1] - at[1]); at = q; };
@@ -235,8 +142,7 @@ export function skyline(here = false) {
               <path class="siena__bits" data-x="756" d="${bells}"/>
               <path class="siena__bits" data-x="970" d="M927.5 192V171.5a6.5 6.5 0 0 1 13 0V192M934 300v16M934 380v16M934 460v16"/>
               ${[1056, 1083, 1110].map((x, i) => `<path class="siena__lamp" style="--i:${i}" d="M${x} 594V584a7 7 0 0 1 14 0V594Z"/>`).join("")}
-              <path class="siena__line" pathLength="1" d="${d}"/>${here ? `
-              <g transform="translate(836 636)"><g class="siena__here"><path d="M0 0C-7 -15 -27 -28 -27 -48a27 27 0 1 1 54 0C27 -28 7 -15 0 0Z"/><circle cy="-48" r="9.5"/></g></g>` : ""}
+              <path class="siena__line" pathLength="1" d="${d}"/>
             </svg>
           </div>`;
 }

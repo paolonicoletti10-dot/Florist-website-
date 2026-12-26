@@ -1,10 +1,12 @@
 # Pagine dei percorsi: cosa serve da Riccardo
 
-Oggi i percorsi "Intestino" e "Ormoni e dimagrimento" sono 4 passi generici ciascuno. Una pagina dedicata (che si posiziona su ricerche come "nutrizionista Siena IBS" o "dimagrimento ormoni Siena") ha senso solo con contenuto suo, scritto o approvato da lui. Non lo invento: sono affermazioni su salute.
+*(L'intestino è uscito dal sito il 26 dicembre 2026: i percorsi sono Ovaio policistico e Ormoni e dimagrimento.)*
 
-Per ogni percorso (almeno Intestino per cominciare):
+Una pagina dedicata (che si posiziona su ricerche come "nutrizionista Siena ovaio policistico" o "dimagrimento ormoni Siena") ha senso solo con contenuto suo, scritto o approvato da lui. Non lo invento: sono affermazioni su salute.
 
-1. **Per chi è**: quali disturbi segue davvero (IBS, SIBO, gastrite, MICI, altro)? Quali NON segue o indirizza a un medico?
+Per ogni percorso (Ovaio policistico per primo):
+
+1. **Per chi è**: quali situazioni segue davvero? Quali NON segue o indirizza a un medico?
 2. **Primo incontro**: cosa succede, quanto dura, cosa porto (esami, diario alimentare)?
 3. **Come lavora**: i 4 passi con parole sue, con un esempio concreto per passo.
 4. **Tempi realistici**: dopo quanto di solito si notano i primi cambiamenti? (formulazione prudente, senza promesse di guarigione)

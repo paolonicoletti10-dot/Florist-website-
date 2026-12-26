@@ -35,6 +35,8 @@ Checked: 6 of 6 tests pass; full walks of the home page at 1440 and 390; six inn
 
 Site plan, steps 4 and 5. Paolo: prices and the studio address are not shown; placeholders for the rest.
 
+*(26 December 2026: Intestino and its four condition pages have left the site. HANDOFF.md has the current list.)*
+
 - **13 pages**, one template: Percorso Intestino and its four conditions (colon irritabile, SIBO, gastrite e reflusso, MICI), Ormoni e dimagrimento, Online, Come funziona, Chi sono, Storie reali, Domande frequenti, Guide, Contatti. Content in `content/pages.mjs`; `node tools/build-pages.mjs` writes `<slug>/index.html` (plain HTML, nothing changes for visitors), the shared header, phone menu and footer into every page between their markers (index.html and privacy.html too), and `sitemap.xml` (14 pages). Edit the content file, never the generated pages.
 - **Copy** is the site's own wherever it exists (the pathways' four steps, «Cosa ricevi in pratica», his story line, the banner's credentials, the FAQ). Everything only Riccardo can say is a highlighted `[DA COMPLETARE: …]`; `tools/check-placeholders.sh` now checks every page in every folder (46 lines today), and `set-domain.sh` covers them and the builder. Costs: «te li dico prima di iniziare»; the address: «te lo do quando fissiamo l’appuntamento» (flagged for his confirmation).
 - **Each page has its ribbon** (`js/07-page.js`): in from the right edge, one loop beside the hero (in the lane when the hero has his photo), down a lane on the right with «tu sei qui» and the dotted way ahead, and one turn into the questionnaire button's row. Headlines rise line by line, pictures wipe in, chats come in message by message (`js/06-motion.js`, now for `[data-lines]`, `[data-pic]` and any `.chat`).

@@ -9,21 +9,16 @@
 export const ph = (what) => `[DA COMPLETARE: ${what}]`;
 export const isGap = (v) => !v || String(v).includes("[DA COMPLETARE");
 
-// The studio (the home's «In studio», the privacy page, the structured data).
-// With the street in place the link to Google Maps and the pin on the skyline
-// come with it. The link is an ordinary one: nothing loads from Google.
-export const STUDIO = {
-  street: ph("via e numero dello studio"), // "Via … 12"
-  postcode: "",                            // "53100", if he wants it shown
-  when: ph("giorni e orari in cui riceve"),
-  how: ph("come arrivare: a piedi, parcheggio"),
-  map: "",                                 // his own Google Maps link; without it, the address is searched for
-};
+// His number on the dietitians' register (Riccardo, 2026-12-26): Chi sono and
+// every page's last line.
+export const ALBO = "79";
+
+// (The studio's address is not shown on the site: Riccardo, 2026-12-26.)
 
 // His Google profile, and real reviews copied from it word for word, with the
 // name as shown there. From one review up they drift past under Maria V.'s.
 export const GOOGLE = {
-  profile: ph("link al profilo Google"),
+  profile: "https://share.google/SkNcYR6xEV2RQZKPS",
   reviews: [
     { name: "", text: ph("quattro recensioni Google vere, meglio se sull’ovaio policistico") },
   ],
