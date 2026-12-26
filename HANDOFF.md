@@ -14,7 +14,7 @@ For a new Claude chat. First checked against the site on 23 December 2026; each 
 - **Repo:** `paolonicoletti10-dot/Florist-website-`. The name is historical; it holds this site only. Default branch `claude/egida-studio-redesign-yi72e5`; the work since 23 December is on `claude/quirky-clarke-nrbejg`, in a draft pull request.
 - **The repo is public.** Anything committed can be read by anyone. Never commit private details about Paolo, Riccardo or patients.
 - **Preview (private to Paolo):** https://claude.ai/artifact/8jNGKYqmWPkZo5jFwMANjk
-- **Client delivery:** `riccardo-lucioli-sito-2026-12-26-v18.zip`, sent to Paolo in the chat.
+- **Client delivery:** `riccardo-lucioli-sito-2026-12-26-v19.zip`, sent to Paolo in the chat.
 
 This file replaces the handoff of 9 November. `README.md` is the detailed history and is worth searching for a specific part. Keep this file up to date when something here changes.
 
@@ -283,7 +283,7 @@ Paolo found the section flat and chose version A of three mock-ups, with two req
 - **Maria V.'s smaller line** is now the part of her review about ovaio policistico.
 - **One large quotation** each on Ovaio policistico (after the four phases) and on Online (after «In breve»): `voice` on a section in `content/pages.mjs`.
 - **The ribbon into «Ti riconosci?»** now starts from the foot of the Google link and turns only below the reviews (`y0` in `js/05-ache.js`): at least 37px from every word from 1000 to 2560px, until it swells.
-- **Opening hours** (`HOURS`): under «Entra pure.» and on Chi sono. Read off the profile in a holiday week: Riccardo confirms them. The address stays off the site.
+- **Opening hours** (`HOURS`): under «Entra pure.» and on Chi sono. Confirmed as the usual ones by Paolo, 26 December. The address stays off the site.
 - **Length of the home:** 22.1 to 22.9 screens at 1440x900, 22.1 to 22.7 at 390x844.
 - **Checked:** the four tests; axe on 9 pages at two sizes; 440 internal links; no script errors; the section with reduced motion, without JavaScript, by keyboard on a phone size. Chromium only.
 
@@ -295,7 +295,7 @@ Paolo found the section flat and chose version A of three mock-ups, with two req
 `tools/check-placeholders.sh` lists these. None of them shows on the site until it is written: the home's go in `content/riccardo.mjs`, the inner pages' in `content/pages.mjs`, the privacy page's in `privacy.html`.
 
 - **Home:** the go-ahead of the people quoted in the reviews (they speak of their health); a name and one line for each video; length of the first visit; his approval of the "Domande" answers, which are drafts based on what the site already says; the same goes for the two about ovaio policistico, used on that page too.
-- **In studio (home):** his word that the room in the photos is the one in Siena; whether to say that the address comes with the appointment; the opening hours.
+- **In studio (home):** his word that the room in the photos is the one in Siena; whether to say that the address comes with the appointment.
 - **Ovaio policistico:** his approval of the new text (who it is for, PMOS, the gynaecologist).
 - **His approval** of the new words on the home (hero, «Ti riconosci?», the last screen's «Il primo passo lo facciamo insieme.», the questionnaire), of the line that opens Chi sono, and of the four phases on the ovaio policistico page.
 - **Chi sono:** his approval of the story; which Ordine holds number 79; and the title he wants on the site, checked with the Ordine: it says «Nutrizionista» in the headlines and «Dietista, albo n. 79» in Chi sono and at the foot.
