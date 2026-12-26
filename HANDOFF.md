@@ -80,10 +80,9 @@ Static HTML, CSS and JavaScript. Visitors need no build step, but the inner page
 | `js/10-stories.js` | The before/after photos: the four rings, drawn on a canvas from the scroll alone |
 | `js/06-motion.js` | The opening, page transitions, menu, smooth scroll, reveals, route map |
 | `js/07-page.js` | The inner pages |
-| `js/02-offer-testimonials.js` | **Not loaded by any page** since 26 December (only its two tests, `voices-*`, use it). Can go when Paolo says so |
 | `tools/scenes.mjs`, `js/08-scenes.js` | The scenes (ring, wave, Italy, and Siena on the home): the first draws them into the page, the second moves them and loads only there. The builder writes the skyline into `index.html` between `skyline:start` and `skyline:end`. Styles at the foot of `css/styles.css` |
 | `privacy.html`, `brand.html` | Privacy notice; brand guide (hidden from Google) |
-| `tests/*.cjs` | Four test files |
+| `tests/*.cjs` | Three test files: the four rings, the questionnaire, and the videos' previews and player (`voices-media`, which tests `initGallery` in `js/04-ribbon.js`) |
 | `tools/check-placeholders.sh` | Lists everything that still blocks launch |
 | `set-domain.sh` | Puts the real domain in every file |
 
@@ -252,7 +251,7 @@ Paolo found the section flat and chose version A of three mock-ups, with two req
 - **Home, «Entra pure.»**: built that day, taken out on Paolo's word the same evening (see "In studio, one scene" below).
 - **Come funziona, section 4:** type `pair` in `content/pages.mjs` (two photos, two captions, one ribbon).
 - **Chi sono:** the opening has `desk: true` (portrait on the text ribbon); «La mia storia» is type `bio`. Its `body` is still a gap, so for now it shows only the line that was already on the site.
-- **Photos:** `studio-siena-01` (no longer used by any page), `studio-plicometro`, `riccardo-online-01`, `riccardo-scrivania-01`, `riccardo-storia-01`, all in one light grade. The laptop's screen shows the site's own questionnaire. The certificates on the walls are too small to read: keep it so when larger originals arrive.
+- **Photos:** `studio-plicometro`, `riccardo-online-01`, `riccardo-scrivania-01`, `riccardo-storia-01`, all in one light grade. The laptop's screen shows the site's own questionnaire. The certificates on the walls are too small to read: keep it so when larger originals arrive.
 - **The promises rest longer:** each one stands still for about a third of a screen (it was between 0.08 and 0.18). Times at the top of `js/09-solution.js`. All four are now read by screen readers from the start.
 - **One smoothing instead of two:** with a mouse wheel Lenis already smooths the scroll, so the scenes' own delay is halved there (`soft` in `js/08-scenes.js`, and the same idea in 04, 07 and 09). On touch nothing changed.
 - **The coral italic** is no longer in every headline: about half are now in one colour (the rule starts with `.approach__title em`).
@@ -306,6 +305,7 @@ Paolo chose the rings over the sliding photographs, and asked for four different
 - **Speed**, processor slowed, old and new one after the other: on a phone the same (median 16.7 ms a frame); on desktop 33 ms a frame against 100, with software drawing.
 - **Length of the home:** 22.0 to 23.1 screens at 1440x900, 21.8 to 22.9 at 390x844.
 - **Checked:** the new gallery test (1,264 frames at eight sizes) and the other three; axe on 9 pages at two sizes, and on the gallery at five moments; 436 internal links; no script errors; wheel down and back up, keyboard, links straight into the chapters, turning a phone midway; hero and «Ti riconosci?» against the version before. Chromium only.
+- **Deleted** (Paolo, the same day), used by no page: `js/02-offer-testimonials.js` with its test `voices-motion`, and `studio-siena-01.webp`. They are in git at `0a737f5`.
 - **Seen, not touched:** on the inner pages the small drawn sprig above the last headline never shows (`.sprig` in the styles stays clipped). It only leaves a little air.
 
 ---
