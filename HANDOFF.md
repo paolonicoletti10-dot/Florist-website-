@@ -274,6 +274,8 @@ Paolo found the section flat and chose version A of three mock-ups, with two req
 - **The link to his Google profile** is on the home, under Maria V.
 - **The address** is not shown, so the map link, the pin on the skyline and the facts beside the studio's photo are gone from the builder. The privacy page keeps one gap for the professional's legal address, which need not be the studio: the law on websites (D.Lgs. 70/2003, art. 7) asks for a domicile or registered office, the professional body with the number, and the title. Someone qualified decides.
 - **Two headings put right:** the story on Chi sono starts below the ribbon at every width; «a distanza» on Online stays on one line.
+- **The edge twirls** beside the text ran behind the coral words of the headline on Ovaio policistico (new there) and on Ormoni (since it was built). They now curl in on the empty side and clear every word by at least 39px, from 1000 to 2560px.
+- **Checked:** the four tests; axe on 9 pages at two sizes; 440 internal links; no script errors; every button that a scripted sweep could not reach was tapped by hand on a phone size. Lighthouse on the release build, phone: home 85 to 87, Chi sono 96, 100 in the other categories; the version before measured 83 on the same machine the same hour (98 on a faster day), so compare only runs made side by side. Chromium only.
 
 ---
 
