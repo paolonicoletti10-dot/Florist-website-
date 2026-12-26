@@ -117,13 +117,14 @@ export const pages = [
     eyebrow: "Nutrizionista a Siena e online",
     lead: "So cosa significa sentirsi dire che non è niente: per anni ho avuto problemi gastrointestinali. Per questo, qualunque sia il sintomo, parto dall’ascolto.",
     ctaMarquee: true,
-    // (Paolo, 2026-12-08: the big hero, as on the paths; the portrait,
-    // mirrored, so it isn't Intestino's picture twice.)
-    big: { words: ["Riccardo", "Lucioli."], sub: "Ci sono passato anch’io.", photo: "riccardo-intestino.webp", w: 680, h: 961, flip: true,
-      alt: "Riccardo Lucioli, nutrizionista, in camice",
+    // (Paolo, 2026-12-26: a picture of its own, Riccardo at the computer
+    // with the printed band for a desk.)
+    big: { words: ["Riccardo", "Lucioli."], sub: "Ci sono passato anch’io.", photo: "riccardo-scrivania-01.webp", w: 770, h: 720, desk: true,
+      alt: "Riccardo Lucioli, nutrizionista, al lavoro al computer",
       band: "Dietistica, Università di Siena • Certificato Monash per l’IBS • Siena e online • Ci sono passato anch’io • " },
     sections: [
-      { type: "text", eyebrow: "La mia storia", title: "Da paziente <em>a nutrizionista.</em>", body: [ph("la tua storia in 4–6 righe: quando sono iniziati i disturbi, cosa non ha funzionato, perché hai scelto questo lavoro")], quote: { text: "So cosa significa non sentirsi ascoltati.", by: "Riccardo Lucioli" } },
+      { type: "bio", eyebrow: "La mia storia", title: "Da paziente <em>a nutrizionista.</em>", body: [ph("la tua storia in 4–6 righe: quando sono iniziati i disturbi, cosa non ha funzionato, perché hai scelto questo lavoro")], say: "So cosa significa non sentirsi ascoltati.",
+        photo: "riccardo-storia-01.webp", w: 900, h: 1076, alt: "Riccardo Lucioli, in camice, nel suo studio" },
       { type: "list", eyebrow: "Formazione", title: "Cosa ho studiato, <em>dove ricevo.</em>", columns: [
         { h: "Formazione", items: ["Laurea in Dietistica, Università di Siena", "Certificato Monash per l’IBS", ph("iscrizione all’albo e numero, se previsto")] },
         { h: "Dove ricevo", items: ["In studio a Siena", `<a href="online/">Online in tutta Italia</a>`] } ] },
@@ -154,7 +155,9 @@ export const pages = [
         { title: "Inizia il percorso", body: "La prima dieta entro 24–48 ore, poi una call per spiegarti tutto." } ] },
       { type: "list", eyebrow: "In pratica", title: "Cosa ricevi, <em>in pratica.</em>", columns: RICEVI },
       { type: "text", eyebrow: "Costi", title: "E i costi? <em>Te li dico prima di iniziare.</em>", body: ["Il costo dipende dal percorso che ti serve. Nella prima call, che è gratuita e senza impegno, ti spiego tutto chiaramente, prima di iniziare."] },
-      { type: "text", eyebrow: "In studio o online", title: "A Siena o da casa: <em>lo stesso percorso.</em>", body: ["Seguo persone in studio a Siena e online in tutta Italia: si parte allo stesso modo, dal questionario e da una prima call."], link: { href: "online/", label: "Come funziona online" } },
+      { type: "pair", eyebrow: "In studio o online", title: "A Siena o da casa: <em>lo stesso percorso.</em>", lead: "Si parte allo stesso modo, dal questionario e da una prima call.", items: [
+        { photo: "studio-plicometro.webp", w: 760, h: 950, alt: "Il plicometro sulla scrivania dello studio", title: "In studio, a Siena", note: "Ci vediamo di persona." },
+        { photo: "riccardo-online-01.webp", w: 960, h: 1200, alt: "Riccardo Lucioli mostra il questionario sullo schermo del computer", title: "Da casa, online", note: "Seguo persone in tutta Italia.", link: { href: "online/", label: "Come funziona online" } } ] },
     ],
   },
   // (Paolo's choice, 2026-12-25: the first path. The ring that settles is

@@ -134,7 +134,7 @@ export function footer(root, home = false) {
 // and its section too when nothing else is left in it.
 function filled(sections) {
   return sections.map((s) => {
-    if (s.type === "text") { const body = s.body.filter((p) => !isGap(p)); return { ...s, body: body.length ? body : s.until || [] }; }
+    if (s.type === "text" || s.type === "bio") { const body = s.body.filter((p) => !isGap(p)); return { ...s, body: body.length ? body : s.until || [] }; }
     if (s.type === "chat") return { ...s, items: s.items.filter((qa) => !qa.some(isGap)) };
     if (s.type === "list") return { ...s, columns: s.columns.map((c) => ({ ...c, items: c.items.filter((x) => !isGap(x)) })).filter((c) => c.items.length) };
     return s;
@@ -229,6 +229,30 @@ function section(s, root, i) {
           </div>
         </div>`;
     if (s.quote) inner += `\n        <figure class="pg-pull"><span class="pg-pull__mark" aria-hidden="true">“</span><blockquote>${s.quote.text}</blockquote><figcaption><svg class="pg-pull__sig" aria-hidden="true" focusable="false"><use href="#mark"/></svg>${s.quote.by}</figcaption></figure>`;
+  } else if (s.type === "bio") {
+    // «La mia storia» (2026-12-26): the studio in an arch, Riccardo's head out
+    // of its top (one picture), a ribbon passing behind it, the words beside.
+    inner = `<div class="pg-bio">
+          <figure class="pg-bio__pic"><svg class="twirl pg-bio__rib" viewBox="0 0 1440 636" aria-hidden="true" focusable="false"><path pathLength="1" d="M-162 502C30 564 237 490 365 343C493 196 540 49 684 9C876 -42 1051 49 1259 29C1418 14 1530 -37 1721 -74"/></svg><img src="assets/img/${s.photo}" alt="${s.alt}" width="${s.w}" height="${s.h}" loading="lazy" decoding="async"></figure>
+          <div class="pg-bio__text">
+            <p class="eyebrow"><span class="chapter-num" aria-hidden="true">${num(i)}</span>${s.eyebrow}</p>
+            <h2 id="s${i}" data-lines>${s.title}</h2>${s.body.map((p) => `\n            <p class="pg__p">${p}</p>`).join("")}
+            <blockquote class="pg-bio__say">${s.say}</blockquote>
+          </div>
+        </div>`;
+  } else if (s.type === "pair") {
+    // «A Siena o da casa» (2026-12-26): the two ways, side by side, one ribbon
+    // through both.
+    inner = `<div class="pg-head pg-head--split">
+          <p class="eyebrow"><span class="chapter-num" aria-hidden="true">${num(i)}</span>${s.eyebrow}</p>
+          <h2 id="s${i}" data-lines>${s.title}</h2>
+          <p class="lead">${s.lead}</p>
+        </div>
+        <div class="pg-pair">
+          <svg class="twirl pg-pair__rib pg-pair__rib--w" viewBox="0 0 1440 880" aria-hidden="true" focusable="false"><path pathLength="1" d="M-315 654C-52 754 115 528 425 528C592 528 664 377 783 377C902 377 950 528 855 553C759 578 735 415 902 314C1129 188 1427 452 1761 188"/></svg>
+          <svg class="twirl pg-pair__rib pg-pair__rib--n" viewBox="0 0 390 300" aria-hidden="true" focusable="false"><path pathLength="1" d="M-30 214C40 232 66 150 124 142C190 132 168 52 232 40C300 28 330 70 430 34"/></svg>
+${s.items.map((t) => `          <figure class="pg-pair__one"><img src="assets/img/${t.photo}" alt="${t.alt}" width="${t.w}" height="${t.h}" loading="lazy" decoding="async"><figcaption><b>${t.title}</b>${t.note}${t.link ? ` <a href="${t.link.href}">${t.link.label}</a>` : ""}</figcaption></figure>`).join("\n")}
+        </div>`;
   } else if (s.type === "cross") {
     // «Cercavi invece…?» (Paolo, 2026-12-08): the other path, in one card,
     // just before the closing band; the whole card is the link.
@@ -344,7 +368,7 @@ ${s.stories.map((n) => `          <li class="pg-story"><figure class="pg-story__
 // the bottom of his photo.
 function bigHero(p, root, crumbHtml) {
   const b = p.big;
-  return `    <header class="pg-hero pg-hero--big${b.wide ? " pg-hero--big-wide" : ""}${b.flip ? " pg-hero--big-flip" : ""}">
+  return `    <header class="pg-hero pg-hero--big${b.wide ? " pg-hero--big-wide" : ""}${b.flip ? " pg-hero--big-flip" : ""}${b.desk ? " pg-hero--big-desk" : ""}">
       <nav class="crumbs sr-only" aria-label="Sei qui">${crumbHtml}</nav>
       <svg class="hero-big__ribbon" aria-hidden="true" focusable="false"><path pathLength="1"/></svg>
       <p class="eyebrow hero-big__eyebrow">${p.eyebrow}</p>
@@ -607,9 +631,8 @@ ${reviews.map((r) => `            <li><b>${r.name}</b><p>${r.text}</p></li>`).jo
 home = slot(home, "studio", (facts.length ? `
             <dl class="siena__facts">
 ${facts.map(([k, v]) => `              <div><dt>${k}</dt><dd>${v}</dd></div>`).join("\n")}
-            </dl>` : "") + `
-            <p class="siena__go"><a class="btn" href="#questionario" data-open-quiz>Parliamone ${ARROW}</a>${map ? `<a class="siena__map" href="${map}" ${AWAY}>Apri in Google Maps</a>` : ""}</p>
-            `);
+            </dl>` : "") + (map ? `
+            <p class="siena__go"><a class="siena__map" href="${map}" ${AWAY}>Apri in Google Maps</a></p>` : "") + "\n            ");
 home = slot(home, "visit", has(FIRST_VISIT) ? " " + FIRST_VISIT : "");
 for (const [file, v] of Object.entries(VIDEOS)) {
   home = slot(home, file, has(v.name) ? `<i class="vid__name">${v.name}</i>` : "");

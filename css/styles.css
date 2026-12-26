@@ -256,6 +256,9 @@ h3 { color: var(--plum-deep); font-weight: 700; letter-spacing: -0.01em; }
 h2 em, .hero__title em, .approach__title em{ font-style: italic; color: var(--coral-ink); }
 /* The coral words stay together: on the line if they fit, else on their own. */
 h2 em, .stack__card h3 em { display: inline-block; }
+/* (2026-12-26: two colours in every headline had become a habit. About half
+   keep them; the others are all plum, so each chapter has its own voice.) */
+.approach__title em, #videos-title em, #faq-title em, .pg .pg-sec:nth-of-type(even):not(.pg-sec--cross) h2 em { color: inherit; }
 :is(h1, h2, h3, .ache__words, .praise__big, .cross__title, .site-footer__line) em { letter-spacing: var(--serif-ls-em); }
 .stars { color: var(--star); letter-spacing: .08em; }
 
@@ -2066,7 +2069,7 @@ html.lenis, html.lenis body { height: auto; }
 .is-live .sol__hours { display: block; position: absolute; margin: 0; opacity: 0; text-align: center; font: italic 400 min(8.4vw, 15vh)/.8 var(--serif); letter-spacing: -.02em; }
 .sol__hours small { display: block; margin-top: 1.5em; font: 600 var(--fs-label)/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; }
 .is-live .proms { display: block; margin: 0; }
-.is-live .prom { position: absolute; inset: calc(var(--header-h) + 26px) 40vw 7.5vh 5vw; padding: 0; border: 0; visibility: hidden; }
+.is-live .prom { position: absolute; inset: calc(var(--header-h) + 26px) 40vw 7.5vh 5vw; padding: 0; border: 0; opacity: 0; pointer-events: none; }
 .is-live .prom__still { display: none; }
 .is-live .prom h3 { position: absolute; left: 0; top: 50%; margin: 0; translate: 0 -53%; font-size: min(13.6vw, 29vh); line-height: .84; }
 .is-live .prom .sol__row + .sol__row { padding-left: .4em; }
@@ -2580,6 +2583,10 @@ html.lenis, html.lenis body { height: auto; }
 /* (A picture used on another page too: mirrored; `scale`, so the rise
    animation's transform is left alone.) */
 .pg-hero--big-flip .hero-big__fig { scale: -1 1; }
+/* (Chi sono: Riccardo at the computer, the printed band for a desk: he is
+   in front of it, his hands resting on it.) */
+.pg-hero--big-desk .hero-big__fig { justify-self: center; width: 150%; translate: 4% 0; margin-bottom: calc(var(--band-h) * -.36); }
+.pg-hero--big-desk .hero-big__band.marquee { margin-top: calc(var(--band-h) * -.72); }
 .hero-big__copy { grid-column: 1; grid-row: 3; position: relative; z-index: 4; align-self: center; margin-top: clamp(20px, 2vw, 32px); padding-bottom: calc(var(--band-h) * .62 + clamp(60px, 5vw, 80px)); }
 .hero-big__sub { margin: 0; font: italic 400 clamp(26px, 2.2vw, 40px)/1.05 var(--serif); letter-spacing: var(--serif-ls-em); color: var(--coral-ink); }
 .hero-big__copy .lead { margin-top: clamp(16px, 1.6vw, 24px); max-width: min(100%, 22em); font-size: clamp(16px, 1.2vw, 19px); line-height: 1.5; }
@@ -2594,6 +2601,7 @@ html.lenis, html.lenis body { height: auto; }
 .is-ribboned .hero-big__ribbon path { stroke-dashoffset: 0; transition: stroke-dashoffset 3s .45s cubic-bezier(.5, 0, .25, 1); }
 .pg-hero--big .hero-big__title { z-index: 2; }
 .hero-big__fig { z-index: 3 !important; }
+.pg-hero--big-desk .hero-big__fig { z-index: 6 !important; }
 @media (prefers-reduced-motion: reduce) { .is-ribboned .hero-big__ribbon path { transition: none; } }
 @media (max-width: 999px) { .hero-big__ribbon path { stroke-width: clamp(20px, 5.6vw, 32px); } }
 /* On load (Paolo, 2026-12-08, "animate text and buttons reveal"): the
@@ -2634,6 +2642,52 @@ html.lenis, html.lenis body { height: auto; }
   .hero-big__copy { order: 1; } .hero-big__fig { order: 2; } .hero-big__band.marquee { order: 3; }
   .hero-big__copy { padding-bottom: 0; }
   .hero-big__band.marquee { grid-row: auto; }
+}
+@media (max-width: 999px) {
+  .pg-hero--big-desk .hero-big__fig { width: min(100%, 480px); translate: none; margin-bottom: -58px; }
+  .pg-hero--big-desk .hero-big__band.marquee { margin-top: -64px; }
+}
+
+/* «La mia storia» on Chi sono (2026-12-26): the studio in an arch, the head
+   out of its top, a ribbon passing behind it, the words beside. */
+.pg-bio { position: relative; display: grid; gap: 34px 7%; }
+.pg-bio__pic { position: relative; margin: 0; }
+.pg-bio__pic img { position: relative; z-index: 1; display: block; width: 100%; height: auto; }
+.pg-bio__rib { left: -19vw; top: 0; width: 237.5vw; }
+.pg-bio__rib path, .pg-pair__rib path { stroke: var(--coral); stroke-width: 54; }
+/* (On phones the words come first: the opening has just shown the same face.) */
+.pg-bio__text { position: relative; z-index: 1; order: -1; }
+.pg-bio__text h2 { margin-top: 16px; }
+.pg-bio__text .pg__p { margin-top: 18px; font-size: clamp(18px, 1.4vw, 24px); line-height: 1.6; }
+.pg-bio__say { margin: clamp(22px, 2.4vw, 40px) 0 0; max-width: 13em; font: italic 400 calc(clamp(32px, 3.1vw, 60px) * var(--serif-k))/1.06 var(--serif); letter-spacing: var(--serif-ls-em); color: var(--plum-deep); text-wrap: balance; }
+@media (min-width: 1000px), (min-width: 640px) and (max-height: 520px) {
+  .pg-bio { grid-template-columns: minmax(0, .92fr) minmax(0, 1fr); margin-right: -9%; align-items: center; padding-top: 24px; }
+  .pg-bio__rib { left: -8vw; width: 100vw; }
+  .pg-bio__text { order: 0; }
+}
+@media (max-width: 999px) { .pg-bio { margin-right: 0; } }
+
+/* «A Siena o da casa» on Come funziona (2026-12-26): the two ways side by
+   side, the second a step lower, one ribbon through both. */
+.pg-pair { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }
+.pg-pair__rib { left: -24px; top: 0; width: 100vw; }
+.pg-pair__rib--w { display: none; }
+.pg-pair__rib--n path { stroke-width: 28; }
+.pg-pair__one { position: relative; z-index: 1; margin: 0; }
+.pg-pair__one + .pg-pair__one { margin-top: 56px; }
+.pg-pair__one img { display: block; width: 100%; height: auto; aspect-ratio: 3/4; object-fit: cover; object-position: 50% 100%; border-radius: 18px; }
+.pg-pair__one figcaption { margin-top: 14px; font-size: 16px; line-height: 1.45; color: var(--ink-soft); }
+.pg-pair__one b { display: block; margin-bottom: 6px; font: italic 400 calc(clamp(22px, 2.4vw, 46px) * var(--serif-k))/1.05 var(--serif); letter-spacing: var(--serif-ls-em); color: var(--plum-deep); }
+.pg-pair__one a { display: block; width: fit-content; margin-top: 4px; padding: 8px 0; font-weight: 600; color: var(--plum-deep); text-decoration-thickness: 1.5px; text-underline-offset: 6px; transition: color .3s; }
+.pg-pair__one a:hover { color: var(--coral-ink); }
+@media (min-width: 1000px) {
+  .pg-pair { gap: 7%; margin: 64px -9% 0 0; }
+  .pg-pair__rib { left: -8vw; }
+  .pg-pair__rib--w { display: block; }
+  .pg-pair__rib--n { display: none; }
+  .pg-pair__one + .pg-pair__one { margin-top: 6.6vw; }
+  .pg-pair__one img { aspect-ratio: 4/5; border-radius: 26px; }
+  .pg-pair__one figcaption { font-size: clamp(16px, 1.15vw, 22px); }
 }
 
 /* «Cercavi invece…?» (Paolo, 2026-12-08): the other path, one card before
@@ -3026,6 +3080,42 @@ a.tract__name:focus-visible { outline: 2px solid var(--coral); outline-offset: 4
 @media (prefers-reduced-motion: reduce) {
   .pg-hero--ring, .siena { --run: 0px; }
 }
+/* The room (Paolo, 2026-12-26): the skyline's line goes on round one arched
+   window with the studio in it (js/08-scenes.js, room). The drawing keeps to
+   the screen's height; its line runs on past both edges. The window's own
+   place is the drawing's: 790, 40, 470 by 700 on wide screens. */
+.room { position: relative; margin-top: -5vw; padding: 0 0 clamp(64px, 7vw, 120px); overflow: hidden; overflow: clip; }
+.room__art { --u: min(calc(100vw / 1440), calc((100vh - var(--header-h)) / 780)); --u: min(calc(100vw / 1440), calc((100svh - var(--header-h)) / 780)); position: relative; width: calc(1440 * var(--u)); height: calc(800 * var(--u)); margin: 0 calc((100vw - 1440 * var(--u)) * .3) 0 auto; }
+.room__line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.room__line path { fill: none; stroke-width: 12; stroke-linejoin: round; stroke-linecap: round; }
+.room__line--n { display: none; }
+.room__win { position: absolute; left: 54.861%; top: 5%; width: 32.639%; height: 87.5%; margin: 0; overflow: hidden; border-radius: 50% 50% 0 0 / 33.571% 33.571% 0 0; }
+.room__win img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.room.is-live .room__win { clip-path: inset(0 calc((1 - var(--open, 0)) * 100%) 0 0); }
+.room.is-live .room__win img { transform: scale(calc(1.14 - .14 * var(--open, 0))); transform-origin: 50% 100%; }
+.room__side { position: absolute; z-index: 1; left: 8%; top: 46%; width: 37%; translate: 0 -50%; }
+.room__side h3 { font: 400 calc(clamp(52px, 7vw, 132px) * var(--serif-k))/.94 var(--serif); letter-spacing: var(--serif-ls); color: var(--plum-deep); }
+.room__side h3 em { display: block; padding-left: .7em; font-style: italic; letter-spacing: var(--serif-ls-em); }
+.room__side .lead { margin-top: 24px; max-width: 24em; font-size: clamp(17px, 1.32vw, 28px); color: var(--ink-soft); }
+@media (max-width: 999.98px) {
+  .room { margin-top: 0; padding: 0 0 clamp(56px, 9vw, 96px); }
+  .room__art { --u: min(calc(100vw / 390), calc(82vh / 520)); --u: min(calc(100vw / 390), calc(82svh / 520)); width: calc(390 * var(--u)); height: calc(520 * var(--u)); margin: 0 auto; }
+  .room__line--w { display: none; }
+  .room__line--n { display: block; }
+  .room__line path { stroke-width: 9; }
+  .room__win { left: 6.154%; top: 4.615%; width: 87.692%; height: 90.385%; border-radius: 50% 50% 0 0 / 36.383% 36.383% 0 0; }
+  .room__side { position: static; width: auto; translate: none; margin-top: 30px; padding: 0 24px; }
+  .room__side h3 { font-size: calc(clamp(56px, 17vw, 110px) * var(--serif-k)); }
+  .room__side .lead { margin-top: 18px; font-size: var(--fs-body); }
+}
+/* (A phone on its side: the two next to each other again.) */
+@media (max-width: 999.98px) and (max-height: 480px) and (orientation: landscape) {
+  .room { display: flex; align-items: center; }
+  .room__art { flex: none; margin: 0 0 0 5vw; }
+  .room__side { margin: 0; }
+  .room__side h3 { font-size: 9vw; }
+}
+
 
 /* ---------- The first step (Paolo, 2026-12-26) ----------
    The opening in reverse: the ribbon before it is the edge where the page

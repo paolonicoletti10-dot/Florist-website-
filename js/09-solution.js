@@ -127,8 +127,11 @@
       [even((tall ? loop([W + 60, H * .2], W * .52, H * .42, W * .2) : loop([W + 80, H * .3], W * .66, H * .46, Math.min(W * .12, H * .19))).reverse())]];
     // The coral one: it turns round out of sight where the gallery's left.
     var into = even(tall ? loop([W + 40, H * .6], W * .55, H * .7, W * .19) : loop([W + 70, H * .62], W * .61, H * .64, Math.min(W * .11, H * .175)));
+    // (`step`, promise to promise; `D`, the change of figure: what is left, about
+    // a third of a screen, the finished drawing and its words stand still. The
+    // clock's hand and the four checks take a little longer: so do they.)
     // A text taller than the screen goes up by what is missing, at the speed of the page.
-    var over = Math.max(0, Math.round(deep - H)), step = tall ? .58 : .48, D = tall ? .34 : .3, s = 1.12 + over / H, B = [s, s + step, s + 2 * step, s + 3 * step], out = B[3] + D + .22;
+    var over = Math.max(0, Math.round(deep - H)), step = tall ? .65 : .62, D = tall ? .34 : .3, s = 1.3 + over / H, one = s + step + .1, B = [s, one, one + step, one + 2 * step], out = B[3] + D + .44;
     T = { over: over, D: D, B: B, out: out, end: out + .5 };
     geo = { key: key, W: W, H: all, dpr: dpr, g: g, o: o, tall: tall, into: into, thin: tall ? Math.max(26, W * .08) : Math.min(56, W * .037), band: tall ? Math.max(42, W * .115) : Math.min(150, W * .078), full: far(into, W, all), last: far(F[5][0], W, all) };
     hours.style.left = g.x + "px"; hours.style.top = g.y + "px";
@@ -245,7 +248,9 @@
     proms.forEach(function (q, i) {
       var a = B[i] + D * (i ? .32 : .5), z = i < 3 ? B[i + 1] : T.out, inn = i ? 1 : ramp(p, a, a + .1), off = ease(ramp(p, z, z + .17));
       var here = p > a && off < 1, text = Math.min(ramp(p, a + .08, a + .2), 1 - ramp(p, z, z + .09));
-      set(q.li, "visibility", here ? "visible" : "hidden");
+      // (Out of sight, not out of the page: a screen reader reads all four in
+      // order wherever the scroll is.)
+      show(q.li, here ? 1 : 0);
       if (!here) return;
       show(q.label, inn * (i < 3 ? 1 : 1 - ramp(p, z, z + .1)));
       up(q.num, (1 - land(ramp(p, a, a + .16))) * 110 - off * 112);
@@ -264,10 +269,11 @@
   function frame(time) {
     raf = 0;
     if (!live || !geo) return;
-    // A little after the scroll, like the gallery, so a wheel's steps never show.
+    // A little after the scroll, like the gallery, so a wheel's steps never show
+    // (half as much where the page itself already glides).
     var y = -sec.getBoundingClientRect().top / geo.g.H, away = y < -.4 || y > T.end + 1.1, goal = Math.max(-.1, Math.min(T.end + .02, y));
     if (now === null || away) now = goal;
-    else now += (goal - now) * (1 - Math.exp(-Math.min(64, then ? time - then : 16.7) / 70));
+    else now += (goal - now) * (1 - Math.exp(-Math.min(64, then ? time - then : 16.7) / (window.siteLenis ? 35 : 70)));
     if (Math.abs(goal - now) < .0004) now = goal;
     if (now !== seen) { seen = now; render(now); }
     then = now === goal ? 0 : time;

@@ -2,7 +2,8 @@
  * studio, drawn by tools/scenes.mjs:
  *   Ovaio policistico  an uneven ribbon comes in from the right and goes round
  *              once as the page opens; scrolling, it settles into a circle
- *   In studio  (the home) Siena's skyline in one line, from left to right
+ *   In studio  (the home) Siena's skyline in one line, from left to right,
+ *              then the same line round one window with the studio in it
  *   Intestino  a lit stretch of ribbon travels down the gut with the scroll
  *              and rests on each condition; pointing at one calls it there
  *              Each condition's page opens on the same drawing: the light runs
@@ -21,6 +22,9 @@
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
   var ease = function (v) { return v * v * (3 - 2 * v); };
+  // How much of the way to go in this frame. (Where the page itself already
+  // glides, a scene follows it twice as closely: two delays would add up.)
+  var soft = function (dt, ms) { return 1 - Math.exp(-dt / (window.siteLenis ? ms * .5 : ms)); };
   var scenes = [], raf = 0, last = 0;
 
   // How far a scene has come: `enter` from its top showing low on the screen
@@ -125,7 +129,7 @@
       var at = own >= 0 || place(box, getComputedStyle(stage).display === "contents" ? pin : stage);
       if (!run && own < 0 && !at.seen) return false;
       var t = run ? opening(dt) : called >= 0 || own >= 0 ? lit[called >= 0 ? called : own].concat(called >= 0 ? called : own) : told(at);
-      var k = reduce || run ? 1 : 1 - Math.exp(-dt / 130), off = Math.max(Math.abs(t[0] - a), Math.abs(t[1] - b));
+      var k = reduce || run ? 1 : soft(dt, 130), off = Math.max(Math.abs(t[0] - a), Math.abs(t[1] - b));
       if (off < .0008) { a = t[0]; b = t[1]; } else { a += (t[0] - a) * k; b += (t[1] - b) * k; }
       draw(); mark(t[2]);
       return run || off >= .0008;
@@ -224,7 +228,7 @@
       else { var r = body.getBoundingClientRect(); to = (window.innerHeight * .74 - r.top - 24) / c.long; if (to > 1) to = 1 + (to - 1) * 3; to = Math.max(0, Math.min(end + .02, to)); }
       if (cur === null) cur = to;
       var off = to - cur;
-      cur = Math.abs(off) < .0006 ? to : cur + off * (1 - Math.exp(-dt / 110));
+      cur = Math.abs(off) < .0006 ? to : cur + off * soft(dt, 110);
       // (On phones what is on screen changes with every step of the page.)
       var now = cur + (wide ? "" : " " + window.scrollY);
       if (now !== was) { was = now; draw(cur, clamp(cur)); }
@@ -267,7 +271,7 @@
       else { var r = svg.getBoundingClientRect(); to = clamp((window.innerHeight * .86 - r.top) / (r.height * .95)); }
       if (cur === null) cur = to;
       var off = to - cur;
-      cur = Math.abs(off) < .0008 ? to : cur + off * (1 - Math.exp(-dt / 120));
+      cur = Math.abs(off) < .0008 ? to : cur + off * soft(dt, 120);
       dash(main, cur);
       islands.forEach(function (el, i) { dash(el, clamp((cur - when[i][0]) / (when[i][1] - when[i][0]))); });
       box.classList.toggle("is-home", cur > .5);
@@ -354,7 +358,7 @@
       var to = room > 40 ? clamp((parseFloat(getComputedStyle(pin).top) - top) / (room * .85)) : clamp((Math.min(vh * .46, r.top + window.scrollY) - r.top) / (vh * .4));
       if (calm === null) calm = to;
       var off = to - calm;
-      calm = Math.abs(off) < .0008 ? to : calm + off * (1 - Math.exp(-dt / 120));
+      calm = Math.abs(off) < .0008 ? to : calm + off * soft(dt, 120);
       var e = open < .5 ? 2 * open * open : 1 - Math.pow(2 - 2 * open, 2) / 2;
       var head = S[0][0] + (TURN - S[0][0]) * e, now = head.toFixed(4) + " " + calm.toFixed(4);
       if (now !== was) { was = now; draw(head, ease(calm)); }
@@ -383,7 +387,7 @@
       else { var a = svg.getBoundingClientRect(); to = clamp((window.innerHeight * .92 - a.top - a.height * .4) / (window.innerHeight * .6)); }
       if (cur === null) cur = to;
       var off = to - cur;
-      cur = Math.abs(off) < .0008 ? to : cur + off * (1 - Math.exp(-dt / 120));
+      cur = Math.abs(off) < .0008 ? to : cur + off * soft(dt, 120);
       if (cur !== was) {
         was = cur;
         // From the screen's left edge to its right one, whatever its width.
@@ -393,6 +397,41 @@
         past.setAttribute("width", (x + 1500).toFixed(1));
         bits.forEach(function (b) { b.el.classList.toggle("is-on", x >= b.x); });
         box.classList.toggle("is-lit", x >= 1226);
+      }
+      return Math.abs(off) >= .0008;
+    };
+  }
+
+  /* — In studio: the room — */
+  // The line goes along the ground, up one side of the window, over it and
+  // away; the photograph is uncovered under it as it crosses.
+  function room(box) {
+    var art = box.querySelector(".room__art"), win = box.querySelector(".room__win");
+    // `data-at`: along the line to the window's left foot, its side, its arch; then where its two sides stand.
+    var lines = [].slice.call(box.querySelectorAll(".room__line")).map(function (svg) { return { svg: svg, path: svg.querySelector("path"), at: svg.getAttribute("data-at").split(" ").map(Number) }; });
+    if (reduce) return null;
+    var cur = null, was = -1;
+    box.classList.add("is-live");
+    window.addEventListener("resize", function () { was = -1; });
+    return function (dt) {
+      var r = art.getBoundingClientRect(), vh = window.innerHeight;
+      if ((r.bottom < -100 || r.top > vh + 100) && cur !== null) return false;
+      var from = vh * .84, to = clamp((from - r.top) / (from - Math.max(72, Math.min(vh * .3, vh - r.height))));
+      if (cur === null) cur = to;
+      var off = to - cur;
+      cur = Math.abs(off) < .0008 ? to : cur + off * soft(dt, 120);
+      if (cur !== was) {
+        was = cur;
+        lines.forEach(function (n) {
+          var m = n.svg.getScreenCTM(), a = n.at;
+          if (!m || !n.svg.clientWidth) return;
+          var up = a[0] + a[1], over = up + a[2], down = over + a[1];
+          var P = [[0, a[0] - a[3] + -m.e / m.a - 30], [.12, a[0]], [.32, up], [.74, over], [.92, down], [1, down + (window.innerWidth - m.e) / m.a - a[4] + 40]], i = 1;
+          while (i < 5 && cur > P[i][0]) i++;
+          var l = P[i - 1][1] + (P[i][1] - P[i - 1][1]) * clamp((cur - P[i - 1][0]) / (P[i][0] - P[i - 1][0]));
+          n.path.style.strokeDasharray = l.toFixed(1) + " 9999";
+          win.style.setProperty("--open", ((1 - Math.cos(Math.PI * clamp((l - up) / a[2]))) / 2).toFixed(4));
+        });
       }
       return Math.abs(off) >= .0008;
     };
@@ -436,7 +475,7 @@
         : 2 * clamp((start - r.top) / (start - top)) - 1;
       if (cur === null) cur = to;
       var off = to - cur;
-      cur = Math.abs(off) < .001 ? to : cur + off * (1 - Math.exp(-dt / 120));
+      cur = Math.abs(off) < .001 ? to : cur + off * soft(dt, 120);
       if (cur !== was) {
         was = cur;
         // Coming up, its end climbs from the foot of the window, half as fast
@@ -454,7 +493,7 @@
     };
   }
 
-  [["[data-gut]", gut], ["[data-wave]", wave], ["[data-italy]", italy], ["[data-ring]", ring], ["[data-siena]", siena], ["[data-ending]", ending]].forEach(function (s) {
+  [["[data-gut]", gut], ["[data-wave]", wave], ["[data-italy]", italy], ["[data-ring]", ring], ["[data-siena]", siena], ["[data-room]", room], ["[data-ending]", ending]].forEach(function (s) {
     [].forEach.call(document.querySelectorAll(s[0]), function (el) { var f = s[1](el); if (f) scenes.push(f); });
   });
   if (!scenes.length) return;

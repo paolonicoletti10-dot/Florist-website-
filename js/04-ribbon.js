@@ -1717,7 +1717,7 @@
       var dt = lastTick !== null ? Math.max(0, Math.min(64, now - lastTick)) : 16.7;
       var offscreen = ticker.y > at.top + at.run + st.V || ticker.y + st.V < at.top;
       if (current === null || offscreen) current = target;
-      else current += (target - current) * (1 - Math.exp(-dt / 85));
+      else current += (target - current) * (1 - Math.exp(-dt / (window.siteLenis ? 45 : 85)));
       if (Math.abs(target - current) < .000015) current = target;
       lastTick = current === target ? null : now;
       var p = current;

@@ -238,7 +238,7 @@
       // 0.15 s behind), so it glides round the loop instead of jumping.
       var target = reduce ? jr.total : lengthFor(vh * .72 - o.top), now = performance.now();
       if (jr.cur === null || reduce) jr.cur = target;
-      else jr.cur += (target - jr.cur) * (1 - Math.exp(-(now - (jr.t || now)) / 150));
+      else jr.cur += (target - jr.cur) * (1 - Math.exp(-(now - (jr.t || now)) / (window.siteLenis ? 80 : 150)));
       jr.t = now;
       var len = jr.cur;
       if (Math.abs(target - jr.cur) > .5) ask(); else jr.t = 0;

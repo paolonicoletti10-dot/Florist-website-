@@ -1,6 +1,6 @@
-# Handoff: Riccardo Lucioli website (25 December 2026)
+# Handoff: Riccardo Lucioli website (26 December 2026)
 
-For a new Claude chat. Everything here was checked against the site on 23 December 2026, as of commit `a1217f8`.
+For a new Claude chat. First checked against the site on 23 December 2026; each later piece of work has its own part in section 5, with the date.
 
 **To start the new chat:** open it on the repository `paolonicoletti10-dot/Florist-website-`, attach **the latest client zip**, and write: *"Read HANDOFF.md first, then wait for my request."*
 
@@ -10,11 +10,11 @@ For a new Claude chat. Everything here was checked against the site on 23 Decemb
 
 - **What it is:** the website of Riccardo Lucioli, nutritionist in Siena and online. The site leads with **ovaio policistico (PCOS)** and with **the studio in Siena**; gut problems (IBS, SIBO, gastritis, IBD) and hormones and weight are the other paths. Made by Paolo, who is Egida Studio.
 - **State:** design and build are finished to the current requests. The site is **not online**. It is waiting for Riccardo's material (section 6).
-- **No request is open.** After the fourth review the words were brought into line and new mock-ups are on Paolo's plan page, waiting for his choice: see the end of section 5.
+- **Waiting for Paolo's choice** (pictures on the plan page): the four steps on the home, the portrait in the home's opening, a photo on Ovaio policistico and one on Intestino. See the end of section 5.
 - **Repo:** `paolonicoletti10-dot/Florist-website-`. The name is historical; it holds this site only. Default branch `claude/egida-studio-redesign-yi72e5`; the work since 23 December is on `claude/quirky-clarke-nrbejg`, in a draft pull request.
 - **The repo is public.** Anything committed can be read by anyone. Never commit private details about Paolo, Riccardo or patients.
 - **Preview (private to Paolo):** https://claude.ai/artifact/8jNGKYqmWPkZo5jFwMANjk
-- **Client delivery:** `riccardo-lucioli-sito-2026-12-25-v11.zip`, sent to Paolo in the chat.
+- **Client delivery:** `riccardo-lucioli-sito-2026-12-26-v15.zip`, sent to Paolo in the chat.
 
 This file replaces the handoff of 9 November. `README.md` is the detailed history and is worth searching for a specific part. Keep this file up to date when something here changes.
 
@@ -44,6 +44,9 @@ This file replaces the handoff of 9 November. `README.md` is the detailed histor
 | Hero on phones | Option B: Riccardo wrapped in the ribbon, all the symptoms on it |
 | Hero | «Ovaio policistico, senza diete impossibili.» with four symptoms: Ciclo irregolare, Acne, Peso, Poca energia (Paolo, 25 December; the gut's four stood there before) |
 | Studio in Siena | Chapter 05 of the home: Siena's skyline in one line (Paolo, 25 December) |
+| Studio photo on the home | One tall window under the skyline, with the address beside it as soon as it arrives (Paolo left this one to us, 26 December) |
+| Come funziona, «A Siena o da casa» | The caliper and the laptop on one ribbon (left to us, 26 December) |
+| Chi sono | Opens on the desk, with the laptop on the ribbon (Paolo, 26 December). The story is a picture and words side by side; its text waits for Riccardo |
 | Ovaio policistico page | First of the paths everywhere; it opens on the ring that settles (Paolo, 25 December) |
 | Way into «Ti riconosci?» | The ribbon comes in from the left, loops over itself on the right and swells into the chapter's plum, after the two26 site. Coral where it comes in, plum by the loop: confirmed; the wave of words that stood there is gone (Paolo, 25 December). The one before the last section stays |
 | Icons in circles | Centred for the eye, not by the box |
@@ -240,7 +243,22 @@ Paolo found the section flat and chose version A of three mock-ups, with two req
 - On coral every word is deep plum (about 5:1); cream on coral is only 2.65:1, so it is for drawings, never for words. The header turns coral through `rlGround("coral", …)`.
 - `#metodo` lands on the finished scene through a negative `scroll-margin-top`. «Come iniziare» comes up under the last loop by a negative margin (`-62svh`) and stays hidden until the cream is full (`.is-held`).
 - **The printed ribbons in «Come iniziare» are gone from the home** (two ribbons side by side right after this scene); the pathway pages keep theirs.
-- **Photo:** `riccardo-studio-01.webp`, cut out on this machine from one of the nine photos Riccardo sent on 26 December. The others (desk, studio with the certificates, caliper, scale, three portraits) are not on the site yet and not in this repository.
+- **Photo:** `riccardo-studio-01.webp`, cut out on this machine from one of the nine photos Riccardo sent on 26 December. Five more are in place since the same day (next part); the scale and two portraits are not used and not in this repository.
+
+### Riccardo's photos in three places, and the sixth review (26 December)
+- **Home, «Entra pure.»** (`.room`, right after the skyline): one line runs along the ground, goes up and round an arched window and on; the photo of the studio is uncovered as it closes (`room` in `js/08-scenes.js`). The two lines, wide and narrow, are written by hand in `index.html`. «Dove», «Quando», «Come arrivare» and the Google Maps link stand beside it and are drawn only when `STUDIO` is filled (tried with made-up lines at four sizes: they fit). The WhatsApp button stays in the section above.
+- **Come funziona, section 4:** type `pair` in `content/pages.mjs` (two photos, two captions, one ribbon).
+- **Chi sono:** the opening has `desk: true` (portrait on the text ribbon); «La mia storia» is type `bio`. Its `body` is still a gap, so for now it shows only the line that was already on the site.
+- **Photos:** `studio-siena-01`, `studio-plicometro`, `riccardo-online-01`, `riccardo-scrivania-01`, `riccardo-storia-01`, all in one light grade. The laptop's screen shows the site's own questionnaire. The certificates on the walls are too small to read: keep it so when larger originals arrive.
+- **The promises rest longer:** each one stands still for about a third of a screen (it was between 0.08 and 0.18). Times at the top of `js/09-solution.js`. All four are now read by screen readers from the start.
+- **One smoothing instead of two:** with a mouse wheel Lenis already smooths the scroll, so the scenes' own delay is halved there (`soft` in `js/08-scenes.js`, and the same idea in 04, 07 and 09). On touch nothing changed.
+- **The coral italic** is no longer in every headline: about half are now in one colour (the rule starts with `.approach__title em`).
+- **The questionnaire** says before starting that answers are optional and that the visitor sends the message.
+- **Length of the home:** 22.3 screens (20.9 before): the window adds one, the slower promises the rest. Both mock-ups of the four steps give one back.
+- **Kept on purpose:** the before/after gallery (Paolo, 25 December), Instrument Serif, the ribbon, the ending. Splitting `js/04-ribbon.js` into modules is planned for the Developer Award.
+- **Checked:** the six tests; axe on 14 pages at two sizes; 828 internal links; no script errors and nothing loaded from outside on six pages; no sideways scroll from 320 to 2560px, nor on a phone held sideways; the new sections without motion and without JavaScript. Chromium only.
+
+---
 
 ## 6. Still open
 
@@ -248,11 +266,11 @@ Paolo found the section flat and chose version A of three mock-ups, with two req
 `tools/check-placeholders.sh` lists these. None of them shows on the site until it is written: the home's go in `content/riccardo.mjs`, the inner pages' in `content/pages.mjs`, the privacy page's in `privacy.html`.
 
 - **Home:** four real Google reviews (Maria V.'s is real; the row of cards under it comes back with the first one); the address of his Google profile; a name and one line for each video; length of the first visit; his approval of the "Domande" answers, which are drafts based on what the site already says; the same goes for the two about ovaio policistico, used on that page too.
-- **In studio (home):** the **address** (Paolo has decided to show it), days and hours, how to get there; which of the new studio photos to use, and one of the way in.
+- **In studio (home):** the **address** (Paolo has decided to show it), days and hours, how to get there; a photo of the way in; his word that the room in the photos is the one in Siena.
 - **Ovaio policistico:** 3–5 lines in his words, how he works with the gynaecologist or the family doctor; any training on it, for the credentials; reviews from people he followed for it.
 - **His approval** of the new words on the home (hero, «Ti riconosci?», the last screen's «Il primo passo lo facciamo insieme.», the questionnaire), of the line that opens Chi sono, and of the four phases on the ovaio policistico page.
-- **Chi sono:** which of the new photos to use, his story in 4–6 lines, professional register and number if it applies.
-- **Come funziona:** which of the new photos to use (caliper and scale fit the first visit).
+- **Chi sono:** his story in 4–6 lines (a draft from his own notes is on Paolo's plan page, for him to approve), professional register and number if it applies.
+- **The photos:** his approval of the six on the site and of where they stand, and the original files (these came through a chat, in small size).
 - **Certificates seen in the photos** (ISAK level one, and the degree's exact title): he must confirm them before they are written on the site.
 - **IBS, gastritis, IBD and SIBO pages, each** (first ask whether the gut stays as a second path): 3–5 lines in his words, how he works with the doctor, two questions with answers.
 - **Ormoni:** who the pathway is for and when a doctor is needed.
