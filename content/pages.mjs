@@ -116,7 +116,7 @@ export const pages = [
     ctaMarquee: true,
     ring: { word: "PCOS" },
     sections: [
-      { type: "text", twirl: ["l", "blush"], eyebrow: "In breve", title: "Ovaio policistico: <em>cosa sapere.</em>", body: [ // (Riccardo's answer of 2026-12-26, for him to approve. The new name: The Lancet, 12 May 2026; Italian sources differ on how to translate it, so it stands as initials.)
+      { type: "text", twirl: ["r", "blush"], eyebrow: "In breve", title: "Ovaio policistico: <em>cosa sapere.</em>", body: [ // (Riccardo's answer of 2026-12-26, for him to approve. The new name: The Lancet, 12 May 2026; Italian sources differ on how to translate it, so it stands as initials.)
         "È un percorso per le donne che hanno i sintomi dell’ovaio policistico: ciclo irregolare, peli in eccesso, acne, peso in più, difficoltà a restare incinta.",
         "La PCOS ha un nome nuovo: dal 2026 si chiama PMOS, perché riguarda gli ormoni e il metabolismo, non solo le ovaie. Per qualche anno troverai tutti e due i nomi." ], link: { href: "online/", label: "Il percorso anche online" } },
       { type: "rules", eyebrow: "Il mio metodo", title: "Quattro fasi, <em>al tuo ritmo.</em>", label: "Il mio metodo",
@@ -148,8 +148,8 @@ export const pages = [
         lead: "Non una dieta lampo: un percorso in quattro fasi, costruito sulla tua situazione e adattato nel tempo.",
         steps: ORMONI_STEPS },
       { type: "stack", eyebrow: "In pratica", title: "Cosa ricevi, <em>in pratica.</em>", lead: `Cosa succede, concretamente, quando inizi: dalla prima dieta al supporto di ogni settimana, in studio a Siena o <a href="online/">online</a>.`, cards: RICEVI_STACK },
-      { type: "text", twirl: ["l", "blush"], eyebrow: "Per chi è", title: "Quando il peso <em>non cambia.</em>", body: [ph("per chi è questo percorso: quali situazioni ormonali segui e quando serve il medico")], link: { href: "ovaio-policistico/", label: "Hai l’ovaio policistico? La sua pagina" }, until: ["Un ciclo che salta, la pelle che cambia, un peso che non si muove. E nessuno che ti spieghi perché."] },
-      { type: "chat", layout: "stack", twirl: ["r", "plum"], eyebrow: "Domande", title: "Prima di scrivermi, <em>le domande di tutti.</em>", items: FAQ_BASE.slice(0, 3) },
+      { type: "text", twirl: ["r", "blush"], eyebrow: "Per chi è", title: "Quando il peso <em>non cambia.</em>", body: [ph("per chi è questo percorso: quali situazioni ormonali segui e quando serve il medico")], link: { href: "ovaio-policistico/", label: "Hai l’ovaio policistico? La sua pagina" }, until: ["Un ciclo che salta, la pelle che cambia, un peso che non si muove. E nessuno che ti spieghi perché."] },
+      { type: "chat", layout: "stack", twirl: ["l", "plum"], eyebrow: "Domande", title: "Prima di scrivermi, <em>le domande di tutti.</em>", items: FAQ_BASE.slice(0, 3) },
       { type: "cross", href: "ovaio-policistico/", title: "Ovaio <em>policistico?</em>", body: "Ciclo irregolare, acne, peli in eccesso, peso: un percorso pensato per la PCOS, ora PMOS.", photo: "riccardo-camice-01.webp", w: 680, h: 961 },
     ],
   },
