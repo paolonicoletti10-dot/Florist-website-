@@ -245,7 +245,7 @@ Paolo found the section flat and chose version A of three mock-ups, with two req
 - On coral every word is deep plum (about 5:1); cream on coral is only 2.65:1, so it is for drawings, never for words. The header turns coral through `rlGround("coral", …)`.
 - `#metodo` lands on the finished scene through a negative `scroll-margin-top`. «Come iniziare» comes up under the last loop by a negative margin (`-62svh`) and stays hidden until the cream is full (`.is-held`).
 - **The printed ribbons in «Come iniziare» are gone from the home** (two ribbons side by side right after this scene); the pathway pages keep theirs.
-- **Photo:** `riccardo-studio-01.webp`, cut out on this machine from one of the nine photos Riccardo sent on 26 December. Seven more are in place since the same day (next two parts); the scale is not used and not in this repository.
+- **Photo:** `riccardo-studio-01.webp`, cut out on this machine from one of the nine photos Riccardo sent on 26 December. Six of the nine are on the site (next two parts), two of them in two places: the one with the laptop here and on Come funziona, the one that opens the home also beside the story on Chi sono. The scale, the leaf and the empty desk are not used and not in this repository.
 
 ### Riccardo's photos in three places, and the sixth review (26 December)
 - **Home, «Entra pure.»** (`.room`, right after the skyline): one line runs along the ground, goes up and round an arched window and on; the photo of the studio is uncovered as it closes (`room` in `js/08-scenes.js`). The two lines, wide and narrow, are written by hand in `index.html`. «Dove», «Quando», «Come arrivare» and the Google Maps link stand beside it and are drawn only when `STUDIO` is filled (tried with made-up lines at four sizes: they fit). The WhatsApp button stays in the section above.
@@ -280,7 +280,7 @@ Paolo found the section flat and chose version A of three mock-ups, with two req
 - **Ovaio policistico:** 3–5 lines in his words, how he works with the gynaecologist or the family doctor; any training on it, for the credentials; reviews from people he followed for it.
 - **His approval** of the new words on the home (hero, «Ti riconosci?», the last screen's «Il primo passo lo facciamo insieme.», the questionnaire), of the line that opens Chi sono, and of the four phases on the ovaio policistico page.
 - **Chi sono:** his story in 4–6 lines (a draft from his own notes is on Paolo's plan page, for him to approve), professional register and number if it applies.
-- **The photos:** his approval of the eight on the site and of where they stand (the opening of the home first), and the original files (these came through a chat, in small size).
+- **The photos:** his approval of the six on the site and of where they stand (the opening of the home first), and the original files (these came through a chat, in small size).
 - **Certificates seen in the photos** (ISAK level one, and the degree's exact title): he must confirm them before they are written on the site.
 - **IBS, gastritis, IBD and SIBO pages, each** (first ask whether the gut stays as a second path): 3–5 lines in his words, how he works with the doctor, two questions with answers.
 - **Ormoni:** who the pathway is for and when a doctor is needed.
