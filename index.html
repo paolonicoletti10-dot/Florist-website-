@@ -256,14 +256,26 @@
           </blockquote>
           <figcaption><b>Maria V.</b> Recensione su Google</figcaption>
         </figure>
-        <!-- Four more reviews, standing still, and the link to his profile:
+        <!-- Four more reviews, a list that opens (js/11-reviews.js), and the link to his profile:
              written by tools/build-pages.mjs from content/riccardo.mjs. -->
         <!-- google:start -->
-        <ul class="reviews rise" aria-label="Altre recensioni su Google">
-          <li><blockquote><p>«Soffro di PCOS, una condizione che mi ha sempre messa a disagio, nonostante le molteplici diete, e non mi ha mai fatta sentire capita e ascoltata al 100%. […] Sin da subito si è mostrato disponibile, empatico e comprensivo.»</p></blockquote><p class="reviews__by"><b>Chiara B.</b> Recensione su Google</p></li>
-          <li><blockquote><p>«Il percorso è stato strutturato passo dopo passo, riadattato al bisogno e rivisto nelle differenti fasi, con confronti settimanali costanti. Pertanto non aspettatevi una dieta “per tutti”, ma una dieta cucita su misura per voi.»</p></blockquote><p class="reviews__by"><b>Silvia R.</b> Recensione su Google</p></li>
-          <li><blockquote><p>«Mi hanno incuriosito i suoi video perché parlava proprio dei problemi che stavo affrontando io in quel momento, cioè di PCOS […]. Mi è piaciuto subito il modo in cui lavora in modo davvero attento e professionale non lascia mai nulla al caso.»</p></blockquote><p class="reviews__by"><b>Arianna M.</b> Recensione su Google</p></li>
-          <li><blockquote><p>«Spiega tutto in maniera precisa ma allo stesso tempo semplice, e ti aiuta a capire il perché delle cose. Attraverso il cibo mi ha insegnato ad ascoltare il mio corpo e a capire di cosa avesse realmente bisogno.»</p></blockquote><p class="reviews__by"><b>Redi V.</b> Recensione su Google</p></li>
+        <ul class="reviews" aria-label="Altre recensioni su Google">
+          <li class="rise"><details data-ribbon="threads">
+            <summary><b class="reviews__who">Chiara B.</b> <span class="reviews__line">«Disponibile, empatico <em>e comprensivo.</em>»</span></summary>
+            <div class="reviews__more"><div><p class="reviews__by">Recensione su Google</p><blockquote><p>«Soffro di PCOS, una condizione che mi ha sempre messa a disagio, nonostante le molteplici diete, e non mi ha mai fatta sentire capita e ascoltata al 100%. […] Sin da subito si è mostrato <b>disponibile, empatico e comprensivo</b>.»</p></blockquote></div></div>
+          </details></li>
+          <li class="rise"><details data-ribbon="stitches" class="is-on" open>
+            <summary><b class="reviews__who">Silvia R.</b> <span class="reviews__line">«Una dieta <em>cucita su misura</em> per voi.»</span></summary>
+            <div class="reviews__more"><div><p class="reviews__by">Recensione su Google</p><blockquote><p>«Il percorso è stato strutturato passo dopo passo, riadattato al bisogno e rivisto nelle differenti fasi, con confronti settimanali costanti. Pertanto non aspettatevi una dieta “per tutti”, ma <b>una dieta cucita su misura per voi</b>.»</p></blockquote></div></div>
+          </details></li>
+          <li class="rise"><details data-ribbon="ring">
+            <summary><b class="reviews__who">Arianna M.</b> <span class="reviews__line">«Non lascia mai <em>nulla al caso.</em>»</span></summary>
+            <div class="reviews__more"><div><p class="reviews__by">Recensione su Google</p><blockquote><p>«Mi hanno incuriosito i suoi video perché parlava proprio dei problemi che stavo affrontando io in quel momento, cioè di PCOS […]. Mi è piaciuto subito il modo in cui lavora in modo davvero attento e professionale <b>non lascia mai nulla al caso</b>.»</p></blockquote></div></div>
+          </details></li>
+          <li class="rise"><details data-ribbon="wave">
+            <summary><b class="reviews__who">Redi V.</b> <span class="reviews__line">«Mi ha insegnato ad <em>ascoltare il mio corpo.</em>»</span></summary>
+            <div class="reviews__more"><div><p class="reviews__by">Recensione su Google</p><blockquote><p>«Spiega tutto in maniera precisa ma allo stesso tempo semplice, e ti aiuta a capire il perché delle cose. Attraverso il cibo <b>mi ha insegnato ad ascoltare il mio corpo</b> e a capire di cosa avesse realmente bisogno.»</p></blockquote></div></div>
+          </details></li>
         </ul>
         <p class="praise__all"><a href="https://share.google/SkNcYR6xEV2RQZKPS" target="_blank" rel="noopener">Leggi tutte le recensioni su Google</a></p>
         <!-- google:end -->
@@ -764,6 +776,7 @@
   <script src="js/09-solution.js"></script>
   <script src="js/10-stories.js"></script>
   <script src="js/04-ribbon.js"></script>
+  <script src="js/11-reviews.js"></script>
   <script src="assets/vendor/lenis.min.js"></script>
   <script src="js/06-motion.js"></script>
   <script src="js/08-scenes.js"></script>

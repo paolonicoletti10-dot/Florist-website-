@@ -576,6 +576,15 @@
 
   /* ---------- The page's ribbon ---------- */
 
+  // A review that opens (js/11-reviews.js) only pushes down what comes after it,
+  // and nothing here is measured from there: the page is taken as if they were
+  // all closed, so a click neither rebuilds the ribbon nor moves the page.
+  function opened(J) {
+    var h = 0;
+    J.querySelectorAll(".reviews [open] .reviews__more").forEach(function (n) { h += n.offsetHeight; });
+    return h;
+  }
+
   // The slow stretch. Approaching "Dal sintomo a un nuovo equilibrio" the
   // hero (with its ribbon and lines) moves at a fraction of the scroll while
   // the scroll draws the rest of the ribbon, and it lands on the frame Paolo
@@ -608,7 +617,7 @@
     J.style.setProperty("--proof-space", "0px");
     var proof = { from: 0, len: 0, shift: 0 }, bn = J.querySelector(".creds"), rv = J.querySelector(".praise__all") || J.querySelector(".reviews, .praise"), pr = J.querySelector("#problema");
     if (pin.len && bn && rv && pr) {
-      var top = bn.getBoundingClientRect().top + window.scrollY, bottom = rv.getBoundingClientRect().bottom + window.scrollY;
+      var top = bn.getBoundingClientRect().top + window.scrollY, bottom = rv.getBoundingClientRect().bottom + window.scrollY - opened(J);
       // Starts once the credentials are up in the screen, ends as the ribbon
       // turns under the reviews (js/05-ache.js), which then moves with the page.
       var f2 = bottom - vh * .72;
@@ -874,7 +883,7 @@
       // (offsetHeight, not scrollHeight: the ribbon's own SVG keeps the old
       // scroll height, so a shorter layout would go unnoticed and the
       // ribbon would meet the stages' edges lower than they are.)
-      return [J.clientWidth,J.offsetHeight,stage&&stage.clientWidth,stage&&stage.clientHeight,
+      return [J.clientWidth,J.offsetHeight-opened(J),stage&&stage.clientWidth,stage&&stage.clientHeight,
         intro&&intro.offsetHeight].join(":");
     }
     var builtStamp = "";
@@ -995,10 +1004,11 @@
     // Late layout shifts (videos, images, fonts) move the anchors: rebuild
     // whenever the journey changes height.
     if (window.ResizeObserver) {
-      var lastH = J.offsetHeight;
+      var lastH = J.offsetHeight - opened(J);
       new ResizeObserver(function () {
-        if (Math.abs(J.offsetHeight - lastH) < 2) return;
-        lastH = J.offsetHeight; clearTimeout(timer); timer = setTimeout(rebuild, 120);
+        var h = J.offsetHeight - opened(J);
+        if (Math.abs(h - lastH) < 2) return;
+        lastH = h; clearTimeout(timer); timer = setTimeout(rebuild, 120);
       }).observe(J);
     }
 
@@ -1048,15 +1058,6 @@
         apply(current); kick();
       }
     };
-  }
-
-  // On phones the four reviews are a row to swipe: the keyboard reaches it too.
-  function initReviews() {
-    var row = document.querySelector(".reviews");
-    if (!row || !window.ResizeObserver) return;
-    new ResizeObserver(function () {
-      if (row.scrollWidth > row.clientWidth + 1) row.tabIndex = 0; else row.removeAttribute("tabindex");
-    }).observe(row);
   }
 
   // Elements that rise in once they come on screen (credentials, the large review).
@@ -1478,7 +1479,6 @@
       }, { threshold: .3 });
       drawn.forEach(function (n) { dio.observe(n); });
     }
-    initReviews();
     initRise();
     initStops();
     initReel();

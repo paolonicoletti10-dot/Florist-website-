@@ -570,13 +570,34 @@ h2 em, .stack__card h3 em { display: inline-block; }
 .rise { transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
 .has-ribbon .rise:not(.is-in) { opacity: 0; transform: translateY(14px); }
 
-/* Four more reviews (2026-12-26): their own words, standing still, no boxes. Two
-   columns inside the ribbon's margin; on phones one row to swipe. */
-.reviews { list-style: none; position: relative; z-index: 1; margin: clamp(48px, 5vw, 96px) auto 0; padding: 0; width: min(72vw, 1500px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(36px, 3.4vw, 64px) clamp(40px, 6vw, 120px); text-align: left; }
-.reviews li { padding-top: clamp(16px, 1.4vw, 24px); border-top: 1px solid rgba(74, 40, 62, .2); }
-.reviews blockquote p { font: italic 400 calc(clamp(22px, 1.75vw, 38px) * var(--serif-k))/1.22 var(--serif); letter-spacing: var(--serif-ls-em); color: var(--plum-deep); text-wrap: pretty; }
-.reviews__by { margin-top: 14px; font-size: var(--fs-label); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-.reviews__by b { color: var(--plum-deep); margin-right: .5em; }
+/* Four more reviews (2026-12-26), a list that opens (js/11-reviews.js): a name
+   and one line each, and the whole passage under it. No boxes. The rule of an
+   open row is a small ribbon, drawn a different way in each. */
+.reviews { --who: max(148px, 13vw); list-style: none; position: relative; z-index: 1; width: min(72vw, 1500px); margin: clamp(48px, 5.4vw, 104px) auto 0; padding: 0; text-align: left; }
+.reviews li { position: relative; border-top: 1px solid rgba(74, 40, 62, .2); }
+.reviews li:last-child { border-bottom: 1px solid rgba(74, 40, 62, .2); }
+.reviews__ink { position: absolute; left: 0; top: 0; width: 100%; height: 1px; overflow: visible; pointer-events: none; }
+.reviews__ink path { fill: none; stroke: url(#reviews-ribbon); stroke-width: clamp(4.5px, .42vw, 9px); stroke-linecap: round; stroke-linejoin: round; }
+.reviews__ink .reviews__thread { stroke-width: clamp(2.5px, .2vw, 4px); }
+.reviews:not(.is-live) [open]::before { content: ""; position: absolute; left: 0; right: 0; top: -3px; height: 5px; border-radius: 3px; background: linear-gradient(90deg, #e87c61, #a8606a 55%, #51394f); }
+.reviews summary { display: grid; grid-template-columns: var(--who) minmax(0, 1fr) 20px; align-items: baseline; padding: clamp(18px, 1.75vw, 36px) 0; list-style: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.reviews summary::-webkit-details-marker { display: none; }
+.reviews summary:focus-visible { outline: 2px solid var(--coral); outline-offset: 5px; border-radius: 6px; }
+.reviews summary::after { content: ""; align-self: center; width: 20px; height: 20px; color: var(--plum-deep); background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat, linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat; transition: transform .5s cubic-bezier(.2, .7, .2, 1), background-size .35s; }
+.reviews:not(.is-live) [open] summary::after, .reviews .is-on summary::after { transform: rotate(180deg); background-size: 100% 2px, 2px 0; }
+.reviews__who { font-size: var(--fs-label); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--plum-deep); }
+.reviews__line { font: italic 400 clamp(31px, 3.5vw, 72px)/1.06 var(--serif); letter-spacing: var(--serif-ls-em); color: var(--plum-deep); text-wrap: balance; }
+.reviews__line em { font-style: inherit; transition: color .35s; }
+.reviews:not(.is-live) [open] em, .reviews .is-on em { color: var(--coral-ink); }
+@media (hover: hover) { .reviews summary:hover em { color: var(--coral-ink); } }
+.reviews__more > div { display: grid; grid-template-columns: var(--who) minmax(0, 38em); padding: 0 44px clamp(26px, 2.8vw, 54px) 0; font-size: var(--fs-lead); }
+.reviews blockquote { margin: 0; }
+.reviews blockquote p { line-height: 1.5; color: var(--ink-soft); text-wrap: pretty; }
+.reviews blockquote b { font-weight: 600; color: var(--plum-deep); }
+.reviews__by { max-width: 12em; padding-top: .55em; font-size: var(--fs-label); font-weight: 600; line-height: 1.5; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.reviews.is-live .reviews__more > div { transition: opacity .45s ease .1s, transform .6s cubic-bezier(.2, .7, .2, 1) .06s; }
+.reviews.is-live details:not(.is-on) .reviews__more > div { opacity: 0; transform: translateY(-10px); transition-duration: .2s, .4s; transition-delay: 0s; }
+@media (prefers-reduced-motion: reduce) { .reviews summary::after, .reviews__line em, .reviews.is-live .reviews__more > div { transition: none; } }
 .reviews + .praise__all { margin-top: clamp(34px, 3vw, 56px); }
 @media (min-width: 760px) and (max-width: 999.98px) { .reviews { width: min(86vw, 100%); } }
 
@@ -2492,8 +2513,10 @@ main:has(.ending) + .site-footer .site-footer__cols { border-top: 1px solid rgba
 .pg-voice { margin-top: clamp(64px, 8vw, 150px); text-align: center; }
 .pg-voice .praise__big { margin-top: 0; font-size: clamp(34px, 4.2vw, 84px); line-height: 1.06; }
 @media (max-width: 759px) {
-  .reviews { width: auto; margin-left: -16px; margin-right: -16px; padding: 0 24px 6px; display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 24px; scrollbar-width: none; overscroll-behavior-x: contain; }
-  .reviews::-webkit-scrollbar { display: none; }
-  .reviews li { flex: 0 0 min(74vw, 330px); scroll-snap-align: start; }
+  .reviews { width: auto; margin-left: 8px; margin-right: 8px; }
+  .reviews summary { grid-template-columns: minmax(0, 1fr) 20px; column-gap: 18px; row-gap: 9px; padding: 20px 0 19px; }
+  .reviews summary::after { grid-area: 1 / 2 / 3 / 3; }
+  .reviews__more > div { display: flex; flex-direction: column-reverse; gap: 12px; padding: 0 0 28px; }
+  .reviews__by { max-width: none; padding: 0; }
   .pg-voice { padding: 0; }
 }

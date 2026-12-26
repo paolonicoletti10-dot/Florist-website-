@@ -506,10 +506,19 @@ const slot = (html, key, inner) => {
 };
 const has = (v) => !isGap(v), AWAY = 'target="_blank" rel="noopener"';
 const reviews = GOOGLE.reviews.filter((r) => has(r.name) && has(r.text));
+// The passage, with the words of its line marked where they stand in it.
+const passage = (r) => {
+  const line = r.line.replace(/<\/?em>/g, "").replace(/\.$/, ""), at = r.text.toLowerCase().indexOf(line.toLowerCase());
+  if (at < 0) throw new Error(`${r.name}: «${line}» is not in the passage`);
+  return r.text.slice(0, at) + "<b>" + r.text.slice(at, at + line.length) + "</b>" + r.text.slice(at + line.length);
+};
 let home = readFileSync(HOME, "utf8");
 home = slot(home, "google", (reviews.length ? `
-        <ul class="reviews rise" aria-label="Altre recensioni su Google">
-${reviews.map((r) => `          <li><blockquote><p>«${r.text}»</p></blockquote><p class="reviews__by"><b>${r.name}</b> Recensione su Google</p></li>`).join("\n")}
+        <ul class="reviews" aria-label="Altre recensioni su Google">
+${reviews.map((r) => `          <li class="rise"><details data-ribbon="${r.ribbon}"${r.open ? ' class="is-on" open' : ""}>
+            <summary><b class="reviews__who">${r.name}</b> <span class="reviews__line">«${r.line}»</span></summary>
+            <div class="reviews__more"><div><p class="reviews__by">Recensione su Google</p><blockquote><p>«${passage(r)}»</p></blockquote></div></div>
+          </details></li>`).join("\n")}
         </ul>` : "") + (has(GOOGLE.profile) ? `
         <p class="praise__all"><a href="${GOOGLE.profile}" ${AWAY}>Leggi tutte le recensioni su Google</a></p>` : "") + "\n        ");
 home = slot(home, "hours", `

@@ -74,15 +74,16 @@ Static HTML, CSS and JavaScript. Visitors need no build step, but the inner page
 | `content/riccardo.mjs` | What only Riccardo can say, for the home: the studio, his Google profile and reviews, the first visit, the videos' names. Fill a line, run the builder, and it appears |
 | `tools/build-pages.mjs` | Writes the inner pages, `404.html` and `sitemap.xml`, and puts the shared header, menu and footer into every page, home and privacy included |
 | `css/styles.css` | All styles; colours, fonts and sizes are variables at the top |
-| `js/04-ribbon.js` | The home page's ribbon, hero, reviews and questionnaire |
+| `js/04-ribbon.js` | The home page's ribbon, hero, videos and questionnaire |
 | `js/05-ache.js` | "Ti riconosci?" scroll story, the ribbon that turns into its ground, and the closing marquee |
 | `js/09-solution.js` | "La soluzione": one ribbon that becomes the ring round Riccardo and then the four promises, with its way in and out |
 | `js/10-stories.js` | The before/after photos: the four rings, drawn on a canvas from the scroll alone |
+| `js/11-reviews.js` | The four Google reviews: a list that opens, with a small ribbon for each |
 | `js/06-motion.js` | The opening, page transitions, menu, smooth scroll, reveals, route map |
 | `js/07-page.js` | The inner pages |
 | `tools/scenes.mjs`, `js/08-scenes.js` | The scenes (ring, wave, Italy, and Siena on the home): the first draws them into the page, the second moves them and loads only there. The builder writes the skyline into `index.html` between `skyline:start` and `skyline:end`. Styles at the foot of `css/styles.css` |
 | `privacy.html`, `brand.html` | Privacy notice; brand guide (hidden from Google) |
-| `tests/*.cjs` | Three test files: the four rings, the questionnaire, and the videos' previews and player (`voices-media`, which tests `initGallery` in `js/04-ribbon.js`) |
+| `tests/*.cjs` | Four test files: the four rings, the questionnaire, the four reviews, and the videos' previews and player (`voices-media`, which tests `initGallery` in `js/04-ribbon.js`) |
 | `tools/check-placeholders.sh` | Lists everything that still blocks launch |
 | `set-domain.sh` | Puts the real domain in every file |
 
@@ -280,7 +281,7 @@ Paolo found the section flat and chose version A of three mock-ups, with two req
 
 ### Four real reviews and the opening hours (26 December, evening)
 - **The reviews** (Paolo copied them from the Google profile) are in `content/riccardo.mjs`: Chiara B., Silvia R., Arianna M., Redi V. Passages word for word, checked against the originals by a script; `[…]` marks every cut inside one. First name and initial only, no stars (not all came with a rating). Left out: weight, the cycle, other professionals, the gut.
-- **How they look:** four quotations standing still, two by two, without boxes; one row to swipe on phones. They take the place of the drifting cards the row was built with, which cut every review after three lines and gave each one five stars by itself.
+- **How they looked** (until later that night, see «The reviews, a list that opens»): four quotations standing still, two by two, without boxes; one row to swipe on phones. They took the place of the drifting cards the row was built with, which cut every review after three lines and gave each one five stars by itself.
 - **Maria V.'s smaller line** is now the part of her review about ovaio policistico.
 - **One large quotation** each on Ovaio policistico (after the four phases) and on Online (after «In breve»): `voice` on a section in `content/pages.mjs`.
 - **The ribbon into «Ti riconosci?»** now starts from the foot of the Google link and turns only below the reviews (`y0` in `js/05-ache.js`): at least 37px from every word from 1000 to 2560px, until it swells.
@@ -307,6 +308,16 @@ Paolo chose the rings over the sliding photographs, and asked for four different
 - **Checked:** the new gallery test (1,264 frames at eight sizes) and the other three; axe on 9 pages at two sizes, and on the gallery at five moments; 436 internal links; no script errors; wheel down and back up, keyboard, links straight into the chapters, turning a phone midway; hero and «Ti riconosci?» against the version before. Chromium only.
 - **Deleted** (Paolo, the same day), used by no page: `js/02-offer-testimonials.js` with its test `voices-motion`, and `studio-siena-01.webp`. They are in git at `0a737f5`.
 - **Seen, not touched:** on the inner pages the small drawn sprig above the last headline never shows (`.sprig` in the styles stays clipped). It only leaves a little air.
+
+### The reviews, a list that opens (26 December, night)
+Paolo: on desktop the four reviews looked like huge blocks of text. Of three mock-ups he chose B, a list that opens.
+- **A row** is a name and one line of that person's own words; it opens on the whole passage, where the same words are marked. The four passages are the same as before. Any number can be open, so the row you click never moves; Silvia R.'s is open from the start, to show what the rows do (`open` in `content/riccardo.mjs`).
+- **The words:** `line` in `content/riccardo.mjs`. The builder stops if a line is not, word for word, in its own passage.
+- **The ribbons:** the rule of an open row is drawn a different way in each, after what it says (`ribbon`): two threads that join, stitches, a line that ends on its ring, a wave that settles. Each draws once, when its row opens; with a mouse a closed row shows the first bit of it. Nothing moves by itself.
+- **Plain `<details>`:** they work without the script and from the keyboard. With reduced motion they open at once.
+- **The page doesn't move:** `opened()` in `js/04-ribbon.js` takes the open passages off the heights it measures. Without it, every click rebuilt the page's ribbon (40 to 70 ms) and recalculated the slow stretch.
+- **Length of the home:** 23.1 to 23.2 screens at 1440x900, 22.9 to 23.4 at 390x844.
+- **Checked:** the new test (four ribbons at five widths) and the other three; axe on 9 pages at two sizes, and on this section with every row open; 437 internal links; no script errors; clicks in a hurry, keyboard, reduced motion, no JavaScript, 320 to 2560px; the big ribbon at least 37px from every word, rows open or closed; the chapters below look the same with the rows open. Chromium only.
 
 ---
 
