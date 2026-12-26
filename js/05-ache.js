@@ -513,7 +513,7 @@
      of the cards stands on the screen (`foot`, in screens); while there are no
      cards yet, the foot of the review. */
   var turn = (function () {
-    var svg = document.querySelector(".turn"), proof = svg && svg.closest(".proof"), cards = proof && (proof.querySelector(".reviews") || proof.querySelector(".praise__all") || proof.querySelector(".praise"));
+    var svg = document.querySelector(".turn"), proof = svg && svg.closest(".proof"), cards = proof && (proof.querySelector(".praise__all") || proof.querySelector(".reviews") || proof.querySelector(".praise"));
     if (!cards) return null;
     var path = svg.querySelector("path"), band = svg.querySelector("linearGradient"), stops = band.querySelectorAll("stop"), t = null, drawn = -1, wide = -1;
     root.classList.add("has-turn");
@@ -535,7 +535,7 @@
       // far side, over the top, down across itself and away to the side.
       var w = big ? Math.min(150, W * .078) : Math.max(42, W * .115), P = [], mark = {}, i;
       var r = big ? Math.min(W * .13, V * .2) : W * .19, xa = W * (big ? .36 : .34), ya = w / 2 + V * (big ? .07 : .115) + r;
-      var x0 = big ? W * .935 : W, y0 = big ? first * .34 : V * .03;
+      var x0 = big ? W * .935 : W, y0 = big ? Math.max(first * .34, V * -.05) : V * .03; // (It turns only below the reviews.)
       // Short straight steps joined round: a plain polyline still swells
       // cleanly when it is far wider than its own turns.
       function add(x, y) { x = W - x; y += foot; var q = P[P.length - 1]; P.push([x, y, q ? q[2] + Math.hypot(x - q[0], y - q[1]) : 0]); }

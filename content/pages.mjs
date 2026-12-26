@@ -6,7 +6,7 @@
 // blocks launch on. `until`: the site's own words, standing in for a gap that
 // would take its section with it.
 // Prices are not shown, by choice.
-import { ph, ALBO } from "./riccardo.mjs";
+import { ph, ALBO, HOURS, VOICE_PCOS, VOICE_ONLINE } from "./riccardo.mjs";
 
 // A page title held to ~60 characters (what Google shows): the name only where it fits.
 const fit = (t) => (t + " · Riccardo Lucioli").length <= 60 ? t + " · Riccardo Lucioli" : t;
@@ -68,7 +68,7 @@ export const pages = [
         photo: "riccardo-storia-01.webp", w: 900, h: 1076, alt: "Riccardo Lucioli, in camice, nel suo studio" },
       { type: "list", eyebrow: "Formazione", title: "Cosa ho studiato, <em>dove ricevo.</em>", columns: [
         { h: "Formazione", items: ["Laurea in Dietistica, Università di Siena", `Dietista, iscritto all’albo dei dietisti: n. ${ALBO}`] },
-        { h: "Dove ricevo", items: ["In studio a Siena", `<a href="online/">Online in tutta Italia</a>`] } ] },
+        { h: "Dove ricevo", items: [`In studio a Siena: ${HOURS.map(([d, t]) => `${d.toLowerCase()} ${t}`).join(", ")}`, `<a href="online/">Online in tutta Italia</a>`] } ] },
       { type: "rules", label: "Come lavoro", eyebrow: "Come lavoro", title: "Dal sintomo <em>a un nuovo equilibrio.</em>", lead: `Capiamo insieme cosa scatena il problema e costruiamo un percorso nutrizionale sostenibile, nel tempo. Due percorsi: <a href="ovaio-policistico/">ovaio policistico</a> e <a href="ormoni-dimagrimento/">ormoni e dimagrimento</a>.`, steps: [
         { title: "Analisi personalizzata", body: "Ascolto la tua storia e analizzo le tue abitudini." },
         { title: "Piano su misura", body: "Un percorso nutrizionale adatto ai tuoi obiettivi e al tuo stile di vita." },
@@ -121,7 +121,7 @@ export const pages = [
         "La PCOS ha un nome nuovo: dal 2026 si chiama PMOS, perché riguarda gli ormoni e il metabolismo, non solo le ovaie. Per qualche anno troverai tutti e due i nomi." ], link: { href: "online/", label: "Il percorso anche online" } },
       { type: "rules", eyebrow: "Il mio metodo", title: "Quattro fasi, <em>al tuo ritmo.</em>", label: "Il mio metodo",
         lead: "Non una dieta lampo: un percorso in quattro fasi, costruito sulla tua situazione e adattato nel tempo.", link: { href: "come-funziona/", label: "Come funziona il percorso" },
-        steps: ORMONI_STEPS },
+        steps: ORMONI_STEPS, voice: VOICE_PCOS },
       { type: "stack", eyebrow: "In pratica", title: "Cosa ricevi, <em>in pratica.</em>", lead: `Cosa succede, concretamente, quando inizi: dalla prima dieta al supporto di ogni settimana, in studio a Siena o <a href="online/">online</a>.`, cards: RICEVI_PCOS },
       { type: "text", twirl: ["r", "plum"], eyebrow: "Insieme al medico", title: "La diagnosi <em>la fa il medico.</em>", body: ["Io costruisco il piano alimentare sulla tua situazione, e lo adattiamo passo dopo passo. Se la tua ginecologa o il tuo ginecologo vuole collaborare, lavoriamo insieme."] },
       { type: "chat", layout: "stack", twirl: ["l", "blush"], eyebrow: "Domande", title: "Prima di scrivermi, <em>le domande di tutti.</em>", items: [...FAQ_PCOS, ...FAQ_BASE.slice(0, 2)] },
@@ -174,7 +174,7 @@ export const pages = [
     sections: [
       { type: "text", eyebrow: "In breve", title: "Una consulenza nutrizionale online, <em>come in studio.</em>", body: [
         "Seguo persone in studio a Siena e online in tutta Italia. Se abiti lontano, hai poco tempo per spostarti o sei spesso in viaggio, puoi fare il percorso da casa tua: cambia solo il luogo, non il percorso.",
-        "Il questionario, la prima call gratuita, il piano alimentare su misura e il contatto di ogni settimana sono gli stessi. Il percorso si costruisce sulla tua situazione e sui tuoi tempi, non su una dieta uguale per tutti." ] },
+        "Il questionario, la prima call gratuita, il piano alimentare su misura e il contatto di ogni settimana sono gli stessi. Il percorso si costruisce sulla tua situazione e sui tuoi tempi, non su una dieta uguale per tutti." ], voice: VOICE_ONLINE },
       // (Paolo's choice, 2026-12-25: Italy in one line before the steps.)
       { type: "rules", scene: "italy", eyebrow: "Come funziona online", title: "Lo stesso percorso, <em>a distanza.</em>", lead: "In studio a Siena e online in tutta Italia: cambia solo il luogo.", label: "Online", steps: [
         { title: "Il questionario", body: "Bastano pochi minuti; me lo mandi su WhatsApp." },

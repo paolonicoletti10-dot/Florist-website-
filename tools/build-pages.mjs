@@ -7,7 +7,7 @@ import { writeFileSync, readFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { pages } from "../content/pages.mjs";
-import { ALBO, GOOGLE, FIRST_VISIT, VIDEOS, isGap } from "../content/riccardo.mjs";
+import { ALBO, GOOGLE, HOURS, FIRST_VISIT, VIDEOS, isGap } from "../content/riccardo.mjs";
 import { wave, italy, ring, skyline } from "./scenes.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -264,6 +264,9 @@ ${s.items.map(([q, a]) => `            <li class="chat__q"><p>${q}</p></li>\n   
           </ol>
         </div>`;
   }
+  // A patient's own words, large, as on the home (real reviews, 2026-12-26).
+  if (s.voice) inner += `
+        <figure class="praise pg-voice"><blockquote><p class="praise__big">«${s.voice.text}»</p></blockquote><figcaption><b>${s.voice.name}</b> Recensione su Google</figcaption></figure>`;
   return fix(`      <section class="pg-sec pg-sec--${s.type}${s.scene ? " pg-sec--scene" : ""}" aria-labelledby="s${i}">${s.twirl ? "\n        " + twirl(...s.twirl) : ""}
         ${inner}
       </section>`).replace(/src="assets\//g, `src="${root}assets/`).replace(/href="#questionario"/g, `href="${root}#questionario"`);
@@ -504,13 +507,16 @@ const slot = (html, key, inner) => {
 const has = (v) => !isGap(v), AWAY = 'target="_blank" rel="noopener"';
 const reviews = GOOGLE.reviews.filter((r) => has(r.name) && has(r.text));
 let home = readFileSync(HOME, "utf8");
-home = slot(home, "google", (has(GOOGLE.profile) ? `
-        <p class="praise__all"><a href="${GOOGLE.profile}" ${AWAY}>Leggi tutte le recensioni su Google</a></p>` : "") + (reviews.length ? `
-        <div class="reviews" data-reviews role="group" aria-label="Recensioni dei pazienti">
-          <ul class="reviews__src">
-${reviews.map((r) => `            <li><b>${r.name}</b><p>${r.text}</p></li>`).join("\n")}
-          </ul>
-        </div>` : "") + "\n        ");
+home = slot(home, "google", (reviews.length ? `
+        <ul class="reviews rise" aria-label="Altre recensioni su Google">
+${reviews.map((r) => `          <li><blockquote><p>«${r.text}»</p></blockquote><p class="reviews__by"><b>${r.name}</b> Recensione su Google</p></li>`).join("\n")}
+        </ul>` : "") + (has(GOOGLE.profile) ? `
+        <p class="praise__all"><a href="${GOOGLE.profile}" ${AWAY}>Leggi tutte le recensioni su Google</a></p>` : "") + "\n        ");
+home = slot(home, "hours", `
+          <dl class="room__hours">
+${HOURS.map(([d, t]) => `            <div><dt>${d}</dt><dd>${t}</dd></div>`).join("\n")}
+          </dl>
+          `);
 home = slot(home, "visit", has(FIRST_VISIT) ? " " + FIRST_VISIT : "");
 for (const [file, v] of Object.entries(VIDEOS)) {
   home = slot(home, file, has(v.name) ? `<i class="vid__name">${v.name}</i>` : "");

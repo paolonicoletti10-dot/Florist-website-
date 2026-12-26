@@ -571,19 +571,15 @@ h2 em, .stack__card h3 em { display: inline-block; }
 .rise { transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
 .has-ribbon .rise:not(.is-in) { opacity: 0; transform: translateY(14px); }
 
-.reviews { position: relative; margin-top: clamp(30px, 3.4vw, 56px); display: grid; gap: 14px; overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); }
-.reviews__row { overflow: hidden; }
-.reviews__track { list-style: none; margin: 0; padding: 4px 0 10px; display: flex; gap: 16px; width: max-content; animation: drift 46s linear infinite; }
-.reviews__row--reverse .reviews__track { animation-direction: reverse; animation-duration: 52s; }
-.reviews:hover .reviews__track, .reviews:focus-within .reviews__track, .reviews.is-off .reviews__track { animation-play-state: paused; }
-.review { width: 300px; padding: 16px 18px; border-radius: 16px; background: var(--page-cream); border: 1px solid var(--line); box-shadow: 0 6px 18px rgba(57, 34, 54, .06); text-align: left; }
-.review header { display: flex; align-items: center; gap: 10px; }
-.review__avatar { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--blush); color: var(--plum-deep); font-weight: 800; font-size: 14px; }
-.review strong { display: block; font-size: 14px; color: var(--plum-deep); }
-.review small { display: block; font-size: var(--fs-label); color: var(--muted); }
-.review__stars { color: var(--star); letter-spacing: .06em; }
-.review p { margin: 10px 0 0; font-size: var(--fs-small); line-height: var(--lh-small); color: var(--plum-deep); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+/* Four more reviews (2026-12-26): their own words, standing still, no boxes. Two
+   columns inside the ribbon's margin; on phones one row to swipe. */
+.reviews { list-style: none; position: relative; z-index: 1; margin: clamp(48px, 5vw, 96px) auto 0; padding: 0; width: min(72vw, 1500px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(36px, 3.4vw, 64px) clamp(40px, 6vw, 120px); text-align: left; }
+.reviews li { padding-top: clamp(16px, 1.4vw, 24px); border-top: 1px solid rgba(74, 40, 62, .2); }
+.reviews blockquote p { font: italic 400 calc(clamp(22px, 1.75vw, 38px) * var(--serif-k))/1.22 var(--serif); letter-spacing: var(--serif-ls-em); color: var(--plum-deep); text-wrap: pretty; }
+.reviews__by { margin-top: 14px; font-size: var(--fs-label); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.reviews__by b { color: var(--plum-deep); margin-right: .5em; }
+.reviews + .praise__all { margin-top: clamp(34px, 3vw, 56px); }
+@media (min-width: 760px) and (max-width: 999.98px) { .reviews { width: min(86vw, 100%); } }
 
 /* The way in: words along a ribbon (two26's curved marquee in the brand's
    terms). js/05-ache.js lays the path to the screen width; the band and the
@@ -945,7 +941,6 @@ h2 em, .stack__card h3 em { display: inline-block; }
 /* Desktop journey: the ribbon sweeps across the page between sections */
 @media (min-width: 1180px) {
   .proof { padding: 140px 0 150px; }
-  .reviews { width: min(1180px, 92%); margin-left: auto; margin-right: auto; }
 
   /* The right-aligned service leads into the path along its right margin. */
 
@@ -960,8 +955,6 @@ h2 em, .stack__card h3 em { display: inline-block; }
 @media (max-width: 1179.98px) {
   .j-sec { padding-left: 64px; padding-right: 20px; }
   .proof { padding: 36px 16px 72px; }
-  .reviews { margin-left: -16px; margin-right: -16px; }
-  .review { width: 250px; }
 
   .offer__cols { grid-template-columns: 1fr; }
 
@@ -1249,7 +1242,7 @@ html.is-covering::after { content: ""; position: fixed; inset: 0; z-index: 199; 
 }
 /* Phones: the page behind the open menu stands still, and the menu's
    ribbon fades in rather than redrawing a full-screen stroke each frame. */
-.is-menu-open .reviews__track, .is-menu-open .gallery__track { animation-play-state: paused; }
+.is-menu-open .gallery__track { animation-play-state: paused; }
 @media (prefers-reduced-motion: no-preference) and (max-width: 759.98px) {
   .site-menu.is-opening .site-menu__ribbon path { animation: none; }
   .site-menu.is-opening .site-menu__ribbon { animation: menu-fade .9s .25s ease both; }
@@ -1438,8 +1431,6 @@ html.lenis, html.lenis body { height: auto; }
   .glyph-anim { animation: none !important; }
   .gallery__track { animation: none; }
   .gallery { overflow-x: auto; }
-  .reviews__track { animation: none; }
-  .reviews__row { overflow-x: auto; }
 }
 
 /* The offer card is the final object on the horizontal track and the first
@@ -2611,6 +2602,10 @@ html.lenis, html.lenis body { height: auto; }
 .room__side h3 { font: 400 calc(clamp(52px, 7vw, 132px) * var(--serif-k))/.94 var(--serif); letter-spacing: var(--serif-ls); color: var(--plum-deep); }
 .room__side h3 em { display: block; padding-left: .7em; font-style: italic; letter-spacing: var(--serif-ls-em); }
 .room__side .lead { margin-top: 24px; max-width: 24em; font-size: clamp(17px, 1.32vw, 28px); color: var(--ink-soft); }
+.room__hours { margin: clamp(18px, 1.8vw, 36px) 0 0; max-width: clamp(290px, 24vw, 520px); }
+.room__hours div { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: clamp(8px, .7vw, 14px) 0; border-top: 1px solid rgba(74, 40, 62, .2); }
+.room__hours dt { font-size: clamp(16px, 1.15vw, 24px); color: var(--ink-soft); }
+.room__hours dd { margin: 0; font: italic 400 calc(clamp(24px, 1.7vw, 38px) * var(--serif-k))/1 var(--serif); color: var(--plum-deep); font-variant-numeric: tabular-nums; }
 @media (max-width: 999.98px) {
   .room { margin-top: 0; padding: 0 0 clamp(56px, 9vw, 96px); }
   .room__art { --u: min(calc(100vw / 390), calc(82vh / 520)); --u: min(calc(100vw / 390), calc(82svh / 520)); width: calc(390 * var(--u)); height: calc(520 * var(--u)); margin: 0 auto; }
@@ -2693,3 +2688,13 @@ html.lenis, html.lenis body { height: auto; }
    button right under the first. */
 main:has(.ending) + .site-footer .site-footer__wave, main:has(.ending) + .site-footer .site-footer__top { display: none; }
 main:has(.ending) + .site-footer .site-footer__cols { border-top: 1px solid rgba(255, 248, 243, .12); }
+
+/* A patient's own words on an inner page, as large as they are on the home. */
+.pg-voice { margin-top: clamp(64px, 8vw, 150px); text-align: center; }
+.pg-voice .praise__big { margin-top: 0; font-size: clamp(34px, 4.2vw, 84px); line-height: 1.06; }
+@media (max-width: 759px) {
+  .reviews { width: auto; margin-left: -16px; margin-right: -16px; padding: 0 24px 6px; display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 24px; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .reviews::-webkit-scrollbar { display: none; }
+  .reviews li { flex: 0 0 min(74vw, 330px); scroll-snap-align: start; }
+  .pg-voice { padding: 0; }
+}

@@ -890,7 +890,7 @@
     // The same slow stretch on the social proof: the page slows down while
     // the credentials, the stars and the moving reviews are on screen.
     J.style.setProperty("--proof-space", "0px");
-    var proof = { from: 0, len: 0, shift: 0 }, bn = J.querySelector(".creds"), rv = J.querySelector(".reviews") || J.querySelector(".praise__all, .praise"), pr = J.querySelector("#problema");
+    var proof = { from: 0, len: 0, shift: 0 }, bn = J.querySelector(".creds"), rv = J.querySelector(".praise__all") || J.querySelector(".reviews, .praise"), pr = J.querySelector("#problema");
     if (pin.len && bn && rv && pr) {
       var top = bn.getBoundingClientRect().top + window.scrollY, bottom = rv.getBoundingClientRect().bottom + window.scrollY;
       // Starts once the credentials are up in the screen, ends as the ribbon
@@ -1439,47 +1439,13 @@
     };
   }
 
-  /* ---------- Reviews: two rows drifting in opposite directions ---------- */
-
+  // On phones the four reviews are a row to swipe: the keyboard reaches it too.
   function initReviews() {
-    var box = document.querySelector("[data-reviews]");
-    if (!box) return;
-    var src = [].slice.call(box.querySelectorAll(".reviews__src li"));
-    var half = Math.ceil(src.length / 2);
-    var rows = src.length >= 6 ? [src.slice(0, half), src.slice(half)] : [src];
-    rows.forEach(function (items, r) {
-      var row = document.createElement("div");
-      row.className = "reviews__row" + (r ? " reviews__row--reverse" : "");
-      // With reduced motion the rows scroll by hand: reachable by keyboard too.
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { row.tabIndex = 0; row.setAttribute("role", "region"); row.setAttribute("aria-label", "Recensioni" + (rows.length > 1 ? ", riga " + (r + 1) : "")); }
-      var track = document.createElement("ul");
-      track.className = "reviews__track";
-      // Two copies so the loop is seamless; the copy is hidden from screen readers.
-      [0, 1].forEach(function (copy) {
-        items.forEach(function (li) {
-          var name = li.querySelector("b").textContent;
-          var card = document.createElement("li");
-          card.className = "review";
-          if (copy) card.setAttribute("aria-hidden", "true");
-          card.innerHTML = '<header><span class="review__avatar" aria-hidden="true">' + name.charAt(0) + '</span>' +
-            '<span><strong>' + name + '</strong><small><span class="review__stars" role="img" aria-label="5 stelle">★★★★★</span> Google</small></span></header>';
-          card.appendChild(li.querySelector("p").cloneNode(true));
-          track.appendChild(card);
-        });
-      });
-      row.appendChild(track);
-      box.appendChild(row);
-    });
-    box.querySelector(".reviews__src").hidden = true;
-    pauseOffscreen(box);
-  }
-
-  // A moving row keeps the page busy even off screen: pause it there.
-  function pauseOffscreen(node) {
-    if (!node || !("IntersectionObserver" in window)) return;
-    new IntersectionObserver(function (entries) {
-      node.classList.toggle("is-off", !entries[0].isIntersecting);
-    }, { rootMargin: "100px 0px" }).observe(node);
+    var row = document.querySelector(".reviews");
+    if (!row || !window.ResizeObserver) return;
+    new ResizeObserver(function () {
+      if (row.scrollWidth > row.clientWidth + 1) row.tabIndex = 0; else row.removeAttribute("tabindex");
+    }).observe(row);
   }
 
   // Elements that rise in once they come on screen (credentials, the large review).
