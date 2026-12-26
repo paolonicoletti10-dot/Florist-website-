@@ -31,8 +31,7 @@ if (!esbuild) { console.error("esbuild is missing: npm i --no-save esbuild"); pr
 
 const git = (...a) => execFileSync("git", ["-C", ROOT, ...a], { maxBuffer: 1 << 28 });
 if (git("status", "--porcelain").length) console.warn("note: changes that are not committed are left out");
-// (The last two are fonts the site no longer uses.)
-const PRIVATE = /^(tests|tools|content)\/|\.md$|^set-domain|^\.git|fonts\/(Fraunces|InstrumentSerif-wordmark)/;
+const PRIVATE = /^(tests|tools|content)\/|\.md$|^set-domain|^\.git/;
 const files = git("ls-files").toString().split("\n").filter((f) => f && !PRIVATE.test(f));
 
 const hash = {}, sizes = { before: 0, after: 0 };
