@@ -447,8 +447,8 @@ function page(p) {
   <meta property="og:description" content="${esc(p.description)}">
   <meta property="og:url" content="${url}">
   <meta property="og:image" content="${SITE}assets/img/og-share.jpg">
-  <link rel="preload" href="${root}assets/fonts/FrauncesSoft-560.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="${root}assets/fonts/FrauncesSoft-480-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="${root}assets/fonts/InstrumentSerif-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="${root}assets/fonts/InstrumentSerif-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="${root}assets/fonts/Figtree-variable.woff2" as="font" type="font/woff2" crossorigin>
   <!-- The tab turns cream as soon as the page answers (Paolo, 2026-12-23: no
        black flash). A browser in dark mode shows an empty tab in black, and a
@@ -531,8 +531,8 @@ writeFileSync(join(ROOT, "404.html"), `<!doctype html>
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="preload" href="/assets/fonts/FrauncesSoft-560.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/FrauncesSoft-480-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/InstrumentSerif-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/InstrumentSerif-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/Figtree-variable.woff2" as="font" type="font/woff2" crossorigin>
   <!-- The tab turns cream as soon as the page answers (Paolo, 2026-12-23: no
        black flash). A browser in dark mode shows an empty tab in black, and a

@@ -35,8 +35,8 @@ This file replaces the handoff of 9 November. `README.md` is the detailed histor
 | Topic | Decision |
 |---|---|
 | Colours | Cream `#fff8ee`, plum `#51394f`, deep plum `#3f243b`, coral `#e87c61`; flat cream ground with a slight grain |
-| Fonts | Headlines Fraunces Soft, text Figtree (chosen from mockups, "warmer, thicker, softer") |
-| Logo name | Stays in thin Instrument Serif |
+| Fonts | Headlines Instrument Serif, text and small titles Figtree (Paolo, 26 December, from pictures of four free fonts on the real pages; before: Fraunces Soft). Patients' words always in italic |
+| Logo name | Instrument Serif, the same files as the headlines |
 | Numbers | Beside the credentials, no longer in the hero (Paolo, 24 December). +300 patients and +100 reviews **confirmed**; 4 = "Fasi verso l'autonomia" (phases) |
 | Credentials | UniSI, Siena, **+300 pazienti** (Paolo, 25 December: in place of Monash, which is about irritable bowel and now sits on Intestino, on the IBS page and on Chi sono). The row of numbers under them keeps +100 and 4. A training on ovaio policistico would take this place |
 | Patient stories | The before/after gallery and the videos stay as they are (Paolo, 25 December, over two mock-ups) |
@@ -222,6 +222,13 @@ Scored 7.37. Done at once, because Paolo asked for it: under 1000px the inner pa
   - The header and the chapter rail change colour through `window.rlGround(what, who, on)` in `js/05-ache.js`: each chapter that brings plum says when it is under them.
 - **The shorter home:** «Ti riconosci?» is held for 175vh instead of 310, the gallery for 110 instead of 180, In studio for 50 instead of 90; tighter gaps; the gallery opens with the first patient already in view; the answers on length and cost are folded behind their question (`<details>`). With the new ending included the home is 20.6 screens on a 1280×720 laptop (it was 24.1) and 19.2 on a 390px phone (21.5). A 330px hole above the footer is gone too: a rule meant for Intestino's `.journey` was reaching the home's.
 - **The new questionnaire:** see "Questionnaire" in section 4. The privacy page was rewritten to match, and now also says that WhatsApp gets the text as soon as it is opened, and that the site keeps two technical notes for the animations until the tab is closed.
+
+### Instrument Serif in place of Fraunces (26 December)
+- Paolo found Fraunces boring and chose from pictures of four free fonts on the real pages (Imbue, Bricolage Grotesque, Instrument Serif, Syne; Canela was tried first and needs a paid licence in the client's name). The roles and the sizes are in the "Type" note of the README and at the top of `css/styles.css`.
+- **Large only:** the serif is thin, so steps, questions, cards and the labels on the ring and on the gut are Figtree 600. The patients' words are always in italic.
+- **Longest lines decide the size:** the coral line of the hero (8.06em) and of the ending (7em) must stay on one line; so must the numbered titles (`--type` in `.rules`), which run beside their text. When a text changes, check these first.
+- The coral words of an `h2` are `inline-block`: they stay together, or go to a new line together.
+- The share picture (`tools/og-share.html`) now has the hero's words. The 404 page has its left margin back on wide screens.
 
 ## 6. Still open
 
