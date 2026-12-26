@@ -299,7 +299,7 @@ ${s.steps.map((st, j) => `          <li class="rule" style="--i:${j}"><p class="
             <h2 id="s${i}" data-lines>${s.title}</h2>${s.lead ? `\n            <p class="lead">${s.lead}</p>` : ""}
           </div>
         <ol class="stack" data-stack>
-${s.cards.map((c, j) => `          <li class="stack__card stack__card--${c.tone}" style="--i:${j}"><div class="stack__inner"><div class="stack__side"><p class="stack__num"><span aria-hidden="true">${num(j + 1)}</span> ${c.when}</p><h3>${c.title}</h3></div><ul class="stack__list">${c.items.map((it) => `<li>${CHECK}<span>${it}</span></li>`).join("")}</ul></div></li>`).join("\n")}
+${s.cards.map((c, j) => `          <li class="stack__card stack__card--${c.tone}${c.shot ? " stack__card--shot" : ""}" style="--i:${j}"><div class="stack__inner">${c.shot ? `<div class="stack__shot"><div class="stack__room"><img src="${root}assets/img/${c.shot.src}" alt="${c.shot.alt}" width="${c.shot.w}" height="${c.shot.h}" loading="lazy" decoding="async"></div><img class="stack__head" src="${root}assets/img/${c.shot.head}" alt="" width="220" height="160" loading="lazy" decoding="async"></div>` : ""}<div class="stack__side"><p class="stack__num"><span aria-hidden="true">${num(j + 1)}</span> ${c.when}</p><h3>${c.title}</h3></div><ul class="stack__list">${c.items.map((it) => `<li>${CHECK}<span>${it}</span></li>`).join("")}</ul></div></li>`).join("\n")}
         </ol>`;
   } else if (s.type === "list") {
     inner = `${head(s, i)}

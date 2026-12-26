@@ -42,6 +42,10 @@ const RICEVI_STACK = [
   { tone: "plum", when: "Durante il percorso", title: "Riccardo, <em>ogni settimana.</em>", items: ["Almeno un contatto a settimana con Riccardo", "Una visita o call al mese", "Call e revisioni quando servono"] },
   { tone: "coral", when: "Durante il percorso", title: "Sempre <em>raggiungibile.</em>", items: ["WhatsApp 24/6, con risposta entro 24 ore", "Un’app dedicata al monitoraggio", "Assistenza continua"] },
   { tone: "blush", when: "Durante il percorso", title: "Mai <em>da soli.</em>", items: ["Il supporto del team: Lisa, con 2 messaggi e 1 call a settimana", "In studio a Siena o online: lo stesso percorso"] } ];
+// On Ovaio policistico Riccardo is on the second card, with the tablet (Paolo's
+// choice, 2026-12-26). `head` is the same photo's head, cut out: it comes out of
+// the card's top edge.
+const RICEVI_PCOS = RICEVI_STACK.map((c, i) => (i === 1 ? { ...c, shot: { src: "riccardo-tablet-01.webp", w: 900, h: 858, head: "riccardo-tablet-testa-01.webp", alt: "Riccardo Lucioli in studio, con il tablet in mano" } } : c));
 const FAQ_BASE = [
   ["Posso fare il percorso online?", "Sì. Seguo persone in studio a Siena e online in tutta Italia: si parte allo stesso modo, dal questionario e da una prima call."],
   ["Cosa succede dopo il questionario?", "Mi arriva su WhatsApp quando premi invia: prima non parte nulla. Ti ricontatto e ci sentiamo in una prima call, gratuita, per capire la tua situazione e decidere insieme come procedere."],
@@ -179,7 +183,7 @@ export const pages = [
       { type: "rules", eyebrow: "Il mio metodo", title: "Quattro fasi, <em>al tuo ritmo.</em>", label: "Il mio metodo",
         lead: "Non una dieta lampo: un percorso in quattro fasi, costruito sulla tua situazione e adattato nel tempo.", link: { href: "come-funziona/", label: "Come funziona il percorso" },
         steps: ORMONI_STEPS },
-      { type: "stack", eyebrow: "In pratica", title: "Cosa ricevi, <em>in pratica.</em>", lead: `Cosa succede, concretamente, quando inizi: dalla prima dieta al supporto di ogni settimana, in studio a Siena o <a href="online/">online</a>.`, cards: RICEVI_STACK },
+      { type: "stack", eyebrow: "In pratica", title: "Cosa ricevi, <em>in pratica.</em>", lead: `Cosa succede, concretamente, quando inizi: dalla prima dieta al supporto di ogni settimana, in studio a Siena o <a href="online/">online</a>.`, cards: RICEVI_PCOS },
       { type: "text", twirl: ["r", "plum"], eyebrow: "Insieme al medico", title: "La diagnosi <em>la fa il medico.</em>", body: [ph("come lavori con il ginecologo o il medico di base, e quando mandi qualcuno da loro")], until: MEDICO },
       { type: "chat", layout: "stack", twirl: ["l", "blush"], eyebrow: "Domande", title: "Prima di scrivermi, <em>le domande di tutti.</em>", items: [...FAQ_PCOS, ...FAQ_BASE.slice(0, 2)] },
       { type: "cross", href: "intestino/", title: "Intestino e <em>digestione?</em>", body: "Gonfiore, stipsi, digestione lenta, reflusso: un percorso per intestino e digestione.", photo: "riccardo-intestino.webp", w: 680, h: 961 },

@@ -10,11 +10,11 @@ For a new Claude chat. First checked against the site on 23 December 2026; each 
 
 - **What it is:** the website of Riccardo Lucioli, nutritionist in Siena and online. The site leads with **ovaio policistico (PCOS)** and with **the studio in Siena**; gut problems (IBS, SIBO, gastritis, IBD) and hormones and weight are the other paths. Made by Paolo, who is Egida Studio.
 - **State:** design and build are finished to the current requests. The site is **not online**. It is waiting for Riccardo's material (section 6).
-- **Waiting for Paolo's choice** (pictures on the plan page): the four steps on the home, the portrait in the home's opening, a photo on Ovaio policistico and one on Intestino. See the end of section 5.
+- **Waiting for Paolo's choice** (pictures on the plan page): the four steps on the home, and a photo on Intestino. See the end of section 5.
 - **Repo:** `paolonicoletti10-dot/Florist-website-`. The name is historical; it holds this site only. Default branch `claude/egida-studio-redesign-yi72e5`; the work since 23 December is on `claude/quirky-clarke-nrbejg`, in a draft pull request.
 - **The repo is public.** Anything committed can be read by anyone. Never commit private details about Paolo, Riccardo or patients.
 - **Preview (private to Paolo):** https://claude.ai/artifact/8jNGKYqmWPkZo5jFwMANjk
-- **Client delivery:** `riccardo-lucioli-sito-2026-12-26-v15.zip`, sent to Paolo in the chat.
+- **Client delivery:** `riccardo-lucioli-sito-2026-12-26-v16.zip`, sent to Paolo in the chat.
 
 This file replaces the handoff of 9 November. `README.md` is the detailed history and is worth searching for a specific part. Keep this file up to date when something here changes.
 
@@ -44,6 +44,8 @@ This file replaces the handoff of 9 November. `README.md` is the detailed histor
 | Hero on phones | Option B: Riccardo wrapped in the ribbon, all the symptoms on it |
 | Hero | «Ovaio policistico, senza diete impossibili.» with four symptoms: Ciclo irregolare, Acne, Peso, Poca energia (Paolo, 25 December; the gut's four stood there before) |
 | Studio in Siena | Chapter 05 of the home: Siena's skyline in one line (Paolo, 25 December) |
+| Portrait in the home's opening | Riccardo in the open white coat, whole figure, behind the ribbon (Paolo, 26 December, "Photo 6 my pick") |
+| Ovaio policistico, «Cosa ricevi» | Riccardo with the tablet on the plum card «Riccardo, ogni settimana», his head out of the card (Paolo, 26 December). Only on this page |
 | Studio photo on the home | One tall window under the skyline, with the address beside it as soon as it arrives (Paolo left this one to us, 26 December) |
 | Come funziona, «A Siena o da casa» | The caliper and the laptop on one ribbon (left to us, 26 December) |
 | Chi sono | Opens on the desk, with the laptop on the ribbon (Paolo, 26 December). The story is a picture and words side by side; its text waits for Riccardo |
@@ -93,7 +95,7 @@ Static HTML, CSS and JavaScript. Visitors need no build step, but the inner page
 
 - **Ribbon shape, symptoms, portrait:** the `HERO` object near the top of `js/04-ribbon.js`, with `desktop` and `mobile` versions (ring size, label height, points, widths).
 - **Copy:** `.hero` and `.hero__title` in `css/styles.css`. Wide layout starts at 1180px and scales with the hero's width (`cqi` units).
-- **Values now (wide):** copy at left 48.6%, top 30.2%, width 50cqi; headline 7.2cqi at every width; portrait `[74, 146, 374, 525]`; icon rings 31.
+- **Values now (wide):** copy at left 48.6%, top 30.2%, width 50cqi; headline 7.2cqi at every width; portrait `[-26.7, 141.8, 474.8, 569.7]` (phones `[-7.3, 9, 345.3, 414.3]`); icon rings 31.
 - **Three ways the ribbon starts** (`window.heroRibbon`):
   - `hold()` then `land()`: first visit, the logo unfurls into it (`unfurl` in `js/06-motion.js`, on a canvas).
   - `show()`: repeat visit or return from an inner page, everything finished at once.
@@ -243,7 +245,7 @@ Paolo found the section flat and chose version A of three mock-ups, with two req
 - On coral every word is deep plum (about 5:1); cream on coral is only 2.65:1, so it is for drawings, never for words. The header turns coral through `rlGround("coral", …)`.
 - `#metodo` lands on the finished scene through a negative `scroll-margin-top`. «Come iniziare» comes up under the last loop by a negative margin (`-62svh`) and stays hidden until the cream is full (`.is-held`).
 - **The printed ribbons in «Come iniziare» are gone from the home** (two ribbons side by side right after this scene); the pathway pages keep theirs.
-- **Photo:** `riccardo-studio-01.webp`, cut out on this machine from one of the nine photos Riccardo sent on 26 December. Five more are in place since the same day (next part); the scale and two portraits are not used and not in this repository.
+- **Photo:** `riccardo-studio-01.webp`, cut out on this machine from one of the nine photos Riccardo sent on 26 December. Seven more are in place since the same day (next two parts); the scale is not used and not in this repository.
 
 ### Riccardo's photos in three places, and the sixth review (26 December)
 - **Home, «Entra pure.»** (`.room`, right after the skyline): one line runs along the ground, goes up and round an arched window and on; the photo of the studio is uncovered as it closes (`room` in `js/08-scenes.js`). The two lines, wide and narrow, are written by hand in `index.html`. «Dove», «Quando», «Come arrivare» and the Google Maps link stand beside it and are drawn only when `STUDIO` is filled (tried with made-up lines at four sizes: they fit). The WhatsApp button stays in the section above.
@@ -258,6 +260,14 @@ Paolo found the section flat and chose version A of three mock-ups, with two req
 - **Kept on purpose:** the before/after gallery (Paolo, 25 December), Instrument Serif, the ribbon, the ending. Splitting `js/04-ribbon.js` into modules is planned for the Developer Award.
 - **Checked:** the six tests; axe on 14 pages at two sizes; 828 internal links; no script errors and nothing loaded from outside on six pages; no sideways scroll from 320 to 2560px, nor on a phone held sideways; the new sections without motion and without JavaScript. Chromium only.
 
+### A new portrait in the opening, and Riccardo on the card (26 December, later)
+- **The portrait** (`hero-portrait-01.webp`, 800 × 960, 48 KB): its sleeve has a real outline and the arm fades in the file itself, so the script and the opening no longer mask it. The ribbon alone hides the foot. The same picture is on the share image (`tools/og-share.html`) and on the brand page.
+- **Tablets** (760–1179px): the photo is an `<img>` in front of the ribbon's layer. `portraitFoot` in `js/04-ribbon.js` cuts it along the band's upper edge (`foot` in `HERO.mobile`) and shows it as the band goes by. The photo coming on screen is what starts the ribbon there. Without JavaScript it fades at the foot as before.
+- **The card:** `RICEVI_PCOS` in `content/pages.mjs` is the usual stack with a `shot` on its second card. Two files, same pixels: the photo inside the card, and the head laid over it above the edge (`.stack__shot`, `.stack__head`). The certificates on the wall are softened on purpose, until Riccardo confirms them.
+- **Stacked cards, all pages:** a card taller than the screen now stops higher (`--over`, `lift()` in `js/07-page.js`), so its last line can be read on a small or sideways phone.
+- **A fault found and fixed:** on phones and tablets the opening's «Parliamone» did not answer a tap, because the empty layer of the three stops (`.stops`) lay over it. It had been so since 24 December. Every link and button on 14 pages was then tried at 390, 820 and 1440px.
+- **Checked:** the six tests; axe on 14 pages at two sizes; 830 internal links; no script errors; 12 widths from 320 to 2560px; sideways phone; without motion; without JavaScript. Chromium only.
+
 ---
 
 ## 6. Still open
@@ -270,7 +280,7 @@ Paolo found the section flat and chose version A of three mock-ups, with two req
 - **Ovaio policistico:** 3–5 lines in his words, how he works with the gynaecologist or the family doctor; any training on it, for the credentials; reviews from people he followed for it.
 - **His approval** of the new words on the home (hero, «Ti riconosci?», the last screen's «Il primo passo lo facciamo insieme.», the questionnaire), of the line that opens Chi sono, and of the four phases on the ovaio policistico page.
 - **Chi sono:** his story in 4–6 lines (a draft from his own notes is on Paolo's plan page, for him to approve), professional register and number if it applies.
-- **The photos:** his approval of the six on the site and of where they stand, and the original files (these came through a chat, in small size).
+- **The photos:** his approval of the eight on the site and of where they stand (the opening of the home first), and the original files (these came through a chat, in small size).
 - **Certificates seen in the photos** (ISAK level one, and the degree's exact title): he must confirm them before they are written on the site.
 - **IBS, gastritis, IBD and SIBO pages, each** (first ask whether the gut stays as a second path): 3–5 lines in his words, how he works with the doctor, two questions with answers.
 - **Ormoni:** who the pathway is for and when a doctor is needed.

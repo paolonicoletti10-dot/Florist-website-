@@ -316,7 +316,7 @@ h2 em, .stack__card h3 em { display: inline-block; }
 /* The ribbon is painted behind the stage, so the stage lets the pointer through to the icons */
 .stage { position: relative; z-index: 1; pointer-events: none; }
 .stage > * { pointer-events: auto; }
-.stage > .ribbon { pointer-events: none; }
+.stage > .ribbon, .stage > .stops { pointer-events: none; } /* (.stops lies over the whole stage) */
 .seg__badge { pointer-events: auto; }
 .approach__title { line-height: 1; }
 .approach__lead { color: var(--muted); line-height: 1.3; }
@@ -427,9 +427,12 @@ h2 em, .stack__card h3 em { display: inline-block; }
   .stage { max-width: none; grid-template-columns: 1.1fr .9fr; column-gap: 32px; padding-left: 32px; padding-right: 32px; }
   .hero { align-self: center; }
   .hero__title { font-size: clamp(40px, 5.75vw, 72px); }
-  .hero__portrait-mobile { grid-column: 2; grid-row: 1; width: 100%; margin-top: 0; }
+  /* The ribbon starts high enough to pass in front of the jacket. */
+  .hero__portrait-mobile { grid-column: 2; grid-row: 1; align-self: end; width: 122%; max-width: none; margin: 0 0 0 -22%; }
+  .has-ribbon .hero__portrait-mobile { -webkit-mask-image: none; mask-image: none; transition: opacity .6s ease; } /* (cut along the band: portraitFoot) */
+  .hero__portrait-mobile.is-behind:not(.is-in) { opacity: 0; }
   .ribbon--mobile, .approach, .cards--hero { grid-column: 1 / -1; }
-  .ribbon--mobile { margin-top: 24px; }
+  .ribbon--mobile { margin-top: -84px; }
   .cards--hero { grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: calc(40px + max(0px, 100vw - 900px) * .32); margin-bottom: 72px; }
   .cards--hero .card { display: flex; flex-direction: column; }
   .cards--hero .card__icon { order: 2; margin: auto 0 4px; }
@@ -2433,9 +2436,10 @@ html.lenis, html.lenis body { height: auto; }
 /* «Cosa ricevi, in pratica» (Ormoni, Paolo, 2026-12-07): one card at a
    time. Each card sticks a little lower than the last, so the next one
    slides up over it as the page scrolls; js/07-page.js settles the ones
-   underneath back (--sink, 0 → 1, as the card above covers them). */
+   underneath back (--sink, 0 → 1, as the card above covers them) and lets a
+   card taller than the screen stop higher (--over), so its last line is read. */
 .stack { position: relative; margin: clamp(60px, 7vw, 110px) 0 0; padding: 0 0 clamp(40px, 6vh, 80px); list-style: none; }
-.stack__card { position: sticky; top: calc(var(--header-h) + clamp(28px, 6vh, 64px) + var(--i) * 16px); margin: 0 auto; max-width: 1120px; transform-origin: 50% 0; }
+.stack__card { position: sticky; top: calc(var(--header-h) + clamp(28px, 6vh, 64px) + var(--i) * 16px - var(--over, 0px)); margin: 0 auto; max-width: 1120px; transform-origin: 50% 0; }
 .stack__card + .stack__card { margin-top: clamp(220px, 38vh, 380px); }
 .stack__inner { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 90px); align-items: end; min-height: clamp(340px, 52vh, 460px); padding: clamp(32px, 4.4vw, 64px); border-radius: clamp(26px, 3vw, 40px); overflow: hidden; box-shadow: 0 -1px 0 rgba(255, 255, 255, .5) inset, 0 40px 80px -50px rgba(57, 34, 54, .7); transform: scale(calc(1 - var(--sink, 0) * .06)) translateY(calc(var(--sink, 0) * -14px)); filter: brightness(calc(1 - var(--sink, 0) * .14)); transform-origin: 50% 0; will-change: transform; }
 .stack__side { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; }
@@ -2460,10 +2464,31 @@ html.lenis, html.lenis body { height: auto; }
 /* A ribbon twirl inside each card, in its corner, in the card's own tone. */
 .stack__inner::after { content: ""; position: absolute; right: -60px; top: -70px; width: 260px; height: 260px; border-radius: 50%; border: 26px solid currentColor; opacity: .07; pointer-events: none; }
 @media (max-width: 759px) {
-  .stack__card { top: calc(var(--header-h) + 16px + var(--i) * 12px); }
+  .stack__card { top: calc(var(--header-h) + 16px + var(--i) * 12px - var(--over, 0px)); }
   .stack__inner { grid-template-columns: 1fr; min-height: 0; padding: 30px 24px 32px; gap: 30px; }
   .stack__side { gap: 26px; }
   .stack__card + .stack__card { margin-top: 46vh; }
+}
+/* Ovaio policistico: Riccardo with the tablet on the second card, his head out
+   of its top edge (Paolo's choice, 2026-12-26). The photo is in the card; the
+   head is the same picture again, cut out, laid exactly over it. It goes as
+   the next card covers this one. --ph is the photo's height, 900 × 858. */
+.stack__card--shot .stack__inner { --ph: 100cqh; overflow: visible; grid-template-columns: 1fr; align-content: space-between; gap: 32px; min-height: clamp(440px, 54vh, 500px); padding-left: calc(41% + clamp(32px, 4.4vw, 64px)); }
+.stack__card--shot .stack__side { gap: 28px; }
+.stack__card--shot .stack__inner::after { content: none; }
+.stack:not(.is-live) .stack__card--shot { position: relative; top: 0; } /* (without the script, a tall card must not stick) */
+.stack__shot { position: absolute; left: 0; top: 0; bottom: 0; width: 41%; container-type: size; }
+.stack__room { height: 100%; overflow: hidden; border-radius: clamp(26px, 3vw, 40px) 0 0 clamp(26px, 3vw, 40px); }
+.stack__room img { display: block; width: calc(var(--ph) * 1.04895); max-width: none; height: auto; }
+.stack__head { position: absolute; left: calc(var(--ph) * .17483); top: calc(var(--ph) * -.11888); width: calc(var(--ph) * .25641); max-width: none; height: auto; opacity: calc((1 - var(--sink, 0)) * 4); }
+@media (max-width: 999px) { .stack__card--shot .stack__inner { min-height: 400px; } }
+@media (max-width: 759px) {
+  .stack__card--shot .stack__inner { min-height: 0; padding: 0 24px 30px; gap: 24px; }
+  /* The cards after it are as tall (js/07-page.js), so they cover it whole. */
+  .stack__card--shot ~ .stack__card .stack__inner { min-height: var(--tall, 0); grid-template-rows: 1fr auto; }
+  .stack__card--shot .stack__side { gap: 18px; }
+  .stack__shot { --ph: 95.33cqw; position: relative; width: auto; margin: 0 -24px; aspect-ratio: 900 / 580; container-type: inline-size; }
+  .stack__room { border-radius: clamp(26px, 3vw, 40px) clamp(26px, 3vw, 40px) 0 0; }
 }
 @media (prefers-reduced-motion: reduce) { .stack__inner { transform: none; filter: none; } }
 

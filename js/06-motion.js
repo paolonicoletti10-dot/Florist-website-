@@ -372,9 +372,8 @@
       setTimeout(function () { root.classList.remove("is-fading"); }, 420);
     };
 
-    // Riccardo as the hero shows him (js/04-ribbon.js, heroDecor: his
-    // shoulders fade into the cream, and his foot where the band passes in
-    // front), painted once at the size he has there. `im` is his photo, below.
+    // Riccardo as the hero shows him, painted once at the size he has there.
+    // `im` is his photo, below.
     var dprOf = function () { return Math.min(window.devicePixelRatio || 1, 2); };
     var cut = null, portraitAt = function (p) {
       if (!p || !im.complete || !im.naturalWidth) return null;
@@ -383,12 +382,6 @@
       cut = document.createElement("canvas"); cut.width = w; cut.height = h;
       var c = cut.getContext("2d"), k = Math.min(w / im.naturalWidth, h / im.naturalHeight), iw = im.naturalWidth * k, ih = im.naturalHeight * k;
       c.drawImage(im, (w - iw) / 2, h - ih, iw, ih);
-      c.globalCompositeOperation = "destination-out";
-      [[.14, 0, 0, 0, 0, 0, .14, 1], [.86, 0, 1, 0, .86, 0, .14, 1], [0, .64, 0, 1, 0, .64, 1, .36]].slice(0, p.over ? 2 : 3).forEach(function (e) {
-        var g = c.createLinearGradient(e[0] * w, e[1] * h, e[2] * w, e[3] * h);
-        g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(.55, "rgba(0,0,0,.4)"); g.addColorStop(1, "#000");
-        c.fillStyle = g; c.fillRect(e[4] * w, e[5] * h, e[6] * w, e[7] * h);
-      });
       return cut;
     };
 
@@ -744,7 +737,7 @@
   /* ---------- Pictures ---------- */
   var pics = [];
   [].forEach.call(document.querySelectorAll(".tale__shot img"), function (im) { im.classList.add("pic", "pic--side"); pics.push(im); });
-  [].forEach.call(document.querySelectorAll(".final__photo, .hero__portrait-mobile, [data-pic=up]"), function (im) { im.classList.add("pic", "pic--up"); pics.push(im); });
+  [].forEach.call(document.querySelectorAll(".final__photo, [data-pic=up]"), function (im) { im.classList.add("pic", "pic--up"); pics.push(im); });
   [].forEach.call(document.querySelectorAll("[data-pic]:not([data-pic=up])"), function (im) { im.classList.add("pic", "pic--side"); pics.push(im); });
   if (!reduce && pics.length) {
     document.documentElement.classList.add("has-pics");

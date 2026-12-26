@@ -80,15 +80,19 @@
         { at: 20.4, icon: "energia", label: ["Poca energia"] }
       ],
       bounds: [11.75, 15.15, 18.85],
-      // (A little lower and smaller on 24 Dec, so his hair stays clear of the
-      // band above it.)
-      portrait: [74, 146, 374, 525], // x, y, width, height in the viewBox
+      // (The whole figure, 26 Dec: his hair clear of the band above, and the
+      // jacket running down behind the band in front.)
+      portrait: [-26.7, 141.8, 474.8, 569.7], // x, y, width, height in the viewBox
       // The portrait is clipped along this stretch of centreline, so it never
       // shows below the band that passes in front of it.
       portraitClip: [23, 29]
     },
+    // Tablets: the photo is an <img> beside the headline, in front of the
+    // ribbon, so its foot is cut along the band's upper edge between these two
+    // points (see portraitFoot).
     mobile: {
-      speed: 330,
+      foot: [.2, 3.4],
+      speed: 520,
       ring: 30,
       lineHeight: 18,
       points: [
@@ -117,7 +121,7 @@
         [120, 318], [200, 336], [280, 334], [350, 312], [410, 294], [470, 300], [540, 340]
       ],
       widths: [44, 66, 70, 72, 76, 84, 88, 90, 92, 94, 96, 96, 92, 86, 80],
-      portrait: [66, 12, 272, 382],
+      portrait: [-7.3, 9, 345.3, 414.3],
       // Riccardo sits in front of the ribbon's far side and is cut along the
       // inner edge of the stretch that crosses in front of him; it starts
       // above his shoulder, so the shoulder passes behind the band.
@@ -456,6 +460,26 @@
     return { s: s, x: function (x) { return x * s + ox; }, y: function (y) { return y * s + oy; } };
   }
 
+  // Tablets: cut the photo's foot along the upper edge of the band, so the
+  // jacket goes in behind it; he appears as the band goes by (one of the
+  // marks the tip switches on).
+  function portraitFoot(J, g, cfg, marks) {
+    var img = J.querySelector(".hero__portrait-mobile");
+    if (!img) return;
+    img.style.clipPath = "";
+    if (!cfg || !cfg.foot) return;
+    var r = rel(img, J.o), pts = [];
+    if (!r.width) return;
+    for (var k = g.indexAt(cfg.foot[0]), to = g.indexAt(cfg.foot[1]); k <= to; k += 2) {
+      var f = g.frames[k], up = f.w / 2 * (f.ny < 0 ? 1 : -1);
+      pts.push([f.x + f.nx * up - r.left, f.y + f.ny * up - r.top + 1]);
+    }
+    pts.unshift([r.width + 40, pts[0][1]]); pts.push([-40, pts[pts.length - 1][1]]);
+    img.classList.add("is-behind");
+    marks.push({ k: g.indexAt(cfg.foot[0] + .6), el: img, station: true });
+    img.style.clipPath = "polygon(" + pts.concat([[-40, -40], [r.width + 40, -40]]).map(function (q) { return q[0].toFixed(1) + "px " + q[1].toFixed(1) + "px"; }).join(",") + ")";
+  }
+
   function heroDecor(svg, g, cfg, map, layer, defs, portraitSrc) {
     var marks = [];
     if (portraitSrc && cfg.portrait) {
@@ -466,18 +490,6 @@
       });
       // (On phones he stands in front of the ribbon's far side.)
       if (cfg.portraitOver) svg.insertBefore(img, layer.nextSibling); else svg.insertBefore(img, defs.nextSibling);
-      // The cut-out's shoulders end at the photo's own edges, and its foot
-      // is a straight cut: those three edges fade into the cream (Paolo,
-      // 9 Nov: no hard cut), the band passing in front where the fade ends.
-      // The head and the chest stay whole.
-      var mask = el("mask", { id: "ribbon-portrait-fade", maskContentUnits: "objectBoundingBox" }, defs);
-      el("rect", { width: 1, height: 1, fill: "#fff" }, mask);
-      [["l", 0, 0, .14, 1, 1, 0, 0, 0], ["r", .86, 0, .14, 1, 0, 0, 1, 0], ["b", 0, .64, 1, .36, 0, 0, 0, 1]].filter(function (e) { return !(cfg.portraitOver && e[0] === "b"); }).forEach(function (e) {
-        var gr = el("linearGradient", { id: "ribbon-portrait-fade-" + e[0], x1: e[5], y1: e[6], x2: e[7], y2: e[8] }, defs);
-        [[0, 0], [.55, .4], [1, 1]].forEach(function (st) { el("stop", { offset: st[0], "stop-color": "#000", "stop-opacity": st[1] }, gr); });
-        el("rect", { x: e[1], y: e[2], width: e[3], height: e[4], fill: "url(#ribbon-portrait-fade-" + e[0] + ")" }, mask);
-      });
-      img.setAttribute("mask", "url(#ribbon-portrait-fade)");
       if (cfg.portraitClip) {
         // Clip along the centreline so Riccardo never shows below the band
         // that passes in front of him.
@@ -1049,6 +1061,7 @@
     var lineMarks = flowLines(J, g, heroEnd, W, passage);
     var marks = map ? heroDecor(svg, g, cfg, map, p.layer, p.defs, heroSvg.getAttribute("data-portrait")) : [];
     marks = marks.concat(lineMarks);
+    portraitFoot(J, g, map && cfg, marks);
 
     // The hero draws itself until the ribbon leaves the first screen; from
     // there the scroll takes over.
@@ -2663,7 +2676,8 @@
       if (finished) ribbon.show();
       else if (!("IntersectionObserver" in window) || !stage) play();
       else {
-        var watched = visibleHero() || stage, started = false;
+        // (Tablets: the photo, which waits for the band to go by.)
+        var watched = [stage.querySelector(".hero__portrait-mobile"), visibleHero()].filter(function (n) { return n && n.getBoundingClientRect().width; })[0] || stage, started = false;
         var start = function () {
           if (started) return; started = true;
           io.disconnect(); window.removeEventListener("scroll", past); play();

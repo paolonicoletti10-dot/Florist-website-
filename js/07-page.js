@@ -250,13 +250,25 @@
     }
   }
   function ask() { if (!raf) raf = requestAnimationFrame(frame); }
+  // A card taller than the room under the header sticks higher by what is
+  // missing, so it never stops with its last line below the screen.
+  function lift() {
+    if (!stack.length) return;
+    var list = stack[0].parentNode, shot = list.querySelector(".stack__card--shot");
+    list.classList.add("is-live");
+    if (shot) list.style.setProperty("--tall", shot.offsetHeight + "px");
+    stack.forEach(function (c) { c.style.setProperty("--over", "0px"); });
+    var h = document.documentElement.clientHeight;
+    stack.map(function (c) { return Math.max(0, Math.ceil(parseFloat(getComputedStyle(c).top) + c.offsetHeight + 14 - h)); })
+      .forEach(function (o, i) { stack[i].style.setProperty("--over", o + "px"); });
+  }
   var lay = 0;
-  function relayout() { if (!lay) lay = requestAnimationFrame(function () { lay = 0; layout(); ask(); }); }
-  layout(); frame();
+  function relayout() { if (!lay) lay = requestAnimationFrame(function () { lay = 0; layout(); lift(); ask(); }); }
+  layout(); lift(); frame();
   window.addEventListener("scroll", ask, { passive: true });
   window.addEventListener("load", relayout);
   var w0 = window.innerWidth;
-  window.addEventListener("resize", function () { if (window.innerWidth !== w0) { w0 = window.innerWidth; relayout(); } });
+  window.addEventListener("resize", function () { if (window.innerWidth !== w0) { w0 = window.innerWidth; relayout(); } else lift(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
   if (J && "ResizeObserver" in window) new ResizeObserver(relayout).observe(J);
 })();
