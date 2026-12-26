@@ -14,7 +14,7 @@ For a new Claude chat. First checked against the site on 23 December 2026; each 
 - **Repo:** `paolonicoletti10-dot/Florist-website-`. The name is historical; it holds this site only. Default branch `claude/egida-studio-redesign-yi72e5`; the work since 23 December is on `claude/quirky-clarke-nrbejg`, in a draft pull request.
 - **The repo is public.** Anything committed can be read by anyone. Never commit private details about Paolo, Riccardo or patients.
 - **Preview (private to Paolo):** https://claude.ai/artifact/8jNGKYqmWPkZo5jFwMANjk
-- **Client delivery:** `riccardo-lucioli-sito-2026-12-26-v20.zip`, sent to Paolo in the chat.
+- **Client delivery:** `riccardo-lucioli-sito-2026-12-26-v21.zip`, sent to Paolo in the chat.
 
 This file replaces the handoff of 9 November. `README.md` is the detailed history and is worth searching for a specific part. Keep this file up to date when something here changes.
 
@@ -39,7 +39,7 @@ This file replaces the handoff of 9 November. `README.md` is the detailed histor
 | Logo name | Instrument Serif, the same files as the headlines |
 | Numbers | Beside the credentials, no longer in the hero (Paolo, 24 December). +300 patients and +100 reviews **confirmed**; 4 = "Fasi verso l'autonomia" (phases) |
 | Credentials | UniSI, Siena, **+300 pazienti** (Paolo, 25 December). The row of numbers under them keeps +100 and 4. The Monash certificate is about irritable bowel: it left the site with the gut. There is no training on ovaio policistico to put there |
-| Patient stories | The before/after gallery and the videos stay as they are (Paolo, 25 December, over two mock-ups) |
+| Patient stories | The before/after photos: one ribbon and a ring for each person, each ring closed in its own way (Paolo, 26 December; it replaces the horizontal gallery kept on the 25th). The videos stay as they are |
 | Missing answers | Hidden until they are written; the list stays with the checker |
 | Hero on phones | Option B: Riccardo wrapped in the ribbon, all the symptoms on it |
 | Hero | «Ovaio policistico, senza diete impossibili.» with four symptoms: Ciclo irregolare, Acne, Peso, Poca energia (Paolo, 25 December) |
@@ -58,7 +58,7 @@ This file replaces the handoff of 9 November. `README.md` is the detailed histor
 | Credentials | Before the headline of the reviews (Paolo, 25 December) |
 | The four steps on the home | Stay as they are: four stops on the page's ribbon. Two mock-ups, an index with a photo and one line with four stops, were not chosen (Paolo, 26 December) |
 | One scene per pathway | Ovaio policistico: the ring that settles. Ormoni: a nervous wave that settles. Online: Italy in one line, above the four steps (Paolo, 25 December) |
-| Not chosen | The ribbon ending as a thin line in the footer (passed over twice; the R that fills the last screen was chosen on 26 December); patient stories along the ribbon (passed over twice); the ribbon between before and after; Siena as the hero's background, the ring as the home's hero, Piazza del Campo in place of the skyline |
+| Not chosen | The ribbon ending as a thin line in the footer (passed over twice; the R that fills the last screen was chosen on 26 December); patient stories along the ribbon (passed over twice); the ribbon between before and after; the «dopo» sliding out from behind the «prima» (26 December); Siena as the hero's background, the ring as the home's hero, Piazza del Campo in place of the skyline |
 | Opening | About 700 ms, once per visit, the logo's ribbon becomes the hero's |
 | Paths | Two: Ovaio policistico, then Ormoni e dimagrimento. Online stays a page of its own; calls are on Google Meet (Riccardo, 26 December) |
 | Repeat visits | Finished hero straight away; scrolling is never locked after the opening |
@@ -74,11 +74,13 @@ Static HTML, CSS and JavaScript. Visitors need no build step, but the inner page
 | `content/riccardo.mjs` | What only Riccardo can say, for the home: the studio, his Google profile and reviews, the first visit, the videos' names. Fill a line, run the builder, and it appears |
 | `tools/build-pages.mjs` | Writes the inner pages, `404.html` and `sitemap.xml`, and puts the shared header, menu and footer into every page, home and privacy included |
 | `css/styles.css` | All styles; colours, fonts and sizes are variables at the top |
-| `js/04-ribbon.js` | The home page's ribbon, hero, reviews, gallery and questionnaire |
+| `js/04-ribbon.js` | The home page's ribbon, hero, reviews and questionnaire |
 | `js/05-ache.js` | "Ti riconosci?" scroll story, the ribbon that turns into its ground, and the closing marquee |
 | `js/09-solution.js` | "La soluzione": one ribbon that becomes the ring round Riccardo and then the four promises, with its way in and out |
+| `js/10-stories.js` | The before/after photos: the four rings, drawn on a canvas from the scroll alone |
 | `js/06-motion.js` | The opening, page transitions, menu, smooth scroll, reveals, route map |
-| `js/02…`, `js/07-page.js` | Testimonials; the inner pages |
+| `js/07-page.js` | The inner pages |
+| `js/02-offer-testimonials.js` | **Not loaded by any page** since 26 December (only its two tests, `voices-*`, use it). Can go when Paolo says so |
 | `tools/scenes.mjs`, `js/08-scenes.js` | The scenes (ring, wave, Italy, and Siena on the home): the first draws them into the page, the second moves them and loads only there. The builder writes the skyline into `index.html` between `skyline:start` and `skyline:end`. Styles at the foot of `css/styles.css` |
 | `privacy.html`, `brand.html` | Privacy notice; brand guide (hidden from Google) |
 | `tests/*.cjs` | Four test files |
@@ -136,7 +138,7 @@ With reduced motion or without scripts the plum chapter simply stands in order, 
 
 ### After the second review (24 December)
 A strict review put the site at 6.98/10 and «Ti riconosci?» at 9. What needed no decision is done:
-- **Pace.** The last call to action is 18% closer on desktop (19,695 to 16,147 px) and 13% on phones (17,184 to 14,970), with nothing removed. The chapter lengths are `--ache-run` and `.tales.is-pinned --run` in the styles; the hero's and the credentials' extra scroll are the two `slowStretch` calls in `js/04-ribbon.js`. Chapters are timed by progress from 0 to 1, so changing a length changes the pace and nothing else.
+- **Pace.** The last call to action is 18% closer on desktop (19,695 to 16,147 px) and 13% on phones (17,184 to 14,970), with nothing removed. The chapter lengths are `--ache-run` in the styles and `RUN` in `js/10-stories.js`; the hero's and the credentials' extra scroll are the two `slowStretch` calls in `js/04-ribbon.js`. Chapters are timed by progress from 0 to 1, so changing a length changes the pace and nothing else.
 - **The thread's handle** (`.ache__bead`): a coral bead that tugs the string up to three times while «Tira il filo» is showing. Touch grabs reach 72 px round the thread. The words not yet lit are at 3.8:1.
 - **The four steps**: larger titles, closer together, steps not yet reached in a solid colour instead of faded. **The questions**: larger than their answers, less empty room.
 - **Declined:** buttons to jump between the four steps. All four fit in about two screens, so they would only add keyboard stops.
@@ -237,7 +239,7 @@ Scored 7.37. Done at once, because Paolo asked for it: under 1000px the inner pa
 
 ### «La soluzione»: one ribbon, four promises (26 December)
 Paolo found the section flat and chose version A of three mock-ups, with two requests: the photo leaning out of its circle, and a way in and out like the one of «Ti riconosci?». This replaces the note of 5 December that wanted no ribbon here.
-- **The scene** (`#metodo` in `index.html`, `.solution` / `.sol__*` / `.prom` in the styles, `js/09-solution.js`): the gallery's last frame stays still while a coral ribbon comes back in from the right, loops and swells until it is the ground. A cream ribbon closes round Riccardo, then the same ribbon is a clock (24 to 48 hours), two strands that go together (never alone), seven strands (more foods), a path with four checks (progress). It ends in a loop that swells to cream, and «Come iniziare» is already there.
+- **The scene** (`#metodo` in `index.html`, `.solution` / `.sol__*` / `.prom` in the styles, `js/09-solution.js`): the gallery's last ring, in coral, swells until it is the ground (`window.lastStoryRing` says where it stands; `LEAD` is how early it starts). A cream ribbon closes round Riccardo, then the same ribbon is a clock (24 to 48 hours), two strands that go together (never alone), seven strands (more foods), a path with four checks (progress). It ends in a loop that swells to cream, and «Come iniziare» is already there.
 - **How it is drawn:** `render(p)` depends only on the scroll (p in screens from the gallery's end), so it runs the same backwards. Every figure has the same number of points per strand (`N`), so one becomes the next by moving points. Times are in `T`; the length of the section is `--hold`, written by the script.
 - **The photo leans out** because `.sol__cut` is a circle a little larger than the ring, open at the top: the jacket is cut at the foot, the head by nothing. A new photo needs a transparent background with the head whole.
 - **Without motion** (reduced motion, no JavaScript, windows lower than 480px) it is a plain section: photo, text and the four promises, each with its finished drawing (no drawings without JavaScript).
@@ -256,7 +258,7 @@ Paolo found the section flat and chose version A of three mock-ups, with two req
 - **The coral italic** is no longer in every headline: about half are now in one colour (the rule starts with `.approach__title em`).
 - **The questionnaire** says before starting that answers are optional and that the visitor sends the message.
 - **Length of the home:** 22.3 screens (20.9 before): the window adds one, the slower promises the rest. Both mock-ups of the four steps would have given one back; Paolo kept the steps as they are.
-- **Kept on purpose:** the before/after gallery (Paolo, 25 December), Instrument Serif, the ribbon, the ending. Splitting `js/04-ribbon.js` into modules is planned for the Developer Award.
+- **Kept on purpose:** Instrument Serif, the ribbon, the ending. Splitting `js/04-ribbon.js` into modules is planned for the Developer Award.
 - **Checked:** the six tests; axe on 14 pages at two sizes; 828 internal links; no script errors and nothing loaded from outside on six pages; no sideways scroll from 320 to 2560px, nor on a phone held sideways; the new sections without motion and without JavaScript. Chromium only.
 
 ### A new portrait in the opening, and Riccardo on the card (26 December, later)
@@ -291,6 +293,20 @@ Paolo found the section flat and chose version A of three mock-ups, with two req
 - **«Entra pure.» is gone** (Paolo: cut it, and put everything next to the skyline). The first visit and the opening hours now stand in the skyline's own column, between the headline and the button (`.siena__copy`, `.siena__hours`). The window, its line and its photo went with it: the drawing fills that side, a photo would sit on top of it.
 - **Length of the home:** 22.9 to 22.0 screens at 1440x900, 22.7 to 21.8 at 390x844.
 - **Checked:** the words against the drawing at twelve sizes from 320 to 2560px (nearest 27px on phones, 56px on wide screens); no motion, no JavaScript; the four tests; axe on 9 pages at two sizes; 439 internal links; no script errors. Chromium only.
+
+### A ring for each person (26 December, night)
+Paolo chose the rings over the sliding photographs, and asked for four different movements instead of one repeated four times.
+- **The four** (`#casi` in `index.html`, `.tale*` in the styles, `js/10-stories.js`): the ribbon climbs and goes round, and its tip paints the picture; it draws an eight, before in one ring and after in the other; a loop wider than the screen is pulled tight while the two halves come in from below and above and meet; it winds in from outside, in coral, and the picture opens from the seam. That last ring swells into the ground of «La soluzione».
+- **How it is drawn:** `draw(u)` depends only on the scroll (u in screens from where the section takes hold), so it runs the same backwards and nothing moves by itself. Sizes and places are in `layout()`, the times in `T`, the camera and the tip in `g.cam` and `g.tip`. On tall screens the eight stands up. The chapter mark steps aside when the ribbon passes over it.
+- **Which piece of each photo shows** is in `CROP`: shoulders and hips stand at the same height before and after.
+- **The photos** were taken on different days. `tools/match_stories.py` brings them to one light, measured on the grey wall behind; no shapes, no skin, no marks. The files before it are in `7ac546f`. Don't run it on files it has already matched.
+- **Names:** `STORIES` in `content/riccardo.mjs`, a first name and one line for each. Empty for now, so nothing shows; filled, they stand under each ring (tried at three sizes with stand-in words).
+- **Still versions:** reduced motion, no JavaScript and screens lower than 480px get the four finished rings, in order.
+- **`js/04-ribbon.js`** lost everything it did for the old gallery: 129 to 78 KB. The new script is 19.
+- **Speed**, processor slowed, old and new one after the other: on a phone the same (median 16.7 ms a frame); on desktop 33 ms a frame against 100, with software drawing.
+- **Length of the home:** 22.0 to 23.1 screens at 1440x900, 21.8 to 22.9 at 390x844.
+- **Checked:** the new gallery test (1,264 frames at eight sizes) and the other three; axe on 9 pages at two sizes, and on the gallery at five moments; 436 internal links; no script errors; wheel down and back up, keyboard, links straight into the chapters, turning a phone midway; hero and «Ti riconosci?» against the version before. Chromium only.
+- **Seen, not touched:** on the inner pages the small drawn sprig above the last headline never shows (`.sprig` in the styles stays clipped). It only leaves a little air.
 
 ---
 

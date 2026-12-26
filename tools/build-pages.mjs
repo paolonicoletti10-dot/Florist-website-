@@ -7,7 +7,7 @@ import { writeFileSync, readFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { pages } from "../content/pages.mjs";
-import { ALBO, GOOGLE, HOURS, FIRST_VISIT, VIDEOS, isGap } from "../content/riccardo.mjs";
+import { ALBO, GOOGLE, HOURS, FIRST_VISIT, STORIES, VIDEOS, isGap } from "../content/riccardo.mjs";
 import { wave, italy, ring, skyline } from "./scenes.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -518,6 +518,9 @@ ${HOURS.map(([d, t]) => `              <div><dt>${d}</dt><dd>${t}</dd></div>`).j
             </dl>
             `);
 home = slot(home, "visit", has(FIRST_VISIT) ? " " + FIRST_VISIT : "");
+STORIES.forEach((q, i) => {
+  home = slot(home, `storia-${i + 1}`, has(q.name) && has(q.line) ? `<span class="tale__who"><b>${q.name}</b> ${q.line}</span>` : "");
+});
 for (const [file, v] of Object.entries(VIDEOS)) {
   home = slot(home, file, has(v.name) ? `<i class="vid__name">${v.name}</i>` : "");
   home = slot(home, file + "-line", has(v.name) && has(v.line) ? v.line : "Ascolta la sua storia");

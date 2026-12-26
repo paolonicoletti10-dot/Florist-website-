@@ -71,7 +71,6 @@
     <symbol id="mark" viewBox="9 5 54 56"><path d="M15 55C13 34 21 11 35 11C49 11 50 32 33 33C27 33 26 37 30 41C36 47 46 51 56 51" fill="none" style="stroke:var(--mark-paint)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <!-- The drawn flourish: the same ribbon as a single line, one loop, ending
          on a coral node (like the hero's and the notes' dots). -->
-    <symbol id="sprig" viewBox="-10 -14 140 260"><path vector-effect="non-scaling-stroke" d="M58 236C50 196 26 168 34 128C40 96 84 88 92 116C100 146 54 156 46 124C38 92 66 58 82 30C88 18 90 6 88 -4"/><path vector-effect="non-scaling-stroke" d="M66 236C58 198 36 170 42 130"/><circle cx="88" cy="-4" r="4" fill="#e87c61" stroke="none"/></symbol>
   </svg>
   <div class="opening" aria-hidden="true">
     <div class="opening__card">
@@ -330,57 +329,49 @@
         </div>
       </section>
 
-      <!-- 03. The way out of the knot (2026-12-05): the before/after gallery opens
-           the solution. Client photographs supplied with the project and documented as usable
-           in tools/prep_stories.py. No new names, conditions, outcomes or quotes.
-           Only the supplied before/after photography is shown; no inferred descriptions. -->
-      <section class="j-sec tales" id="casi" aria-label="Storie reali: prima e dopo, poi le loro voci">
+      <!-- 03. Four people, before and after: one ribbon and a ring for each, every
+           one closed in its own way (Paolo, 2026-12-26; js/10-stories.js). The
+           photographs are Riccardo's (tools/prep_stories.py), brought to one light
+           by tools/match_stories.py. No name, result or quote is made up: what
+           Riccardo and the four people send goes in content/riccardo.mjs
+           (STORIES) and appears under each ring. -->
+      <section class="j-sec tales" id="casi" aria-labelledby="tales-title">
         <div class="tales__pin">
           <a class="tales__skip" href="#parliamone">Salta le storie e parliamone</a>
+          <canvas class="tales__ink" aria-hidden="true"></canvas>
           <div class="tales__track">
-            <svg class="tales__under" aria-hidden="true" focusable="false"></svg>
-            <svg class="tales__path" aria-hidden="true" focusable="false"></svg>
-            <!-- Margin notes and sprigs in the gallery's open spaces (placed by
-                 initTales; the notes' wording is a placeholder, to be approved
-                 by Riccardo). -->
-            <div class="tales__marks" aria-hidden="true">
-              <span class="note note--open" aria-hidden="true"><svg class="note__lead" viewBox="0 0 200 80" focusable="false"><path d="M4 40 C 70 44, 140 50, 196 66"/><circle cx="196" cy="66" r="3.5"/></svg>Ogni storia parte<br>da un punto diverso.</span>
-              <span class="note note--gap" aria-hidden="true"><svg class="note__lead" viewBox="0 0 200 80" focusable="false"><path d="M100 4 C 96 30, 80 56, 40 76"/><circle cx="40" cy="76" r="3.5"/></svg>Ogni cambiamento<br>ha il suo ritmo.</span>
-              <span class="sprig-box sprig--open" aria-hidden="true"><svg class="sprig" focusable="false"><use href="#sprig"/></svg></span>
-              <span class="sprig-box sprig--gap sprig--gap-1" aria-hidden="true"><svg class="sprig" focusable="false"><use href="#sprig"/></svg></span>
-              <span class="sprig-box sprig--gap sprig--gap-2" aria-hidden="true"><svg class="sprig" focusable="false"><use href="#sprig"/></svg></span>
-            </div>
+            <h2 class="tales__say" id="tales-title"><span class="sol__row"><span>Ogni storia parte</span></span> <em class="sol__row"><span>da un punto diverso.</span></em></h2>
             <ol class="tales__list">
-              <li class="tale" aria-label="Sequenza fotografica 1, prima e dopo">
-                <figure class="tale__media" aria-label="Materiale fotografico fornito, sequenza 1">
-                  <span class="tale__shot"><img src="assets/img/story-1-before.webp" alt="Prima, fotografia fornita della sequenza 1" width="506" height="1048" loading="lazy" decoding="async"><small>Prima</small></span>
-                  <span class="tale__shot tale__shot--lead"><img src="assets/img/story-1-after.webp" alt="Dopo, fotografia fornita della sequenza 1" width="504" height="1048" loading="lazy" decoding="async"><small>Dopo</small></span>
+              <li class="tale">
+                <figure class="tale__media" aria-label="Storia 1, prima e dopo">
+                  <span class="tale__shot"><img src="assets/img/story-1-before.webp" alt="Storia 1, prima del percorso" width="506" height="1048" loading="lazy" decoding="async"></span>
+                  <span class="tale__shot"><img src="assets/img/story-1-after.webp" alt="Storia 1, dopo il percorso" width="504" height="1048" loading="lazy" decoding="async"></span>
+                  <figcaption class="tale__tags"><small>Prima</small><small>Dopo</small><!-- storia-1:start --><!-- storia-1:end --></figcaption>
                 </figure>
-                <span class="tale__node" aria-hidden="true"></span>
               </li>
-              <li class="tale" aria-label="Sequenza fotografica 2, prima e dopo">
-                <figure class="tale__media" aria-label="Materiale fotografico fornito, sequenza 2">
-                  <span class="tale__shot"><img src="assets/img/story-2-before.webp" alt="Prima, fotografia fornita della sequenza 2" width="402" height="858" loading="lazy" decoding="async"><small>Prima</small></span>
-                  <span class="tale__shot tale__shot--lead"><img src="assets/img/story-2-after.webp" alt="Dopo, fotografia fornita della sequenza 2" width="345" height="858" loading="lazy" decoding="async"><small>Dopo</small></span>
+              <li class="tale">
+                <figure class="tale__media" aria-label="Storia 2, prima e dopo">
+                  <span class="tale__shot"><img src="assets/img/story-2-before.webp" alt="Storia 2, prima del percorso" width="402" height="858" loading="lazy" decoding="async"></span>
+                  <span class="tale__shot"><img src="assets/img/story-2-after.webp" alt="Storia 2, dopo il percorso" width="345" height="858" loading="lazy" decoding="async"></span>
+                  <figcaption class="tale__tags"><small>Prima</small><small>Dopo</small><!-- storia-2:start --><!-- storia-2:end --></figcaption>
                 </figure>
-                <span class="tale__node" aria-hidden="true"></span>
               </li>
-              <li class="tale" aria-label="Sequenza fotografica 3, prima e dopo">
-                <figure class="tale__media" aria-label="Materiale fotografico fornito, sequenza 3">
-                  <span class="tale__shot"><img src="assets/img/story-3-before.webp" alt="Prima, fotografia fornita della sequenza 3" width="359" height="912" loading="lazy" decoding="async"><small>Prima</small></span>
-                  <span class="tale__shot tale__shot--lead"><img src="assets/img/story-3-after.webp" alt="Dopo, fotografia fornita della sequenza 3" width="361" height="912" loading="lazy" decoding="async"><small>Dopo</small></span>
+              <li class="tale">
+                <figure class="tale__media" aria-label="Storia 3, prima e dopo">
+                  <span class="tale__shot"><img src="assets/img/story-3-before.webp" alt="Storia 3, prima del percorso" width="359" height="912" loading="lazy" decoding="async"></span>
+                  <span class="tale__shot"><img src="assets/img/story-3-after.webp" alt="Storia 3, dopo il percorso" width="361" height="912" loading="lazy" decoding="async"></span>
+                  <figcaption class="tale__tags"><small>Prima</small><small>Dopo</small><!-- storia-3:start --><!-- storia-3:end --></figcaption>
                 </figure>
-                <span class="tale__node" aria-hidden="true"></span>
               </li>
-              <li class="tale" aria-label="Sequenza fotografica 4, prima e dopo">
-                <figure class="tale__media" aria-label="Materiale fotografico fornito, sequenza 4">
-                  <span class="tale__shot"><img src="assets/img/story-4-before.webp" alt="Prima, fotografia fornita della sequenza 4" width="430" height="668" loading="lazy" decoding="async"><small>Prima</small></span>
-                  <span class="tale__shot tale__shot--lead"><img src="assets/img/story-4-after.webp" alt="Dopo, fotografia fornita della sequenza 4" width="430" height="668" loading="lazy" decoding="async"><small>Dopo</small></span>
+              <li class="tale">
+                <figure class="tale__media" aria-label="Storia 4, prima e dopo">
+                  <span class="tale__shot"><img src="assets/img/story-4-before.webp" alt="Storia 4, prima del percorso" width="430" height="668" loading="lazy" decoding="async"></span>
+                  <span class="tale__shot"><img src="assets/img/story-4-after.webp" alt="Storia 4, dopo il percorso" width="430" height="668" loading="lazy" decoding="async"></span>
+                  <figcaption class="tale__tags"><small>Prima</small><small>Dopo</small><!-- storia-4:start --><!-- storia-4:end --></figcaption>
                 </figure>
-                <span class="tale__node" aria-hidden="true"></span>
               </li>
             </ol>
-            <div class="tales__isolation" aria-hidden="true"></div>
+            <p class="tales__say tales__say--two"><span class="sol__row"><span>Ogni cambiamento</span></span> <em class="sol__row"><span>ha il suo ritmo.</span></em></p>
           </div>
           <p class="stage-mark stage-mark--tales" aria-hidden="true"><b>03</b><i></i>La soluzione</p>
           <p class="tales__position" aria-hidden="true"><span data-story-position>01</span><span class="tales__position-rule"></span>04</p>
@@ -388,8 +379,8 @@
       </section>
 
       <!-- 3. La soluzione: one ribbon, four promises (Paolo's choice, 2026-12-26;
-           js/09-solution.js). The gallery's coral ribbon comes back, loops and
-           swells into the ground; a cream one goes round Riccardo, turns into
+           js/09-solution.js). The gallery's last ring, in coral, swells into
+           the ground; a cream one goes round Riccardo, turns into
            each promise in turn and swells into the page again. As written here
            (no script, or reduced motion) it all stands in order on coral. -->
       <section class="j-sec solution" id="metodo" aria-labelledby="solution-title">
@@ -769,9 +760,9 @@
 
 
 <script src="js/asset-path.js"></script>
-  <script src="js/02-offer-testimonials.js"></script>
   <script src="js/05-ache.js"></script>
   <script src="js/09-solution.js"></script>
+  <script src="js/10-stories.js"></script>
   <script src="js/04-ribbon.js"></script>
   <script src="assets/vendor/lenis.min.js"></script>
   <script src="js/06-motion.js"></script>

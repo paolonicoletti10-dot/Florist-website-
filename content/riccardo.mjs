@@ -36,6 +36,16 @@ export const GOOGLE = {
 export const VOICE_PCOS = { name: "Chiara B.", text: "Mi sono sentita a mio agio, <em>mai giudicata e sempre ascoltata.</em>" };
 export const VOICE_ONLINE = { name: "Silvia R.", text: "Nonostante le centinaia di km che ci separano, <em>il suo è stato un monitoraggio costante e scrupoloso.</em>" };
 
+// The four people of the gallery, in the order they appear: first name (with
+// their consent) and one line in plain words on what changed in their daily
+// life. No kilos, no promises.
+export const STORIES = [
+  { name: ph("nome, storia 1"), line: ph("che cosa è cambiato, storia 1") },
+  { name: ph("nome, storia 2"), line: ph("che cosa è cambiato, storia 2") },
+  { name: ph("nome, storia 3"), line: ph("che cosa è cambiato, storia 3") },
+  { name: ph("nome, storia 4"), line: ph("che cosa è cambiato, storia 4") },
+];
+
 // How long the first visit takes: a sentence for step 03 of «Come iniziare».
 export const FIRST_VISIT = ph("durata della prima visita, in una frase");
 

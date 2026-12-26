@@ -417,13 +417,13 @@
   function css(c) { return "rgb(" + (c[0] | 0) + "," + (c[1] | 0) + "," + (c[2] | 0) + ")"; }
   // The thread is drawn in solid colours: see-through ones would show a dot
   // wherever two of its pieces meet.
-  var THIN_NIGHT = rgb("#bfa9b3"), THIN_DAY = rgb("#a9949d"), DUSK = rgb("#91607c"), MID = rgb("#a8606a"), CORAL = rgb("#e87c61"), NIGHT = rgb("#3f243b"), first = rgb("#51394f");
+  var THIN_NIGHT = rgb("#bfa9b3"), THIN_DAY = rgb("#a9949d"), DUSK = rgb("#91607c"), MID = rgb("#a8606a"), CORAL = rgb("#e87c61"), NIGHT = rgb("#3f243b"), first = rgb("#5f364c");
 
   var geo = null;
   function layout() {
-    var W = pin.clientWidth, H = pin.clientHeight, lane = window.ribbonLane;
+    var W = pin.clientWidth, H = pin.clientHeight;
     if (!W || !H) return;
-    var lw = lane ? lane.w : (W >= 760 ? 44 : 24), across = W >= 1000;
+    var lw = W >= 1180 ? Math.min(58, W * .046) : 28, across = W >= 1000;
     // The free space: below the eyebrow, above the tallest beat.
     var bt = H, pr = pin.getBoundingClientRect();
     beats.forEach(function (b) { bt = Math.min(bt, b.getBoundingClientRect().top - pr.top); });
@@ -438,7 +438,7 @@
     var list = tags.filter(function (g) { var on = across ? g.s.wide : g.s.tall && !(tight && g.s.late); g.el.style.display = on ? "" : "none"; return on; }), n = list.length;
     // Phones resize as their address bar comes and goes: only a real change
     // lays the thread out again.
-    var now = [W, H, lw, lane ? lane.top : "", zt, zb].concat(list.map(function (g) { return g.w; })).join();
+    var now = [W, H, lw, zt, zb].concat(list.map(function (g) { return g.w; })).join();
     if (geo && geo.key === now) return;
     var ln = [], sc = [], side = [], pre, post, before, after, stray, zone = zb - zt;
     if (across) {
@@ -477,7 +477,6 @@
     var hold = list.map(function (g, i) { return held[run.indexOf(i) + 1]; });
     var dpr = Math.min(2, window.devicePixelRatio || 1);
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-    first = rgb(lane ? lane.top : "#51394f");
     // The light opens where the thread comes in, and has to reach the far corner.
     var sun = low ? [ax - 70, 0] : [0, pre[1][1] - 14];
     geo = { key: now, W: W, H: H, dpr: dpr, lw: lw, thin: across ? 2.2 : 1.8, list: list, side: side, hold: hold, slot: slots.slice(pre.length, pre.length + n), sun: sun, reach: Math.hypot(Math.max(sun[0], W - sun[0]), Math.max(sun[1], H - sun[1])) + 4 };
@@ -781,6 +780,5 @@
   window.addEventListener("scroll", ask, { passive: true });
   window.addEventListener("resize", relayout);
   window.addEventListener("load", relayout);
-  document.addEventListener("ribbon:lane", relayout);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
 })();

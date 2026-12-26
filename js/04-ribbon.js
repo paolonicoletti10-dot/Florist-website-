@@ -1,12 +1,13 @@
 /*
- * One ribbon runs through the whole page. In the hero it draws itself on
- * load at a slow, constant speed and carries the symptoms; below the hero it
- * follows the scroll (and rewinds when you scroll back up), linking the
- * sections and becoming the track of the four steps.
+ * The ribbon of the opening. In the hero it draws itself on load at a slow,
+ * constant speed and carries the symptoms, then follows the scroll out of the
+ * screen (and rewinds when you scroll back up). From there every chapter
+ * draws its own stretch of it: js/05-ache.js, js/10-stories.js,
+ * js/09-solution.js, js/08-scenes.js. The videos' reel is here too.
  *
  * The band is built from a centreline: samples are smoothed, offset by half
  * the local width on each side, and painted as short slices so the colour
- * can travel from plum to coral and the band can be revealed slice by slice.
+ * can change along it and the band can be revealed slice by slice.
  */
 (function () {
   "use strict";
@@ -136,14 +137,10 @@
     }
   };
 
-  // The colour runs plum to coral over the whole page.
   // The ribbon stays in the plum family all along the page (Paolo's review,
   // 2026-10-15: on the light pages plum is the second colour and coral only
   // the accent): deep plum, lightening a little towards the end.
   var FROM = [0x4a, 0x28, 0x3e], TO = [0x74, 0x43, 0x5a];
-  // Along the method's steps it warms up to coral, through the mauve
-  // (Paolo's brief, 2026-10-16: the path done so far, plum to coral).
-  var MAUVE = [0x8d, 0x5a, 0x68], CORAL = [0xe8, 0x7c, 0x61]; // the page's coral (#e87c61)
   function blend(a, b, t) { return a.map(function (c, i) { return c + (b[i] - c) * t; }); }
   function rgb(c, shade) {
     var k = shade || 1;
@@ -557,308 +554,27 @@
       cx: r.left - origin.left + r.width / 2, cy: r.top - origin.top + r.height / 2 };
   }
 
-  // After the hero the ribbon leaves the scene under "Dal sintomo a un nuovo
-  // equilibrio" and travels out of frame past the social proof and the
-  // problem. It comes back in the solution section, relaxed, guides the
-  // steps and ends calm and straight at the final button. Points are
-  // [x, y, width, face].
+  // Points are [x, y, width, face].
   // A straight run out of frame, in even steps: one long step followed by a
   // short one makes the spline overshoot well past its end, and the ribbon
   // would come back in only once the reading line had passed that dip.
-  // A lane that wanders (site plan, ribbon pass, 2026-12-02; after two26's
-  // line): two waves of different lengths make gentle curves with an uneven
-  // rhythm, still where the band must meet something exactly (`hold`: the
-  // knot's edges, the ends), and a small loop where one section hands over
-  // to the next (`loops`, the loop to the left of the lane; its extra length
-  // is also what makes the drawing hesitate, then rush on).
-  function meander(pts, x, y0, y1, w, amp, o) {
-    o = o || {};
-    var holds = (o.hold || []).concat([y0, y1]), loops = (o.loops || []).slice().sort(function (a, b) { return a - b; });
-    var r = o.r || Math.max(w * .9, 30), seed = o.seed || 0;
-    function env(y) {
-      var e = 1;
-      holds.forEach(function (h) { var t = Math.min(1, Math.abs(y - h) / 240); e = Math.min(e, t * t * (3 - 2 * t)); });
-      return e;
-    }
-    function xAt(y) {
-      var t = y - y0;
-      return x + amp * env(y) * (.68 * Math.sin(t / 290 + 1.3 + seed) + .32 * Math.sin(t / 113 + .4 + seed * 2));
-    }
-    for (var y = y0 + 110; y < y1 - 40; y += 110) {
-      if (loops.length && y >= loops[0] - 2 * r) {
-        var ly = loops.shift(), lx = xAt(ly);
-        pts.push([lx, ly - 2 * r, w, 1]);
-        for (var a = 0; a <= 12; a++) {
-          var th = a / 12 * Math.PI * 2;
-          pts.push([lx - r + r * Math.cos(th), ly + r * Math.sin(th), w, 1]);
-        }
-        pts.push([lx, ly + 2 * r, w, 1]);
-        y = ly + 2 * r;
-        continue;
-      }
-      pts.push([xAt(y), y, w, 1]);
-    }
-    pts.push([x, y1, w, 1]);
-    return pts;
-  }
-
   function offRun(x, y0, y1, w) {
     var pts = [], n = Math.max(1, Math.round((y1 - y0) / 500));
     for (var i = 0; i <= n; i++) pts.push([x, y0 + (y1 - y0) * i / n, w]);
     return pts;
   }
-  // Where the laptop on Riccardo's desk is on the page when the problem's
-  // stage lets go of it (it is sticky until then, so it is measured from
-  // the section's end), with its screen; null without the desk.
-  function laptopAt(J) {
-    var sec = J.querySelector(".problem.is-staged.has-desk"), base = sec && sec.querySelector(".laptop__base");
-    var scr = sec && sec.querySelector(".laptop__screen");
-    if (!base || !base.offsetWidth) return null;
-    var layer = base.offsetParent, top = rel(sec, J.o).bottom - layer.offsetHeight;
-    return {
-      release: top,
-      base: { left: base.offsetLeft, right: base.offsetLeft + base.offsetWidth, cx: base.offsetLeft + base.offsetWidth / 2, top: top + base.offsetTop, bottom: top + base.offsetTop + base.offsetHeight },
-      scr: { left: scr.offsetLeft, w: scr.offsetWidth, cx: scr.offsetLeft + scr.offsetWidth / 2, top: top + scr.offsetTop, h: scr.offsetHeight }
-    };
+
+  // Out of the hero the ribbon leaves the screen (to the right; on tablets to
+  // the left, where the hero's own drawing ends) and stays away: from there
+  // every chapter draws its own (js/05-ache.js, 10-stories.js, 09-solution.js,
+  // 08-scenes.js), so nothing of this one is kept under them.
+  function wayOut(W, start, w, wide) {
+    var right = wide || start.x - start.w / 2 > W, x = right ? W + w * 3 : -w * 3;
+    var pts = right ? [] : [[20, start.y + 90, w]];
+    return pts.concat(offRun(x, start.y + (wide ? 160 : 260), start.y + 1260, w)).map(function (p) { return [p[0], p[1], p[2], 1]; });
   }
 
-  // Into each pinned stage (the method's steps, the client stories) at its
-  // top edge and out at its bottom edge (`plans` come from the stages):
-  // straight for two steps on either side of each edge, so the stage's own
-  // copy of the ribbon, which starts and ends with these same points, meets
-  // this one exactly there. In between the stage covers this ribbon, so it
-  // simply runs down out of sight. Where one stage ends right where the next
-  // begins, at the same x, the two share that edge's points. Returns the
-  // last point's y.
-  // An edge can lean (`exitSlope`, dx per dy, which a joined next stage
-  // takes as its `entrySlope`): its points then lie on that straight line,
-  // so both ribbons still meet exactly. A joined edge has the later stage's
-  // width (`seamW`); the earlier stage learns it as `seamOut`.
-  function seamRun(pts, plans, w) {
-    plans.forEach(function (plan, j) {
-      var prev = plans[j - 1];
-      plan.joined = !!prev && Math.abs(prev.bottom - plan.top) < 2 && Math.abs(prev.exit - plan.entry) < 1;
-      if (plan.joined) { plan.entrySlope = prev.exitSlope || 0; prev.seamOut = plan.seamW || w; }
-    });
-    plans.forEach(function (plan, j) {
-      var s = plan.s, y0 = plan.top + 2 * s, y1 = plan.bottom - 2 * s, next = plans[j + 1];
-      var mi = plan.entrySlope || 0, mo = plan.exitSlope || 0;
-      var wi = plan.joined ? plan.seamW || w : w, wo = next && next.joined ? next.seamW || w : w;
-      var In = function (y) { return plan.entry + mi * (y - plan.top); };
-      var Out = function (y) { return plan.exit + mo * (y - plan.bottom); };
-      if (plan.joined) plan.iIn = plans[j - 1].iOut;
-      else { plan.iIn = pts.length; pts.push([plan.entry, plan.top, wi, 1]); }
-      pts.push([In(plan.top + s), plan.top + s, wi, 1], [In(y0), y0, wi, 1]);
-      var n = Math.max(1, Math.round((y1 - y0) / 400));
-      for (var i = 1; i < n; i++) pts.push([In(y0) + (Out(y1) - In(y0)) * i / n, y0 + (y1 - y0) * i / n, w, 1]);
-      pts.push([Out(y1), y1, wo, 1], [Out(plan.bottom - s), plan.bottom - s, wo, 1]);
-      plan.iOut = pts.length;
-      pts.push([plan.exit, plan.bottom, wo, 1]);
-      if (!next || !next.joined) pts.push([Out(plan.bottom + s), plan.bottom + s, w, 1], [Out(plan.bottom + 2 * s), plan.bottom + 2 * s, w, 1]);
-    });
-    return pts[pts.length - 1][1];
-  }
-
-  // Down the phone's lane in even steps with a little sway (and through
-  // the pinned stages, straight; if the last one lets the ribbon go away
-  // from the lane, it crosses back into it below).
-  function laneRun(pts, x, y, end, w, plans) {
-    if (plans.length) {
-      var p0 = plans[0], last = plans[plans.length - 1];
-      for (; y < p0.top - 2 * p0.s - 100; y += 200) pts.push([x + (pts.length % 2 ? 4 : -4), y, w]);
-      pts.push([x, p0.top - 2 * p0.s, w], [x, p0.top - p0.s, w]);
-      y = seamRun(pts, plans, w);
-      if (Math.abs(last.exit - x) > 1) {
-        pts.push([(last.exit + x) / 2 + 20, y + .14 * last.V, w], [x + 4, y + .26 * last.V, w]);
-        y += .26 * last.V;
-      }
-      y += 200;
-    }
-    for (; y < end; y += 200) pts.push([x + (pts.length % 2 ? 4 : -4), y, w]);
-  }
-
-  function wideRoute(J, W, w, from, plans) {
-    var q = function (sel) { return rel(J.querySelector(sel), J.o); };
-    var sol = q("#metodo"), intro = q(".solution__intro");
-    var startEl = J.querySelector("#come-iniziare.start"), start = startEl ? rel(startEl, J.o) : null;
-    var cases = q("#casi"), fin = q("#parliamone"), btn = q("[data-anchor=end]");
-    var calm = w * .85, off = W + w * 3, lap = laptopAt(J);
-    // Stages above the solution (the stories, since 2026-12-05) are passed on
-    // the lane down from the proof; those below it (the method) after it.
-    var early = plans.filter(function (pl) { return pl.top < sol.top; }), late = plans.filter(function (pl) { return pl.top >= sol.top; });
-    var p0 = late[0], entry = p0 ? p0.entry : W * .96;
-    var endY = p0 ? p0.top - 72 : sol.bottom - 72;
-    var startY = lap ? lap.scr.top - 260 : sol.top - 360;
-    // The lane (site plan, step 2, 2026-12-02): after the hero the ribbon
-    // comes back in from the right before the proof and runs down a slim
-    // lane by the right edge (behind the cards), through «Ti riconosci?»
-    // (whose held screen covers it and draws the knot with the same lane:
-    // js/05-ache.js) and on into the solution, so it never leaves you.
-    // The cut (Paolo, 2026-12-05): after the hero's cards the ribbon leaves
-    // the screen and stays away past the reviews. It comes back in from the
-    // right behind «Ti riconosci?», whose ground covers it (the ribbon that
-    // turns into that ground is the chapter's own: js/05-ache.js). The knot lets go of it exactly where the before/after
-    // gallery takes it (the lane is the gallery's entry), and out of the
-    // gallery it carries on beside the solution.
-    var acheEl = J.querySelector("#problema"), lane = null, pts, from2 = null;
-    if (!lap && acheEl) {
-      var ar = rel(acheEl, J.o), L = Math.round(W * .93), wl = 44, e0 = early[0];
-      var knotIn = !!e0 && Math.abs(e0.top - ar.bottom) < 60;
-      if (knotIn) { L = Math.round(e0.entry); wl = Math.round(e0.seamW || wl); e0.fromLane = true; }
-      lane = { x: L, w: wl };
-      if (knotIn) {
-        // (Paolo, 2026-12-05: no ribbon beside the words.)
-        // Out of sight on the right past the reviews and into «Ti riconosci?»,
-        // whose held screen draws its own ribbon (in from the left, out to
-        // the right); behind that screen it crosses over (zero width) and
-        // comes down out of sight on the left, where the gallery takes it:
-        // in from the left edge, under the opening note, to the first photo.
-        var offL = -Math.round((e0.seamW || w) * 3), cy = ar.top + 500, sw = e0.seamW || w;
-        pts = offRun(off, from.y + 160, cy, w).map(function (p) { return p.concat(1); });
-        pts.push([off, cy + 60, 0, 1], [off, cy + 120, 0, 1], [offL, cy + 180, 0, 1], [offL, cy + 240, 0, 1], [offL, cy + 400, sw, 1]);
-        offRun(offL, cy + 900, e0.top - 400, sw).forEach(function (p) { if (p[1] > cy + 500) pts.push(p.concat(1)); });
-        e0.entry = offL; e0.fromLeft = true; e0.fromLane = false; lane.x = offL;
-        var ey = seamRun(pts, early, w);
-        from2 = { x: pts[pts.length - 1][0], y: ey, w: w };
-      } else {
-        // (Nothing beside the reviews: it comes back in behind the chapter.)
-        var y1 = Math.max(from.y + 260, ar.top + 40);
-        pts = offRun(off, from.y + 160, y1, w).map(function (p) { return p.concat(1); });
-        pts.push([W + wl * 2, y1 + 100, wl, 1], [L, y1 + 300, wl, 1]);
-        meander(pts, L, y1 + 300, startY, wl, W * .03, { hold: [ar.top, ar.bottom], seed: 1.1 });
-      }
-    } else {
-      pts = offRun(off, from.y + 160, startY, w).map(function (p) { return p.concat(1); });
-      pts.push([off, startY + 100, 0, 1]);
-    }
-    J.lane = lane;
-    // (Paolo, 2026-12-05) The page ribbon ends with the gallery: its own
-    // band leaves through the right edge and «La soluzione» lifts over it
-    // on a panel of its own, with no ribbon.
-    if (from2) return pts;
-    function onward(p, width) { if (p[1] > pts[pts.length - 1][1] + 60) pts.push([p[0], p[1], width, 1]); }
-    if (late.length) {
-      pts.push([p0.entry, p0.top - 36, w, 1]);
-      seamRun(pts, late, w);
-    } else if (start) {
-      // «Come iniziare» draws its own ribbon (js/05-ache.js, after the
-      // reference): the page ribbon slips out through the right edge above
-      // it and comes back in from the right below it.
-      var sx = pts[pts.length - 1][0];
-      onward([sx, start.top - 280], w);
-      pts.push([W + w * 3, start.top + 60, w, 1]);
-      // (2026-12-05) The page ribbon ends here: below the four steps the
-      // page goes on without it.
-      return pts;
-    }
-    // From the method down to the final step: a wandering lane, with a
-    // loop where the questions begin.
-    var faqEl = J.querySelector("#domande"), fy0 = pts[pts.length - 1][1] + 160;
-    if (fy0 < fin.top - 300) {
-      pts.push([W * .95, fy0, calm, 1]);
-      meander(pts, W * .95, fy0, fin.top + 20, calm, W * .026, { loops: faqEl ? [rel(faqEl, J.o).top - 40] : [], r: Math.max(calm * .95, 56), seed: 1.7 });
-    } else {
-      onward([W * .95, fin.top + 20], calm);
-    }
-    // Down the right and one broad quarter turn into the button's row (a
-    // tight elbow before), then along it; the rounded end peeks out to the
-    // left of the button, as if pinned to it.
-    var row = btn.cy - 6;
-    landing(pts, row, btn.right + W * .06, calm);
-    var from = pts[pts.length - 1][0], n = Math.max(1, Math.round((from - btn.cx) / 150));
-    for (var j = 1; j <= n; j++) pts.push([from + (btn.cx - from) * j / n, row, calm, 1]);
-    pts.push([btn.left - calm * .4, row, calm, 1]);
-    return pts;
-  }
-
-  // From the last point (heading down) to the `row`, heading left, in one
-  // quarter turn as broad as the room allows, ending no further left than
-  // `stop`.
-  function landing(pts, row, stop, w) {
-    // (Points already too close to the row would make the turn fold back.)
-    while (pts.length > 2 && pts[pts.length - 1][1] > row - 64) pts.pop();
-    var p = pts[pts.length - 1], x = p[0];
-    var R = Math.max(24, Math.min(260, row - p[1] - 24, x - stop));
-    if (row - R - p[1] > 120) pts.push([x, row - R, w, 1]);
-    for (var i = 1; i <= 6; i++) {
-      var a = Math.PI / 2 * i / 6;
-      pts.push([x - R + R * Math.cos(a), row - R + R * Math.sin(a), w, 1]);
-    }
-  }
-
-  function narrowRoute(J, W, start, w, plans) {
-    var q = function (sel) { return rel(J.querySelector(sel), J.o); };
-    var lane = W * .94, off = -w * 3;
-    var sol = q("#metodo"), intro = q(".solution__intro");
-    var early = plans.filter(function (pl) { return pl.top < sol.top; }), late = plans.filter(function (pl) { return pl.top >= sol.top; });
-    var btn = q("[data-anchor=end]"), lap = laptopAt(J), p0 = late[0];
-    var startY = lap ? lap.scr.top - 260 : sol.top - 360;
-    var entry = p0 ? p0.entry : W - 26, endY = p0 ? p0.top - 72 : sol.bottom - 72;
-    // The lane (site plan, step 2): out of the hero on the left, the ribbon
-    // crosses over out of sight (zero width) just above the proof and comes
-    // back in from the right, then runs down its right-hand lane, the one it
-    // keeps through the solution, so it never leaves you.
-    // The cut (2026-12-05): out of the hero on the left, the ribbon stays out
-    // of sight past the reviews, crosses over (zero width) behind «Ti
-    // riconosci?» and comes back in from the right, down its lane into the knot, which
-    // lets go of it at the gallery's entry.
-    var acheEl = J.querySelector("#problema"), handover = null, pts, from2 = null;
-    // (Phones: the hero's ribbon leaves through the right edge. It crosses
-    // over out of sight, at zero width, to the left, where the route goes on.)
-    var lead = start.x - start.w / 2 > W
-      ? [[start.x + 40, start.y + 80, 0], [off, start.y + 160, 0], [off, start.y + 220, w]]
-      : [[20, start.y + 90, w]];
-    if (!lap && acheEl) {
-      var ar = rel(acheEl, J.o), e0 = early[0], knotIn = !!e0 && Math.abs(e0.top - ar.bottom) < 60;
-      var y1 = Math.max(start.y + 300, ar.top + 40);
-      var L = knotIn ? e0.entry : entry, slim = knotIn ? Math.round(e0.seamW || w * .7) : Math.round(w * .7);
-      if (knotIn) {
-        // (2026-12-05: out of sight on the left all the way down to the
-        // gallery, which brings it in from the left edge.)
-        pts = lead.concat(offRun(off, start.y + 260, e0.top - 300, w));
-        e0.entry = off; e0.fromLeft = true; e0.fromLane = false;
-        var ey = seamRun(pts, early, w);
-        from2 = { x: pts[pts.length - 1][0], y: ey };
-        handover = { x: off, w: slim };
-      } else {
-        pts = lead.concat(offRun(off, start.y + 260, y1, w));
-        pts.push([off, y1 + 20, 0], [W + w * 2, y1 + 40, 0], [W + w, y1 + 100, slim], [L, y1 + 220, slim]);
-        meander(pts, L, y1 + 300, startY, slim, 7, { hold: [ar.top, ar.bottom], seed: .9 });
-        handover = { x: L, w: slim };
-      }
-    } else {
-      pts = lead.concat(offRun(off, start.y + 260, startY, w));
-      pts.push([off, startY + 100, 0]);
-      if (!lap) pts.push([W + w * 2, startY + 140, 0]);
-    }
-    J.lane = handover;
-    // (2026-12-05) The page ribbon ends with the gallery, as on wide screens.
-    if (from2) return pts.map(function (p) { return [p[0], p[1], p[2], 1]; });
-    if (late.length) {
-      pts.push([p0.entry, p0.top - 36, w]);
-      var y = seamRun(pts, late, w), last = late[late.length - 1];
-      if (Math.abs(last.exit - lane) > 1) {
-        pts.push([(last.exit + lane) / 2, y + .14 * last.V, w], [lane, y + .26 * last.V, w]);
-        y += .26 * last.V;
-      }
-      laneRun(pts, lane, y + 200, btn.cy - 160, w, []);
-    } else if (J.querySelector("#come-iniziare.start")) {
-      // «Come iniziare» draws its own ribbon: out through the right edge
-      // above it, back in from the right below it.
-      var st = q("#come-iniziare"), ly = pts[pts.length - 1][1];
-      if (st.top - 200 > ly + 60) pts.push([lane, st.top - 200, w]);
-      pts.push([W + w * 3, st.top + 60, w]);
-      // (2026-12-05) The page ribbon ends here, as on wide screens.
-      return pts.map(function (p) { return [p[0], p[1], p[2], 1]; });
-    }
-    // One quarter turn into the button's row, ending under its right end.
-    landing(pts, btn.cy, btn.right - 30, w);
-    var from = pts[pts.length - 1][0], n = Math.round((from - btn.right + 30) / 150);
-    for (var j = 1; j <= n; j++) pts.push([from + (btn.right - 30 - from) * j / n, btn.cy, w]);
-    return pts.map(function(p) { return [p[0], p[1], p[2], 1]; });
-  }
-
-  /* ---------- One ribbon for the whole page ---------- */
+  /* ---------- The page's ribbon ---------- */
 
   // The slow stretch. Approaching "Dal sintomo a un nuovo equilibrio" the
   // hero (with its ribbon and lines) moves at a fraction of the scroll while
@@ -908,7 +624,7 @@
     return pin;
   }
 
-  function build(J, heroSvg, stages) {
+  function build(J, heroSvg) {
     // Apply layout before measuring; no scroll-time DOM reads are needed
     // for the three landmarks, even when fonts or viewport dimensions change.
     var svg = J.querySelector(".journey__ribbon");
@@ -934,14 +650,9 @@
     // Below the hero the band keeps one width: on wide screens the hero's
     // own (it re-enters the frame there), on phones and tablets a narrow lane.
     var w = wide ? (map ? 96 * map.s : 90) : Math.max(28, Math.min(40, start.w));
-    // The pinned stages place their contents first: the route goes in and
-    // out of them.
-    var plans = [];
-    stages.forEach(function (sg) { var pl = sg.layout(J, W, wide, w); if (pl) { pl.stage = sg; plans.push(pl); } });
-    plans.sort(function (a, b) { return a.top - b.top; });
     // Below the hero everything is measured in the final layout, where the
     // hero (and this ribbon) sit shifted down by the slow stretch.
-    var route = wide ? wideRoute(J, W, w, start, plans) : narrowRoute(J, W, start, w, plans);
+    var route = wayOut(W, start, w, wide);
     pts = pts.concat(route.map(function (q) { return [q[0], q[1] - pin.shift, q[2], q[3]]; }));
 
     var g = geometry(pts.map(function (p) { return [p[0], p[1]]; }), pts.map(function (p) { return p[2]; }),
@@ -949,59 +660,13 @@
     // Below the hero the tip follows the furthest sample above the reading line.
     var prefix = [], m = -Infinity;
     g.frames.forEach(function (f) { m = Math.max(m, f.y); prefix.push(m); });
-    // Behind the pinned stages this ribbon is covered (`hide`: it skips
-    // those stretches); each stage draws its own, taking it from the colour
-    // it has where it comes in (this ribbon's, or the stage's before) to the
-    // stage's own at its exit, and this one comes out of the last edge in
-    // that colour and goes back to its plum over a screen.
-    var hide = [], releases = [], covers = [], tone = null, chainTop = 0;
-    if (plans.length) {
-      var settle = window.innerHeight * .9 / g.step, ends = [], colour = null;
-      var base = function (k) { return blend(FROM, TO, Math.max(0, Math.min(1, k / (g.count - 1)))); };
-      var ease = function (t) { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
-      plans.forEach(function (pl, j) {
-        pl.kIn = tipForY(prefix, pl.top - pin.shift);
-        pl.kOut = tipForY(prefix, pl.bottom - pin.shift);
-        if (!pl.joined) chainTop = pl.top;
-        if (pl.joined) hide[hide.length - 1][1] = pl.kOut;
-        else { hide.push([pl.kIn, pl.kOut]); colour = base(pl.kIn); }
-        colour = pl.stage.path(route, pl, w, colour, base(pl.kOut));
-        var next = plans[j + 1];
-        if (!next || !next.joined) {
-          ends.push({ from: hide[hide.length - 1][0], to: pl.kOut, colour: colour });
-          releases.push(pl.bottom - pl.V);
-          covers.push([chainTop, pl.bottom - pl.V]);
-        }
-      });
-      // (The stage's colour from a few samples before the edge: the slices
-      // overlap, and the last one of this ribbon's would show as a line.)
-      tone = function (k) {
-        var b = base(k), e = null;
-        ends.forEach(function (x) { if (k >= x.to - 6) e = x; });
-        return e ? blend(e.colour, b, ease((k - e.to) / settle)) : b;
-      };
-    }
+    // It lightens a little on its way (over this many pixels it would go from
+    // the one plum to the other).
+    var span = wide ? W * 10.4 : W < 760 ? 9000 : 10000, tone = function (k) { return blend(FROM, TO, Math.min(1, k * g.step / span)); };
     var p = paint(svg, g, { tone: tone });
     backdrop(J);
-    // Hand the lane and its colours where «Ti riconosci?» begins and ends
-    // to the knot (js/05-ache.js), which draws the ribbon on that stretch.
-    var acheEl = J.querySelector("#problema.is-live");
-    if (J.lane && acheEl) {
-      var ar = rel(acheEl, J.o), colourAt = function (k) { k = Math.min(k, g.count - 1); return tone ? rgb(tone(k), 1) : mix(k / (g.count - 1), 1); };
-      window.ribbonLane = { x: J.lane.x, w: J.lane.w,
-        top: colourAt(tipForY(prefix, ar.top - pin.shift)), bottom: colourAt(tipForY(prefix, ar.bottom - pin.shift)) };
-    } else window.ribbonLane = null;
-    document.dispatchEvent(new CustomEvent("ribbon:lane", { detail: window.ribbonLane }));
     var heroEnd = heroCount ? Math.round(g.keyIdx[heroCount - 1]) : 0;
-    // The solution's stretch: from where the band comes back in (out from
-    // under the laptop) to where the method's stage takes it.
-    var passage = null;
-    for (var pk = heroEnd, away = false; pk < g.count; pk++) {
-      var pf = g.frames[pk], off = pf.x - pf.w / 2 > W || pf.x + pf.w / 2 < 0 || pf.w < 4;
-      if (!away) { if (off) away = true; }
-      else if (!off) { passage = [pk + 30, plans.length ? plans[0].kIn : g.count - 1]; break; }
-    }
-    var lineMarks = flowLines(J, g, heroEnd, W, passage);
+    var lineMarks = flowLines(J, g, heroEnd, W);
     var marks = map ? heroDecor(svg, g, cfg, map, p.layer, p.defs, heroSvg.getAttribute("data-portrait")) : [];
     marks = marks.concat(lineMarks);
     portraitFoot(J, g, map && cfg, marks);
@@ -1030,29 +695,16 @@
     // has left the page on the right.
     var exitEnd = heroEnd;
     for (var e = autoEnd; e < heroEnd; e++) if (g.frames[e].x - g.frames[e].w / 2 > W) { exitEnd = e; break; }
-    // The stretch it spends out of frame, past the proof and the problem:
-    // from `gone` until it is back in at `backIn`.
-    var gone = -1, backIn = -1;
-    for (e = exitEnd; e < g.count; e++) {
-      var f = g.frames[e], out = f.x - f.w / 2 - 30 > W || f.x + f.w / 2 + 30 < 0;
-      if (gone < 0) { if (out) gone = e; }
-      else if (!out) { backIn = e; break; }
-    }
-    if (backIn < 0) gone = -1;
-    // With the desk, the ribbon waits out of sight until the problem's
-    // stage lets go of the laptop it comes out from under.
-    var lap = laptopAt(J);
     return {
-      g: g, paint: p, prefix: prefix, marks: marks, resume: lap ? lap.release : null,
+      g: g, paint: p, prefix: prefix, marks: marks, 
       // (`to` stops just short of the hero's end, which bends towards the
       // next section out of the frame.)
       unfurl: map && cfg.mark ? { to: g.indexAt(heroCount - 1.5), bowl: g.indexAt(cfg.mark[0]), knot: g.indexAt(cfg.mark[1]),
         // Riccardo, and the stretch of band that crosses in front of him.
         portrait: cfg.portrait && { x: map.x(cfg.portrait[0]), y: map.y(cfg.portrait[1]), w: cfg.portrait[2] * map.s, h: cfg.portrait[3] * map.s,
           over: !!cfg.portraitOver, from: g.indexAt(cfg.portraitClip[0]), to: g.indexAt(cfg.portraitClip[1]) } } : null,
-      colourAt: function (k) { return tone ? tone(k) : blend(FROM, TO, k / (g.count - 1)); },
-      heroEnd: autoEnd, exitEnd: exitEnd, gone: gone, backIn: backIn, pin: pin, wide: wide,
-      hide: hide, releases: releases, covers: covers,
+      colourAt: tone,
+      heroEnd: autoEnd, exitEnd: exitEnd, pin: pin, wide: wide,
       speed: map ? cfg.speed * map.s / g.step : 0 // samples per second
     };
   }
@@ -1132,7 +784,7 @@
 
   // Thin, regular lines after Paolo's original reference, running alongside
   // the hero ribbon like ripples.
-  function flowLines(J, g, heroEnd, W, passage) {
+  function flowLines(J, g, heroEnd, W) {
     var svg = J.querySelector(".journey__lines");
     if (!svg) return [];
     while (svg.firstChild) svg.removeChild(svg.firstChild);
@@ -1165,15 +817,6 @@
         }
       });
     }
-    // Along the solution's broad curve (wide screens): one line each side,
-    // clear of the service labels in the curve's pockets.
-    if (passage && wide) {
-      // (Shifted with the ribbon by the slow stretch, as the hero's lines.)
-      var pass = el("g", { "class": "lines lines--hero lines--passage" }, svg);
-      sideLines(pass, function (k) { return g.frames[k]; }, passage[0], passage[1], { n: 1, first: 16, gap: 0, opacity: [.2], chunk: 45 })
-        .pieces.forEach(function (pc) { marks.push({ k: pc.k, el: pc.el }); });
-    }
-
     return marks;
   }
 
@@ -1201,7 +844,7 @@
   // a first visit where the opening could not reach it). After that the
   // scroll drives the tip (and rewinds it, down to the end of the hero
   // stretch). The page is never held still for any of it (Paolo, 2026-12-23).
-  function initRibbon(J, getHero, stages) {
+  function initRibbon(J, getHero) {
     var state = null, current = 0, heroStart = null, heroDone = reduceMotion, lastTick = 0;
     if (reduceMotion) J.classList.add("is-drawn");
     var holding = false, landing = null, STEP = 60;
@@ -1228,12 +871,11 @@
 
     function geometryStamp() {
       var stage=J.querySelector(".stage"), intro=J.querySelector(".solution__intro");
-      var service=J.querySelector(".solution__service-copy");
       // (offsetHeight, not scrollHeight: the ribbon's own SVG keeps the old
       // scroll height, so a shorter layout would go unnoticed and the
       // ribbon would meet the stages' edges lower than they are.)
       return [J.clientWidth,J.offsetHeight,stage&&stage.clientWidth,stage&&stage.clientHeight,
-        intro&&intro.offsetHeight,service&&service.offsetHeight].join(":");
+        intro&&intro.offsetHeight].join(":");
     }
     var builtStamp = "";
     function rebuild() {
@@ -1244,7 +886,7 @@
       // Rebuilt marks take their state at once instead of popping in again.
       if (state) still();
       var previous=state;
-      state = build(J, getHero(), stages);
+      state = build(J, getHero());
       if (landing) cascade();
       builtStamp = geometryStamp();
       // A genuine reflow keeps the same place within the opening drawing,
@@ -1277,17 +919,6 @@
       // always reaches the final button.
       var left = at.page - window.scrollY - window.innerHeight;
       var f = .68 + .6 * Math.max(0, Math.min(1, 1 - left / 360));
-      // As the desk lets go, the ribbon pours out from under the laptop: the
-      // line starts lower and comes back up to its place over a screen.
-      var d = state.resume === null ? -1 : (window.scrollY - at.top - state.resume) / window.innerHeight;
-      if (d >= 0 && d < 1) f = Math.max(f, .68 + .26 * (1 - d));
-      // As a pinned stage lets go, the ribbon goes on from its bottom edge
-      // (where the stage's own ribbon leaves the screen) and the line comes
-      // back up to its place over a screen.
-      state.releases.forEach(function (at0) {
-        var r = (window.scrollY - at.top - at0) / window.innerHeight;
-        if (r >= 0 && r < 1) f = Math.max(f, .68 + .32 * (1 - r));
-      });
       return tipForY(state.prefix, window.innerHeight * f - (at.top - window.scrollY) - pinAt() * state.pin.shift);
     }
     function apply(tip) {
@@ -1319,7 +950,6 @@
       });
       landing.end = span;
     }
-    var covered = false;
     function frame(now) {
       if (!state || holding) return;
       if (landing) {
@@ -1327,11 +957,6 @@
         landing.t = now - landing.t0;
         if (landing.t > landing.end) landing = null;
       }
-      // Under the pinned stages (from where the first pins to where the last
-      // lets go) nothing of this ribbon shows: it is not drawn there at all.
-      var y = window.scrollY - at.top, c = false;
-      state.covers.forEach(function (r) { if (y > r[0] + 2 && y < r[1] - 2) c = true; });
-      if (c !== covered) { covered = c; J.classList.toggle("is-covered", c); }
       var target;
       if (!heroDone) {
         if (heroStart === null) return;
@@ -1348,20 +973,6 @@
         target = reduceMotion ? state.g.count
           : pinning ? state.heroEnd + k * (state.exitEnd - state.heroEnd)
           : Math.max(state.exitEnd, scrollTip());
-        // Out of frame nothing would show, so the tip waits where it left
-        // and skips that stretch (redrawing the ribbon there every frame
-        // only takes time from the stages).
-        var gone = state.gone, back = state.backIn;
-        if (gone >= 0 && state.resume !== null && window.scrollY - at.top < state.resume && target > gone) target = gone;
-        if (gone >= 0 && !pinning) {
-          if (target > gone && target < back) target = gone;
-          if (current > gone && current < back) current = target >= back ? back : gone;
-        }
-        // Behind the pinned stages, likewise.
-        if (!pinning) state.hide.forEach(function (h) {
-          if (target > h[0] && target < h[1]) target = h[0];
-          if (current > h[0] && current < h[1]) current = target >= h[1] ? h[1] : h[0];
-        });
         // Ease towards the scroll position so the ribbon glides rather than
         // jumps (the same feel at 60 or 120 Hz).
         var dt = lastTick ? Math.min(64, now - lastTick) : 16.7;
@@ -1523,487 +1134,6 @@
     onPageResize(lay);
     lay();
     window.addEventListener("scroll", function () { if (marks && !raf) raf = requestAnimationFrame(draw); }, { passive: true });
-  }
-
-  /* ---------- Pinned stages: the method's steps, the client stories ---------- */
-
-  // A tall section whose stage holds the screen while one value, how far
-  // the scroll is through the hold (0 to 1), moves a world inside it like a
-  // camera and draws the stage's own copy of the page ribbon from node to
-  // node; the node the ribbon has reached is active until the scroll moves
-  // on from it. The copy starts and ends with the page ribbon's own points
-  // either side of the stage's top and bottom edges (seamRun), so where the
-  // stage pins and lets go the two meet exactly.
-  var READ = .68; // the page ribbon's reading line
-
-  // Thin lines beside a band (the hero's flow lines, for any stretch):
-  // o.n lines a side, the first o.first px out from the band's edge and
-  // then every o.gap px, in pieces of o.chunk samples, each with the sample
-  // it starts at, so it can fade in as the band reaches it. at(k) gives
-  // { x, y, nx, ny, w } or nothing past the end. A line breaks where it
-  // would fold back on itself inside a bend. shape() redraws them (for a
-  // band that changes shape).
-  function sideLines(parent, at, from, to, o) {
-    var pieces = [];
-    for (var c0 = from; c0 < to; c0 += o.chunk) {
-      var piece = { k: c0, from: c0, to: Math.min(to, c0 + o.chunk), el: el("g", { "class": "lines__seg" }, parent), paths: [] };
-      [-1, 1].forEach(function (side) {
-        for (var i = 0; i < o.n; i++) piece.paths.push({ side: side, i: i, el: el("path", { opacity: o.opacity[Math.min(i, o.opacity.length - 1)] }, piece.el) });
-      });
-      pieces.push(piece);
-    }
-    function line(a, b, side, i) {
-      var d = "", prev = null, open = false, step = o.step || 3;
-      for (var k = a; k <= b; k += step) {
-        var f = at(k);
-        if (!f) break;
-        var off = side * (f.w / 2 + o.first + i * o.gap), x = f.x + f.nx * off, y = f.y + f.ny * off;
-        var ok = !prev || ((x - prev[0]) * (f.x - prev[2]) + (y - prev[1]) * (f.y - prev[3])) > 0;
-        d += (open && ok ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1);
-        open = ok; prev = [x, y, f.x, f.y];
-      }
-      return d;
-    }
-    function shape() {
-      pieces.forEach(function (pc) { pc.paths.forEach(function (p) { p.el.setAttribute("d", line(pc.from, pc.to, p.side, p.i)); }); });
-    }
-    shape();
-    var shown = 0;
-    return {
-      pieces: pieces, shape: shape,
-      // Pieces the band has reached (`reached(piece)`), in order, fade in.
-      sync: function (reached) {
-        while (shown < pieces.length && reached(pieces[shown])) pieces[shown++].el.classList.toggle("is-in", true);
-        while (shown > 0 && !reached(pieces[shown - 1])) pieces[--shown].el.classList.toggle("is-in", false);
-      }
-    };
-  }
-
-
-  // Value at p from keys [p, value, easing?]: an easing function, or true
-  // for a plain ease in and out; linear without.
-  function keyed(keys, p) {
-    if (p <= keys[0][0]) return keys[0][1];
-    for (var i = 1; i < keys.length; i++) {
-      var a = keys[i - 1], b = keys[i];
-      if (p > b[0]) continue;
-      var t = (p - a[0]) / ((b[0] - a[0]) || 1);
-      if (typeof b[2] === "function") t = b[2](t);
-      else if (b[2]) t = t * t * (3 - 2 * t);
-      return a[1] + (b[1] - a[1]) * t;
-    }
-    return keys[keys.length - 1][1];
-  }
-
-  // "Travel and settle" (Paolo, 2026-10-16, after his reference): leaving a
-  // node the ribbon speeds up gently over `acc` of the move, cruises at an
-  // even speed across the open stretch, and slows down over `dec` into the
-  // next node. The speed never jumps, and it never overshoots.
-  function travel(acc, dec) {
-    var v = 1 / (1 - acc / 2 - dec / 2);
-    return function (t) {
-      if (t < acc) return v * t * t / (2 * acc);
-      if (t > 1 - dec) return 1 - v * (1 - t) * (1 - t) / (2 * dec);
-      return v * (acc / 2 + t - acc);
-    };
-  }
-  function easeIn(t) { return t * t; }
-
-  // The rhythm of a stage with n nodes, as shares of its hold: an opening in
-  // which the ribbon sets off slowly towards the first node (`open`, arriving
-  // there at its end); then for each node a hold (`hold`, a share of the
-  // stretch from one node to the next) and a move to the next; a longer
-  // settle on the last node (`last`); and the way out (`exit`).
-  function rhythm(n, o) {
-    var seg = (1 - o.open - o.last - o.exit) / Math.max(1, n - 1), hold = seg * o.hold;
-    var arrive = [o.open], leave = [];
-    for (var i = 1; i < n; i++) { leave.push(arrive[i - 1] + hold); arrive.push(arrive[i - 1] + seg); }
-    return { arrive: arrive, leave: leave, out: arrive[n - 1] + o.last };
-  }
-
-  // On a stage the band narrows to about a node's width on desktops.
-  function stageWidth(w, wide) { return wide ? Math.min(w, Math.max(48, w * .66)) : w; }
-
-  function pinnedStage(sec, pin, world, under, svg, items, name) {
-    var st = null, current = null, lastTick = null, shownCam = "", shown = [], at = { top: 0, run: 1 };
-    function measure() {
-      at.top = sec.getBoundingClientRect().top + window.scrollY;
-      // (A section that the next one covers as a panel holds one more
-      // screen after its own run: data-cover.)
-      at.run = Math.max(1, sec.offsetHeight - pin.clientHeight * (sec.hasAttribute("data-cover") ? 2 : 1));
-    }
-    function frame(now) {
-      if (!st) return;
-      var raw = (ticker.y - at.top) / at.run;
-      var target = Math.max(0, Math.min(1, raw));
-      var dt = lastTick !== null ? Math.max(0, Math.min(64, now - lastTick)) : 16.7;
-      var offscreen = ticker.y > at.top + at.run + st.V || ticker.y + st.V < at.top;
-      if (current === null || offscreen) current = target;
-      else current += (target - current) * (1 - Math.exp(-dt / (window.siteLenis ? 45 : 85)));
-      if (Math.abs(target - current) < .000015) current = target;
-      lastTick = current === target ? null : now;
-      var p = current;
-      // (A stage whose ribbon comes in from the left edge, kEdge, draws it
-      // in from that edge as the stage arrives, not by height.)
-      var come = Math.max(0, Math.min(1, 1 - (at.top - ticker.y) / (st.V * .62)));
-      // (Paolo, 2026-12-07: the ribbon stopped dead under the opening note
-      // as the gallery took hold.) Its entry from the edge now ends at the
-      // speed the gallery picks it up with (st.v0), so it never pauses.
-      var tip = raw <= 0 && p === 0
-        ? (st.kEdge != null ? st.kEdge + (st.kStart - st.kEdge) * (come * come * (3 - 2 * come) + (come * come * come - come * come) * Math.max(0, Math.min(3, st.v0 * st.V * .62 / at.run / Math.max(1, st.kStart - st.kEdge))))
-          : Math.min(st.kStart, tipForY(st.prefix, READ * st.V - (at.top - ticker.y))))
-        : keyed(st.tip, p);
-      var camAt = st.cameraProgress ? p : tip;
-      var cam = [keyed(st.cam[0], camAt), keyed(st.cam[1], camAt)];
-      var t = "translate3d(" + cam[0].toFixed(3) + "px," + cam[1].toFixed(3) + "px,0)";
-      if (t !== shownCam) { shownCam = t; world.style.transform = t; }
-      st.band.reveal(tip);
-      if (st.side) st.side.sync(function (pc) { return pc.k <= tip; });
-      var reached = -1, n = st.K.length;
-      for (var i = 0; i < n; i++) if (tip >= st.K[i] - .05) reached = i;
-      var moving = reached >= 0 && reached < n - 1 && p > st.leave[reached];
-      // Stories supply a stricter central-focus state in after(); the method
-      // uses this common node state. Neither reads the unsmoothed scroll.
-      if (!st.cameraProgress) items.forEach(function (li, j) {
-        var state = j < reached || (j === reached && moving) ? "is-done" : j === reached ? "is-active" : "";
-        if (state === shown[j]) return;
-        shown[j] = state;
-        li.classList.toggle("is-active", state === "is-active");
-        li.classList.toggle("is-done", state === "is-done");
-      });
-      if (st.after) st.after(p, reached, tip, !offscreen && raw >= 0 && raw <= 1);
-      if (current !== target) ticker.request(frame);
-    }
-    // The first frame after a pause uses actual elapsed time as well; a
-    // fixed 16.7 ms wake-up made 30/120 Hz screens travel different distances.
-    function kick() { if (lastTick === null) lastTick = performance.now(); ticker.request(frame); }
-    window.addEventListener("scroll", kick, { passive: true });
-    onPageResize(function () { if (st) { measure(); kick(); } });
-
-    return {
-      seek: function (p) { measure(); window.scrollTo({ top: at.top + Math.max(0, Math.min(1, p)) * at.run, behavior: reduceMotion ? "auto" : "smooth" }); },
-      // The stage's ribbon through `inner` (its own points, in the world,
-      // between the edges). `o`: tone(k, K, kIn) its colour; fade, the
-      // world's y over which the way still to go fades in below the top
-      // edge; timeline(K, kEnd, g) the beats ({ tip: keys over the hold,
-      // cam: keys over the tip, leave, kStart: where the opening starts the
-      // tip from }); after,
-      // called each frame with the progress, the node reached and the tip.
-      draw: function (route, plan, inner, o) {
-        var V = plan.V, ce = plan.camEnd, pts = [], i;
-        // At the top edge the world is where it starts; at the bottom edge
-        // where it ends (camEnd), so the copied points shift by that.
-        for (i = plan.iIn - 3; i <= plan.iIn + 2; i++) pts.push([route[i][0], route[i][1] - plan.top, route[i][2]]);
-        pts = pts.concat(inner);
-        for (i = plan.iOut - 2; i <= plan.iOut + 3 && i < route.length; i++) pts.push([route[i][0] - ce[0], route[i][1] - plan.bottom + V - ce[1], route[i][2]]);
-        var g = geometry(pts.map(function (q) { return [q[0], q[1]]; }), pts.map(function (q) { return q[2]; }), { posSigma: 4.5, wSigma: 12 });
-        var prefix = [], m = -Infinity;
-        g.frames.forEach(function (f) { m = Math.max(m, f.y); prefix.push(m); });
-        var K = plan.nodes.map(function (nd) { return g.nearest(nd.x, nd.y); });
-        // (It ends a little below the bottom edge, out of sight, and is drawn
-        // to its end as the stage lets go.)
-        var kIn = tipForY(prefix, 0), kEnd = g.count - 1;
-        [under, svg].forEach(function (v) {
-          while (v.firstChild) v.removeChild(v.firstChild);
-          v.setAttribute("width", plan.worldW); v.setAttribute("height", plan.worldH);
-          v.setAttribute("viewBox", "0 0 " + plan.worldW + " " + plan.worldH);
-        });
-        // The way still to go, pale, under the ribbon: it fades in below the
-        // top edge (above, the page ribbon has none).
-        var fade = el("linearGradient", { id: name + "-track", gradientUnits: "userSpaceOnUse", x1: 0, x2: 0, y1: o.fade[0], y2: o.fade[1] }, el("defs", {}, under));
-        el("stop", { offset: 0, "stop-opacity": 0 }, fade);
-        el("stop", { offset: 1 }, fade);
-        if (!o.noTrack) el("polygon", { "class": "stage-track", points: outline(g, kIn, kEnd), fill: "url(#" + name + "-track)" }, under);
-        // (Thin lines beside it, under it, when asked for: o.lines.)
-        var side = o.lines ? sideLines(el("g", { "class": "lines lines--stage" }, svg), function (k) { return g.frames[k]; }, kIn, kEnd, o.lines) : null;
-        var band = paint(svg, g, { tone: function (k) { return o.tone(k, K, kIn); }, flat: true });
-        var t = o.timeline(K, kEnd, g);
-        st = { prefix: prefix, band: band, side: side, K: K, tip: t.tip, cam: t.cam, leave: t.leave, kStart: t.kStart, kEdge: t.kEdge, v0: (keyed(t.tip, .001) - keyed(t.tip, 0)) / .001, V: V, after: o.after, cameraProgress: !!t.cameraProgress };
-        current = null; shownCam = ""; shown = [];
-        measure();
-        kick();
-      }
-    };
-  }
-
-  /* ---------- The stories ---------- */
-
-  // Photographs are individual objects in one spatial field. Pairs retain
-  // their source order, but are separated in scale and height, not boxed.
-  var TALES = {
-    heights: [[.28,.41],[.37,.26],[.32,.39],[.41,.29]],
-    levels: [[.13,.62],[.81,.38],[.43,.86],[.63,.12]],
-    pairGap: [.82,1.12,.94,.76],
-    between: [.25,.18,.29,.21],
-    linger: [.20,.34,.25,.16,.32,.22,.18,.30],
-    slope: .075,
-    camera: { start: .018, end: .91 }
-  };
-
-  // One smooth camera rail: cosine acceleration at entry/exit, constant
-  // travel between them. No camera key is tied to a photograph or ribbon node.
-  function talesCruise(t) {
-    t = Math.max(0, Math.min(1, t));
-    var a = .16, b = .18, speed = 1 / (1 - (a + b) / 2);
-    if (t < a) return speed * (t / 2 - a * Math.sin(Math.PI * t / a) / (2 * Math.PI));
-    if (t > 1 - b) { var u = 1 - t; return 1 - speed * (u / 2 - b * Math.sin(Math.PI * u / b) / (2 * Math.PI)); }
-    return speed * (t - a / 2);
-  }
-
-  // Monotone cubic timing keeps the independent ribbon's speed continuous
-  // through its irregular slow passages. No overshoot, jumps or looping.
-  function talesPace(keys, moving) {
-    var d = [], h = [], m = [0], n = keys.length;
-    for (var i = 0; i < n - 1; i++) { h[i] = keys[i+1][0] - keys[i][0]; d[i] = (keys[i+1][1] - keys[i][1]) / h[i]; }
-    for (i = 1; i < n - 1; i++) {
-      var w1 = 2*h[i]+h[i-1], w2 = h[i]+2*h[i-1];
-      m[i] = d[i-1] > 0 && d[i] > 0 ? (w1+w2)/(w1/d[i-1]+w2/d[i]) : 0;
-    }
-    m[n-1] = 0;
-    // (moving: the first key is passed at speed, not started from rest.)
-    if (moving && d[0] > 0) m[0] = d[0];
-    for (i = 1; i < n; i++) (function(j) {
-      var a = d[j-1] ? m[j-1]/d[j-1] : 0, b = d[j-1] ? m[j]/d[j-1] : 0;
-      keys[j][2] = function(t) { return (-2*t*t*t+3*t*t)+(t*t*t-2*t*t+t)*a+(t*t*t-t*t)*b; };
-    })(i);
-    return keys;
-  }
-
-  function initTales() {
-    var sec = document.querySelector(".tales");
-    if (!sec || reduceMotion || window.innerHeight < 480 || (sec.querySelector(".voices") && window.innerHeight < 600)) return null;
-    var pin = sec.querySelector(".tales__pin"), track = sec.querySelector(".tales__track");
-    var under = sec.querySelector(".tales__under"), svg = sec.querySelector(".tales__path");
-    var items = [].slice.call(sec.querySelectorAll(".tale"));
-    if (!pin || !track || !under || !svg || !items.length) return null;
-    sec.classList.add("is-pinned");
-    // (Paolo, 2026-12-05) Once the gallery is done it holds still while
-    // «La soluzione» lifts up over it as a panel (css: .tales[data-cover]).
-    sec.setAttribute("data-cover", "");
-    sec.style.setProperty("--n", items.length);
-    // Only eight small WebPs; eager loading prevents native lazy loading
-    // from overlooking photographs translated outside the viewport.
-    items.forEach(function (li) { [].forEach.call(li.querySelectorAll("img"), function (im) { im.loading = "eager"; }); });
-    var stage = pinnedStage(sec, pin, track, under, svg, items, "tales");
-    var voices = window.RiccardoVoices ? window.RiccardoVoices.create(sec, function (p) { stage.seek(p); }) : null;
-    var voiceTiming = voices ? window.RiccardoVoices.timing : null;
-    var counter = sec.querySelector("[data-story-position]"), shown = -2, shownEnter = "";
-
-    function layout(J, W, wide, w) {
-      // The first patient's photographs stand beside the opening note from the
-      // start (they used to peek in at the right edge, on a screen that was
-      // otherwise empty; Paolo's shorter home, 26 Dec). The rest of the editorial field
-      // keeps its varied spacing and diagonal rail.
-      var V = pin.clientHeight, x = W * (wide ? .40 : W < 760 ? .62 : .50), cams = [], stories = [];
-      var gap = wide ? Math.min(44,W*.028) : Math.max(14,W*.04);
-      var header = parseFloat(getComputedStyle(sec).getPropertyValue("--header-h")) || 72;
-      var slope = wide ? TALES.slope : .055;
-      items.forEach(function (li, i) {
-        var pairGap = gap * TALES.pairGap[i%4];
-        var shots = [].slice.call(li.querySelectorAll(".tale__shot"));
-        var node = li.querySelector(".tale__node"), shaped = [], cursor = 0;
-        shots.forEach(function(sh,j){
-          var im=sh.querySelector("img"), ratio=+im.getAttribute("width")/+im.getAttribute("height");
-          var hh=Math.min(V*TALES.heights[i%4][j],wide?430:255,(W*(wide?.21:.31))/ratio,V-header-148);
-          var ww=hh*ratio;
-          var top=header+42+Math.max(0,V-header-126-hh)*TALES.levels[i%4][j];
-          shaped.push({left:cursor,top:top,width:ww,height:hh});cursor+=ww+pairGap;
-        });
-        var storyW=cursor-pairGap, cameraX=(W-storyW)/2-x, cameraY=cameraX*slope;
-        var offset=-cameraY;
-        shaped.forEach(function(sh,j){
-          var target=shots[j];
-          sh.top+=offset;sh.x=x+sh.left;
-          target.style.left=sh.left.toFixed(3)+"px";target.style.top=sh.top.toFixed(3)+"px";
-          target.style.width=sh.width.toFixed(3)+"px";target.style.height=sh.height.toFixed(3)+"px";
-        });
-        // Visit each photograph at its changing vertical position. The band
-        // passes behind the first and just in front of the second's edge.
-        var anchors=shaped.map(function(sh,j){return {x:sh.x+sh.width*(j?.92:.50),y:sh.top+sh.height*(j?.94:.64)};});
-        var nd=anchors[anchors.length-1];
-        node.style.left=(nd.x-x).toFixed(3)+"px";node.style.top=nd.y.toFixed(3)+"px";
-        li.style.setProperty("--x",x.toFixed(3)+"px");
-        cams.push([cameraX,cameraY]);
-        stories.push({left:x,right:x+storyW,node:nd,shots:shaped,anchors:anchors});
-        x+=storyW+W*TALES.between[i%4]*(wide?1:1.35);
-      });
-      var voice = voices ? voices.layout(x + (wide ? W*.10 : 32), W, V, wide) : null;
-      var camEnd=voice?[voice.cam,voice.cam*slope]:cams[cams.length-1].slice();
-      if(voice){
-        // The entire gallery travels diagonally, including the offer's entry.
-        // Counter its final world offset so focus/turns still lock dead centre.
-        sec.querySelector(".voices").style.top=(-camEnd[1])+"px";
-        sec.querySelector(".tales__isolation").style.top=(-camEnd[1])+"px";
-        voice.node.y-=camEnd[1];voice.card.top-=camEnd[1];
-      }
-      // (Narrow screens leave in the page ribbon's own lane, which it then
-      // simply continues.)
-      // The open spaces: the first screen (before the first photograph, at
-      // the camera's start) and the gaps between sets, on the side of the
-      // gap the band leaves free (in the world, at the camera's position
-      // while that gap is in view).
-      var marks=sec.querySelector(".tales__marks");
-      if(marks){
-        var put=function(sel,x,y){var n=marks.querySelector(sel);if(n){n.style.left=x.toFixed(1)+"px";n.style.top=y.toFixed(1)+"px";}return n;};
-        put(".note--open",W*(wide?.09:.07),V*(wide?.34:.3));
-        put(".sprig--open",W*(wide?.065:.06),V-(wide?310:220));
-        [".sprig--gap-1",".note--gap",".sprig--gap-2"].forEach(function(sel,j){
-          var a=stories[j],b=stories[j+1];
-          if(!b)return;
-          var camY=(cams[j][1]+cams[j+1][1])/2,ribbon=(a.anchors[a.anchors.length-1].y+b.anchors[0].y)/2+camY;
-          var n=marks.querySelector(sel),w=sel===".note--gap"?210:92,h=sel===".note--gap"?70:171;
-          var up=ribbon>V*.55,vy=up?header+56:V-h-64;
-          put(sel,(a.right+b.left)/2-w/2,vy-camY);
-          if(n&&sel===".note--gap")n.dataset.side=up?"down":"up";
-        });
-      }
-      // The band leaves through the right edge (2026-12-05), out of sight
-      // before the next section lifts up over the gallery.
-      var exit=W+bandWidth(w||40,wide)*3,worldW=Math.ceil(exit-camEnd[0]+W*.2);
-      track.style.width=worldW+"px";
-      // The page ribbon takes over where the covering panel begins, a
-      // screen before the section's end.
-      var box=rel(sec,J.o);
-      return {top:box.top,bottom:box.bottom-V,V:V,W:W,worldW:worldW,worldH:V-camEnd[1]+V*.1,wide:wide,
-        nodes:stories.map(function(st){return st.node;}).concat(voice?[voice.node]:[]),stories:stories,cams:cams,voice:voice,
-        camEnd:camEnd,s:Math.round(.065*V),entry:wide?W*.90:W*.94,exit:exit,
-        // The band's width here (the method hands it over at this width) and
-        // the first photograph it heads for (the method lines up with it).
-        seamW:bandWidth(w||40,wide),lead:{x:stories[0].anchors[0].x,y:stories[0].anchors[0].y}};
-    }
-    function bandWidth(w, wide) { return wide ? Math.min(58, w * .7) : Math.min(28, w); }
-
-    function path(route, plan, w, colourIn) {
-      var V = plan.V, W = plan.W, s = plan.s, sts = plan.stories, pts = [];
-      var wi = bandWidth(w, plan.wide), half = (w + wi) / 2;
-      // Into the first photograph without the old hook (it ran right, back
-      // left and right again around it): on wide screens straight on along
-      // the method's diagonal, on narrow ones bending gently off the edge.
-      var first=sts[0].anchors[0],x0=plan.entry,mi=plan.entrySlope||0,mid=(2*s+first.y)/2,startPt=null;
-      if(plan.fromLeft){
-        // In from the left edge (Paolo, 2026-12-05), one gentle curve under
-        // the opening note, then on to the first photograph. It is drawn up
-        // to the note's end as the gallery scrolls in; the rest with the hold.
-        var nb=V*(plan.wide?.34:.3)+(plan.wide?118:86);
-        // (It tapers in from the edge, a ribbon's tail, not a cut end.)
-        pts.push([x0*.5,nb-80,wi*.3],[W*.02,nb-30,wi*.45],[W*.14,nb+4,wi*.85]);
-        startPt=[W*(plan.wide?.3:.5),nb+(plan.wide?2:6)];
-        pts.push([startPt[0],startPt[1],wi]);
-      }
-      else pts.push([mi ? x0+mi*mid : x0+(first.x-x0)*.3,mid,plan.joined||plan.fromLane?wi:half]);
-      // (Where the first photograph stands left of the lane, the band dives
-      // behind its upper part and turns there, out of sight, so from the
-      // photograph on it only ever runs on to the right.)
-      var sh0=sts[0].shots[0];
-      if(first.x<x0)pts.push([sh0.x+sh0.width*.36,sh0.top+sh0.height*.34,wi]);
-      // Wide, open changes of direction follow the actual photo positions.
-      // Every anchor advances in x, so the ribbon cannot branch or loop back.
-      sts.forEach(function(st){st.anchors.forEach(function(a){pts.push([a.x,a.y,wi]);});});
-      var last=sts[sts.length-1].node,x1=plan.exit-plan.camEnd[0],top=V-plan.camEnd[1]-2*s,ax=last.x,ay=last.y;
-      if(plan.voice){
-        var vn=plan.voice.node,card=plan.voice.card;
-        pts.push([(last.x+vn.x)/2,(last.y+vn.y)/2-.035*V,wi],[vn.x,vn.y,wi]);last=vn;
-        // From behind the offer it comes out of the card's right side...
-        ax=card.right-.04*W;ay=Math.max(card.top+card.h*.3,top-(x1-ax));
-        // (On a narrow screen the card fills the width: the band turns down
-        // behind it instead and comes out of its lower edge.)
-        if(!plan.wide||x1-ax<.15*W){ax=vn.x;ay=vn.y;}
-      }
-      // ...and runs on out through the right edge in one gentle descent
-      // (2026-12-05: it used to turn down to the bottom edge); out of sight
-      // it drops to the corner where the page ribbon takes over.
-      var xr=W-plan.camEnd[0],ym=Math.max(ay+.04*V,Math.min(ay+.14*V,top-.3*V));
-      if(!(ax===last.x&&ay===last.y))pts.push([ax,ay,wi]);
-      pts.push([ax+(xr-ax)*.5,ay+(ym-ay)*.45,wi],[xr+wi*1.2,ym,wi],[x1,ym+.08*V,wi],[x1,top-.08*V,wi],[x1,top,half]);
-      var endAt = voices ? .995 : .97;
-      var startAt = TALES.camera.start * (voices ? voiceTiming.photoScale : 1);
-      var cameraEnd = voices ? voiceTiming.arrive : TALES.camera.end;
-      function cameraProgress(p) { return talesCruise((p-startAt)/(cameraEnd-startAt)); }
-      function cameraAt(x) {
-        var aim = Math.max(0,Math.min(1,x/plan.camEnd[0])), lo = 0, hi = 1;
-        for (var i=0;i<30;i++) { var mid=(lo+hi)/2; if(talesCruise(mid)<aim)lo=mid;else hi=mid; }
-        return startAt+(lo+hi)/2*(cameraEnd-startAt);
-      }
-      plan.focusAt = plan.cams.map(function(c) { return cameraAt(c[0]); });
-      shown = -2;
-      stage.draw(route, plan, pts, {
-        // The existing source palette is retained, warming from plum to
-        // coral across this chapter and matching the next stage's entry.
-        tone: function (k, K, kIn) {
-          var t = Math.max(0, Math.min(1, (k - kIn) / Math.max(1, K[K.length - 1] - kIn)));
-          return blend(colourIn, CORAL, t * t * (3 - 2 * t));
-        },
-        fade: [2 * s, .5 * V], noTrack: true,
-        lines: { n: plan.wide ? 2 : 1, first: plan.wide ? 18 : 12, gap: 16, opacity: [.2, .12], chunk: 45 },
-        timeline: function (K, kEnd, g) {
-          var kStart = startPt ? g.nearest(startPt[0], startPt[1]) : g.nearest(pts[0][0], pts[0][1]);
-          // (From the left the tip keeps moving as the gallery takes hold.)
-          var tip = startPt ? [[0,kStart]] : [[0,kStart],[startAt,kStart]], kEdge = null;
-          // From the left: the first frame on screen, where the drawing starts.
-          if (startPt) for (var e = 0; e < kStart; e++) if (g.frames[e].x >= 0 && g.frames[e].y > 0) { kEdge = Math.max(0, e - 2); break; }
-          var cx = [[0,0],[startAt,0],[cameraEnd,plan.camEnd[0],talesCruise],[1,plan.camEnd[0]]];
-          var cy = [[0,0],[startAt,0],[cameraEnd,plan.camEnd[1],talesCruise],[1,plan.camEnd[1]]];
-          var visits = [];
-          sts.forEach(function(st) { st.anchors.forEach(function(a) {
-            // The tip passes slightly right of centre. Its slow window and
-            // acceleration vary per image, independently of the camera rail.
-            visits.push({p:cameraAt(W*.56-a.x),k:g.nearest(a.x,a.y)});
-          }); });
-          // In the fallback without videos the last photo stays centred;
-          // leave room for the ribbon to finish visiting its right edge.
-          if(!voices)visits[visits.length-1].p=Math.min(.945,Math.max(visits[visits.length-2].p+.025,.93));
-          // (From the left the way to the first photograph is long: it is
-          // drawn over the hold's first stretch, not all at once.)
-          if(startPt&&visits.length>1)visits[0].p=Math.max(visits[0].p,Math.min(startAt+.06,(startAt+visits[1].p)/2));
-          visits.forEach(function(v,j) {
-            // (From the left it runs on through the first photograph in
-            // one even stretch: a pause there followed a burst.)
-            if (startPt && !j && visits.length > 1) return;
-            var prev=j?visits[j-1]:{p:startAt,k:kStart};
-            var next=j<visits.length-1?visits[j+1]:{p:voices?cameraEnd:endAt,k:voices?K[K.length-1]:kEnd};
-            var span=Math.min(v.p-prev.p,next.p-v.p)*TALES.linger[j%8];
-            var creep=Math.min(v.k-prev.k,next.k-v.k)*.025;
-            tip.push([v.p-span,v.k-creep],[v.p+span,v.k+creep]);
-          });
-          // Finish the bend before native sticky release. Camera movement
-          // has already settled, so the handover never forces a snap.
-          if (voices) {
-            var kv = K[K.length - 1];
-            tip.push([voiceTiming.arrive,kv]); talesPace(tip, !!startPt); tip.push([.67,kv]);
-            tip.push([.72, kv + (kEnd - kv) * .2, true], [.78, kv + (kEnd - kv) * .2]);
-            tip.push([.83, kv + (kEnd - kv) * .4, true], [.88, kv + (kEnd - kv) * .4]);
-            tip.push([.93, kv + (kEnd - kv) * .6, true], [.97, kv + (kEnd - kv) * .6]);
-            tip.push([endAt,kEnd,true]);
-          } else { tip.push([endAt,kEnd]); talesPace(tip, !!startPt); }
-          tip.push([1,kEnd]);
-          plan.ribbonVisits=visits;
-          return { tip: tip, cam: [cx, cy], cameraProgress: true, leave: [], kStart: kStart, kEdge: kEdge };
-        },
-        after: function (p, reached, tip, onscreen) {
-          var active = -1, closest = W*.38, cameraX = plan.camEnd[0]*cameraProgress(p);
-          for (var j = 0; j < items.length; j++) {
-            var distance = Math.abs(cameraX-plan.cams[j][0]);
-            if (distance < closest && (!voices || p < cameraEnd)) { active=j; closest=distance; }
-          }
-          if (active !== shown) {
-            shown = active;
-            items.forEach(function (li, i) {
-              li.classList.toggle("is-active", i === active);
-              li.classList.toggle("is-settled", i === active);
-              if (i === active) li.setAttribute("aria-current", "step");
-              else li.removeAttribute("aria-current");
-            });
-            if (counter && active >= 0) counter.textContent = ("0" + (active + 1)).slice(-2);
-          }
-          if (voices) voices.render(p, onscreen);
-          // A chapter marker, not a row of carousel controls.
-          var enter = Math.min(1, p / plan.focusAt[0]).toFixed(3);
-          if (enter !== shownEnter) { shownEnter = enter; sec.style.setProperty("--story-enter", enter); }
-        }
-      });
-      return CORAL;
-    }
-    return { layout: layout, path: path };
   }
 
   /* ---------- Testimonial videos ---------- */
@@ -2284,7 +1414,7 @@
     var finished = !document.documentElement.classList.contains("is-opening");
     var journey = document.getElementById("journey");
     if (journey) {
-      var ribbon = initRibbon(journey, visibleHero, [initTales()].filter(Boolean));
+      var ribbon = initRibbon(journey, visibleHero);
       window.heroRibbon = ribbon;
       var stage = document.querySelector(".stage");
       // After the opening, when there is one (site plan, step 3).
@@ -2335,7 +1465,7 @@
         siteHeader.classList.toggle("is-loud", !entries[entries.length - 1].isIntersecting);
       }).observe(heroCta);
     }
-    var drawn =[].slice.call(document.querySelectorAll(".tales__marks .note, .sprig-box, .proof__lines"));
+    var drawn =[].slice.call(document.querySelectorAll(".proof__lines"));
     if (!("IntersectionObserver" in window) || reduceMotion) drawn.forEach(function (n) { n.classList.add("is-in", "is-drawn"); });
     else {
       var dio = new IntersectionObserver(function (entries) {

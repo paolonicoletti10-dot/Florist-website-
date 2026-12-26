@@ -2,9 +2,9 @@
  *
  * The section holds one screen still (CSS: .solution.is-live) over the
  * finished gallery, and every frame is worked out from the scroll alone, as p,
- * in screens from the gallery's end:
- *   in        the gallery's coral ribbon comes back in from the right, loops
- *             and swells until it is the ground, as in «Ti riconosci?»
+ * in screens from the gallery's end (it sets off at LEAD, not from nought):
+ *   in        the gallery's last ring, in coral, swells until it is the ground
+ *             (js/10-stories.js says where it is: window.lastStoryRing)
  *   intro     a cream ribbon goes round Riccardo, who leans out of it
  *   promises  that ribbon turns into a clock (24 to 48 hours), two ribbons
  *             side by side, a fan that opens, a path with four checks
@@ -95,7 +95,7 @@
   }
 
   /* ---------- Layout ---------- */
-  var geo = null, live = false, T = null, F = null;
+  var geo = null, live = false, T = null, F = null, LEAD = .24;
   function place(n) { var x = 0, y = 0, w = n.offsetWidth; for (; n && n !== pin; n = n.offsetParent) { x += n.offsetLeft; y += n.offsetTop; } return { x: x, y: y, w: w }; }
   function far(a, W, H) {
     var most = 0;
@@ -125,19 +125,17 @@
     for (i = 1; i <= 90; i++) { var a = A0 + 5.68 * i / 90; round.push([o.x + r * Math.cos(a), o.y + r * Math.sin(a)]); }
     F = [[even(round)], [circle(g, .995)], [pair(g, 1), pair(g, -1)], [0, 1, 2, 3, 4, 5, 6].map(function (j) { return fan(g, j); }), [climb(g)],
       [even((tall ? loop([W + 60, H * .2], W * .52, H * .42, W * .2) : loop([W + 80, H * .3], W * .66, H * .46, Math.min(W * .12, H * .19))).reverse())]];
-    // The coral one: it turns round out of sight where the gallery's left.
-    var into = even(tall ? loop([W + 40, H * .6], W * .55, H * .7, W * .19) : loop([W + 70, H * .62], W * .61, H * .64, Math.min(W * .11, H * .175)));
     // (`step`, promise to promise; `D`, the change of figure: what is left, about
     // a third of a screen, the finished drawing and its words stand still. The
     // clock's hand and the four checks take a little longer: so do they.)
     // A text taller than the screen goes up by what is missing, at the speed of the page.
     var over = Math.max(0, Math.round(deep - H)), step = tall ? .65 : .62, D = tall ? .34 : .3, s = 1.3 + over / H, one = s + step + .1, B = [s, one, one + step, one + 2 * step], out = B[3] + D + .44;
     T = { over: over, D: D, B: B, out: out, end: out + .5 };
-    geo = { key: key, W: W, H: all, dpr: dpr, g: g, o: o, tall: tall, into: into, thin: tall ? Math.max(26, W * .08) : Math.min(56, W * .037), band: tall ? Math.max(42, W * .115) : Math.min(150, W * .078), full: far(into, W, all), last: far(F[5][0], W, all) };
+    geo = { key: key, W: W, H: all, dpr: dpr, g: g, o: o, tall: tall, last: far(F[5][0], W, all) };
     hours.style.left = g.x + "px"; hours.style.top = g.y + "px";
     // (The chapter's name stands where the gallery's own does: it changes as the coral passes over it.)
     var m = place(mark); geo.mark = [m.x + m.w * .5, m.y + mark.offsetHeight / 2, m.w * .5];
-    sec.style.setProperty("--hold", (T.end + .02).toFixed(3));
+    sec.style.setProperty("--hold", (T.end + .02 - LEAD).toFixed(3));
     seen = null;
   }
 
@@ -203,12 +201,15 @@
   function render(p) {
     var g = geo.g, W = geo.W, H = geo.H, B = T.B, D = T.D, i, f = 0, t = 0;
     cx.setTransform(geo.dpr, 0, 0, geo.dpr, 0, 0); cx.clearRect(0, 0, W, H);
-    // In: it draws itself, then swells.
-    var drawn = ramp(p, -.04, .44), swell = Math.pow(ramp(p, .24, .7), 1.25), size = mix(geo.thin, geo.band, clamp(drawn * 1.3)) * Math.pow(geo.full / geo.band, swell), coral = swell >= 1;
+    // In: the gallery's last ring closes over the photograph and spreads.
+    var k = ramp(p, LEAD, LEAD + .4), ring = window.lastStoryRing && window.lastStoryRing() || { x: W / 2, y: H * .52, r: H * .28, w: g.w * .6 };
+    var inner = (ring.r - ring.w / 2) * (1 - ease(k / .62)), outer = ring.r + ring.w / 2 + (Math.hypot(Math.max(ring.x, W - ring.x), Math.max(ring.y, H - ring.y)) - ring.r + 4) * Math.pow(k, 1.6), coral = k >= 1;
+    function under(x, y) { var d = Math.hypot(x - ring.x, y - ring.y); return k > 0 && d > inner && d < outer; }
     if (coral) { cx.fillStyle = CORAL; cx.fillRect(0, 0, W, H); }
-    else if (drawn > 0) {
-      cx.lineCap = cx.lineJoin = "round"; cx.strokeStyle = CORAL; cx.lineWidth = size;
-      trace(cx, geo.into, Math.max(2, Math.round(N * drawn * (1.4 - .4 * drawn)))); cx.stroke();
+    else if (k > 0) {
+      cx.fillStyle = CORAL; cx.beginPath(); cx.arc(ring.x, ring.y, outer, 0, 2 * PI);
+      if (inner > .5) cx.arc(ring.x, ring.y, inner, 0, 2 * PI, true);
+      cx.fill();
     }
     // Which figure, and how far to the next.
     B.concat(T.out).forEach(function (b, i) { if (p > b) { f = i; t = ramp(p, b, i < 4 ? b + D : T.end); if (t >= 1) { f = i + 1; t = 0; } } });
@@ -219,6 +220,8 @@
     if (day >= 1) { cx.fillStyle = "#fff8ee"; cx.fillRect(0, 0, W, H); }
     else if (grow > 0) {
       cx.save(); if (shift && f === 0) cx.translate(0, -shift * (1 - ease(t)));
+      // (Only where the ground has already come.)
+      if (!coral) { cx.beginPath(); cx.arc(ring.x, ring.y, outer, 0, 2 * PI); cx.clip(); }
       ribbon(cx, F, g, f, f === 4 ? Math.min(1, t / .56) : t, grow, wide);
       cx.restore();
       var clock = f === 1 ? 1 - ease(t * 2.4) : f === 0 ? ease((t - .55) / .45) : 0;
@@ -235,7 +238,7 @@
     var go = B[0], gone = ease(ramp(p, go, go + .15)), quiet = 1 - ramp(p, go, go + .1), rise = land(ramp(p, .62, .98));
     set(scene, "transform", shift ? "translateY(" + (-shift).toFixed(1) + "px)" : "none");
     flag("is-intro", p > .6 && quiet > .3);
-    show(mark, (coral || drawn > .5 && near(geo.into, geo.mark[0], geo.mark[1]) < size / 2 - geo.mark[2] ? 1 : 0) * quiet);
+    show(mark, (coral || under(geo.mark[0] - geo.mark[2], geo.mark[1]) && under(geo.mark[0] + geo.mark[2], geo.mark[1]) ? 1 : 0) * quiet);
     rows.forEach(function (n, i) { up(n, (1 - land(ramp(p, .66 + i * .05, .88 + i * .05))) * 118 - gone * 122); });
     soft.forEach(function (n, i) { show(n, ramp(p, .8 + i * .05, .94 + i * .05) * quiet); });
     // (He comes up inside the disc once it is open, and leaves with it, whole.)
@@ -259,7 +262,7 @@
     });
 
     // The header takes the ground that is under it; the next chapter waits for the cream.
-    window.rlGround("coral", "solution", (coral || drawn >= 1 && bar(geo.into, size)) && !(day && (day >= 1 || bar(F[5][0], wide))));
+    window.rlGround("coral", "solution", (coral || [0, 1, 2, 3, 4].filter(function (i) { return under(W * i / 4, 40); }).length > 3) && !(day && (day >= 1 || bar(F[5][0], wide))));
     var over = day >= 1;
     flag("is-over", over);
     if (next) next.classList.toggle("is-held", !over);
@@ -271,7 +274,7 @@
     if (!live || !geo) return;
     // A little after the scroll, like the gallery, so a wheel's steps never show
     // (half as much where the page itself already glides).
-    var y = -sec.getBoundingClientRect().top / geo.g.H, away = y < -.4 || y > T.end + 1.1, goal = Math.max(-.1, Math.min(T.end + .02, y));
+    var y = LEAD - sec.getBoundingClientRect().top / geo.g.H, away = y < -.4 || y > T.end + 1.1, goal = Math.max(-.1, Math.min(T.end + .02, y));
     if (now === null || away) now = goal;
     else now += (goal - now) * (1 - Math.exp(-Math.min(64, then ? time - then : 16.7) / (window.siteLenis ? 35 : 70)));
     if (Math.abs(goal - now) < .0004) now = goal;
@@ -314,7 +317,7 @@
   // A link reached with the keyboard comes into view with its words.
   scene.addEventListener("focusin", function () {
     if (!live || !T || seen > .9 && seen < T.B[0]) return;
-    var to = sec.getBoundingClientRect().top + window.scrollY + geo.g.H * (1.02 + T.over / geo.g.H);
+    var to = sec.getBoundingClientRect().top + window.scrollY + geo.g.H * (1.02 - LEAD + T.over / geo.g.H);
     if (window.siteLenis) window.siteLenis.scrollTo(to, { duration: .8 }); else window.scrollTo(0, to);
   });
 })();
