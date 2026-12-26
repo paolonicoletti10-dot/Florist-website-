@@ -312,41 +312,6 @@
     };
   }
 
-  /* — In studio: the room — */
-  // The line goes along the ground, up one side of the window, over it and
-  // away; the photograph is uncovered under it as it crosses.
-  function room(box) {
-    var art = box.querySelector(".room__art"), win = box.querySelector(".room__win");
-    // `data-at`: along the line to the window's left foot, its side, its arch; then where its two sides stand.
-    var lines = [].slice.call(box.querySelectorAll(".room__line")).map(function (svg) { return { svg: svg, path: svg.querySelector("path"), at: svg.getAttribute("data-at").split(" ").map(Number) }; });
-    if (reduce) return null;
-    var cur = null, was = -1;
-    box.classList.add("is-live");
-    window.addEventListener("resize", function () { was = -1; });
-    return function (dt) {
-      var r = art.getBoundingClientRect(), vh = window.innerHeight;
-      if ((r.bottom < -100 || r.top > vh + 100) && cur !== null) return false;
-      var from = vh * .84, to = clamp((from - r.top) / (from - Math.max(72, Math.min(vh * .3, vh - r.height))));
-      if (cur === null) cur = to;
-      var off = to - cur;
-      cur = Math.abs(off) < .0008 ? to : cur + off * soft(dt, 120);
-      if (cur !== was) {
-        was = cur;
-        lines.forEach(function (n) {
-          var m = n.svg.getScreenCTM(), a = n.at;
-          if (!m || !n.svg.clientWidth) return;
-          var up = a[0] + a[1], over = up + a[2], down = over + a[1];
-          var P = [[0, a[0] - a[3] + -m.e / m.a - 30], [.12, a[0]], [.32, up], [.74, over], [.92, down], [1, down + (window.innerWidth - m.e) / m.a - a[4] + 40]], i = 1;
-          while (i < 5 && cur > P[i][0]) i++;
-          var l = P[i - 1][1] + (P[i][1] - P[i - 1][1]) * clamp((cur - P[i - 1][0]) / (P[i][0] - P[i - 1][0]));
-          n.path.style.strokeDasharray = l.toFixed(1) + " 9999";
-          win.style.setProperty("--open", ((1 - Math.cos(Math.PI * clamp((l - up) / a[2]))) / 2).toFixed(4));
-        });
-      }
-      return Math.abs(off) >= .0008;
-    };
-  }
-
   /* — The first step — */
   function ending(box) {
     var pin = box.querySelector(".ending__pin"), svg = box.querySelector("svg"), line = box.querySelector(".ending__line"), path = box.querySelector("#ending-path");
@@ -403,7 +368,7 @@
     };
   }
 
-  [["[data-wave]", wave], ["[data-italy]", italy], ["[data-ring]", ring], ["[data-siena]", siena], ["[data-room]", room], ["[data-ending]", ending]].forEach(function (s) {
+  [["[data-wave]", wave], ["[data-italy]", italy], ["[data-ring]", ring], ["[data-siena]", siena], ["[data-ending]", ending]].forEach(function (s) {
     [].forEach.call(document.querySelectorAll(s[0]), function (el) { var f = s[1](el); if (f) scenes.push(f); });
   });
   if (!scenes.length) return;

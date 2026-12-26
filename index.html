@@ -468,7 +468,9 @@
            opens the video (js/04-ribbon.js: initReel, initGallery). -->
       <!-- In studio (Paolo's choice, 25 December): Siena in one line, drawn from
            left to right with the scroll (js/08-scenes.js). The drawing is
-           written here by tools/build-pages.mjs, from tools/scenes.mjs. -->
+           written here by tools/build-pages.mjs, from tools/scenes.mjs. The first
+           visit and the hours stand beside it (Paolo, 26 December: they were a
+           section of their own). The address stays off the site (Riccardo). -->
       <section class="j-sec siena" id="studio" aria-labelledby="studio-title" data-siena>
         <div class="siena__pin">
           <!-- skyline:start (written by tools/build-pages.mjs) -->
@@ -488,37 +490,16 @@
           <div class="siena__copy">
             <p class="eyebrow"><span class="chapter-num" aria-hidden="true">05</span>In studio</p>
             <h2 id="studio-title">Ci vediamo <em>a Siena.</em></h2>
-            <p class="lead">In studio a Siena, oppure <a href="online/">online in tutta Italia</a>.</p>
+            <p class="lead">La prima visita si fa qui, oppure <a href="online/">online in tutta Italia</a>: ricostruiamo insieme sintomi, abitudini e storia.</p>
+            <!-- (The opening hours, from content/riccardo.mjs.) -->
+            <!-- hours:start -->
+            <dl class="siena__hours">
+              <div><dt>Lunedì–venerdì</dt><dd>9–19</dd></div>
+              <div><dt>Sabato</dt><dd>8–12</dd></div>
+            </dl>
+            <!-- hours:end -->
             <p class="siena__go"><a class="btn" href="#questionario" data-open-quiz>Parliamone <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></a></p>
           </div>
-        </div>
-      </section>
-
-      <!-- The room itself (Paolo's choice, 2026-12-26): the skyline's line comes
-           back in from the left and goes round one window. The
-           address stays off the site (Riccardo, 2026-12-26). -->
-      <section class="room" aria-labelledby="room-title" data-room>
-        <div class="room__art">
-          <figure class="room__win"><img src="assets/img/studio-siena-01.webp" alt="Lo studio di Riccardo Lucioli: la scrivania e i suoi attestati alla parete" width="940" height="1400" loading="lazy" decoding="async"></figure>
-          <svg class="room__line room__line--w" viewBox="0 0 1440 800" aria-hidden="true" focusable="false" data-at="2290 465 738.3 790 1260">
-              <defs><linearGradient id="room-w" gradientUnits="userSpaceOnUse" x1="461" x2="1260" y1="0" y2="0"><stop offset="0" stop-color="#51394f"/><stop offset=".55" stop-color="#a8606a"/><stop offset="1" stop-color="#e87c61"/></linearGradient></defs>
-              <path stroke="url(#room-w)" d="M-1500 732C-698.5 766 510 718 790 740V275A235 235 0 0 1 1260 275V740C1540 724 2080 764 2900 734"/>
-            </svg>
-          <svg class="room__line room__line--n" viewBox="0 0 390 520" aria-hidden="true" focusable="false" data-at="725 299 537.2 24 366">
-              <defs><linearGradient id="room-n" gradientUnits="userSpaceOnUse" x1="-215.4" x2="366" y1="0" y2="0"><stop offset="0" stop-color="#51394f"/><stop offset=".55" stop-color="#a8606a"/><stop offset="1" stop-color="#e87c61"/></linearGradient></defs>
-              <path stroke="url(#room-n)" d="M-700 486C-446.6 520 -36 472 24 494V195A171 171 0 0 1 366 195V494C426 478 733 518 1100 488"/>
-            </svg>
-        </div>
-        <div class="room__side">
-          <h3 id="room-title">Entra <em>pure.</em></h3>
-          <p class="lead">La prima visita si fa qui oppure online: ricostruiamo insieme sintomi, abitudini e storia.</p>
-          <!-- (The opening hours, from content/riccardo.mjs.) -->
-          <!-- hours:start -->
-          <dl class="room__hours">
-            <div><dt>Lunedì–venerdì</dt><dd>9–19</dd></div>
-            <div><dt>Sabato</dt><dd>8–12</dd></div>
-          </dl>
-          <!-- hours:end -->
         </div>
       </section>
 

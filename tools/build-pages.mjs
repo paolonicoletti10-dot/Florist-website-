@@ -513,10 +513,10 @@ ${reviews.map((r) => `          <li><blockquote><p>«${r.text}»</p></blockquote
         </ul>` : "") + (has(GOOGLE.profile) ? `
         <p class="praise__all"><a href="${GOOGLE.profile}" ${AWAY}>Leggi tutte le recensioni su Google</a></p>` : "") + "\n        ");
 home = slot(home, "hours", `
-          <dl class="room__hours">
-${HOURS.map(([d, t]) => `            <div><dt>${d}</dt><dd>${t}</dd></div>`).join("\n")}
-          </dl>
-          `);
+            <dl class="siena__hours">
+${HOURS.map(([d, t]) => `              <div><dt>${d}</dt><dd>${t}</dd></div>`).join("\n")}
+            </dl>
+            `);
 home = slot(home, "visit", has(FIRST_VISIT) ? " " + FIRST_VISIT : "");
 for (const [file, v] of Object.entries(VIDEOS)) {
   home = slot(home, file, has(v.name) ? `<i class="vid__name">${v.name}</i>` : "");
