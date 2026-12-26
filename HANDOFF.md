@@ -71,6 +71,7 @@ Static HTML, CSS and JavaScript. Visitors need no build step, but the inner page
 | `css/styles.css` | All styles; colours, fonts and sizes are variables at the top |
 | `js/04-ribbon.js` | The home page's ribbon, hero, reviews, gallery and questionnaire |
 | `js/05-ache.js` | "Ti riconosci?" scroll story, the ribbon that turns into its ground, and the closing marquee |
+| `js/09-solution.js` | "La soluzione": one ribbon that becomes the ring round Riccardo and then the four promises, with its way in and out |
 | `js/06-motion.js` | The opening, page transitions, menu, smooth scroll, reveals, route map |
 | `js/02…`, `js/03…`, `js/07-page.js` | Testimonials, the four-step programme, inner pages |
 | `tools/scenes.mjs`, `js/08-scenes.js` | The scenes (ring, gut, wave, Italy, and Siena on the home): the first draws them into the page, the second moves them and loads only there. The builder writes the skyline into `index.html` between `skyline:start` and `skyline:end`. Styles at the foot of `css/styles.css` |
@@ -230,17 +231,29 @@ Scored 7.37. Done at once, because Paolo asked for it: under 1000px the inner pa
 - The coral words of an `h2` are `inline-block`: they stay together, or go to a new line together.
 - The share picture (`tools/og-share.html`) now has the hero's words. The 404 page has its left margin back on wide screens.
 
+### «La soluzione»: one ribbon, four promises (26 December)
+Paolo found the section flat and chose version A of three mock-ups, with two requests: the photo leaning out of its circle, and a way in and out like the one of «Ti riconosci?». This replaces the note of 5 December that wanted no ribbon here.
+- **The scene** (`#metodo` in `index.html`, `.solution` / `.sol__*` / `.prom` in the styles, `js/09-solution.js`): the gallery's last frame stays still while a coral ribbon comes back in from the right, loops and swells until it is the ground. A cream ribbon closes round Riccardo, then the same ribbon is a clock (24 to 48 hours), two strands that go together (never alone), seven strands (more foods), a path with four checks (progress). It ends in a loop that swells to cream, and «Come iniziare» is already there.
+- **How it is drawn:** `render(p)` depends only on the scroll (p in screens from the gallery's end), so it runs the same backwards. Every figure has the same number of points per strand (`N`), so one becomes the next by moving points. Times are in `T`; the length of the section is `--hold`, written by the script.
+- **The photo leans out** because `.sol__cut` is a circle a little larger than the ring, open at the top: the jacket is cut at the foot, the head by nothing. A new photo needs a transparent background with the head whole.
+- **Without motion** (reduced motion, no JavaScript, windows lower than 480px) it is a plain section: photo, text and the four promises, each with its finished drawing (no drawings without JavaScript).
+- On coral every word is deep plum (about 5:1); cream on coral is only 2.65:1, so it is for drawings, never for words. The header turns coral through `rlGround("coral", …)`.
+- `#metodo` lands on the finished scene through a negative `scroll-margin-top`. «Come iniziare» comes up under the last loop by a negative margin (`-62svh`) and stays hidden until the cream is full (`.is-held`).
+- **The printed ribbons in «Come iniziare» are gone from the home** (two ribbons side by side right after this scene); the pathway pages keep theirs.
+- **Photo:** `riccardo-studio-01.webp`, cut out on this machine from one of the nine photos Riccardo sent on 26 December. The others (desk, studio with the certificates, caliper, scale, three portraits) are not on the site yet and not in this repository.
+
 ## 6. Still open
 
 ### Waiting for Riccardo
 `tools/check-placeholders.sh` lists these. None of them shows on the site until it is written: the home's go in `content/riccardo.mjs`, the inner pages' in `content/pages.mjs`, the privacy page's in `privacy.html`.
 
 - **Home:** four real Google reviews (Maria V.'s is real; the row of cards under it comes back with the first one); the address of his Google profile; a name and one line for each video; length of the first visit; his approval of the "Domande" answers, which are drafts based on what the site already says; the same goes for the two about ovaio policistico, used on that page too.
-- **In studio (home):** the **address** (Paolo has decided to show it), days and hours, how to get there; a photo of the studio and of the way in, when there are some.
+- **In studio (home):** the **address** (Paolo has decided to show it), days and hours, how to get there; which of the new studio photos to use, and one of the way in.
 - **Ovaio policistico:** 3–5 lines in his words, how he works with the gynaecologist or the family doctor; any training on it, for the credentials; reviews from people he followed for it.
 - **His approval** of the new words on the home (hero, «Ti riconosci?», the last screen's «Il primo passo lo facciamo insieme.», the questionnaire), of the line that opens Chi sono, and of the four phases on the ovaio policistico page.
-- **Chi sono:** new photos, his story in 4–6 lines, professional register and number if it applies.
-- **Come funziona:** new photos.
+- **Chi sono:** which of the new photos to use, his story in 4–6 lines, professional register and number if it applies.
+- **Come funziona:** which of the new photos to use (caliper and scale fit the first visit).
+- **Certificates seen in the photos** (ISAK level one, and the degree's exact title): he must confirm them before they are written on the site.
 - **IBS, gastritis, IBD and SIBO pages, each** (first ask whether the gut stays as a second path): 3–5 lines in his words, how he works with the doctor, two questions with answers.
 - **Ormoni:** who the pathway is for and when a doctor is needed.
 - **Online:** one question with its answer (which call app, what the patient needs).

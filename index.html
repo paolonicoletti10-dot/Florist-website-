@@ -64,7 +64,6 @@
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
       <linearGradient id="brand-ribbon" gradientUnits="userSpaceOnUse" x1="14" y1="54" x2="56" y2="50"><stop offset="0" stop-color="#51394f"/><stop offset=".55" stop-color="#8d5a68"/><stop offset="1" stop-color="#e87c61"/></linearGradient>
-      <linearGradient id="tape-grad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="300" y2="520"><stop offset="0" stop-color="#51394f"/><stop offset=".55" stop-color="#8d5a68"/><stop offset="1" stop-color="#e87c61"/></linearGradient>
       <linearGradient id="brand-ribbon-dark" gradientUnits="userSpaceOnUse" x1="14" y1="54" x2="56" y2="50"><stop offset="0" stop-color="#fff8ee"/><stop offset=".55" stop-color="#f2d8ce"/><stop offset="1" stop-color="#e87c61"/></linearGradient>
     </defs>
     <!-- The mark: the ribbon drawn as an R, one loop (the knot) and then a
@@ -382,58 +381,48 @@
         </div>
       </section>
 
-      <!-- 4. Solution: what Riccardo offers (Paolo's brief, 2026-10-15). The
-           ribbon sweeps in from the right and leads the way through it,
-           accompanies the service passage, then leads the four phases and stories. -->
+      <!-- 3. La soluzione: one ribbon, four promises (Paolo's choice, 2026-12-26;
+           js/09-solution.js). The gallery's coral ribbon comes back, loops and
+           swells into the ground; a cream one goes round Riccardo, turns into
+           each promise in turn and swells into the page again. As written here
+           (no script, or reduced motion) it all stands in order on coral. -->
       <section class="j-sec solution" id="metodo" aria-labelledby="solution-title">
-        <!-- La soluzione on its panel (Paolo, 2026-12-05: "an award winning
-             composition", no ribbon here): it lifts up over the finished
-             gallery. An editorial spread: a meta row, the headline set large
-             beside Riccardo in an arch with a slowly turning badge, and the
-             four promises as a numbered row along a hairline. -->
-        <header class="sol__meta">
-          <p class="eyebrow"><span class="chapter-num" aria-hidden="true">03</span>La soluzione</p>
-        </header>
-        <div class="sol__spread">
-          <div class="solution__intro">
-            <h2 id="solution-title">Per questo non mi fermo <em>all’apparenza.</em></h2>
+        <div class="sol__pin">
+          <canvas class="sol__ink" aria-hidden="true"></canvas>
+          <p class="sol__hours" aria-hidden="true">48<small>ore</small></p>
+          <div class="solution__intro sol__scene">
+            <p class="eyebrow sol__mark"><span class="chapter-num" aria-hidden="true">03</span>La soluzione</p>
+            <h2 id="solution-title"><span class="sol__row"><span>Per questo</span></span> <span class="sol__row"><span>non mi fermo</span></span> <span class="sol__row"><span><em>all’apparenza.</em></span></span></h2>
+            <!-- Riccardo leans out of the ring: his jacket is cut by a circle a
+                 little larger than it, touching it at the foot, his head by nothing. -->
+            <figure class="sol__portrait">
+              <span class="sol__disc" aria-hidden="true"></span>
+              <span class="sol__ring" aria-hidden="true"></span>
+              <span class="sol__lift"><span class="sol__cut"><img src="assets/img/riccardo-studio-01.webp" alt="Riccardo Lucioli, nutrizionista" width="860" height="875" loading="lazy" decoding="async"></span></span>
+            </figure>
             <p class="lead">Partiamo dal tuo problema reale e capiamo insieme cosa lo sta alimentando. Poi costruisco un intervento nutrizionale su misura, te lo spiego e lo adatto nel tempo, con monitoraggio e contatto continuo: per arrivare a una situazione più stabile e gestibile.</p>
             <div class="sol__actions">
               <a class="btn btn--talk" href="#questionario" data-open-quiz>Parliamone <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></a>
               <a class="solution__details" href="#offerta-dettagli" data-open-offer>Cosa comprende, nel dettaglio <span aria-hidden="true">↗</span></a>
             </div>
           </div>
-          <!-- After the clinic poster Paolo sent (2026-12-05): Riccardo rises
-               out of a large soft circle with a coral crescent round it, his
-               head above its rim, and stands on the contact bar below. -->
-          <figure class="sol__portrait">
-            <svg class="sol__ring" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
-              <defs><linearGradient id="sol-ring-grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e87c61"/><stop offset="1" stop-color="#8d5a68"/></linearGradient></defs>
-              <path class="sol__crescent" d="M100 4A96 96 0 0 1 100 196A100 100 0 0 0 100 4Z" transform="rotate(28 100 100)"/>
-              <circle class="sol__hairline" cx="100" cy="100" r="99"/>
-            </svg>
-            <span class="sol__disc" aria-hidden="true"></span>
-            <span class="sol__lift"><span class="sol__cut"><img src="assets/img/desk-riccardo-01.webp" alt="Riccardo Lucioli, nutrizionista" width="541" height="447" loading="lazy" decoding="async"></span></span>
-          </figure>
+          <ol class="proms">
+            <li class="prom"><p class="prom__label">La mia promessa <b><span>01</span></b></p><h3><span class="sol__row"><span>Inizi</span></span> <span class="sol__row"><span><em>subito</em></span></span></h3><p class="prom__text">La prima dieta entro 24–48 ore, con una call per spiegarti tutto.</p></li>
+            <li class="prom"><p class="prom__label">La mia promessa <b><span>02</span></b></p><h3><span class="sol__row"><span>Mai</span></span> <span class="sol__row"><span><em>da soli</em></span></span></h3><p class="prom__text">Almeno un contatto a settimana e WhatsApp, con risposta entro 24 ore.</p></li>
+            <li class="prom"><p class="prom__label">La mia promessa <b><span>03</span></b></p><h3><span class="sol__row"><span>Più cibi,</span></span> <span class="sol__row"><span><em>non meno</em></span></span></h3><p class="prom__text">Un piano che si allarga nel tempo, per tornare a mangiare con serenità, un passo alla volta.</p></li>
+            <li class="prom"><p class="prom__label">La mia promessa <b><span>04</span></b></p><h3><span class="sol__row"><span>Progressi</span></span> <span class="sol__row"><span><em>che vedi</em></span></span></h3><p class="prom__text">Un’app dedicata al monitoraggio, e revisioni del piano quando servono.</p></li>
+          </ol>
         </div>
-        <ol class="rules sol__rules" style="--n:4">
-          <li class="rule" style="--i:0"><p class="rule__label">La mia promessa <span>01</span></p><h3>Inizi subito</h3><p class="rule__body">La prima dieta entro 24–48 ore, con una call per spiegarti tutto.</p></li>
-          <li class="rule" style="--i:1"><p class="rule__label">La mia promessa <span>02</span></p><h3>Mai da soli</h3><p class="rule__body">Almeno un contatto a settimana e WhatsApp, con risposta entro 24 ore.</p></li>
-          <li class="rule" style="--i:2"><p class="rule__label">La mia promessa <span>03</span></p><h3>Più cibi, non meno</h3><p class="rule__body">Un piano che si allarga nel tempo, per tornare a mangiare con serenità, un passo alla volta.</p></li>
-          <li class="rule" style="--i:3"><p class="rule__label">La mia promessa <span>04</span></p><h3>Progressi che vedi</h3><p class="rule__body">Un’app dedicata al monitoraggio, e revisioni del piano quando servono.</p></li>
-        </ol>
       </section>
 
       <!-- 4. Come iniziare (Paolo, 2026-12-05, after the "Four steps" reference):
            how simple it is to get in touch, in four steps along a ribbon of
            its own that fills in with the scroll over its pale track (one loop
-           on the way, out to the right in a wide U), with two printed ribbon
-           tapes curling in from the edges (js/05-ache.js). The page ribbon
-           steps aside off-screen meanwhile (wideRoute / narrowRoute).
+           on the way, out to the right in a wide U; js/05-ache.js). The two
+           printed tapes at the edges went on 2026-12-26: after the four
+           promises one ribbon is enough. The page ribbon steps aside off-screen meanwhile (wideRoute / narrowRoute).
            The programme's own four phases live on the pathway pages now. -->
       <section class="j-sec start" id="come-iniziare" aria-labelledby="start-title">
-        <svg class="tape tape--a" viewBox="0 0 300 520" aria-hidden="true" focusable="false"><defs><mask id="tape-a-m" maskUnits="userSpaceOnUse" x="-60" y="-60" width="420" height="640"><path class="tape__reveal" pathLength="1" d="M340 36C220 8 92 54 104 150C116 246 262 250 252 168C242 88 96 118 78 230C60 342 160 420 250 452C292 467 320 482 352 500"/></mask></defs><g mask="url(#tape-a-m)"><path class="tape__band" d="M340 36C220 8 92 54 104 150C116 246 262 250 252 168C242 88 96 118 78 230C60 342 160 420 250 452C292 467 320 482 352 500"/><text class="tape__text"><textPath href="#tape-a-p" startOffset="0">PRIMA CHIAMATA GRATUITA • UN PASSO ALLA VOLTA • SIENA E ONLINE • PRIMA CHIAMATA GRATUITA • UN PASSO ALLA VOLTA • SIENA E ONLINE • PRIMA CHIAMATA GRATUITA • UN PASSO ALLA VOLTA • SIENA E ONLINE • PRIMA CHIAMATA GRATUITA • UN PASSO ALLA VOLTA • SIENA E ONLINE • </textPath></text></g><path id="tape-a-p" class="tape__guide" d="M340 36C220 8 92 54 104 150C116 246 262 250 252 168C242 88 96 118 78 230C60 342 160 420 250 452C292 467 320 482 352 500"/></svg>
-        <svg class="tape tape--b" viewBox="0 0 300 520" aria-hidden="true" focusable="false"><defs><mask id="tape-b-m" maskUnits="userSpaceOnUse" x="-60" y="-60" width="420" height="640"><path class="tape__reveal" pathLength="1" d="M-40 36C80 8 208 54 196 150C184 246 38 250 48 168C58 88 204 118 222 230C240 342 140 420 50 452C8 467 -20 482 -52 500"/></mask></defs><g mask="url(#tape-b-m)"><path class="tape__band" d="M-40 36C80 8 208 54 196 150C184 246 38 250 48 168C58 88 204 118 222 230C240 342 140 420 50 452C8 467 -20 482 -52 500"/><text class="tape__text"><textPath href="#tape-b-p" startOffset="0">PRIMA CHIAMATA GRATUITA • UN PASSO ALLA VOLTA • SIENA E ONLINE • PRIMA CHIAMATA GRATUITA • UN PASSO ALLA VOLTA • SIENA E ONLINE • PRIMA CHIAMATA GRATUITA • UN PASSO ALLA VOLTA • SIENA E ONLINE • PRIMA CHIAMATA GRATUITA • UN PASSO ALLA VOLTA • SIENA E ONLINE • </textPath></text></g><path id="tape-b-p" class="tape__guide" d="M-40 36C80 8 208 54 196 150C184 246 38 250 48 168C58 88 204 118 222 230C240 342 140 420 50 452C8 467 -20 482 -52 500"/></svg>
         <svg class="start__path" aria-hidden="true" focusable="false"></svg>
         <div class="start__head">
           <p class="eyebrow"><span class="chapter-num" aria-hidden="true">04</span>Come iniziare</p>
@@ -771,6 +760,7 @@
   <script src="js/02-offer-testimonials.js"></script>
   <script src="js/03-programme-geometry.js"></script>
   <script src="js/05-ache.js"></script>
+  <script src="js/09-solution.js"></script>
   <script src="js/04-ribbon.js"></script>
   <script src="assets/vendor/lenis.min.js"></script>
   <script src="js/06-motion.js"></script>

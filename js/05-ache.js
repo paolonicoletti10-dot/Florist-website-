@@ -27,13 +27,13 @@
   // The header (and the phone's own bar) and the chapter rail take their
   // light colours while they lie on plum. The chapters that bring the plum,
   // this one and the last step (js/08-scenes.js), each say when they are
-  // under them.
-  var root = document.documentElement, theme = document.querySelector('meta[name="theme-color"]'), themeDay = theme ? theme.content : "", grounds = { night: {}, "rail-night": {} };
+  // under them; so does the one that brings the coral (js/09-solution.js).
+  var root = document.documentElement, theme = document.querySelector('meta[name="theme-color"]'), themeDay = theme ? theme.content : "", grounds = { night: {}, coral: {}, "rail-night": {} };
   window.rlGround = function (what, who, on) {
     grounds[what][who] = on;
     var any = Object.keys(grounds[what]).some(function (k) { return grounds[what][k]; });
     root.classList.toggle("is-" + what, any);
-    if (what === "night" && theme) theme.content = any ? "#3f243b" : themeDay;
+    if (theme) theme.content = root.classList.contains("is-night") ? "#3f243b" : root.classList.contains("is-coral") ? "#e87c61" : themeDay;
   };
 
   /* ---------- The marquees ---------- */
@@ -80,36 +80,6 @@
     // Still while the menu covers the page; on again once it closes.
     window.addEventListener("rl:menu", function (e) { if (!e.detail) go(); });
   });
-
-  /* ---------- The printed tapes in «Come iniziare» ---------- */
-  // Each curls in from its edge as it comes into view (a mask draws along
-  // its path) and its words keep running along it with the scroll.
-  var tapes = [].slice.call(document.querySelectorAll(".tape")).map(function (t) {
-    return { el: t, tp: t.querySelector("textPath"), text: t.querySelector(".tape__text"), period: 0 };
-  });
-  if (tapes.length) {
-    var tapeRaf = 0;
-    var tapeFrame = function () {
-      tapeRaf = 0;
-      var vh = window.innerHeight;
-      // All the reads first, then the writes (a read after a write forces a
-      // layout); tapes out of sight are left alone.
-      var rects = tapes.map(function (t) { return t.el.getBoundingClientRect(); });
-      tapes.forEach(function (t, i) {
-        var r = rects[i];
-        if (!r.height || r.bottom < -100 || r.top > vh + 100) return;
-        if (!t.period) t.period = t.text.getComputedTextLength() / 4;
-        var k = reduce ? 1 : ease(clamp((vh * .92 - r.top) / (vh * .55)));
-        t.el.style.setProperty("--tape", k.toFixed(3));
-        if (t.period && !reduce) t.tp.setAttribute("startOffset", (-((window.scrollY * .3 + i * 90) % t.period)).toFixed(1));
-      });
-    };
-    var tapeAsk = function () { if (!tapeRaf) tapeRaf = requestAnimationFrame(tapeFrame); };
-    window.addEventListener("scroll", tapeAsk, { passive: true });
-    window.addEventListener("resize", tapeAsk);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { tapes.forEach(function (t) { t.period = 0; }); tapeAsk(); });
-    tapeAsk();
-  }
 
   /* ---------- «Come iniziare»: the path through the four steps ---------- */
   // A ribbon of its own over a pale track, from the left edge into 01, on

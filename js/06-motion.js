@@ -689,7 +689,7 @@
   // reveal as one»). Left to their own choreography: the heroes (played on
   // load), the drawn stage, «Ti riconosci?», the stories, the four steps,
   // the sticky rules and cards, the chat and the dialogs.
-  var KEEP = ".pg-hero, .stage, .ache, .tales, .start__steps, .rule, .stack__card, .chat, .cross, .ending, dialog, .site-menu";
+  var KEEP = ".pg-hero, .stage, .ache, .tales, .solution.is-live, .start__steps, .rule, .stack__card, .chat, .cross, .ending, dialog, .site-menu";
   // (On a repeat visit the hero is there finished, js/04-ribbon.js: what
   // stands on its first screen does not play again either.)
   var approach = document.querySelector(".approach");
@@ -701,7 +701,7 @@
   var heads = all("main h2:not(.sr-only), [data-lines]").filter(function (h) {
     return ![].some.call(h.querySelectorAll("*"), function (c) { return !/^(EM|BR)$/.test(c.tagName); });
   });
-  [].forEach.call(document.querySelectorAll("#proof-title, #solution-title, #service-title, #process-title, #faq-title, #final-title, .voices__heading"), function (h) {
+  [].forEach.call(document.querySelectorAll("#proof-title, #service-title, #process-title, #faq-title, #final-title, .voices__heading"), function (h) {
     if (heads.indexOf(h) < 0) heads.push(h);
   });
   var labels = all("main .eyebrow"), buttons = all("main .btn");
