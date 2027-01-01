@@ -11,7 +11,7 @@ import { ALBO, GOOGLE, HOURS, FIRST_VISIT, STORIES, VIDEOS, isGap } from "../con
 import { wave, italy, ring, skyline } from "./scenes.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const SITE = "https://YOUR-DOMAIN.it/";
+const SITE = "https://www.riccardoluciolinutrizione.it/";
 const MARK = "M15 55C13 34 21 11 35 11C49 11 50 32 33 33C27 33 26 37 30 41C36 47 46 51 56 51";
 const ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg>';
 const WA = '<a href="https://wa.me/393513123512" target="_blank" rel="noopener" class="nowrap">+39 351 312 3512</a>';

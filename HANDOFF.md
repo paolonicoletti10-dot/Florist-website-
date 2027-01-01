@@ -87,7 +87,7 @@ Static HTML, CSS and JavaScript. Visitors need no build step, but the inner page
 | `privacy.html`, `brand.html` | Privacy notice; brand guide (hidden from Google) |
 | `tests/*.cjs` | Five test files: the four rings, the questionnaire, the four reviews, the resting places and the player's controls (`rest-player`), and the videos' previews and player (`voices-media`, which tests `initGallery` in `js/04-ribbon.js`) |
 | `tools/check-placeholders.sh` | Lists everything that still blocks launch |
-| `set-domain.sh` | Puts the real domain in every file |
+| `set-domain.sh` | Puts the real domain in every file (done on 1 January 2027; it only replaces the placeholder, so to change domain edit `SITE` in `tools/build-pages.mjs` and replace the old one) |
 
 **Pages:** home, `ovaio-policistico/`, `ormoni-dimagrimento/`, `come-funziona/`, `online/`, `chi-sono/`, privacy, brand, 404.
 
@@ -222,7 +222,7 @@ Scored 7.37. Done at once, because Paolo asked for it: under 1000px the inner pa
 
 **Then, as mock-ups on the plan page:** two openings, the ending in two colours, a shorter home and a new questionnaire. Paolo's choice is the next section.
 
-**Not so:** the number of patients is confirmed; the placeholder domain only waits for the real one.
+**Not so:** the number of patients is confirmed; the domain has been in the pages since 1 January 2027.
 
 ### Paolo's four choices (26 December)
 - **Opening A:** the same scene with the headline almost a third larger (68px on a 1280px laptop) and smaller symptom rings. Phones are unchanged.
@@ -351,11 +351,12 @@ Everything is asked for in one Word file in Italian, to fill in, sent to Paolo w
 - **Ormoni:** who the pathway is for and when a doctor is needed.
 - **Privacy:** legal address (not necessarily the studio) and email, how long data is kept, who else can read it, hosting provider.
 - **Online:** the word «Tu» on the map.
-- **Domain name.**
 
 ### Before going online
-- [ ] Write the missing answers, run the builder, then `./set-domain.sh https://…`
+- [ ] Write the missing answers, run the builder (the domain, `https://www.riccardoluciolinutrizione.it`, is set since 1 January 2027 and a rebuild keeps it)
 - [ ] `sh tools/check-placeholders.sh` must report nothing
+- [ ] **The address is in use.** Seen on 1 January 2027: a one-page WordPress site on Aruba answers there, and the address without www already leads to the one with it. Before replacing it: access to the Aruba account, a full backup (files and database), the mailboxes on the domain left as they are, and a look at what plan it is (the release needs plain web space with `.htaccess`). Its only other pages are WordPress's own samples («Hello world!» and its category), so no redirects are needed
+- [ ] Once the new site is up, verify the address again in Search Console (the old site had Google's Site Kit plugin) and send `sitemap.xml`
 - [ ] In `privacy.html`, change `noindex` to `index,follow`
 - [ ] **Written consent from the patients** in the videos and before/after photos, for this site and for health data. Riccardo is asking for it (26 December): the site doesn't go online with them before. With the gut off the site, he also says whether all three videos stay
 - [ ] Have someone qualified check the privacy text **with the questionnaire beside it** (rewritten on 26 December) and the advertising rules for health professionals (before/after photos, claims)
