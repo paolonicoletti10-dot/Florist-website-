@@ -7,13 +7,19 @@
   <meta name="description" content="Le regole dell’identità visiva di Riccardo Lucioli: marchio, colori, caratteri, il nastro, i componenti e il tono di voce.">
   <!-- Internal reference, not a page for patients: keep it out of search and out of sitemap.xml. -->
   <meta name="robots" content="noindex,nofollow">
-  <meta name="theme-color" content="#3f243b">
+  <meta name="theme-color" content="#fff8ee">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="preload" href="assets/fonts/FrauncesSoft-560.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/InstrumentSerif-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/Figtree-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css">
+  <!-- The tab turns cream as soon as the page answers (Paolo, 2026-12-23: no
+       black flash). A browser in dark mode shows an empty tab in black, and a
+       stylesheet in the <head> kept it empty until it had all arrived: so the
+       ground is set here and the stylesheet opens the <body>. The empty script
+       makes Firefox wait for it before drawing anything unstyled. -->
+  <meta name="color-scheme" content="light">
+  <style>html{background:#fff8ee}html.is-covering{background:#3f243b}</style>
   <style>
     /* Everything here uses the site's own tokens from css/styles.css, so this
        page shows the system as it really is. */
@@ -58,6 +64,11 @@
     .lockup { display: flex; align-items: center; gap: 14px; }
     .lockup svg { width: 52px; height: 54px; overflow: visible; }
     .lockup .brand__name { font-size: 40px; }
+    @media (max-width: 359px) {
+      .lockup .brand__name { font-size: 30px; } .clear { padding-left: 14px !important; padding-right: 14px !important; }
+      .pairs { font-size: 13px; } .pairs th, .pairs td { padding-left: 4px; padding-right: 4px; } .pairs .demo { padding: 4px 6px; }
+    }
+    .site-footer__sign .brand__role { color: var(--coral-on-dark); }
     .tile--dark .brand__name { color: var(--cream); }
     .tile--dark .brand__role { color: var(--coral-on-dark); }
     .tile--dark .lockup svg, .tile--dark .solo { --mark-paint: url(#brand-ribbon-dark); }
@@ -85,6 +96,7 @@
     .pairs th, .pairs td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--line); }
     .pairs th { font-size: var(--fs-label); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--muted); font-weight: 600; }
     .pairs .demo { display: inline-block; padding: 4px 10px; border-radius: 6px; font-weight: 600; }
+    .pairs tr:nth-child(4) .demo { font-size: 24px !important; } /* the headline coral: 24px and up only */
     .table-scroll { overflow-x: auto; }
 
     /* Type */
@@ -93,8 +105,12 @@
     .spec__k small { display: block; letter-spacing: 0; text-transform: none; font-weight: 400; margin-top: 4px; }
     @media (max-width: 640px) { .spec { grid-template-columns: 1fr; } }
     .t-display { font: 400 calc(clamp(48px, 6vw, 84px) * var(--serif-k))/1 var(--serif); letter-spacing: -.02em; }
+    .t-title { font: 600 24px/1.15 var(--sans); letter-spacing: var(--title-ls); color: var(--plum-deep); }
     .t-display em, .t-h2 em, .t-h3 em { color: var(--coral-ink); }
     .t-h2 { font: 400 var(--fs-h2)/1.02 var(--serif); }
+    .t-big { font: 400 min(var(--fs-display), 11vw)/.92 var(--serif); letter-spacing: -.035em; }
+    .t-statement { font: 400 min(var(--fs-statement), 10vw)/.95 var(--serif); letter-spacing: -.03em; }
+    .t-big em, .t-statement em { display: block; color: var(--coral-ink); }
     .t-h3 { font: 400 var(--fs-h3)/1.1 var(--serif); }
     .t-lead { font-size: var(--fs-lead); line-height: 1.5; color: var(--ink-soft); }
     .t-note { font: italic 400 var(--fs-note)/1.2 var(--serif); color: var(--plum-deep); }
@@ -138,6 +154,8 @@
   </style>
 </head>
 <body id="top" class="bk">
+  <link rel="stylesheet" href="css/styles.css">
+  <script> </script>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
       <linearGradient id="brand-ribbon" gradientUnits="userSpaceOnUse" x1="14" y1="54" x2="56" y2="50"><stop offset="0" stop-color="#51394f"/><stop offset=".55" stop-color="#8d5a68"/><stop offset="1" stop-color="#e87c61"/></linearGradient>
@@ -150,9 +168,9 @@
 
   <header class="site-header is-scrolled">
     <div class="site-header__inner">
-      <a class="brand" href="./" aria-label="Riccardo Lucioli, Nutrizionista: torna alla home">
+      <a class="brand" href="./">
         <svg class="brand__mark" aria-hidden="true" focusable="false"><use href="#mark"/></svg>
-        <span class="brand__text"><span class="brand__name">Riccardo Lucioli</span><span class="brand__role">Nutrizionista</span></span>
+        <span class="brand__text"><span class="brand__name">Riccardo Lucioli</span> <span class="brand__role">Nutrizionista</span></span>
       </a>
       <nav class="site-nav" aria-label="Principale">
         <a href="./"><span aria-hidden="true">←</span>&nbsp;Torna al sito</a>
@@ -195,10 +213,10 @@
         <p class="lead">Un solo tratto: sale come l’asta della R, fa un giro (il nodo) e se ne esce dritto verso il corallo. È sempre disegnato con la sfumatura del nastro; si usa con il nome accanto in tutte le intestazioni, da solo solo dove lo spazio è quadrato (icona, avatar, timbro).</p>
         <div class="grid g2">
           <div class="tile stage-box">
-            <div class="lockup"><svg aria-hidden="true"><use href="#mark"/></svg><span class="brand__text"><span class="brand__name">Riccardo Lucioli</span><span class="brand__role">Nutrizionista</span></span></div>
+            <div class="lockup"><svg aria-hidden="true"><use href="#mark"/></svg><span class="brand__text"><span class="brand__name">Riccardo Lucioli</span> <span class="brand__role">Nutrizionista</span></span></div>
           </div>
           <div class="tile tile--dark stage-box">
-            <div class="lockup"><svg aria-hidden="true"><use href="#mark"/></svg><span class="brand__text"><span class="brand__name">Riccardo Lucioli</span><span class="brand__role">Nutrizionista</span></span></div>
+            <div class="lockup"><svg aria-hidden="true"><use href="#mark"/></svg><span class="brand__text"><span class="brand__name">Riccardo Lucioli</span> <span class="brand__role">Nutrizionista</span></span></div>
           </div>
         </div>
         <div class="grid g4">
@@ -233,7 +251,7 @@
         <p class="lead">Quattro colori fanno tutto. Il corallo è prezioso: si usa per le parole in corsivo, i punti d’arrivo (i nodi, le note) e un’azione alla volta. Mai per blocchi di testo.</p>
         <div class="grid g4">
           <div class="sw"><div class="sw__chip" style="background:var(--plum);color:var(--cream)">Prugna</div><div class="sw__meta"><b>Prugna</b><code>#51394F · --plum</code><p>Il nastro, i bottoni principali.</p></div></div>
-          <div class="sw"><div class="sw__chip" style="background:var(--plum-deep);color:var(--cream)">Inchiostro</div><div class="sw__meta"><b>Prugna scuro</b><code>#3F243B · --plum-deep</code><p>Titoli, testo, piè di pagina, sezioni scure.</p></div></div>
+          <div class="sw"><div class="sw__chip" style="background:var(--plum-deep);color:var(--cream)">Inchiostro</div><div class="sw__meta"><b>Prugna scuro</b><code>#3F243B · --plum-deep</code><p>Titoli, testo, piè di pagina, il capitolo «Ti riconosci?», sezioni scure.</p></div></div>
           <div class="sw"><div class="sw__chip" style="background:var(--coral);color:var(--plum-deep)">Corallo</div><div class="sw__meta"><b>Corallo</b><code>#E87C61 · --coral</code><p>La meta: fine del nastro, nodi, accenti.</p></div></div>
           <div class="sw"><div class="sw__chip" style="background:var(--page-cream);color:var(--plum-deep);box-shadow:inset 0 -1px 0 var(--line)">Crema</div><div class="sw__meta"><b>Crema</b><code>#FFF8EE · --page-cream</code><p>Lo sfondo di ogni pagina.</p></div></div>
         </div>
@@ -269,17 +287,20 @@
       <div class="wrap">
         <p class="eyebrow">04 · Caratteri</p>
         <h2>Il titolo a due voci.</h2>
-        <p class="lead">Fraunces Soft per tutto ciò che emoziona, Figtree per tutto ciò che informa. La firma del marchio è il titolo a due voci: la prima parte, in tondo, dice dove sei; la seconda, in corsivo corallo, dice dove andiamo.</p>
+        <p class="lead">Instrument Serif per tutto ciò che emoziona, Figtree per tutto ciò che informa. La firma del marchio è il titolo a due voci: la prima parte, in tondo, dice dove sei; la seconda, in corsivo corallo, dice dove andiamo.</p>
         <div style="margin-top:36px">
-          <div class="spec"><div class="spec__k">Display<small>Fraunces Soft · solo l’hero</small></div><div class="t-display">Il tuo percorso <em>verso l’equilibrio.</em></div></div>
-          <div class="spec"><div class="spec__k">Titolo<small>--fs-h2 · 36–44 px</small></div><div class="t-h2">Capiamo insieme <em>da dove partire.</em></div></div>
-          <div class="spec"><div class="spec__k">Sottotitolo<small>--fs-h3 · 24–32 px</small></div><div class="t-h3">Un piano su misura. <em>Una guida nel tempo.</em></div></div>
+          <div class="spec"><div class="spec__k">Display<small>Instrument Serif · solo l’hero</small></div><div class="t-display">Ovaio policistico, <em>senza diete impossibili.</em></div></div>
+          <div class="spec"><div class="spec__k">Grande titolo<small>--fs-display · 54–195 px<br>solo «Quattro passi» e «Il primo passo»</small></div><div class="t-big">Quattro passi, <em>e si parte.</em></div></div>
+          <div class="spec"><div class="spec__k">Titolo di capitolo<small>--fs-statement · 50–131 px</small></div><div class="t-statement">Per questo non mi fermo <em>all’apparenza.</em></div></div>
+          <div class="spec"><div class="spec__k">Titolo<small>--fs-h2 · 48–85 px</small></div><div class="t-h2">Capiamo insieme <em>da dove partire.</em></div></div>
+          <div class="spec"><div class="spec__k">Sottotitolo<small>--fs-h3 · 29–39 px</small></div><div class="t-h3">Un piano su misura. <em>Una guida nel tempo.</em></div></div>
           <div class="spec"><div class="spec__k">Nota<small>Serif corsivo · --fs-note</small></div><div class="t-note">Un passo alla volta.</div></div>
+          <div class="spec"><div class="spec__k">Titoletto<small>Figtree 600 · 18–32 px</small></div><div class="t-title">Compili il questionario</div></div>
           <div class="spec"><div class="spec__k">Lead<small>Figtree · --fs-lead</small></div><div class="t-lead">Nutrizionista a Siena e online. Ti aiuto a capire cosa ti fa stare male e a costruire una strategia su misura.</div></div>
           <div class="spec"><div class="spec__k">Testo<small>Figtree · 16 px · 1.6</small></div><div class="t-body">Individuazione dei fattori alimentari coinvolti e modifiche iniziali personalizzate.</div></div>
           <div class="spec"><div class="spec__k">Etichetta<small>Figtree 600 · 12–14 px · .18em</small></div><div><span class="eyebrow"><span class="chapter-num" aria-hidden="true">03</span>Il mio approccio</span></div></div>
         </div>
-        <p class="cap">Regole: un solo corsivo corallo per titolo, sempre alla fine. Il serif ha un solo peso, morbido e pieno: niente grassetto in più. Il nome nel logo resta in Instrument Serif. Maiuscolo solo per le etichette in Figtree, sempre spaziate.</p>
+        <p class="cap">Regole: un solo corsivo corallo per titolo, sempre alla fine. Il serif ha un solo peso e solo misure grandi: sotto i 28 px i titoli passano a Figtree 600. Le parole dei pazienti sono sempre in corsivo. È lo stesso carattere del nome nel logo. Maiuscolo solo per le etichette in Figtree, sempre spaziate.</p>
       </div>
     </section>
 
@@ -350,8 +371,8 @@
           </ul></div>
           <div><h3>No</h3><ul class="say say--no">
             <li>Il nostro team costruisce il tuo piano. <small>(è da solo)</small></li>
-            <li>Addio gonfiore in 30 giorni! <small>(promessa di risultato)</small></li>
-            <li>La dieta definitiva per l’intestino. <small>(non esiste)</small></li>
+            <li>Addio ovaio policistico in 30 giorni! <small>(promessa di risultato)</small></li>
+            <li>La dieta definitiva per la PCOS. <small>(non esiste)</small></li>
           </ul></div>
         </div>
       </div>
@@ -378,9 +399,9 @@
   <footer class="site-footer">
     <div class="site-footer__inner">
       <div class="site-footer__sign">
-        <a class="brand" href="./" aria-label="Riccardo Lucioli, Nutrizionista: torna alla home">
+        <a class="brand" href="./">
           <svg class="brand__mark" aria-hidden="true" focusable="false"><use href="#mark"/></svg>
-          <span class="brand__text"><span class="brand__name">Riccardo Lucioli</span><span class="brand__role">Nutrizionista</span></span>
+          <span class="brand__text"><span class="brand__name">Riccardo Lucioli</span> <span class="brand__role">Nutrizionista</span></span>
         </a>
         <p class="site-footer__line">Il tuo percorso <em>verso l’equilibrio.</em></p>
       </div>
