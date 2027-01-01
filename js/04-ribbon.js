@@ -477,6 +477,33 @@
     img.style.clipPath = "polygon(" + pts.concat([[-40, -40], [r.width + 40, -40]]).map(function (q) { return q[0].toFixed(1) + "px " + q[1].toFixed(1) + "px"; }).join(",") + ")";
   }
 
+  // Where the band passes in front of Riccardo it casts a soft shadow on him
+  // (a few wide, faint strokes along its edge, kept inside his outline); on
+  // phones, where his head stands in front of it, he casts one on the band.
+  function shade(img, g, ca, cb, cfg, map, defs) {
+    var box = {}, sg = g.frames[cb].ny < 0 ? 1 : -1, d = "";
+    ["x", "y", "width", "height", "href", "preserveAspectRatio"].forEach(function (a) { box[a] = img.getAttribute(a); });
+    for (var k = ca; k <= cb; k++) {
+      var f = g.frames[k], h = f.w / 2 * (cfg.portraitOver ? sg : f.ny < 0 ? 1 : -1);
+      d += (d ? "L" : "M") + (f.x + f.nx * h).toFixed(1) + " " + (f.y + f.ny * h).toFixed(1);
+    }
+    var mask = el("mask", { id: "ribbon-portrait-ink", maskUnits: "userSpaceOnUse", x: box.x, y: box.y, width: box.width, height: box.height, style: "mask-type: alpha" }, defs);
+    el("image", box, mask);
+    var out = el("g", { class: "ribbon__shade", "clip-path": "url(#ribbon-portrait)" }), on = el("g", { mask: "url(#ribbon-portrait-ink)" }, out);
+    for (var w = 104; w > 4; w *= .84) el("path", { d: d, "stroke-width": (w * map.s * (cfg.portraitOver ? .7 : 1)).toFixed(1) }, on);
+    img.parentNode.insertBefore(out, img.nextSibling);
+    if (cfg.portraitOver) {
+      // (Only on the band: nothing falls on the page behind it.)
+      var a = [], b = [];
+      for (k = g.indexAt(1.5); k <= g.indexAt(7); k++) { f = g.frames[k]; h = f.w / 2; a.push([f.x + f.nx * h, f.y + f.ny * h]); b.unshift([f.x - f.nx * h, f.y - f.ny * h]); }
+      el("polygon", { points: a.concat(b).map(function (q) { return q[0].toFixed(1) + "," + q[1].toFixed(1); }).join(" ") }, el("clipPath", { id: "ribbon-far" }, defs));
+      img.parentNode.insertBefore(el("g", { "clip-path": "url(#ribbon-far)" }), img).appendChild(el("image", {
+        class: "ribbon__portrait", href: box.href.replace("-01.", "-shade."), x: +box.x - 8 * map.s, y: +box.y + 10 * map.s, width: box.width, height: box.height
+      }));
+    }
+    return out;
+  }
+
   function heroDecor(svg, g, cfg, map, layer, defs, portraitSrc) {
     var marks = [];
     if (portraitSrc && cfg.portrait) {
@@ -512,6 +539,7 @@
         var clip = el("clipPath", { id: "ribbon-portrait" }, defs);
         el("polygon", { points: pts.join(" ") }, clip);
         img.setAttribute("clip-path", "url(#ribbon-portrait)");
+        marks.push({ k: Math.round((ca + cb) / 2), el: shade(img, g, ca, cb, cfg, map, defs), station: true });
       }
     }
 
@@ -622,7 +650,7 @@
       // turns under the reviews (js/05-ache.js), which then moves with the page.
       var f2 = bottom - vh * .72;
       var from2 = Math.max(pin.from + pin.len, top - vh * .4), dist2 = f2 - from2;
-      if (dist2 > 0) { var len2 = dist2 / .82; proof = { from: Math.round(from2), len: Math.round(len2), shift: Math.round(len2 - dist2) }; }
+      if (dist2 > 0) { var len2 = dist2 / .92; proof = { from: Math.round(from2), len: Math.round(len2), shift: Math.round(len2 - dist2) }; }
     }
     J.style.setProperty("--proof-space", proof.shift + "px");
     J.style.setProperty("--proof-shift", proof.shift + "px");

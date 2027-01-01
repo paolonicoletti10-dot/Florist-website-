@@ -528,11 +528,13 @@ ${HOURS.map(([d, t]) => `              <div><dt>${d}</dt><dd>${t}</dd></div>`).j
             `);
 home = slot(home, "visit", has(FIRST_VISIT) ? " " + FIRST_VISIT : "");
 STORIES.forEach((q, i) => {
-  home = slot(home, `storia-${i + 1}`, has(q.name) && has(q.line) ? `<span class="tale__who"><b>${q.name}</b> ${q.line}</span>` : "");
+  home = slot(home, `storia-${i + 1}`, has(q.name) && has(q.line) ? `<blockquote class="tale__who"><p>«${q.line}»</p><footer>${q.name}</footer></blockquote>` : "");
 });
 for (const [file, v] of Object.entries(VIDEOS)) {
   home = slot(home, file, has(v.name) ? `<i class="vid__name">${v.name}</i>` : "");
-  home = slot(home, file + "-line", has(v.name) && has(v.line) ? v.line : "Ascolta la sua storia");
+  home = slot(home, file + "-line", has(v.name) && has(v.line) ? `«${v.line}»` : v.time);
+  // Subtitles only once the person has approved them (content/riccardo.mjs).
+  home = home.replace(new RegExp(`(data-src="assets/video/${file}\\.mp4")(?: data-captions="[^"]*")?( data-title)`), `$1${v.captions ? ` data-captions="${v.captions}"` : ""}$2`);
 }
 writeFileSync(HOME, home);
 patch("privacy.html", "./", false);

@@ -3,7 +3,9 @@
  * whole passage. They are plain <details>, so they work without this file,
  * from the keyboard and with «find in page». Here each one opens smoothly, and
  * its rule becomes a small ribbon that ends on a ring, as the page's own does:
- * the same for all four (Paolo: four different ones felt unintentional).
+ * the same for all four (Paolo: four different ones felt unintentional). One is
+ * open at a time (2027-01-01): the list keeps its height, and what is under it
+ * its place.
  * Nothing moves by itself: the row that is open from the start draws once,
  * when it comes in. */
 (function () {
@@ -75,7 +77,7 @@
     var full = r.box.offsetHeight, m;
     r.d.classList.toggle("is-on", on);
     r.box.style.overflow = "hidden";
-    m = r.move = r.box.animate([{ height: from + "px" }, { height: (on ? full : 0) + "px" }], { duration: on ? 560 : 420, easing: "cubic-bezier(.3, .7, .2, 1)", fill: "both" });
+    m = r.move = r.box.animate([{ height: from + "px" }, { height: (on ? full : 0) + "px" }], { duration: 520, easing: "cubic-bezier(.3, .7, .2, 1)", fill: "both" });
     m.onfinish = function () {
       if (r.move !== m) return;
       r.move = null;
@@ -83,6 +85,19 @@
       m.cancel(); r.box.style.overflow = "";
     };
     draw(r);
+  }
+
+  // The others close. One that closes above takes the chosen row up with it:
+  // if that would put it under the header, the page goes along.
+  function only(r) {
+    var over = 0, at = rows.indexOf(r);
+    rows.forEach(function (q, i) { if (q !== r && q.on) { if (i < at) over += q.box.offsetHeight; set(q, false); } });
+    if (!over) return;
+    var bar = document.querySelector(".site-header"), miss = (bar ? bar.offsetHeight : 0) + 24 - (r.d.getBoundingClientRect().top - over);
+    if (miss <= 0) return;
+    var y = Math.max(0, window.scrollY - miss), lenis = window.siteLenis;
+    if (lenis && lenis.scrollTo && !reduce) lenis.scrollTo(y, { duration: .6 });
+    else window.scrollTo({ top: y, behavior: reduce ? "instant" : "smooth" });
   }
 
   function lay() {
@@ -96,11 +111,12 @@
 
   rows.forEach(function (r) {
     var head = r.d.querySelector("summary");
-    head.addEventListener("click", function (e) { e.preventDefault(); set(r, !r.on); });
+    head.addEventListener("click", function (e) { e.preventDefault(); set(r, !r.on); if (r.on) only(r); });
     // Opened by the browser itself (a word found in the page): keep up with it.
     r.d.addEventListener("toggle", function () {
       if (r.move || r.d.open === r.on) return;
       r.on = r.d.open; r.seen = true; r.d.classList.toggle("is-on", r.on); draw(r);
+      if (r.on) only(r);
     });
     // With a mouse, a closed row shows the first bit of its ribbon.
     head.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse" && !r.on && !reduce && r.t <= PEEK) ink(r, PEEK, 420 / PEEK); });

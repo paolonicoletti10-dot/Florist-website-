@@ -47,3 +47,16 @@ test('an open row changes nothing the page ribbon measures',()=>{
   assert.ok(s.includes('.reviews [open] .reviews__more'));
   assert.equal((s.match(/opened\(J\)/g)||[]).length,5,'the stretch, the stamp and the observer take it off');
 });
+test('one open at a time, and the chosen row is never left under the header',()=>{
+  const el=(more)=>Object.assign({attrs:{},on:{},style:{},setAttribute(k,v){this.attrs[k]=v;},addEventListener(k,f){this.on[k]=f;},classList:{set:new Set(),add(){},toggle(k,v){v?this.set.add(k):this.set.delete(k);}}},more);
+  const details=[0,1,2,3].map(i=>{const box=el({offsetHeight:200}),sum=el({});return el({open:i===0,top:0,box,sum,parentNode:{insertBefore(){}},querySelector:q=>q==='summary'?sum:box,getBoundingClientRect(){return{top:this.top};}});});
+  const ul=el({clientWidth:700,querySelectorAll:()=>details,querySelector:()=>el({})}),moved=[];
+  const window={matchMedia:()=>({matches:true}),scrollY:5000,scrollTo:o=>moved.push(o.top),addEventListener(){}};
+  const document={querySelector:q=>q==='.reviews'?ul:{offsetHeight:72},createElementNS:()=>el({querySelector:()=>el({})})};
+  vm.runInNewContext(source,{window,document,Math,requestAnimationFrame(){}});
+  const open=()=>details.map(d=>+d.open).join(''),press=i=>details[i].sum.on.click({preventDefault(){}});
+  details[2].top=600;press(2);assert.equal(open(),'0010');assert.deepEqual(moved,[],'it stays where it can be read');
+  details[3].top=150;press(3);assert.equal(open(),'0001');assert.deepEqual(moved,[5000-(72+24-(150-200))],'the page goes along');
+  press(3);assert.equal(open(),'0000');
+  details[1].open=true;details[1].on.toggle();assert.equal(open(),'0100');details[0].open=true;details[0].on.toggle();assert.equal(open(),'1000','also when the browser opens one itself');
+});

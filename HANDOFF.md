@@ -1,4 +1,4 @@
-# Handoff: Riccardo Lucioli website (26 December 2026)
+# Handoff: Riccardo Lucioli website (1 January 2027)
 
 For a new Claude chat. First checked against the site on 23 December 2026; each later piece of work has its own part in section 5, with the date.
 
@@ -14,7 +14,7 @@ For a new Claude chat. First checked against the site on 23 December 2026; each 
 - **Repo:** `paolonicoletti10-dot/Florist-website-`. The name is historical; it holds this site only. Default branch `claude/egida-studio-redesign-yi72e5`; the work since 23 December is on `claude/quirky-clarke-nrbejg`, in a draft pull request.
 - **The repo is public.** Anything committed can be read by anyone. Never commit private details about Paolo, Riccardo or patients.
 - **Preview (private to Paolo):** https://claude.ai/artifact/8jNGKYqmWPkZo5jFwMANjk
-- **Client delivery:** `riccardo-lucioli-sito-2026-12-26-v21.zip`, sent to Paolo in the chat.
+- **Client delivery:** `riccardo-lucioli-sito-2027-01-01-v24.zip`, sent to Paolo in the chat, with a Word file for Riccardo that asks for everything still missing (section 6). Neither is in this repo.
 
 This file replaces the handoff of 9 November. `README.md` is the detailed history and is worth searching for a specific part. Keep this file up to date when something here changes.
 
@@ -75,15 +75,17 @@ Static HTML, CSS and JavaScript. Visitors need no build step, but the inner page
 | `tools/build-pages.mjs` | Writes the inner pages, `404.html` and `sitemap.xml`, and puts the shared header, menu and footer into every page, home and privacy included |
 | `css/styles.css` | All styles; colours, fonts and sizes are variables at the top |
 | `js/04-ribbon.js` | The home page's ribbon, hero, videos and questionnaire |
+| `js/03-rest.js` | Where a pinned scene comes to rest: stop between two whole pictures and what is shown goes on to the nearest one, while the page stays where it is. Used by 05, 09 and 10, so it loads first |
 | `js/05-ache.js` | "Ti riconosci?" scroll story, the ribbon that turns into its ground, and the closing marquee |
 | `js/09-solution.js` | "La soluzione": one ribbon that becomes the ring round Riccardo and then the four promises, with its way in and out |
 | `js/10-stories.js` | The before/after photos: the four rings, drawn on a canvas from the scroll alone |
 | `js/11-reviews.js` | The four Google reviews: a list that opens, and the small ribbon over an open row |
+| `js/12-player.js` | The video player's own controls: play, the way along, time, sound, subtitles, full screen |
 | `js/06-motion.js` | The opening, page transitions, menu, smooth scroll, reveals, route map |
 | `js/07-page.js` | The inner pages |
 | `tools/scenes.mjs`, `js/08-scenes.js` | The scenes (ring, wave, Italy, and Siena on the home): the first draws them into the page, the second moves them and loads only there. The builder writes the skyline into `index.html` between `skyline:start` and `skyline:end`. Styles at the foot of `css/styles.css` |
 | `privacy.html`, `brand.html` | Privacy notice; brand guide (hidden from Google) |
-| `tests/*.cjs` | Four test files: the four rings, the questionnaire, the four reviews, and the videos' previews and player (`voices-media`, which tests `initGallery` in `js/04-ribbon.js`) |
+| `tests/*.cjs` | Five test files: the four rings, the questionnaire, the four reviews, the resting places and the player's controls (`rest-player`), and the videos' previews and player (`voices-media`, which tests `initGallery` in `js/04-ribbon.js`) |
 | `tools/check-placeholders.sh` | Lists everything that still blocks launch |
 | `set-domain.sh` | Puts the real domain in every file |
 
@@ -97,7 +99,7 @@ Static HTML, CSS and JavaScript. Visitors need no build step, but the inner page
 
 - **Ribbon shape, symptoms, portrait:** the `HERO` object near the top of `js/04-ribbon.js`, with `desktop` and `mobile` versions (ring size, label height, points, widths).
 - **Copy:** `.hero` and `.hero__title` in `css/styles.css`. Wide layout starts at 1180px and scales with the hero's width (`cqi` units).
-- **Values now (wide):** copy at left 48.6%, top 30.2%, width 50cqi; headline 7.2cqi at every width; portrait `[-26.7, 141.8, 474.8, 569.7]` (phones `[-7.3, 9, 345.3, 414.3]`); icon rings 31.
+- **Values now (wide):** copy at left 48.6%, top 29.35%, width 50cqi; headline 7.2cqi at every width; portrait `[-26.7, 141.8, 474.8, 569.7]` (phones `[-7.3, 9, 345.3, 414.3]`); icon rings 31.
 - **Three ways the ribbon starts** (`window.heroRibbon`):
   - `hold()` then `land()`: first visit, the logo unfurls into it (`unfurl` in `js/06-motion.js`, on a canvas).
   - `show()`: repeat visit or return from an inner page, everything finished at once.
@@ -262,7 +264,7 @@ Paolo found the section flat and chose version A of three mock-ups, with two req
 - **Checked:** the six tests; axe on 14 pages at two sizes; 828 internal links; no script errors and nothing loaded from outside on six pages; no sideways scroll from 320 to 2560px, nor on a phone held sideways; the new sections without motion and without JavaScript. Chromium only.
 
 ### A new portrait in the opening, and Riccardo on the card (26 December, later)
-- **The portrait** (`hero-portrait-01.webp`, 800 × 960, 48 KB): its sleeve has a real outline and the arm fades in the file itself, so the script and the opening no longer mask it. The ribbon alone hides the foot. The same picture is on the share image (`tools/og-share.html`) and on the brand page.
+- **The portrait** (`hero-portrait-01.webp`; cut again on 1 January, see below): its sleeve has a real outline and the arm fades in the file itself, so the script and the opening no longer mask it. The ribbon alone hides the foot. The same picture is on the share image (`tools/og-share.html`) and on the brand page.
 - **Tablets** (760–1179px): the photo is an `<img>` in front of the ribbon's layer. `portraitFoot` in `js/04-ribbon.js` cuts it along the band's upper edge (`foot` in `HERO.mobile`) and shows it as the band goes by. The photo coming on screen is what starts the ribbon there. Without JavaScript it fades at the foot as before.
 - **The card:** `RICEVI_PCOS` in `content/pages.mjs` is the usual stack with a `shot` on its second card. Two files, same pixels: the photo inside the card, and the head laid over it above the edge (`.stack__shot`, `.stack__head`). The certificates on the wall are softened on purpose, until Riccardo confirms them.
 - **Stacked cards, all pages:** a card taller than the screen now stops higher (`--over`, `lift()` in `js/07-page.js`), so its last line can be read on a small or sideways phone.
@@ -300,7 +302,7 @@ Paolo chose the rings over the sliding photographs, and asked for four different
 - **How it is drawn:** `draw(u)` depends only on the scroll (u in screens from where the section takes hold), so it runs the same backwards and nothing moves by itself. Sizes and places are in `layout()`, the times in `T`, the camera and the tip in `g.cam` and `g.tip`. On tall screens the eight stands up. The chapter mark steps aside when the ribbon passes over it.
 - **Which piece of each photo shows** is in `CROP`: shoulders and hips stand at the same height before and after.
 - **The photos** were taken on different days. `tools/match_stories.py` brings them to one light, measured on the grey wall behind; no shapes, no skin, no marks. The files before it are in `7ac546f`. Don't run it on files it has already matched.
-- **Names:** `STORIES` in `content/riccardo.mjs`, a first name and one line for each. Empty for now, so nothing shows; filled, they stand under each ring (tried at three sizes with stand-in words).
+- **Names:** `STORIES` in `content/riccardo.mjs`, a first name and one sentence of theirs for each. Empty for now, so nothing shows.
 - **Still versions:** reduced motion, no JavaScript and screens lower than 480px get the four finished rings, in order.
 - **`js/04-ribbon.js`** lost everything it did for the old gallery: 129 to 78 KB. The new script is 19.
 - **Speed**, processor slowed, old and new one after the other: on a phone the same (median 16.7 ms a frame); on desktop 33 ms a frame against 100, with software drawing.
@@ -311,7 +313,7 @@ Paolo chose the rings over the sliding photographs, and asked for four different
 
 ### The reviews, a list that opens (26 December, night)
 Paolo: on desktop the four reviews looked like huge blocks of text. Of three mock-ups he chose B, a list that opens.
-- **A row** is a name and one line of that person's own words; it opens on the whole passage, where the same words are marked. The four passages are the same as before. Any number can be open, so the row you click never moves; Silvia R.'s is open from the start, to show what the rows do (`open` in `content/riccardo.mjs`).
+- **A row** is a name and one line of that person's own words; it opens on the whole passage, where the same words are marked. The four passages are the same as before. (Since 1 January one is open at a time.) Silvia R.'s is open from the start, to show what the rows do (`open` in `content/riccardo.mjs`).
 - **The words:** `line` in `content/riccardo.mjs`. The builder stops if a line is not, word for word, in its own passage.
 - **The ribbon:** the rule of an open row is a small ribbon, a straight line that ends on a ring, the same in all four. It draws once, when the row opens; with a mouse a closed row shows the first bit of it. Nothing moves by itself. The first version had a different one for each person (threads, stitches, ring, wave: in git at `69f65da`); Paolo found that it felt unintentional: one only.
 - **Plain `<details>`:** they work without the script and from the keyboard. With reduced motion they open at once.
@@ -319,19 +321,32 @@ Paolo: on desktop the four reviews looked like huge blocks of text. Of three moc
 - **Length of the home:** 23.1 to 23.2 screens at 1440x900, 22.9 to 23.4 at 390x844.
 - **Checked:** the new test (the ribbon at five widths) and the other three; axe on 9 pages at two sizes, and on this section with every row open; 437 internal links; no script errors; clicks in a hurry, keyboard, reduced motion, no JavaScript, 320 to 2560px; the big ribbon at least 37px from every word, rows open or closed; the chapters below look the same with the rows open. Chromium only.
 
+### After the review of version 23 (1 January)
+Paolo's answers: the photo session has not happened yet; nothing yet from the patients; the reviews stay a list, tighter.
+- **Before and after: nobody stands alone.** Each of the four now has a line of Riccardo's beside the ring (above it on phones), so no half of the screen is empty. Two of the lines are new and wait for his approval: «Nessuna si misura solo allo specchio.» and «E il resto, in foto, non si vede.» The name and the sentence of each person have their own place (`STORIES`), drawn only when both are there.
+- **The pinned scenes are shorter**, by 15 to 20%: «Ti riconosci?» 245vh (`--ache-run`), the four rings 2.1 screens (`RUN`), the promises likewise, and the slow stretch beside the reviews. The home went from 23.2 to 21.0 screens at 1440x900 and from 23.8 to 21.5 at 390x844.
+- **Every stop is a whole picture** (`js/03-rest.js`): in each scene `rest.gaps` lists the stretches between two whole pictures. If the page stands still there for 130 ms, what is shown moves on to the nearest one; the page itself is never moved, and scrolling gives the difference back. The words of these scenes play through by themselves as soon as they come in (state classes), so none is ever half written.
+- **The opening.** The portrait is a new cut from the original photo, 900 x 1080, 74 KB: hair strand by strand, a clean coat edge, a little warmer. The face is not altered. `shade()` in `js/04-ribbon.js` lays a soft shadow of the ribbon on his coat, and on phones `hero-portrait-shade.webp` is that of his head on the band behind. Under the button: «Prima call gratuita · 45 minuti · Senza impegno».
+- **The videos.** One light for all three and a still chosen for each (`assets/video/SOURCES.md`). Each card says something of its own, how long it takes, until there is a name and a sentence (`VIDEOS`). The play mark is in the corner, off the faces. The player has the site's own controls; in full screen the browser's. Subtitles: put an approved `.vtt` in `captions` in `VIDEOS`, run the builder, and the button appears.
+- **Reviews:** one open at a time, less air. If the one that closes is above, and the chosen row would end up under the header, the page goes along (`only()` in `js/11-reviews.js`).
+- **Smaller:** a larger headline for «Il mio approccio»; the questions have a wider column and even margins on phones; the last screen says what the questionnaire asks for before you start it.
+- **Checked:** the five test files (15 tests, among them 140 places to stop in the gallery); axe on 9 pages at two sizes, no violations; 439 internal links; 9 pages at seven sizes from 320 to 2560px, no script errors, nothing loaded from outside, no sideways scroll; the opening filmed; without motion and without JavaScript; every button of the player with a playing video. Chromium only.
+
 ---
 
 ## 6. Still open
 
 ### Waiting for Riccardo
+Everything is asked for in one Word file in Italian, to fill in, sent to Paolo with version 24.
+
 `tools/check-placeholders.sh` lists these. None of them shows on the site until it is written: the home's go in `content/riccardo.mjs`, the inner pages' in `content/pages.mjs`, the privacy page's in `privacy.html`.
 
-- **Home:** the go-ahead of the people quoted in the reviews (they speak of their health); a name and one line for each video; length of the first visit; his approval of the "Domande" answers, which are drafts based on what the site already says; the same goes for the two about ovaio policistico, used on that page too.
+- **Home:** the go-ahead of the people quoted in the reviews (they speak of their health); a name and one sentence for each video, and for each of the four people in the photos; length of the first visit; his approval of the "Domande" answers, which are drafts based on what the site already says; the same goes for the two about ovaio policistico, used on that page too.
 - **In studio (home):** whether to say that the address comes with the appointment.
 - **Ovaio policistico:** his approval of the new text (who it is for, PMOS, the gynaecologist).
 - **His approval** of the new words on the home (hero, «Ti riconosci?», the last screen's «Il primo passo lo facciamo insieme.», the questionnaire), of the line that opens Chi sono, and of the four phases on the ovaio policistico page.
 - **Chi sono:** his approval of the story; which Ordine holds number 79; and the title he wants on the site, checked with the Ordine: it says «Nutrizionista» in the headlines and «Dietista, albo n. 79» in Chi sono and at the foot.
-- **The photos:** his approval of the six on the site and of where they stand (the opening of the home first), and the original files (these came through a chat, in small size).
+- **The photos:** his approval of the six on the site and of where they stand (the opening of the home first), the original files (these came through a chat, in small size), and a date for the photo session: none has happened yet.
 - **Certificates seen in the photos** (ISAK level one, and the degree's exact title): he must confirm them before they are written on the site.
 - **Ormoni:** who the pathway is for and when a doctor is needed.
 - **Privacy:** legal address (not necessarily the studio) and email, how long data is kept, who else can read it, hosting provider.
@@ -344,7 +359,7 @@ Paolo: on desktop the four reviews looked like huge blocks of text. Of three moc
 - [ ] In `privacy.html`, change `noindex` to `index,follow`
 - [ ] **Written consent from the patients** in the videos and before/after photos, for this site and for health data. Riccardo is asking for it (26 December): the site doesn't go online with them before. With the gut off the site, he also says whether all three videos stay
 - [ ] Have someone qualified check the privacy text **with the questionnaire beside it** (rewritten on 26 December) and the advertising rules for health professionals (before/after photos, claims)
-- [ ] Captions for the three videos: none yet. `tools/make-captions.py` makes drafts that a person must correct
+- [ ] Subtitles for the three videos: the drafts (`tools/make-captions.py`) wait for approval, and stay out of this repo until then. The player is ready for them
 - [ ] Decide whether the form should confirm the visitor is over 18: it doesn't ask
 - [ ] Try the site on a **real iPhone, a real Android phone and Safari**. The old chat could only test in Chromium
 - [ ] Egida's delivery promises (from Paolo's notes): domain in the client's name, client admin login, Google profile and Search Console connected, full backup, short how-to video, real-phone test, list of running costs

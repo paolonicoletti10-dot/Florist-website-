@@ -4,7 +4,8 @@
  * The section holds one screen still (CSS: .ache.is-live) while the scroll
  * runs through it, as progress p from 0 to 1. The chapter is a sheet of deep
  * plum that turns to cream (Paolo's choices 1 and 2, 2026-12-24):
- *   .01–.21  the words fill in one by one; the stickers land on theirs
+ *   before 0 the words are already there as the plum closes: they wait for
+ *            their place, and light up one by one; the stickers land on theirs
  *   .26–.34  the words leave upwards
  *   .29–.47  the symptoms land scattered, joined by one tangled thread
  *   .34–.69  the beats take turns (the problem and its cost, then «Capire il
@@ -294,7 +295,7 @@
           if (!part) return;
           if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
           var w = document.createElement("span");
-          w.className = "ache__w"; w.textContent = part;
+          w.className = "ache__w"; w.textContent = part; w.style.setProperty("--d", words.length * 32 + "ms");
           words.push(w); frag.appendChild(w);
         });
         n.parentNode.replaceChild(frag, n);
@@ -428,13 +429,15 @@
     var bt = H, pr = pin.getBoundingClientRect();
     beats.forEach(function (b) { bt = Math.min(bt, b.getBoundingClientRect().top - pr.top); });
     var et = eyebrow ? eyebrow.getBoundingClientRect().bottom - pr.top : 60;
-    var zt = Math.max(et + 34, H * .12), zb = Math.max(zt + 160, bt - (across ? 40 : 30));
+    // (On a very low screen everything keeps closer.)
+    var snug = H < 640, zt = Math.max(et + (snug ? 16 : 34), snug ? 0 : H * .12), zb = Math.max(zt + (snug ? 110 : 160), bt - (snug ? 14 : across ? 40 : 30));
     // A phone on its side: the beats keep the left half, the thread the right.
     var low = !across && W > 600 && H < 460, X0 = low ? Math.round(W * .5) : 0;
     if (low) { zt = 26; zb = H - 14; }
     tags.forEach(function (g) { g.w = g.el.offsetWidth || g.w; g.h = g.el.offsetHeight || g.h; });
     // (On the smallest screens the evenings put off stay out: no room.)
-    var tight = !across && zb - zt < 230;
+    var tight = !across && zb - zt < 230, flat = tight && !low;
+    if (across && snug) lw = Math.max(18, Math.min(lw, zb - zt - 86));
     var list = tags.filter(function (g) { var on = across ? g.s.wide : g.s.tall && !(tight && g.s.late); g.el.style.display = on ? "" : "none"; return on; }), n = list.length;
     // Phones resize as their address bar comes and goes: only a real change
     // lays the thread out again.
@@ -453,6 +456,18 @@
       pre = [[-lw * 2, mid - 46], [x0 * .45, mid - 12]]; post = [[x1 + (W - x1) * .45, mid], [W + lw * 2, mid]];
       before = [-lw * 2 - 120, mid - 70]; after = [W + lw * 2 + 120, mid];
       stray = function (f) { return [x0 + xs * f[0], zt + zone * f[1]]; };
+    } else if (flat) {
+      // The smallest phones: no room to run down, so it runs across, two
+      // labels above and two below.
+      var my = zt + zone * .5;
+      list.forEach(function (g, i) {
+        ln.push([W * [.22, .32, .68, .7][i], my]);
+        sc.push([12 + g.w / 2 + (W - 34 - g.w) * g.s.tall[0], zt + g.h / 2 + (zone - g.h) * g.s.tall[1]]);
+        side.push([0, (i % 2 ? 1 : -1) * (lw / 2 + 9 + g.h / 2)]);
+      });
+      pre = [[-lw * 2, my - 24], [W * .09, my - 5]]; post = [[W * .88, my], [W + lw * 2, my]];
+      before = [-lw * 2 - 100, my - 34]; after = [W + lw * 2 + 100, my];
+      stray = function (f) { return [W * f[0], zt + zone * f[1]]; };
     } else {
       // Down the middle of the space left of the lane; labels either side.
       var ax = Math.round((X0 + W) / 2), y0 = zt + (low ? 20 : 64), y1 = zb - (low ? 70 : 56), ys = y1 - y0, room = W - 10;
@@ -554,13 +569,15 @@
       // (Past itself it carries on the way it was going, like a coaster's loop.)
       curve([xa + r, ya], [xa + r, ya + r * 1.5], [xa + r * .1, ya + r * 2.5], [xa - r * 3.3, ya + r * 3.2]); here("out");
       // Which point of the line is reached when.
-      var when = big ? [[.88 - first / V, "in"], [.8 - y0 / V, "mid"], [.64, "join"], [.585, "side"], [.54, "top"], [.49, "down"], [.4, "out"]]
-        : [[.98, "in"], [.83, "join"], [.77, "side"], [.71, "top"], [.65, "down"], [.55, "out"]];
+      var when = big ? [[.88 - first / V, "in"], [.8 - y0 / V, "mid"], [.69, "join"], [.635, "side"], [.59, "top"], [.54, "down"], [.45, "out"]]
+        : [[.99, "in"], [.85, "join"], [.79, "side"], [.73, "top"], [.67, "down"], [.58, "out"]];
       // Coral where it comes in, the chapter's plum by the time it loops.
       [["x1", P[0][0]], ["y1", P[0][1]], ["x2", W - jx], ["y2", jy + foot]].forEach(function (k) { band.setAttribute(k[0], k[1].toFixed(1)); });
       t = { pts: P };
       t.key = key; t.W = W; t.foot = foot; t.w = w; t.when = when.map(function (k) { return [k[0], mark[k[1]] / mark.out]; });
-      t.from = big ? .5 : .66; t.to = big ? .04 : .14;
+      t.from = big ? .54 : .69; t.to = big ? .13 : .2;
+      // (From here on the next chapter's words have the screen: how far its top still is.)
+      t.room = t.to * V + end - foot;
       // How wide it has to get: to the farthest corner of the screen it fills,
       // and on down to where the chapter's own ground begins.
       var most = 0, from = -t.to * V, to = Math.max(from + V, end - foot);
@@ -595,8 +612,15 @@
       return { bar: across(60 - top) >= 4, rail: Math.max(far(18, V / 2 - 80 - top), far(18, V / 2 + 80 - top)) < wide / 2, full: foot <= t.to };
     }
     if ("ResizeObserver" in window) new ResizeObserver(function () { lay(); ask(); }).observe(proof);
-    return { lay: lay, move: move };
+    return { lay: lay, move: move, room: function () { return t ? t.room : 1; } };
   })();
+  // Whole pictures: the words lit, the tangle with its words, the calm line on
+  // cream (js/03-rest.js: where the scene goes when the page stops between two).
+  var rest = window.rlRest ? window.rlRest() : null;
+  // With the ribbon bringing the plum the words are read on the way in: the
+  // story sets off a little later.
+  var START = turn ? .12 : 0, lastPre = -1;
+  if (rest) rest.gaps = [[START + .002, .225, 1], [.255, .562], [.57, .87]];
   function night(on) {
     if (on === wasNight) return;
     wasNight = on;
@@ -604,17 +628,18 @@
   }
 
   // Everything the scroll decides.
-  function story(p) {
-    var i, n = words.length;
-    for (i = 0; i < n; i++) words[i].classList.toggle("is-on", p >= .01 + .2 * i / Math.max(1, n - 1));
-    set("--cue-o", (1 - ramp(p, 0, .04)).toFixed(3));
+  // (`pre`: from the plum closing, 0, to the chapter in its place, 1.)
+  function story(p, pre) {
+    var i;
+    title.classList.toggle("is-lit", pre > .3);
+    set("--cue-o", (ramp(pre, .5, .8) * (1 - ramp(p, START, START + .04))).toFixed(3));
     // The twirls beside the words draw with the first stretch of scroll.
-    set("--twirl", ease(ramp(p, 0, .15)).toFixed(3));
-    set("--twirl-r", ease(ramp(p, .04, .2)).toFixed(3));
+    set("--twirl", ease(ramp(p, START, START + .09)).toFixed(3));
+    set("--twirl-r", ease(ramp(p, START + .01, START + .1)).toFixed(3));
     // ...and as the words leave they unwind, running out at their far end.
     set("--twirl-out", ease(ramp(p, .22, .36)).toFixed(3));
     var out = ease(ramp(p, .26, .335));
-    set("--words-o", (1 - out).toFixed(3));
+    set("--words-o", (ramp(pre, 0, .2) * (1 - out)).toFixed(3));
     set("--words-y", (-70 * out).toFixed(1) + "px");
     set("--words-s", (1 - .06 * out).toFixed(3));
 
@@ -706,7 +731,9 @@
   function frame(now) {
     raf = 0;
     if (!geo) return;
-    var r = sec.getBoundingClientRect(), p = clamp((top - r.top) / run), away = r.top > window.innerHeight || r.bottom < 0;
+    var r = sec.getBoundingClientRect(), at = clamp((top - r.top) / run), p = at, away = r.top > window.innerHeight || r.bottom < 0;
+    p = at = START + (1 - START) * at;
+    if (rest) { rest.hold = grab >= 0; if (!away) p = clamp(rest(at, now || 0)); }
     var lead = turn && r.top > top ? turn.move() : null, turning = !!lead && !lead.full;
     // Until the ribbon fills the screen the chapter has no ground of its own:
     // it comes up on the ribbon's, and shows once that is all there is.
@@ -714,8 +741,13 @@
     // The sheet comes up with rounded corners and squares off as it arrives.
     if (!turn && p === 0 && !away) pin.style.setProperty("--ache-r", Math.max(0, Math.min(1, (r.top - top) / 160)).toFixed(3));
     else if (p > 0 && lastP <= 0) pin.style.setProperty("--ache-r", "0");
-    var moved = p !== lastP;
-    if (moved) { lastP = p; calm = 0; story(p); }
+    // While the chapter still comes up, its words (and its name) wait for it
+    // in the screen: they cover only part of the way, more slowly.
+    var far = Math.max(0, r.top - top), pre = !turn || r.top <= top ? 1 : lead && lead.full ? clamp(1 - far / Math.max(1, turn.room() - top)) : 0;
+    sec.classList.toggle("is-waiting", pre > 0 && pre < 1);
+    set("--wait", pre > 0 && pre < 1 ? (-far * .7).toFixed(1) + "px" : "0px");
+    var moved = p !== lastP || pre !== lastPre;
+    if (moved) { lastP = p; lastPre = pre; calm = 0; story(p, pre); }
     // The ground under the header: plum from the moment the ribbon (or the
     // sheet) gets there until the light reaches it.
     night(!!lead && lead.bar || r.top <= top + 2 && r.bottom > top && light < geo.sun[1] + 20);
@@ -729,7 +761,7 @@
       if (!moving && !moved && !hand) { px.set(gx); py.set(gy); vx.fill(0); vy.fill(0); draw(); }
     } else { if (moved || fresh) { px.set(gx); py.set(gy); vx.fill(0); vy.fill(0); if (reveal > 0 || inked || fresh) draw(); } moving = false; }
     fresh = false;
-    if (moving && !away) { lastT = now; ask(); } else { lastT = 0; if (moved && !away && p > .27) ask(); }
+    if (moving && !away) { lastT = now; ask(); } else { lastT = 0; if (moved && !away && p > .27 || rest && rest.busy && !away) ask(); }
   }
   function ask() { if (!raf) raf = requestAnimationFrame(frame); }
   function relayout() { measure(); ask(); }
@@ -764,7 +796,7 @@
       hand = spot(e); pin.classList.toggle("is-near", nearest(hand, 44) >= 0); ask();
       return;
     }
-    var m = spot(e), end = window.scrollY + sec.getBoundingClientRect().top - top + run * .9;
+    var m = spot(e), end = window.scrollY + sec.getBoundingClientRect().top - top + run * (.9 - START) / (1 - START);
     goal = Math.max(goal, Math.min(end, goal + Math.hypot(m[0] - hand[0], m[1] - hand[1]) * run * (geo.W >= 1000 ? .0005 : .0009)));
     hand = m;
     if (window.siteLenis) window.siteLenis.scrollTo(goal, { lerp: .12 }); else window.scrollTo(0, goal);

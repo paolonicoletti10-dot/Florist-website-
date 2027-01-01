@@ -21,12 +21,15 @@
   if (!sec) return;
   var pin = sec.querySelector(".sol__pin"), cv = sec.querySelector(".sol__ink"), cx = cv && cv.getContext && cv.getContext("2d");
   if (!pin || !cx) return;
-  var scene = sec.querySelector(".sol__scene"), mark = scene.querySelector(".sol__mark"), rows = [].slice.call(scene.querySelectorAll("h2 .sol__row > span"));
+  var scene = sec.querySelector(".sol__scene"), mark = scene.querySelector(".sol__mark");
   var soft = [].slice.call(scene.querySelectorAll(".lead, .sol__actions")), box = scene.querySelector(".sol__portrait"), disc = box.querySelector(".sol__disc"), lift = box.querySelector(".sol__lift"), man = box.querySelector("img");
   var hours = sec.querySelector(".sol__hours"), count = hours.firstChild, next = document.querySelector("#come-iniziare.start");
   var proms = [].slice.call(sec.querySelectorAll(".prom")).map(function (li) {
-    return { li: li, label: li.querySelector(".prom__label"), num: li.querySelector(".prom__label b > span"), rows: [].slice.call(li.querySelectorAll("h3 .sol__row > span")), h: li.querySelector("h3"), text: li.querySelector(".prom__text") };
+    return { li: li, h: li.querySelector("h3") };
   });
+  // (Where the scene rests when the page stops: js/03-rest.js.)
+  var rest = window.rlRest ? window.rlRest() : null;
+  soft.forEach(function (n) { n.classList.add("sol__say"); });
   var mq = function (q) { return !!window.matchMedia && window.matchMedia(q).matches; };
   var reduce = mq("(prefers-reduced-motion: reduce)"), TALL = "(max-width: 999.98px), (max-aspect-ratio: 19/20)";
 
@@ -129,8 +132,9 @@
     // a third of a screen, the finished drawing and its words stand still. The
     // clock's hand and the four checks take a little longer: so do they.)
     // A text taller than the screen goes up by what is missing, at the speed of the page.
-    var over = Math.max(0, Math.round(deep - H)), step = tall ? .65 : .62, D = tall ? .34 : .3, s = 1.3 + over / H, one = s + step + .1, B = [s, one, one + step, one + 2 * step], out = B[3] + D + .44;
-    T = { over: over, D: D, B: B, out: out, end: out + .5 };
+    var over = Math.max(0, Math.round(deep - H)), step = tall ? .54 : .52, D = tall ? .3 : .28, s = 1.12 + over / H, one = s + step + .08, B = [s, one, one + step, one + 2 * step], out = B[3] + D + .34;
+    T = { over: over, D: D, B: B, out: out, end: out + .42 };
+    if (rest) rest.gaps = [[LEAD, .9]].concat(B.map(function (b, i) { return [b, b + D + [.1, .02, .02, .2][i]]; }), [[out, T.end + .01]]);
     geo = { key: key, W: W, H: all, dpr: dpr, g: g, o: o, tall: tall, last: far(F[5][0], W, all) };
     hours.style.left = g.x + "px"; hours.style.top = g.y + "px";
     // (The chapter's name stands where the gallery's own does: it changes as the coral passes over it.)
@@ -196,13 +200,19 @@
   function show(n, o) { set(n, "opacity", o.toFixed(3)); }
   // How many of five spots under the header does this ribbon cover?
   function bar(a, width) { var n = 0; for (var i = 0; i <= 4; i++) if (near(a, geo.W * i / 4, 40) < width / 2) n++; return n > 3; }
+  // Words: waiting (-1), said (0), gone (1). (Two steps at once: no rolling through.)
+  function say(n, how) {
+    if (n.solSay === how) return;
+    n.classList.toggle("is-skipped", n.solSay === undefined || Math.abs(how - n.solSay) > 1);
+    n.solSay = how; n.classList.toggle("is-said", how === 0); n.classList.toggle("is-gone", how === 1);
+  }
   function flag(name, on) { if (said[name] !== on) { said[name] = on; sec.classList.toggle(name, on); } }
 
   function render(p) {
     var g = geo.g, W = geo.W, H = geo.H, B = T.B, D = T.D, i, f = 0, t = 0;
     cx.setTransform(geo.dpr, 0, 0, geo.dpr, 0, 0); cx.clearRect(0, 0, W, H);
     // In: the gallery's last ring closes over the photograph and spreads.
-    var k = ramp(p, LEAD, LEAD + .4), ring = window.lastStoryRing && window.lastStoryRing() || { x: W / 2, y: H * .52, r: H * .28, w: g.w * .6 };
+    var k = ramp(p, LEAD, LEAD + .34), ring = window.lastStoryRing && window.lastStoryRing() || { x: W / 2, y: H * .52, r: H * .28, w: g.w * .6 };
     var inner = (ring.r - ring.w / 2) * (1 - ease(k / .62)), outer = ring.r + ring.w / 2 + (Math.hypot(Math.max(ring.x, W - ring.x), Math.max(ring.y, H - ring.y)) - ring.r + 4) * Math.pow(k, 1.6), coral = k >= 1;
     function under(x, y) { var d = Math.hypot(x - ring.x, y - ring.y); return k > 0 && d > inner && d < outer; }
     if (coral) { cx.fillStyle = CORAL; cx.fillRect(0, 0, W, H); }
@@ -213,7 +223,7 @@
     }
     // Which figure, and how far to the next.
     B.concat(T.out).forEach(function (b, i) { if (p > b) { f = i; t = ramp(p, b, i < 4 ? b + D : T.end); if (t >= 1) { f = i + 1; t = 0; } } });
-    var shift = T.over * ramp(p, 1.02, 1.02 + T.over / g.H), grow = land(ramp(p, .5, .94)), day = f === 4 && t ? ramp(t, .4, 1) : f > 4 ? 1 : 0;
+    var shift = T.over * ramp(p, .94, .94 + T.over / g.H), grow = land(ramp(p, .44, .86)), day = f === 4 && t ? ramp(t, .34, 1) : f > 4 ? 1 : 0;
     var hour = ramp(p, B[0] + D * .45, B[0] + D + .1), half = mix(.5, 1, ease(hour)), w = g.w * mix(WIDTH[f], WIDTH[Math.min(5, f + 1)], ease(t));
     var wide = day ? g.w * WIDTH[4] * Math.pow(geo.last / (g.w * WIDTH[4]), Math.pow(day, 1.25)) : w;
     if (f < 2) F[1][0] = circle(g, .995 * (f || t ? half : .5));
@@ -235,31 +245,21 @@
     if (clock === undefined) show(hours, 0);
 
     // The words of the intro, and Riccardo.
-    var go = B[0], gone = ease(ramp(p, go, go + .15)), quiet = 1 - ramp(p, go, go + .1), rise = land(ramp(p, .62, .98));
+    var go = B[0], gone = ease(ramp(p, go, go + .15)), quiet = 1 - ramp(p, go, go + .1), rise = land(ramp(p, .5, .88));
     set(scene, "transform", shift ? "translateY(" + (-shift).toFixed(1) + "px)" : "none");
-    flag("is-intro", p > .6 && quiet > .3);
+    flag("is-intro", p > .56 && quiet > .3);
     show(mark, (coral || under(geo.mark[0] - geo.mark[2], geo.mark[1]) && under(geo.mark[0] + geo.mark[2], geo.mark[1]) ? 1 : 0) * quiet);
-    rows.forEach(function (n, i) { up(n, (1 - land(ramp(p, .66 + i * .05, .88 + i * .05))) * 118 - gone * 122); });
-    soft.forEach(function (n, i) { show(n, ramp(p, .8 + i * .05, .94 + i * .05) * quiet); });
+    say(scene, p < LEAD + .27 ? -1 : p < go + .04 ? 0 : 1);
     // (He comes up inside the disc once it is open, and leaves with it, whole.)
-    set(disc, "transform", "scale(" + (land(ramp(p, .54, .8)) * (1 - gone)).toFixed(4) + ")");
+    set(disc, "transform", "scale(" + (land(ramp(p, .44, .7)) * (1 - gone)).toFixed(4) + ")");
     up(man, (1 - rise) * 34);
     set(lift, "transform", gone ? "scale(" + mix(1, .8, gone).toFixed(4) + ")" : "none");
-    show(lift, ramp(p, .62, .72) * (1 - ramp(gone, .1, .7)));
+    show(lift, ramp(p, .5, .6) * (1 - ramp(gone, .1, .7)));
 
-    // The four promises: the words roll in and out behind their own lines.
-    proms.forEach(function (q, i) {
-      var a = B[i] + D * (i ? .32 : .5), z = i < 3 ? B[i + 1] : T.out, inn = i ? 1 : ramp(p, a, a + .1), off = ease(ramp(p, z, z + .17));
-      var here = p > a && off < 1, text = Math.min(ramp(p, a + .08, a + .2), 1 - ramp(p, z, z + .09));
-      // (Out of sight, not out of the page: a screen reader reads all four in
-      // order wherever the scroll is.)
-      show(q.li, here ? 1 : 0);
-      if (!here) return;
-      show(q.label, inn * (i < 3 ? 1 : 1 - ramp(p, z, z + .1)));
-      up(q.num, (1 - land(ramp(p, a, a + .16))) * 110 - off * 112);
-      q.rows.forEach(function (n, k) { up(n, (1 - land(ramp(p, a + k * .04, a + .2 + k * .04))) * 118 - off * 122); });
-      show(q.text, text);
-    });
+    // The four promises: each has its words from a third of the way into its
+    // own figure until the next one starts. (Out of sight, not out of the page:
+    // a screen reader reads all four in order wherever the scroll is.)
+    proms.forEach(function (q, i) { say(q.li, p < B[i] + D * .36 ? -1 : p < (i < 3 ? B[i + 1] : T.out) + .04 ? 0 : 1); });
 
     // The header takes the ground that is under it; the next chapter waits for the cream.
     window.rlGround("coral", "solution", (coral || [0, 1, 2, 3, 4].filter(function (i) { return under(W * i / 4, 40); }).length > 3) && !(day && (day >= 1 || bar(F[5][0], wide))));
@@ -274,13 +274,14 @@
     if (!live || !geo) return;
     // A little after the scroll, like the gallery, so a wheel's steps never show
     // (half as much where the page itself already glides).
-    var y = LEAD - sec.getBoundingClientRect().top / geo.g.H, away = y < -.4 || y > T.end + 1.1, goal = Math.max(-.1, Math.min(T.end + .02, y));
+    var y = LEAD - sec.getBoundingClientRect().top / geo.g.H, away = y < -.4 || y > T.end + 1.1, goal = Math.max(-.1, Math.min(T.end + .02, rest && !away ? rest(y, time) : y));
     if (now === null || away) now = goal;
     else now += (goal - now) * (1 - Math.exp(-Math.min(64, then ? time - then : 16.7) / (window.siteLenis ? 35 : 70)));
     if (Math.abs(goal - now) < .0004) now = goal;
     if (now !== seen) { seen = now; render(now); }
-    then = now === goal ? 0 : time;
-    if (now !== goal) ask();
+    var more = now !== goal || rest && rest.busy && !away;
+    then = more ? time : 0;
+    if (more) ask();
   }
   function ask() { if (!raf) raf = requestAnimationFrame(frame); }
 
@@ -299,13 +300,13 @@
   function start() {
     var on = !reduce && window.innerHeight >= 480;
     if (on !== live || !said.set) {
-      said.set = true; live = on; geo = null; seen = now = null;
+      said.set = true; live = on; geo = null; seen = now = null; if (rest) rest.clear();
       sec.classList.toggle("is-live", on);
       if (next) next.classList.toggle("is-held", on);
       if (!on) {
         window.rlGround("coral", "solution", false);
-        [scene, mark, disc, lift, man, hours].concat(rows, soft).forEach(function (n) { n.removeAttribute("style"); n.solSaid = {}; });
-        proms.forEach(function (q, i) { [q.li, q.label, q.num, q.text].concat(q.rows).forEach(function (n) { n.removeAttribute("style"); n.solSaid = {}; }); still(q.li, i); });
+        [scene, mark, disc, lift, man, hours].forEach(function (n) { n.removeAttribute("style"); n.solSaid = {}; });
+        proms.forEach(function (q, i) { still(q.li, i); });
       }
     }
     if (live) { layout(); ask(); }
@@ -317,7 +318,7 @@
   // A link reached with the keyboard comes into view with its words.
   scene.addEventListener("focusin", function () {
     if (!live || !T || seen > .9 && seen < T.B[0]) return;
-    var to = sec.getBoundingClientRect().top + window.scrollY + geo.g.H * (1.02 - LEAD + T.over / geo.g.H);
+    var to = sec.getBoundingClientRect().top + window.scrollY + geo.g.H * (.94 - LEAD + T.over / geo.g.H);
     if (window.siteLenis) window.siteLenis.scrollTo(to, { duration: .8 }); else window.scrollTo(0, to);
   });
 })();

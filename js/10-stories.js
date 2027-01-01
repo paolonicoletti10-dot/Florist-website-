@@ -8,6 +8,10 @@
  *   3  a loop wider than the screen is pulled tight while the two halves come
  *      in from beyond it, one from below, one from above, and meet
  *   4  it winds in from outside, in coral, and the picture opens from the seam
+ * Beside each of them stands a line of Riccardo's, and what that person says
+ * once it is in content/riccardo.mjs (2027-01-01: no half of the screen is ever
+ * left empty). Words play through as soon as they come in, and whoever stops
+ * between two people is taken to the nearest one (js/03-rest.js).
  * The last ring is where «La soluzione» (js/09-solution.js) starts: it swells
  * into that chapter's ground (window.lastStoryRing).
  * The ribbon and the pictures are drawn on a canvas; the photographs, their
@@ -22,7 +26,7 @@
   if (!sec) return;
   var pin = sec.querySelector(".tales__pin"), cv = sec.querySelector(".tales__ink"), cx = cv && cv.getContext && cv.getContext("2d"), track = sec.querySelector(".tales__track");
   if (!pin || !cx || !track) return;
-  var says = [].slice.call(sec.querySelectorAll(".tales__say")).map(function (n) { return { el: n, rows: [].slice.call(n.querySelectorAll(".sol__row > span")) }; });
+  var says = [].slice.call(sec.querySelectorAll(".tales__say"));
   var people = [].slice.call(sec.querySelectorAll(".tale")).map(function (li) {
     return { li: li, img: [].slice.call(li.querySelectorAll("img")), tag: [].slice.call(li.querySelectorAll(".tale__tags small")), who: li.querySelector(".tale__who") };
   });
@@ -92,52 +96,65 @@
   }
 
   /* ---------- Layout ---------- */
-  var geo = null, live = false, RUN = 2.44;
-  // When things happen, in screens of scroll.
-  var T = { tight: [1.4, 1.76], slide: [1.44, 1.8], open: [2.04, 2.3], say: [[-.36, .42], [1.6, 1.88]] };
+  var geo = null, live = false, RUN = 2.1;
+  // When things happen, in screens of scroll; between the stretches in `gaps`
+  // one of the four stands whole.
+  var T = { tight: [1.12, 1.4], slide: [1.16, 1.42], open: [1.8, 2.02], gaps: [[-.3, .28, 1], [.34, .84], [.92, 1.44], [1.52, 2.07]] };
+  var rest = window.rlRest ? window.rlRest() : null;
+  if (rest) rest.gaps = T.gaps;
   function layout() {
     var W = pin.clientWidth, H = pin.clientHeight, tall = mq(TALL), dpr = Math.min(2, window.devicePixelRatio || 1), key = [W, H, tall, dpr].join();
     if (!W || !H || geo && geo.key === key) return;
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-    var bar = parseFloat(getComputedStyle(sec).getPropertyValue("--header-h")) || 72, w, gap, s, r, z = {};
+    var bar = parseFloat(getComputedStyle(sec).getPropertyValue("--header-h")) || 72, w, s, r, z = {};
+    // Where each one stands across the screen when it is its turn. Words on the
+    // left, above, on the right, on the left again: the last ones where those of
+    // «La soluzione» will be. (Tall screens: always above.)
+    var at = tall ? [.5, .5, .5, .5] : [.705, .5, .31, .73], sayY = tall ? bar + Math.max(52, H * .075) : H * .36, sayH = says[0] ? says[0].offsetHeight : 0;
     if (tall) {
       w = Math.max(15, Math.min(26, W * .043));
-      r = Math.min(W * .4, H * .2);
-      s = [{ x: W * .5, y: H * .6, r: r }];
-      z.r = Math.min(W * .345, (H - bar - (named ? 178 : 118)) / 4); z.x = 0; z.y = z.r;
-      gap = Math.max(W * .9, r * 2.5);
-      s.push({ x: s[0].x + gap, y: (H + bar) / 2 + (named ? -18 : 8), r: z.r });
-      s.push({ x: s[1].x + gap, y: H * .6, r: r });
-      s.push({ x: s[2].x + gap, y: (H + bar) / 2 + 6, r: Math.min(W * .335, H * .21) });
+      r = Math.min(W * .42, H * .215);
+      // (Between the words and the counter, or the person's own words.)
+      var from = sayY + sayH + 14, to = H - (named ? 112 : 48), mid = from + r + (to - 34 - from - 2 * r) * .46;
+      z.r = Math.min(W * .345, (to - from - w) / 4); z.x = 0; z.y = z.r;
+      s = [{ x: 0, y: mid, r: r }, { x: W, y: (from + to) / 2, r: z.r }, { x: 2 * W, y: mid, r: r }, { x: 3 * W, y: mid + 4, r: Math.min(W * .325, H * .175) }];
+      s.forEach(function (q) { q.x += W * .5; });
     } else {
       w = Math.min(W * .025, H * .042);
       r = Math.min(H * .335, W * .225);
-      s = [{ x: W * .705, y: H * .53, r: r }];
-      z.r = Math.min(H * .272, W * .17); z.x = z.r; z.y = 0;
-      s.push({ x: s[0].x + r + W * .25 + 2 * z.r, y: H * .525, r: z.r });
+      z.r = Math.min(H * (named ? .24 : .262), W * .165); z.x = z.r; z.y = 0;
+      var d4 = Math.min(H * .285, W * .185), lineH = says[1] ? says[1].offsetHeight : 0, lineY = bar + Math.max(52, H * .07);
+      s = [{ x: W * at[0], y: H * .53, r: r }];
+      s.push({ x: s[0].x + r + W * .25 + 2 * z.r, y: Math.min(lineY + lineH + H * .035 + z.r + w / 2, H - (named ? 104 : 50) - z.r - w / 2), r: z.r });
       s.push({ x: s[1].x + 2 * z.r + W * .17 + r, y: H * .53, r: r });
-      s.push({ x: s[2].x + r + W * .43 + turns({ s: [0, 0, 0, { r: Math.min(H * .285, W * .19) }], w: w }).out, y: H * .52, r: Math.min(H * .285, W * .19) });
+      s.push({ x: s[2].x + W * (1.03 - at[2] + at[3]), y: H * .52, r: d4 });
     }
     var g = geo = { key: key, W: W, H: H, bar: bar, tall: tall, dpr: dpr, w: w, s: s, z: z, wide: tall ? 1.36 : 1.6 };
     // The camera drifts through each stop and never quite stands still, until
     // the last ring, which waits for the next chapter.
-    var at = tall ? [.5, .5, .5, .5] : [.705, .5, .31, .5], off = s.map(function (q, i) { return q.x - W * at[i]; }), d = W * (tall ? .012 : .022);
-    g.cam = pace([[0, 0], [.38, d], [.8, off[1] - d], [1.08, off[1] + d], [1.5, off[2] - d], [1.82, off[2] + d], [2.16, off[3] - d * .3], [2.34, off[3]]]);
+    var off = s.map(function (q, i) { return q.x - W * at[i]; }), d = W * (tall ? .012 : .022);
+    g.cam = pace([[0, 0], [.3, d], [.7, off[1] - d], [.94, off[1] + d], [1.3, off[2] - d], [1.54, off[2] + d], [1.9, off[3] - d * .3], [2.07, off[3]]]);
     // The line as it ends, and where the tip is along it when.
     g.rest = route(1);
     var k = g.rest.at;
-    g.tip = pace([[-.62, k.in], [.02, k.a0], [.38, k.a1], [.64, k.b0], [.84, k.b1], [1.04, k.b2], [1.26, k.c0], [1.46, k.c1], [1.84, k.d0], [2.34, k.d1]], true);
+    g.tip = pace([[-.66, k.in], [-.06, k.a0], [.28, k.a1], [.48, k.b0], [.66, k.b1], [.84, k.b2], [1.02, k.c0], [1.2, k.c1], [1.54, k.d0], [2.07, k.d1]], true);
     // The words and labels stand in the world, and travel with it.
+    var sayX = [0, 1, 2, 3].map(function (i) { return tall ? off[i] + 24 : i === 1 ? s[1].x - says[1].offsetWidth / 2 : i === 2 ? s[2].x + r + W * .055 : off[i] + W * .065; });
     var put = function (n, x, y) { if (n) { n.style.left = x.toFixed(1) + "px"; n.style.top = y.toFixed(1) + "px"; } };
     var low = function (y) { return Math.min(y + w / 2 + (tall ? 18 : 22), H - (named ? tall ? 84 : 58 : 30)); };
     people.forEach(function (q, i) {
       var c = s[i], y = low(c.y + (i === 1 ? z.y : 0) + (i === 3 ? turns(g).out : c.r)), side = i === 1 ? z.r : c.r * .6;
-      if (i === 1 && tall) { put(q.tag[0], c.x - z.r * .74, c.y); put(q.tag[1], c.x + z.r * .74, c.y); }
+      if (i === 1 && tall) { var out = Math.max(z.r * .74, 26 + z.r * .56); put(q.tag[0], c.x - out, c.y); put(q.tag[1], c.x + out, c.y); }
       else { put(q.tag[0], c.x - side, y); put(q.tag[1], c.x + side, y); }
-      put(q.who, c.x, tall ? y + 30 : y);
+      // What the person says: under Riccardo's line, or under the rings where
+      // that line is above them.
+      if (q.who) {
+        var under = tall || i === 1;
+        q.who.classList.toggle("is-under", under);
+        put(q.who, under ? c.x : sayX[i], under ? y + (tall ? i === 1 ? 8 : 30 : 0) : sayY + says[i].offsetHeight + H * .035);
+      }
     });
-    if (says[0]) put(says[0].el, tall ? 24 : W * .065, tall ? bar + Math.max(52, H * .075) : H * .36);
-    if (says[1]) put(says[1].el, tall ? off[2] + 24 : s[2].x + r + W * .055, tall ? bar + Math.max(52, H * .075) : H * .36);
+    g.say = says.map(function (n, i) { put(n, sayX[i], !tall && i === 1 ? lineY : sayY); return sayX[i]; });
     seen = null;
   }
   // The last ring's outer turn.
@@ -251,16 +268,17 @@
   function render(u) {
     var g = geo, f = draw(u), k = f.at, tip = f.tip;
     set(track, "transform", "translate3d(" + (-view).toFixed(2) + "px,0,0)");
-    says.forEach(function (q, i) { q.rows.forEach(function (n, j) { var a = T.say[i][0] + j * .05, b = T.say[i][1] + j * .03; set(n, "transform", "translateY(" + ((1 - land(ramp(u, a, a + .21))) * 118 - Math.pow(ramp(u, b, b + .13), 2) * 122).toFixed(1) + "%)"); }); });
+    // (Words play through by themselves as they come in: never half a line.)
+    says.forEach(function (n, i) { var on = i ? g.say[i] - view < g.W * (g.tall ? .62 : .8) : u > -.56; if (n.said !== on) { n.said = on; n.classList.toggle("is-said", on); } });
     // (Each label once its own photograph is there.)
     var on = [
       [ramp(tip, k.a0, mix(k.a0, k.a1, .3)), ramp(tip, mix(k.a0, k.a1, .45), mix(k.a0, k.a1, .7))],
       [ramp(tip, mix(k.b0, k.b1, .6), k.b1), ramp(tip, mix(k.b, k.b2, .6), k.b2)],
-      [ramp(u, 1.62, 1.76), ramp(u, 1.62, 1.76)],
-      [ramp(u, 2.16, 2.3), ramp(u, 2.16, 2.3)]
+      [ramp(u, 1.3, 1.42), ramp(u, 1.3, 1.42)],
+      [ramp(u, 1.94, 2.05), ramp(u, 1.94, 2.05)]
     ];
     people.forEach(function (q, i) { q.tag.forEach(function (n, j) { set(n, "opacity", on[i][j].toFixed(3)); }); set(q.who, "opacity", on[i][1].toFixed(3)); });
-    var near = u < .58 ? 1 : u < 1.24 ? 2 : u < 1.88 ? 3 : 4;
+    var near = u < .5 ? 1 : u < 1.12 ? 2 : u < 1.72 ? 3 : 4;
     if (counter && said.near !== near) { said.near = near; counter.textContent = "0" + near; }
     var enter = ramp(u, -.12, .02).toFixed(3);
     set(mark, "opacity", (enter * ramp(f.clear, -2, 5)).toFixed(3));
@@ -274,27 +292,28 @@
   function frame(time) {
     raf = 0;
     if (!live || !geo) return;
-    var y = -sec.getBoundingClientRect().top / geo.H, away = y < -1.05 || y > RUN + 1.2, goal = Math.max(-.7, Math.min(RUN, y));
+    var y = -sec.getBoundingClientRect().top / geo.H, away = y < -1.05 || y > RUN + 1.2, goal = Math.max(-.7, Math.min(RUN, rest && !away ? rest(y, time) : y));
     // A little after the scroll, so a wheel's steps never show (half as much
     // where the page itself already glides).
     if (now === null || away) now = goal;
     else now += (goal - now) * (1 - Math.exp(-Math.min(64, then ? time - then : 16.7) / (window.siteLenis ? 35 : 70)));
     if (Math.abs(goal - now) < .0004) now = goal;
     if (now !== seen && !away) { seen = now; render(now); }
-    then = now === goal ? 0 : time;
-    if (now !== goal) ask();
+    var more = now !== goal || rest && rest.busy && !away;
+    then = more ? time : 0;
+    if (more) ask();
   }
   function ask() { if (!raf) raf = requestAnimationFrame(frame); }
 
   function start() {
     var on = !reduce && window.innerHeight >= 480;
     if (on !== live) {
-      live = on; geo = null; now = seen = null; said = [];
+      live = on; geo = null; now = seen = null; said = []; if (rest) rest.clear();
       ["is-pinned"].forEach(function (c) { sec.classList.toggle(c, on); });
       // (Once the last ring is drawn the section holds still one more screen,
       // while «La soluzione» fills it from that ring.)
       if (on) sec.setAttribute("data-cover", ""); else sec.removeAttribute("data-cover");
-      if (!on) [track].concat(mark || [], says.map(function (q) { return q.el; }), says.reduce(function (a, q) { return a.concat(q.rows); }, []), people.reduce(function (a, q) { return a.concat(q.tag, q.who || []); }, [])).forEach(function (n) { n.removeAttribute("style"); n.saidStyle = {}; });
+      if (!on) [track].concat(mark || [], says, people.reduce(function (a, q) { return a.concat(q.tag, q.who || []); }, [])).forEach(function (n) { n.removeAttribute("style"); n.saidStyle = {}; });
     }
     if (live) {
       layout();
